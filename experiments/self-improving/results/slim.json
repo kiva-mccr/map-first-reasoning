@@ -1,0 +1,1362 @@
+[
+ {
+  "file": "thought-map-quiet-5600.json",
+  "links": 648,
+  "used": 229,
+  "whole": {
+   "practised": 0.9884393063583815,
+   "stories": 0.9807692307692307,
+   "wording": 0.75,
+   "mixes": 0.3333333333333333,
+   "steps": 4.516611295681063
+  },
+  "curves": {
+   "least used": [
+    {
+     "closed": 0.5,
+     "practised": 0.9884393063583815,
+     "stories": 0.9807692307692307,
+     "wording": 0.75,
+     "mixes": 0,
+     "steps": 4.622923588039867
+    },
+    {
+     "closed": 0.7,
+     "practised": 0.9884393063583815,
+     "stories": 0.9807692307692307,
+     "wording": 0.75,
+     "mixes": 0,
+     "steps": 4.622923588039867
+    },
+    {
+     "closed": 0.8,
+     "practised": 0.9884393063583815,
+     "stories": 0.9807692307692307,
+     "wording": 0.75,
+     "mixes": 0,
+     "steps": 4.543189368770764
+    },
+    {
+     "closed": 0.9,
+     "practised": 0.9653179190751445,
+     "stories": 0.9519230769230769,
+     "wording": 0.7211538461538461,
+     "mixes": 0,
+     "steps": 4.453488372093023
+    },
+    {
+     "closed": 0.95,
+     "practised": 0.430635838150289,
+     "stories": 0.38461538461538464,
+     "wording": 0.27884615384615385,
+     "mixes": 0,
+     "steps": 2.931893687707641
+    }
+   ],
+   "by luck": [
+    {
+     "closed": 0.5,
+     "practised": 0.2023121387283237,
+     "stories": 0,
+     "wording": 0,
+     "mixes": 0,
+     "steps": 1.579734219269103
+    },
+    {
+     "closed": 0.7,
+     "practised": 0.12138728323699421,
+     "stories": 0,
+     "wording": 0,
+     "mixes": 0,
+     "steps": 1.089700996677741
+    },
+    {
+     "closed": 0.8,
+     "practised": 0,
+     "stories": 0,
+     "wording": 0,
+     "mixes": 0,
+     "steps": 0.973421926910299
+    },
+    {
+     "closed": 0.9,
+     "practised": 0,
+     "stories": 0,
+     "wording": 0,
+     "mixes": 0,
+     "steps": 0.6810631229235881
+    },
+    {
+     "closed": 0.95,
+     "practised": 0,
+     "stories": 0,
+     "wording": 0,
+     "mixes": 0,
+     "steps": 0.23920265780730898
+    }
+   ]
+  },
+  "judged": {
+   "least used, judge sees practised": {
+    "left": 64,
+    "tries": 31,
+    "practised": 0.9826589595375722,
+    "stories": 0.9711538461538461,
+    "wording": 0.7692307692307693,
+    "mixes": 0,
+    "steps": 4.53156146179402
+   },
+   "least used, judge sees both": {
+    "left": 172,
+    "tries": 90,
+    "practised": 0.9884393063583815,
+    "stories": 0.9807692307692307,
+    "wording": 0.75,
+    "mixes": 0.3333333333333333,
+    "steps": 4.516611295681063
+   },
+   "by luck, judge sees practised": {
+    "left": 392,
+    "tries": 90,
+    "practised": 0.9942196531791907,
+    "stories": 0.9711538461538461,
+    "wording": 0.7692307692307693,
+    "mixes": 0.3333333333333333,
+    "steps": 4.877076411960133
+   },
+   "by luck, judge sees both": {
+    "left": 392,
+    "tries": 90,
+    "practised": 0.9942196531791907,
+    "stories": 0.9711538461538461,
+    "wording": 0.7692307692307693,
+    "mixes": 0.3333333333333333,
+    "steps": 4.877076411960133
+   }
+  }
+ },
+ {
+  "file": "thought-map-quiet-all-10400.json",
+  "links": 779,
+  "used": 302,
+  "whole": {
+   "practised": 0.976878612716763,
+   "stories": 0.875,
+   "wording": 0.75,
+   "mixes": 0.8333333333333334,
+   "steps": 4.27906976744186
+  },
+  "curves": {
+   "least used": [
+    {
+     "closed": 0.5,
+     "practised": 0.976878612716763,
+     "stories": 0.875,
+     "wording": 0.75,
+     "mixes": 0.5,
+     "steps": 4.25249169435216
+    },
+    {
+     "closed": 0.7,
+     "practised": 0.976878612716763,
+     "stories": 0.875,
+     "wording": 0.75,
+     "mixes": 0.3333333333333333,
+     "steps": 4.212624584717608
+    },
+    {
+     "closed": 0.8,
+     "practised": 0.976878612716763,
+     "stories": 0.8846153846153846,
+     "wording": 0.7403846153846154,
+     "mixes": 0.3333333333333333,
+     "steps": 4.1843853820598005
+    },
+    {
+     "closed": 0.9,
+     "practised": 0.976878612716763,
+     "stories": 0.8846153846153846,
+     "wording": 0.7115384615384616,
+     "mixes": 0,
+     "steps": 4.142857142857143
+    },
+    {
+     "closed": 0.95,
+     "practised": 0.8670520231213873,
+     "stories": 0.7884615384615384,
+     "wording": 0.5865384615384616,
+     "mixes": 0,
+     "steps": 3.9285714285714284
+    }
+   ],
+   "by luck": [
+    {
+     "closed": 0.5,
+     "practised": 0.17341040462427745,
+     "stories": 0.22115384615384615,
+     "wording": 0.23076923076923078,
+     "mixes": 0,
+     "steps": 1.9700996677740863
+    },
+    {
+     "closed": 0.7,
+     "practised": 0.06069364161849711,
+     "stories": 0.08653846153846154,
+     "wording": 0.08653846153846154,
+     "mixes": 0,
+     "steps": 0.6677740863787376
+    },
+    {
+     "closed": 0.8,
+     "practised": 0.031791907514450865,
+     "stories": 0.04807692307692308,
+     "wording": 0.04807692307692308,
+     "mixes": 0,
+     "steps": 0.4269102990033223
+    },
+    {
+     "closed": 0.9,
+     "practised": 0,
+     "stories": 0,
+     "wording": 0,
+     "mixes": 0,
+     "steps": 0.40863787375415284
+    },
+    {
+     "closed": 0.95,
+     "practised": 0,
+     "stories": 0,
+     "wording": 0,
+     "mixes": 0,
+     "steps": 0.22591362126245848
+    }
+   ]
+  },
+  "judged": {
+   "least used, judge sees practised": {
+    "left": 71,
+    "tries": 34,
+    "practised": 0.976878612716763,
+    "stories": 0.8846153846153846,
+    "wording": 0.7115384615384616,
+    "mixes": 0,
+    "steps": 4.142857142857143
+   },
+   "least used, judge sees both": {
+    "left": 203,
+    "tries": 90,
+    "practised": 0.976878612716763,
+    "stories": 0.875,
+    "wording": 0.75,
+    "mixes": 0.8333333333333334,
+    "steps": 4.27906976744186
+   },
+   "by luck, judge sees practised": {
+    "left": 483,
+    "tries": 90,
+    "practised": 0.9739884393063584,
+    "stories": 0.9134615384615384,
+    "wording": 0.7884615384615384,
+    "mixes": 0.3333333333333333,
+    "steps": 4.264119601328904
+   },
+   "by luck, judge sees both": {
+    "left": 483,
+    "tries": 90,
+    "practised": 0.9710982658959537,
+    "stories": 0.9134615384615384,
+    "wording": 0.7788461538461539,
+    "mixes": 0.8333333333333334,
+    "steps": 4.116279069767442
+   }
+  }
+ },
+ {
+  "file": "900",
+  "links": 576,
+  "used": 209,
+  "whole": {
+   "practised": 0.9710982658959537,
+   "stories": 0.9423076923076923,
+   "wording": 0.6442307692307693,
+   "mixes": 0.8125,
+   "steps": 6.501661129568106
+  },
+  "curves": {
+   "least used": [
+    {
+     "closed": 0.5,
+     "practised": 0.9710982658959537,
+     "stories": 0.9423076923076923,
+     "wording": 0.6730769230769231,
+     "mixes": 0.20833333333333334,
+     "steps": 6.395348837209302
+    },
+    {
+     "closed": 0.7,
+     "practised": 0.9710982658959537,
+     "stories": 0.9423076923076923,
+     "wording": 0.6730769230769231,
+     "mixes": 0.20833333333333334,
+     "steps": 6.395348837209302
+    },
+    {
+     "closed": 0.8,
+     "practised": 0.9710982658959537,
+     "stories": 0.9423076923076923,
+     "wording": 0.6634615384615384,
+     "mixes": 0.20833333333333334,
+     "steps": 6.378737541528239
+    },
+    {
+     "closed": 0.9,
+     "practised": 0.8901734104046243,
+     "stories": 0.8269230769230769,
+     "wording": 0.625,
+     "mixes": 0.20833333333333334,
+     "steps": 6.039867109634551
+    },
+    {
+     "closed": 0.95,
+     "practised": 0.3063583815028902,
+     "stories": 0.23076923076923078,
+     "wording": 0.19230769230769232,
+     "mixes": 0,
+     "steps": 3.446843853820598
+    }
+   ],
+   "by luck": [
+    {
+     "closed": 0.5,
+     "practised": 0.23121387283236994,
+     "stories": 0.18269230769230768,
+     "wording": 0.14423076923076922,
+     "mixes": 0.625,
+     "steps": 6.602990033222591
+    },
+    {
+     "closed": 0.7,
+     "practised": 0,
+     "stories": 0,
+     "wording": 0.04807692307692308,
+     "mixes": 0.3333333333333333,
+     "steps": 2.1777408637873754
+    },
+    {
+     "closed": 0.8,
+     "practised": 0,
+     "stories": 0,
+     "wording": 0.019230769230769232,
+     "mixes": 0,
+     "steps": 2.0697674418604652
+    },
+    {
+     "closed": 0.9,
+     "practised": 0.04046242774566474,
+     "stories": 0.038461538461538464,
+     "wording": 0.04807692307692308,
+     "mixes": 0,
+     "steps": 1.6345514950166113
+    },
+    {
+     "closed": 0.95,
+     "practised": 0,
+     "stories": 0,
+     "wording": 0,
+     "mixes": 0,
+     "steps": 1
+    }
+   ]
+  },
+  "judged": {
+   "least used, judge sees practised": {
+    "left": 72,
+    "tries": 33,
+    "practised": 0.976878612716763,
+    "stories": 0.9615384615384616,
+    "wording": 0.7596153846153846,
+    "mixes": 0.20833333333333334,
+    "steps": 6.1245847176079735
+   },
+   "least used, judge sees both": {
+    "left": 156,
+    "tries": 90,
+    "practised": 0.9710982658959537,
+    "stories": 0.9423076923076923,
+    "wording": 0.6730769230769231,
+    "mixes": 0.875,
+    "steps": 6.4335548172757475
+   },
+   "by luck, judge sees practised": {
+    "left": 316,
+    "tries": 90,
+    "practised": 0.9942196531791907,
+    "stories": 0.9807692307692307,
+    "wording": 0.7307692307692307,
+    "mixes": 0.5,
+    "steps": 5.928571428571429
+   },
+   "by luck, judge sees both": {
+    "left": 316,
+    "tries": 90,
+    "practised": 0.976878612716763,
+    "stories": 0.9615384615384616,
+    "wording": 0.7596153846153846,
+    "mixes": 0.8333333333333334,
+    "steps": 5.865448504983389
+   }
+  }
+ },
+ {
+  "file": "901",
+  "links": 576,
+  "used": 203,
+  "whole": {
+   "practised": 0.976878612716763,
+   "stories": 0.9615384615384616,
+   "wording": 0.7788461538461539,
+   "mixes": 0.7916666666666666,
+   "steps": 6.167774086378738
+  },
+  "curves": {
+   "least used": [
+    {
+     "closed": 0.5,
+     "practised": 0.976878612716763,
+     "stories": 0.9615384615384616,
+     "wording": 0.7788461538461539,
+     "mixes": 0.1875,
+     "steps": 6.107973421926911
+    },
+    {
+     "closed": 0.7,
+     "practised": 0.976878612716763,
+     "stories": 0.9615384615384616,
+     "wording": 0.7884615384615384,
+     "mixes": 0.1875,
+     "steps": 6.096345514950166
+    },
+    {
+     "closed": 0.8,
+     "practised": 0.976878612716763,
+     "stories": 0.9615384615384616,
+     "wording": 0.7884615384615384,
+     "mixes": 0.1875,
+     "steps": 6.093023255813954
+    },
+    {
+     "closed": 0.9,
+     "practised": 0.9421965317919075,
+     "stories": 0.9038461538461539,
+     "wording": 0.7596153846153846,
+     "mixes": 0.1875,
+     "steps": 5.8754152823920265
+    },
+    {
+     "closed": 0.95,
+     "practised": 0.41040462427745666,
+     "stories": 0.19230769230769232,
+     "wording": 0.19230769230769232,
+     "mixes": 0,
+     "steps": 3.7757475083056478
+    }
+   ],
+   "by luck": [
+    {
+     "closed": 0.5,
+     "practised": 0.2861271676300578,
+     "stories": 0.33653846153846156,
+     "wording": 0.3942307692307692,
+     "mixes": 0.2916666666666667,
+     "steps": 4.862126245847176
+    },
+    {
+     "closed": 0.7,
+     "practised": 0.12716763005780346,
+     "stories": 0.09615384615384616,
+     "wording": 0.09615384615384616,
+     "mixes": 0.020833333333333332,
+     "steps": 5.0066445182724255
+    },
+    {
+     "closed": 0.8,
+     "practised": 0.017341040462427744,
+     "stories": 0.038461538461538464,
+     "wording": 0.019230769230769232,
+     "mixes": 0,
+     "steps": 2.63953488372093
+    },
+    {
+     "closed": 0.9,
+     "practised": 0,
+     "stories": 0,
+     "wording": 0,
+     "mixes": 0,
+     "steps": 0.845514950166113
+    },
+    {
+     "closed": 0.95,
+     "practised": 0,
+     "stories": 0,
+     "wording": 0,
+     "mixes": 0,
+     "steps": 0.8172757475083057
+    }
+   ]
+  },
+  "judged": {
+   "least used, judge sees practised": {
+    "left": 64,
+    "tries": 35,
+    "practised": 0.976878612716763,
+    "stories": 0.9615384615384616,
+    "wording": 0.8173076923076923,
+    "mixes": 0.1875,
+    "steps": 5.956810631229236
+   },
+   "least used, judge sees both": {
+    "left": 148,
+    "tries": 90,
+    "practised": 0.976878612716763,
+    "stories": 0.9615384615384616,
+    "wording": 0.7884615384615384,
+    "mixes": 0.8333333333333334,
+    "steps": 6.141196013289036
+   },
+   "by luck, judge sees practised": {
+    "left": 308,
+    "tries": 90,
+    "practised": 0.9942196531791907,
+    "stories": 0.9615384615384616,
+    "wording": 0.7788461538461539,
+    "mixes": 0.5,
+    "steps": 6.21594684385382
+   },
+   "by luck, judge sees both": {
+    "left": 340,
+    "tries": 90,
+    "practised": 0.976878612716763,
+    "stories": 0.9615384615384616,
+    "wording": 0.8076923076923077,
+    "mixes": 0.7916666666666666,
+    "steps": 5.664451827242525
+   }
+  }
+ },
+ {
+  "file": "902",
+  "links": 576,
+  "used": 194,
+  "whole": {
+   "practised": 0.9710982658959537,
+   "stories": 0.9038461538461539,
+   "wording": 0.5865384615384616,
+   "mixes": 0.8333333333333334,
+   "steps": 6.32890365448505
+  },
+  "curves": {
+   "least used": [
+    {
+     "closed": 0.5,
+     "practised": 0.9710982658959537,
+     "stories": 0.9038461538461539,
+     "wording": 0.5961538461538461,
+     "mixes": 0.5,
+     "steps": 6.295681063122924
+    },
+    {
+     "closed": 0.7,
+     "practised": 0.9710982658959537,
+     "stories": 0.9038461538461539,
+     "wording": 0.5865384615384616,
+     "mixes": 0.5,
+     "steps": 6.294019933554817
+    },
+    {
+     "closed": 0.8,
+     "practised": 0.9710982658959537,
+     "stories": 0.9038461538461539,
+     "wording": 0.5961538461538461,
+     "mixes": 0.5,
+     "steps": 6.280730897009967
+    },
+    {
+     "closed": 0.9,
+     "practised": 0.9595375722543352,
+     "stories": 0.8846153846153846,
+     "wording": 0.5865384615384616,
+     "mixes": 0.5,
+     "steps": 5.9784053156146175
+    },
+    {
+     "closed": 0.95,
+     "practised": 0.4277456647398844,
+     "stories": 0.23076923076923078,
+     "wording": 0.20192307692307693,
+     "mixes": 0.16666666666666666,
+     "steps": 4.061461794019934
+    }
+   ],
+   "by luck": [
+    {
+     "closed": 0.5,
+     "practised": 0.33236994219653176,
+     "stories": 0.375,
+     "wording": 0.3557692307692308,
+     "mixes": 0.3333333333333333,
+     "steps": 3.3006644518272426
+    },
+    {
+     "closed": 0.7,
+     "practised": 0.05202312138728324,
+     "stories": 0.07692307692307693,
+     "wording": 0.0673076923076923,
+     "mixes": 0,
+     "steps": 0.4069767441860465
+    },
+    {
+     "closed": 0.8,
+     "practised": 0,
+     "stories": 0,
+     "wording": 0,
+     "mixes": 0,
+     "steps": 0.10963455149501661
+    },
+    {
+     "closed": 0.9,
+     "practised": 0,
+     "stories": 0,
+     "wording": 0,
+     "mixes": 0,
+     "steps": 0
+    },
+    {
+     "closed": 0.95,
+     "practised": 0,
+     "stories": 0,
+     "wording": 0,
+     "mixes": 0,
+     "steps": 0
+    }
+   ]
+  },
+  "judged": {
+   "least used, judge sees practised": {
+    "left": 64,
+    "tries": 32,
+    "practised": 0.9710982658959537,
+    "stories": 0.9038461538461539,
+    "wording": 0.625,
+    "mixes": 0.5,
+    "steps": 6.159468438538206
+   },
+   "least used, judge sees both": {
+    "left": 68,
+    "tries": 85,
+    "practised": 0.9710982658959537,
+    "stories": 0.9038461538461539,
+    "wording": 0.625,
+    "mixes": 0.8333333333333334,
+    "steps": 6.186046511627907
+   },
+   "by luck, judge sees practised": {
+    "left": 296,
+    "tries": 90,
+    "practised": 0.9710982658959537,
+    "stories": 0.9038461538461539,
+    "wording": 0.625,
+    "mixes": 0.5,
+    "steps": 6.179401993355482
+   },
+   "by luck, judge sees both": {
+    "left": 316,
+    "tries": 90,
+    "practised": 0.9682080924855492,
+    "stories": 0.9038461538461539,
+    "wording": 0.6538461538461539,
+    "mixes": 0.8333333333333334,
+    "steps": 6.096345514950166
+   }
+  }
+ },
+ {
+  "file": "903",
+  "links": 576,
+  "used": 203,
+  "whole": {
+   "practised": 0.9653179190751445,
+   "stories": 0.9230769230769231,
+   "wording": 0.7115384615384616,
+   "mixes": 0.5833333333333334,
+   "steps": 5.93687707641196
+  },
+  "curves": {
+   "least used": [
+    {
+     "closed": 0.5,
+     "practised": 0.9653179190751445,
+     "stories": 0.9230769230769231,
+     "wording": 0.7115384615384616,
+     "mixes": 0.5416666666666666,
+     "steps": 5.878737541528239
+    },
+    {
+     "closed": 0.7,
+     "practised": 0.9653179190751445,
+     "stories": 0.9230769230769231,
+     "wording": 0.7115384615384616,
+     "mixes": 0.5,
+     "steps": 5.872093023255814
+    },
+    {
+     "closed": 0.8,
+     "practised": 0.9653179190751445,
+     "stories": 0.9230769230769231,
+     "wording": 0.7307692307692307,
+     "mixes": 0.5,
+     "steps": 5.853820598006645
+    },
+    {
+     "closed": 0.9,
+     "practised": 0.9393063583815029,
+     "stories": 0.8846153846153846,
+     "wording": 0.6826923076923077,
+     "mixes": 0.5,
+     "steps": 5.629568106312292
+    },
+    {
+     "closed": 0.95,
+     "practised": 0.42485549132947975,
+     "stories": 0.21153846153846154,
+     "wording": 0.1346153846153846,
+     "mixes": 0.16666666666666666,
+     "steps": 4.365448504983389
+    }
+   ],
+   "by luck": [
+    {
+     "closed": 0.5,
+     "practised": 0.32947976878612717,
+     "stories": 0.18269230769230768,
+     "wording": 0.18269230769230768,
+     "mixes": 0.16666666666666666,
+     "steps": 4.67109634551495
+    },
+    {
+     "closed": 0.7,
+     "practised": 0.13872832369942195,
+     "stories": 0.07692307692307693,
+     "wording": 0,
+     "mixes": 0,
+     "steps": 0.9318936877076412
+    },
+    {
+     "closed": 0.8,
+     "practised": 0.028901734104046242,
+     "stories": 0.038461538461538464,
+     "wording": 0,
+     "mixes": 0,
+     "steps": 0.9817275747508306
+    },
+    {
+     "closed": 0.9,
+     "practised": 0,
+     "stories": 0,
+     "wording": 0,
+     "mixes": 0,
+     "steps": 0.6910299003322259
+    },
+    {
+     "closed": 0.95,
+     "practised": 0,
+     "stories": 0,
+     "wording": 0,
+     "mixes": 0,
+     "steps": 0.3521594684385382
+    }
+   ]
+  },
+  "judged": {
+   "least used, judge sees practised": {
+    "left": 64,
+    "tries": 33,
+    "practised": 0.9682080924855492,
+    "stories": 0.9230769230769231,
+    "wording": 0.7211538461538461,
+    "mixes": 0.5,
+    "steps": 5.755813953488372
+   },
+   "least used, judge sees both": {
+    "left": 80,
+    "tries": 87,
+    "practised": 0.9682080924855492,
+    "stories": 0.9230769230769231,
+    "wording": 0.75,
+    "mixes": 0.8333333333333334,
+    "steps": 5.789036544850498
+   },
+   "by luck, judge sees practised": {
+    "left": 320,
+    "tries": 90,
+    "practised": 0.976878612716763,
+    "stories": 0.9423076923076923,
+    "wording": 0.6826923076923077,
+    "mixes": 0.5,
+    "steps": 5.850498338870432
+   },
+   "by luck, judge sees both": {
+    "left": 324,
+    "tries": 90,
+    "practised": 0.9653179190751445,
+    "stories": 0.9423076923076923,
+    "wording": 0.7403846153846154,
+    "mixes": 1,
+    "steps": 5.921926910299003
+   }
+  }
+ },
+ {
+  "file": "904",
+  "links": 576,
+  "used": 191,
+  "whole": {
+   "practised": 0.9884393063583815,
+   "stories": 0.9230769230769231,
+   "wording": 0.6826923076923077,
+   "mixes": 0.5,
+   "steps": 5.7275747508305646
+  },
+  "curves": {
+   "least used": [
+    {
+     "closed": 0.5,
+     "practised": 0.9884393063583815,
+     "stories": 0.9230769230769231,
+     "wording": 0.6826923076923077,
+     "mixes": 0.4791666666666667,
+     "steps": 5.6993355481727574
+    },
+    {
+     "closed": 0.7,
+     "practised": 0.9884393063583815,
+     "stories": 0.9230769230769231,
+     "wording": 0.6826923076923077,
+     "mixes": 0.4791666666666667,
+     "steps": 5.6993355481727574
+    },
+    {
+     "closed": 0.8,
+     "practised": 0.9884393063583815,
+     "stories": 0.9230769230769231,
+     "wording": 0.6826923076923077,
+     "mixes": 0.4791666666666667,
+     "steps": 5.6993355481727574
+    },
+    {
+     "closed": 0.9,
+     "practised": 0.953757225433526,
+     "stories": 0.875,
+     "wording": 0.6442307692307693,
+     "mixes": 0.4791666666666667,
+     "steps": 5.607973421926911
+    },
+    {
+     "closed": 0.95,
+     "practised": 0.41040462427745666,
+     "stories": 0.17307692307692307,
+     "wording": 0.10576923076923077,
+     "mixes": 0.020833333333333332,
+     "steps": 4.028239202657807
+    }
+   ],
+   "by luck": [
+    {
+     "closed": 0.5,
+     "practised": 0.3699421965317919,
+     "stories": 0.21153846153846154,
+     "wording": 0.15384615384615385,
+     "mixes": 0.0625,
+     "steps": 5.01827242524917
+    },
+    {
+     "closed": 0.7,
+     "practised": 0.002890173410404624,
+     "stories": 0.009615384615384616,
+     "wording": 0,
+     "mixes": 0,
+     "steps": 0.770764119601329
+    },
+    {
+     "closed": 0.8,
+     "practised": 0,
+     "stories": 0,
+     "wording": 0,
+     "mixes": 0,
+     "steps": 0
+    },
+    {
+     "closed": 0.9,
+     "practised": 0,
+     "stories": 0,
+     "wording": 0,
+     "mixes": 0,
+     "steps": 0
+    },
+    {
+     "closed": 0.95,
+     "practised": 0,
+     "stories": 0,
+     "wording": 0,
+     "mixes": 0,
+     "steps": 0
+    }
+   ]
+  },
+  "judged": {
+   "least used, judge sees practised": {
+    "left": 64,
+    "tries": 32,
+    "practised": 0.9884393063583815,
+    "stories": 0.9230769230769231,
+    "wording": 0.6826923076923077,
+    "mixes": 0.4791666666666667,
+    "steps": 5.692691029900332
+   },
+   "least used, judge sees both": {
+    "left": 72,
+    "tries": 33,
+    "practised": 0.9884393063583815,
+    "stories": 0.9230769230769231,
+    "wording": 0.6826923076923077,
+    "mixes": 0.4791666666666667,
+    "steps": 5.6976744186046515
+   },
+   "by luck, judge sees practised": {
+    "left": 324,
+    "tries": 90,
+    "practised": 0.9971098265895953,
+    "stories": 0.9711538461538461,
+    "wording": 0.625,
+    "mixes": 0.625,
+    "steps": 5.759136212624584
+   },
+   "by luck, judge sees both": {
+    "left": 320,
+    "tries": 90,
+    "practised": 0.9855491329479769,
+    "stories": 0.9615384615384616,
+    "wording": 0.7788461538461539,
+    "mixes": 0.5,
+    "steps": 5.5365448504983386
+   }
+  }
+ },
+ {
+  "file": "905",
+  "links": 576,
+  "used": 200,
+  "whole": {
+   "practised": 0.9855491329479769,
+   "stories": 0.9615384615384616,
+   "wording": 0.7788461538461539,
+   "mixes": 0.5,
+   "steps": 5.900332225913621
+  },
+  "curves": {
+   "least used": [
+    {
+     "closed": 0.5,
+     "practised": 0.9855491329479769,
+     "stories": 0.9615384615384616,
+     "wording": 0.7788461538461539,
+     "mixes": 0.5,
+     "steps": 5.850498338870432
+    },
+    {
+     "closed": 0.7,
+     "practised": 0.9855491329479769,
+     "stories": 0.9615384615384616,
+     "wording": 0.7788461538461539,
+     "mixes": 0.5,
+     "steps": 5.850498338870432
+    },
+    {
+     "closed": 0.8,
+     "practised": 0.9855491329479769,
+     "stories": 0.9615384615384616,
+     "wording": 0.7788461538461539,
+     "mixes": 0.5,
+     "steps": 5.850498338870432
+    },
+    {
+     "closed": 0.9,
+     "practised": 0.9566473988439307,
+     "stories": 0.9230769230769231,
+     "wording": 0.75,
+     "mixes": 0.5,
+     "steps": 5.759136212624584
+    },
+    {
+     "closed": 0.95,
+     "practised": 0.3699421965317919,
+     "stories": 0.19230769230769232,
+     "wording": 0.20192307692307693,
+     "mixes": 0.16666666666666666,
+     "steps": 3.910299003322259
+    }
+   ],
+   "by luck": [
+    {
+     "closed": 0.5,
+     "practised": 0.22254335260115607,
+     "stories": 0.15384615384615385,
+     "wording": 0.0673076923076923,
+     "mixes": 0.3333333333333333,
+     "steps": 3.4053156146179404
+    },
+    {
+     "closed": 0.7,
+     "practised": 0.14450867052023122,
+     "stories": 0.019230769230769232,
+     "wording": 0.07692307692307693,
+     "mixes": 0,
+     "steps": 1.946843853820598
+    },
+    {
+     "closed": 0.8,
+     "practised": 0.08092485549132948,
+     "stories": 0,
+     "wording": 0,
+     "mixes": 0,
+     "steps": 1.7790697674418605
+    },
+    {
+     "closed": 0.9,
+     "practised": 0.08092485549132948,
+     "stories": 0,
+     "wording": 0,
+     "mixes": 0,
+     "steps": 1.4717607973421927
+    },
+    {
+     "closed": 0.95,
+     "practised": 0,
+     "stories": 0,
+     "wording": 0,
+     "mixes": 0,
+     "steps": 1.1528239202657806
+    }
+   ]
+  },
+  "judged": {
+   "least used, judge sees practised": {
+    "left": 64,
+    "tries": 42,
+    "practised": 0.9855491329479769,
+    "stories": 0.9615384615384616,
+    "wording": 0.8076923076923077,
+    "mixes": 0.5,
+    "steps": 5.810631229235881
+   },
+   "least used, judge sees both": {
+    "left": 76,
+    "tries": 42,
+    "practised": 0.9855491329479769,
+    "stories": 0.9615384615384616,
+    "wording": 0.8173076923076923,
+    "mixes": 0.5,
+    "steps": 5.818936877076412
+   },
+   "by luck, judge sees practised": {
+    "left": 304,
+    "tries": 90,
+    "practised": 0.9797687861271677,
+    "stories": 0.9519230769230769,
+    "wording": 0.8076923076923077,
+    "mixes": 0.5,
+    "steps": 5.847176079734219
+   },
+   "by luck, judge sees both": {
+    "left": 332,
+    "tries": 90,
+    "practised": 0.9855491329479769,
+    "stories": 0.9615384615384616,
+    "wording": 0.7788461538461539,
+    "mixes": 0.5,
+    "steps": 5.750830564784053
+   }
+  }
+ },
+ {
+  "file": "906",
+  "links": 576,
+  "used": 193,
+  "whole": {
+   "practised": 0.9624277456647399,
+   "stories": 0.8846153846153846,
+   "wording": 0.6923076923076923,
+   "mixes": 0.8333333333333334,
+   "steps": 5.961794019933555
+  },
+  "curves": {
+   "least used": [
+    {
+     "closed": 0.5,
+     "practised": 0.9624277456647399,
+     "stories": 0.8846153846153846,
+     "wording": 0.7019230769230769,
+     "mixes": 0.5,
+     "steps": 5.928571428571429
+    },
+    {
+     "closed": 0.7,
+     "practised": 0.9624277456647399,
+     "stories": 0.8846153846153846,
+     "wording": 0.7019230769230769,
+     "mixes": 0.5,
+     "steps": 5.928571428571429
+    },
+    {
+     "closed": 0.8,
+     "practised": 0.9624277456647399,
+     "stories": 0.8846153846153846,
+     "wording": 0.7019230769230769,
+     "mixes": 0.5,
+     "steps": 5.870431893687708
+    },
+    {
+     "closed": 0.9,
+     "practised": 0.930635838150289,
+     "stories": 0.8846153846153846,
+     "wording": 0.7211538461538461,
+     "mixes": 0.5,
+     "steps": 5.73421926910299
+    },
+    {
+     "closed": 0.95,
+     "practised": 0.4393063583815029,
+     "stories": 0.23076923076923078,
+     "wording": 0.1346153846153846,
+     "mixes": 0.16666666666666666,
+     "steps": 4.428571428571429
+    }
+   ],
+   "by luck": [
+    {
+     "closed": 0.5,
+     "practised": 0.1791907514450867,
+     "stories": 0.16346153846153846,
+     "wording": 0.11538461538461539,
+     "mixes": 0,
+     "steps": 6.498338870431894
+    },
+    {
+     "closed": 0.7,
+     "practised": 0.05491329479768786,
+     "stories": 0.07692307692307693,
+     "wording": 0.057692307692307696,
+     "mixes": 0,
+     "steps": 3.750830564784053
+    },
+    {
+     "closed": 0.8,
+     "practised": 0,
+     "stories": 0,
+     "wording": 0,
+     "mixes": 0,
+     "steps": 2.6877076411960132
+    },
+    {
+     "closed": 0.9,
+     "practised": 0,
+     "stories": 0,
+     "wording": 0,
+     "mixes": 0,
+     "steps": 0.8837209302325582
+    },
+    {
+     "closed": 0.95,
+     "practised": 0,
+     "stories": 0,
+     "wording": 0,
+     "mixes": 0,
+     "steps": 0
+    }
+   ]
+  },
+  "judged": {
+   "least used, judge sees practised": {
+    "left": 76,
+    "tries": 42,
+    "practised": 0.9566473988439307,
+    "stories": 0.8846153846153846,
+    "wording": 0.7115384615384616,
+    "mixes": 0.5,
+    "steps": 5.8006644518272426
+   },
+   "least used, judge sees both": {
+    "left": 92,
+    "tries": 85,
+    "practised": 0.9566473988439307,
+    "stories": 0.8846153846153846,
+    "wording": 0.7115384615384616,
+    "mixes": 0.8333333333333334,
+    "steps": 5.850498338870432
+   },
+   "by luck, judge sees practised": {
+    "left": 324,
+    "tries": 90,
+    "practised": 0.9710982658959537,
+    "stories": 0.9230769230769231,
+    "wording": 0.7980769230769231,
+    "mixes": 0.5,
+    "steps": 5.900332225913621
+   },
+   "by luck, judge sees both": {
+    "left": 328,
+    "tries": 90,
+    "practised": 0.953757225433526,
+    "stories": 0.9038461538461539,
+    "wording": 0.8076923076923077,
+    "mixes": 0.8333333333333334,
+    "steps": 5.842192691029901
+   }
+  }
+ },
+ {
+  "file": "907",
+  "links": 576,
+  "used": 216,
+  "whole": {
+   "practised": 0.9739884393063584,
+   "stories": 0.9326923076923077,
+   "wording": 0.6826923076923077,
+   "mixes": 0.6666666666666666,
+   "steps": 6.209302325581396
+  },
+  "curves": {
+   "least used": [
+    {
+     "closed": 0.5,
+     "practised": 0.9739884393063584,
+     "stories": 0.9326923076923077,
+     "wording": 0.6826923076923077,
+     "mixes": 0,
+     "steps": 6.194352159468439
+    },
+    {
+     "closed": 0.7,
+     "practised": 0.9739884393063584,
+     "stories": 0.9326923076923077,
+     "wording": 0.6730769230769231,
+     "mixes": 0,
+     "steps": 6.205980066445183
+    },
+    {
+     "closed": 0.8,
+     "practised": 0.9710982658959537,
+     "stories": 0.9326923076923077,
+     "wording": 0.6634615384615384,
+     "mixes": 0,
+     "steps": 6.164451827242525
+    },
+    {
+     "closed": 0.9,
+     "practised": 0.9364161849710982,
+     "stories": 0.9038461538461539,
+     "wording": 0.7211538461538461,
+     "mixes": 0,
+     "steps": 5.769102990033223
+    },
+    {
+     "closed": 0.95,
+     "practised": 0.41040462427745666,
+     "stories": 0.19230769230769232,
+     "wording": 0.15384615384615385,
+     "mixes": 0,
+     "steps": 4.01328903654485
+    }
+   ],
+   "by luck": [
+    {
+     "closed": 0.5,
+     "practised": 0.24855491329479767,
+     "stories": 0.17307692307692307,
+     "wording": 0.17307692307692307,
+     "mixes": 0,
+     "steps": 3.9601328903654487
+    },
+    {
+     "closed": 0.7,
+     "practised": 0.017341040462427744,
+     "stories": 0.038461538461538464,
+     "wording": 0.019230769230769232,
+     "mixes": 0,
+     "steps": 0.8006644518272426
+    },
+    {
+     "closed": 0.8,
+     "practised": 0.017341040462427744,
+     "stories": 0.038461538461538464,
+     "wording": 0.019230769230769232,
+     "mixes": 0,
+     "steps": 0.22591362126245848
+    },
+    {
+     "closed": 0.9,
+     "practised": 0,
+     "stories": 0,
+     "wording": 0,
+     "mixes": 0,
+     "steps": 0
+    },
+    {
+     "closed": 0.95,
+     "practised": 0,
+     "stories": 0,
+     "wording": 0,
+     "mixes": 0,
+     "steps": 0
+    }
+   ]
+  },
+  "judged": {
+   "least used, judge sees practised": {
+    "left": 84,
+    "tries": 43,
+    "practised": 0.976878612716763,
+    "stories": 0.9519230769230769,
+    "wording": 0.7115384615384616,
+    "mixes": 0,
+    "steps": 6.004983388704319
+   },
+   "least used, judge sees both": {
+    "left": 132,
+    "tries": 90,
+    "practised": 0.976878612716763,
+    "stories": 0.9326923076923077,
+    "wording": 0.6826923076923077,
+    "mixes": 0.6666666666666666,
+    "steps": 6.089700996677741
+   },
+   "by luck, judge sees practised": {
+    "left": 300,
+    "tries": 90,
+    "practised": 0.976878612716763,
+    "stories": 0.9326923076923077,
+    "wording": 0.7115384615384616,
+    "mixes": 0.3333333333333333,
+    "steps": 5.794019933554817
+   },
+   "by luck, judge sees both": {
+    "left": 336,
+    "tries": 90,
+    "practised": 0.976878612716763,
+    "stories": 0.9326923076923077,
+    "wording": 0.6826923076923077,
+    "mixes": 0.6666666666666666,
+    "steps": 6.3737541528239205
+   }
+  }
+ }
+]

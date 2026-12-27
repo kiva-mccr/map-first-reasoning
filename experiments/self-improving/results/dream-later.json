@@ -1,0 +1,2093 @@
+[
+ {
+  "side": "practice only, LLM when stuck",
+  "maps": [
+   {
+    "practised": 0.9595375722543352,
+    "story": 0.8653846153846154,
+    "wording": 0.46153846153846156,
+    "mixGift": 0,
+    "kept-out mix": 0,
+    "mixCarry": 0,
+    "mixLiar": 0,
+    "did": [
+     {
+      "dreams": 0,
+      "right": 0,
+      "wrong": 0,
+      "unsure": 0,
+      "joined": {},
+      "calls": 134
+     },
+     {
+      "dreams": 0,
+      "right": 0,
+      "wrong": 0,
+      "unsure": 0,
+      "joined": {},
+      "calls": 134
+     }
+    ]
+   },
+   {
+    "practised": 0.9479768786127167,
+    "story": 0.8269230769230769,
+    "wording": 0.4807692307692308,
+    "mixGift": 0,
+    "kept-out mix": 0.5,
+    "mixCarry": 1,
+    "mixLiar": 0,
+    "did": [
+     {
+      "dreams": 0,
+      "right": 0,
+      "wrong": 0,
+      "unsure": 0,
+      "joined": {},
+      "calls": 112
+     },
+     {
+      "dreams": 0,
+      "right": 0,
+      "wrong": 0,
+      "unsure": 0,
+      "joined": {},
+      "calls": 112
+     }
+    ]
+   },
+   {
+    "practised": 0.9190751445086706,
+    "story": 0.8653846153846154,
+    "wording": 0.34615384615384615,
+    "mixGift": 0,
+    "kept-out mix": 0,
+    "mixCarry": 0,
+    "mixLiar": 0,
+    "did": [
+     {
+      "dreams": 0,
+      "right": 0,
+      "wrong": 0,
+      "unsure": 0,
+      "joined": {},
+      "calls": 132
+     },
+     {
+      "dreams": 0,
+      "right": 0,
+      "wrong": 0,
+      "unsure": 0,
+      "joined": {},
+      "calls": 132
+     }
+    ]
+   },
+   {
+    "practised": 0.930635838150289,
+    "story": 0.8269230769230769,
+    "wording": 0.6538461538461539,
+    "mixGift": 0,
+    "kept-out mix": 0,
+    "mixCarry": 0,
+    "mixLiar": 0,
+    "did": [
+     {
+      "dreams": 0,
+      "right": 0,
+      "wrong": 0,
+      "unsure": 0,
+      "joined": {},
+      "calls": 98
+     },
+     {
+      "dreams": 0,
+      "right": 0,
+      "wrong": 0,
+      "unsure": 0,
+      "joined": {},
+      "calls": 98
+     }
+    ]
+   },
+   {
+    "practised": 0.9364161849710982,
+    "story": 0.8846153846153846,
+    "wording": 0.36538461538461536,
+    "mixGift": 0,
+    "kept-out mix": 0,
+    "mixCarry": 0,
+    "mixLiar": 0,
+    "did": [
+     {
+      "dreams": 0,
+      "right": 0,
+      "wrong": 0,
+      "unsure": 0,
+      "joined": {},
+      "calls": 193
+     },
+     {
+      "dreams": 0,
+      "right": 0,
+      "wrong": 0,
+      "unsure": 0,
+      "joined": {},
+      "calls": 193
+     }
+    ]
+   },
+   {
+    "practised": 0.9479768786127167,
+    "story": 0.9230769230769231,
+    "wording": 0.4423076923076923,
+    "mixGift": 0,
+    "kept-out mix": 0,
+    "mixCarry": 0,
+    "mixLiar": 0,
+    "did": [
+     {
+      "dreams": 0,
+      "right": 0,
+      "wrong": 0,
+      "unsure": 0,
+      "joined": {},
+      "calls": 107
+     },
+     {
+      "dreams": 0,
+      "right": 0,
+      "wrong": 0,
+      "unsure": 0,
+      "joined": {},
+      "calls": 107
+     }
+    ]
+   },
+   {
+    "practised": 0.9017341040462428,
+    "story": 0.8461538461538461,
+    "wording": 0.40384615384615385,
+    "mixGift": 0,
+    "kept-out mix": 0,
+    "mixCarry": 0,
+    "mixLiar": 0,
+    "did": [
+     {
+      "dreams": 0,
+      "right": 0,
+      "wrong": 0,
+      "unsure": 0,
+      "joined": {},
+      "calls": 212
+     },
+     {
+      "dreams": 0,
+      "right": 0,
+      "wrong": 0,
+      "unsure": 0,
+      "joined": {},
+      "calls": 212
+     }
+    ]
+   },
+   {
+    "practised": 0.9364161849710982,
+    "story": 0.8653846153846154,
+    "wording": 0.36538461538461536,
+    "mixGift": 0,
+    "kept-out mix": 0,
+    "mixCarry": 0,
+    "mixLiar": 0,
+    "did": [
+     {
+      "dreams": 0,
+      "right": 0,
+      "wrong": 0,
+      "unsure": 0,
+      "joined": {},
+      "calls": 81
+     },
+     {
+      "dreams": 0,
+      "right": 0,
+      "wrong": 0,
+      "unsure": 0,
+      "joined": {},
+      "calls": 81
+     }
+    ]
+   },
+   {
+    "practised": 0.9248554913294798,
+    "story": 0.8461538461538461,
+    "wording": 0.4423076923076923,
+    "mixGift": 0,
+    "kept-out mix": 0,
+    "mixCarry": 0,
+    "mixLiar": 0,
+    "did": [
+     {
+      "dreams": 0,
+      "right": 0,
+      "wrong": 0,
+      "unsure": 0,
+      "joined": {},
+      "calls": 182
+     },
+     {
+      "dreams": 0,
+      "right": 0,
+      "wrong": 0,
+      "unsure": 0,
+      "joined": {},
+      "calls": 182
+     }
+    ]
+   },
+   {
+    "practised": 0.930635838150289,
+    "story": 0.8846153846153846,
+    "wording": 0.46153846153846156,
+    "mixGift": 0,
+    "kept-out mix": 0,
+    "mixCarry": 0,
+    "mixLiar": 0,
+    "did": [
+     {
+      "dreams": 0,
+      "right": 0,
+      "wrong": 0,
+      "unsure": 0,
+      "joined": {},
+      "calls": 131
+     },
+     {
+      "dreams": 0,
+      "right": 0,
+      "wrong": 0,
+      "unsure": 0,
+      "joined": {},
+      "calls": 131
+     }
+    ]
+   },
+   {
+    "practised": 0.8728323699421965,
+    "story": 0.7692307692307693,
+    "wording": 0.4423076923076923,
+    "mixGift": 0,
+    "kept-out mix": 0,
+    "mixCarry": 0,
+    "mixLiar": 0,
+    "did": [
+     {
+      "dreams": 0,
+      "right": 0,
+      "wrong": 0,
+      "unsure": 0,
+      "joined": {},
+      "calls": 156
+     },
+     {
+      "dreams": 0,
+      "right": 0,
+      "wrong": 0,
+      "unsure": 0,
+      "joined": {},
+      "calls": 156
+     }
+    ]
+   },
+   {
+    "practised": 0.9248554913294798,
+    "story": 0.8846153846153846,
+    "wording": 0.40384615384615385,
+    "mixGift": 0,
+    "kept-out mix": 0,
+    "mixCarry": 0,
+    "mixLiar": 0,
+    "did": [
+     {
+      "dreams": 0,
+      "right": 0,
+      "wrong": 0,
+      "unsure": 0,
+      "joined": {},
+      "calls": 81
+     },
+     {
+      "dreams": 0,
+      "right": 0,
+      "wrong": 0,
+      "unsure": 0,
+      "joined": {},
+      "calls": 81
+     }
+    ]
+   },
+   {
+    "practised": 0.953757225433526,
+    "story": 0.9038461538461539,
+    "wording": 0.46153846153846156,
+    "mixGift": 0,
+    "kept-out mix": 0,
+    "mixCarry": 0,
+    "mixLiar": 0,
+    "did": [
+     {
+      "dreams": 0,
+      "right": 0,
+      "wrong": 0,
+      "unsure": 0,
+      "joined": {},
+      "calls": 95
+     },
+     {
+      "dreams": 0,
+      "right": 0,
+      "wrong": 0,
+      "unsure": 0,
+      "joined": {},
+      "calls": 95
+     }
+    ]
+   },
+   {
+    "practised": 0.930635838150289,
+    "story": 0.9038461538461539,
+    "wording": 0.4230769230769231,
+    "mixGift": 0,
+    "kept-out mix": 0,
+    "mixCarry": 0,
+    "mixLiar": 0,
+    "did": [
+     {
+      "dreams": 0,
+      "right": 0,
+      "wrong": 0,
+      "unsure": 0,
+      "joined": {},
+      "calls": 170
+     },
+     {
+      "dreams": 0,
+      "right": 0,
+      "wrong": 0,
+      "unsure": 0,
+      "joined": {},
+      "calls": 170
+     }
+    ]
+   },
+   {
+    "practised": 0.953757225433526,
+    "story": 0.9038461538461539,
+    "wording": 0.46153846153846156,
+    "mixGift": 0,
+    "kept-out mix": 0,
+    "mixCarry": 0,
+    "mixLiar": 0,
+    "did": [
+     {
+      "dreams": 0,
+      "right": 0,
+      "wrong": 0,
+      "unsure": 0,
+      "joined": {},
+      "calls": 82
+     },
+     {
+      "dreams": 0,
+      "right": 0,
+      "wrong": 0,
+      "unsure": 0,
+      "joined": {},
+      "calls": 82
+     }
+    ]
+   },
+   {
+    "practised": 0.9017341040462428,
+    "story": 0.8461538461538461,
+    "wording": 0.38461538461538464,
+    "mixGift": 0,
+    "kept-out mix": 0.0625,
+    "mixCarry": 0.125,
+    "mixLiar": 0,
+    "did": [
+     {
+      "dreams": 0,
+      "right": 0,
+      "wrong": 0,
+      "unsure": 0,
+      "joined": {},
+      "calls": 182
+     },
+     {
+      "dreams": 0,
+      "right": 0,
+      "wrong": 0,
+      "unsure": 0,
+      "joined": {},
+      "calls": 182
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "side": "dreams, anything goes, LLM when stuck",
+  "maps": [
+   {
+    "practised": 0.8901734104046243,
+    "story": 0.8076923076923077,
+    "wording": 0.34615384615384615,
+    "mixGift": 0,
+    "kept-out mix": 1,
+    "mixCarry": 1,
+    "mixLiar": 1,
+    "did": [
+     {
+      "dreams": 850,
+      "right": 791,
+      "wrong": 24,
+      "unsure": 21,
+      "joined": {
+       "carries+event+follows": 222,
+       "follows+ruleout": 108,
+       "event+follows": 112,
+       "follows+liar+ruleout": 50,
+       "because": 31,
+       "follows": 219,
+       "rule": 27,
+       "follows+liar+ruleout+trust": 35,
+       "event+follows+ruleout": 23,
+       "event+follows+liar+ruleout+trust": 10,
+       "event+follows+liar+ruleout": 13
+      },
+      "calls": 125
+     },
+     {
+      "dreams": 850,
+      "right": 791,
+      "wrong": 24,
+      "unsure": 21,
+      "joined": {
+       "carries+event+follows": 222,
+       "follows+ruleout": 108,
+       "event+follows": 112,
+       "follows+liar+ruleout": 50,
+       "because": 31,
+       "follows": 219,
+       "rule": 27,
+       "follows+liar+ruleout+trust": 35,
+       "event+follows+ruleout": 23,
+       "event+follows+liar+ruleout+trust": 10,
+       "event+follows+liar+ruleout": 13
+      },
+      "calls": 125
+     }
+    ]
+   },
+   {
+    "practised": 0.8959537572254336,
+    "story": 0.7884615384615384,
+    "wording": 0.40384615384615385,
+    "mixGift": 0,
+    "kept-out mix": 1,
+    "mixCarry": 1,
+    "mixLiar": 1,
+    "did": [
+     {
+      "dreams": 831,
+      "right": 773,
+      "wrong": 21,
+      "unsure": 23,
+      "joined": {
+       "rule": 18,
+       "event+follows+liar+ruleout+trust": 10,
+       "because": 27,
+       "follows": 234,
+       "event+follows": 100,
+       "event+follows+ruleout": 28,
+       "carries+event+follows": 101,
+       "follows+ruleout": 115,
+       "event+follows+liar+ruleout": 19,
+       "event+follows+stays": 66,
+       "follows+liar+ruleout": 67,
+       "follows+liar+ruleout+trust": 31,
+       "carries+event+follows+stays": 15
+      },
+      "calls": 163
+     },
+     {
+      "dreams": 831,
+      "right": 773,
+      "wrong": 21,
+      "unsure": 23,
+      "joined": {
+       "rule": 18,
+       "event+follows+liar+ruleout+trust": 10,
+       "because": 27,
+       "follows": 234,
+       "event+follows": 100,
+       "event+follows+ruleout": 28,
+       "carries+event+follows": 101,
+       "follows+ruleout": 115,
+       "event+follows+liar+ruleout": 19,
+       "event+follows+stays": 66,
+       "follows+liar+ruleout": 67,
+       "follows+liar+ruleout+trust": 31,
+       "carries+event+follows+stays": 15
+      },
+      "calls": 163
+     }
+    ]
+   },
+   {
+    "practised": 0.861271676300578,
+    "story": 0.7307692307692307,
+    "wording": 0.36538461538461536,
+    "mixGift": 0,
+    "kept-out mix": 1,
+    "mixCarry": 1,
+    "mixLiar": 1,
+    "did": [
+     {
+      "dreams": 843,
+      "right": 800,
+      "wrong": 0,
+      "unsure": 5,
+      "joined": {
+       "follows+ruleout": 95,
+       "follows+liar+ruleout": 80,
+       "because": 35,
+       "carries+event+follows": 215,
+       "follows": 238,
+       "rule": 21,
+       "event+follows": 108,
+       "event+follows+liar+ruleout": 16,
+       "event+follows+ruleout": 30,
+       "follows+liar+ruleout+trust": 5
+      },
+      "calls": 180
+     },
+     {
+      "dreams": 843,
+      "right": 800,
+      "wrong": 0,
+      "unsure": 5,
+      "joined": {
+       "follows+ruleout": 95,
+       "follows+liar+ruleout": 80,
+       "because": 35,
+       "carries+event+follows": 215,
+       "follows": 238,
+       "rule": 21,
+       "event+follows": 108,
+       "event+follows+liar+ruleout": 16,
+       "event+follows+ruleout": 30,
+       "follows+liar+ruleout+trust": 5
+      },
+      "calls": 180
+     }
+    ]
+   },
+   {
+    "practised": 0.8959537572254336,
+    "story": 0.7884615384615384,
+    "wording": 0.5,
+    "mixGift": 0,
+    "kept-out mix": 1,
+    "mixCarry": 1,
+    "mixLiar": 1,
+    "did": [
+     {
+      "dreams": 835,
+      "right": 782,
+      "wrong": 15,
+      "unsure": 17,
+      "joined": {
+       "follows": 241,
+       "because": 27,
+       "event+follows": 110,
+       "follows+ruleout": 99,
+       "follows+liar+ruleout+trust": 29,
+       "event+follows+ruleout": 23,
+       "event+follows+stays": 120,
+       "carries+event+follows": 102,
+       "follows+liar+ruleout": 47,
+       "rule": 21,
+       "event+follows+liar+ruleout+trust": 3,
+       "event+follows+liar+ruleout": 13
+      },
+      "calls": 112
+     },
+     {
+      "dreams": 835,
+      "right": 782,
+      "wrong": 15,
+      "unsure": 17,
+      "joined": {
+       "follows": 241,
+       "because": 27,
+       "event+follows": 110,
+       "follows+ruleout": 99,
+       "follows+liar+ruleout+trust": 29,
+       "event+follows+ruleout": 23,
+       "event+follows+stays": 120,
+       "carries+event+follows": 102,
+       "follows+liar+ruleout": 47,
+       "rule": 21,
+       "event+follows+liar+ruleout+trust": 3,
+       "event+follows+liar+ruleout": 13
+      },
+      "calls": 112
+     }
+    ]
+   },
+   {
+    "practised": 0.8323699421965318,
+    "story": 0.7307692307692307,
+    "wording": 0.36538461538461536,
+    "mixGift": 0,
+    "kept-out mix": 1,
+    "mixCarry": 1,
+    "mixLiar": 1,
+    "did": [
+     {
+      "dreams": 845,
+      "right": 770,
+      "wrong": 14,
+      "unsure": 13,
+      "joined": {
+       "because": 39,
+       "follows+ruleout": 100,
+       "follows": 211,
+       "event+follows": 137,
+       "carries+event+follows": 189,
+       "event+follows+liar+ruleout": 12,
+       "event+follows+stays": 28,
+       "follows+liar+ruleout": 53,
+       "rule": 24,
+       "follows+liar+ruleout+trust": 19,
+       "event+follows+ruleout": 23,
+       "carries+event+follows+stays": 8,
+       "event+follows+liar+ruleout+trust": 2
+      },
+      "calls": 223
+     },
+     {
+      "dreams": 845,
+      "right": 770,
+      "wrong": 14,
+      "unsure": 13,
+      "joined": {
+       "because": 39,
+       "follows+ruleout": 100,
+       "follows": 211,
+       "event+follows": 137,
+       "carries+event+follows": 189,
+       "event+follows+liar+ruleout": 12,
+       "event+follows+stays": 28,
+       "follows+liar+ruleout": 53,
+       "rule": 24,
+       "follows+liar+ruleout+trust": 19,
+       "event+follows+ruleout": 23,
+       "carries+event+follows+stays": 8,
+       "event+follows+liar+ruleout+trust": 2
+      },
+      "calls": 223
+     }
+    ]
+   },
+   {
+    "practised": 0.8959537572254336,
+    "story": 0.8461538461538461,
+    "wording": 0.4230769230769231,
+    "mixGift": 0,
+    "kept-out mix": 1,
+    "mixCarry": 1,
+    "mixLiar": 1,
+    "did": [
+     {
+      "dreams": 847,
+      "right": 807,
+      "wrong": 0,
+      "unsure": 0,
+      "joined": {
+       "event+follows": 128,
+       "event+follows+stays": 125,
+       "follows": 221,
+       "follows+ruleout": 95,
+       "carries+event+follows": 110,
+       "because": 35,
+       "event+follows+ruleout": 25,
+       "follows+liar+ruleout": 72,
+       "rule": 23,
+       "event+follows+liar+ruleout": 13
+      },
+      "calls": 81
+     },
+     {
+      "dreams": 847,
+      "right": 807,
+      "wrong": 0,
+      "unsure": 0,
+      "joined": {
+       "event+follows": 128,
+       "event+follows+stays": 125,
+       "follows": 221,
+       "follows+ruleout": 95,
+       "carries+event+follows": 110,
+       "because": 35,
+       "event+follows+ruleout": 25,
+       "follows+liar+ruleout": 72,
+       "rule": 23,
+       "event+follows+liar+ruleout": 13
+      },
+      "calls": 81
+     }
+    ]
+   },
+   {
+    "practised": 0.8959537572254336,
+    "story": 0.8076923076923077,
+    "wording": 0.4230769230769231,
+    "mixGift": 0,
+    "kept-out mix": 1,
+    "mixCarry": 1,
+    "mixLiar": 1,
+    "did": [
+     {
+      "dreams": 840,
+      "right": 784,
+      "wrong": 8,
+      "unsure": 3,
+      "joined": {
+       "follows+liar+ruleout": 64,
+       "follows+ruleout": 102,
+       "because": 39,
+       "follows": 221,
+       "event+follows+stays": 6,
+       "carries+event+follows": 204,
+       "event+follows": 115,
+       "event+follows+liar+ruleout": 14,
+       "rule": 33,
+       "follows+liar+ruleout+trust": 8,
+       "event+follows+ruleout": 31,
+       "event+follows+liar+ruleout+trust": 3
+      },
+      "calls": 187
+     },
+     {
+      "dreams": 840,
+      "right": 784,
+      "wrong": 8,
+      "unsure": 3,
+      "joined": {
+       "follows+liar+ruleout": 64,
+       "follows+ruleout": 102,
+       "because": 39,
+       "follows": 221,
+       "event+follows+stays": 6,
+       "carries+event+follows": 204,
+       "event+follows": 115,
+       "event+follows+liar+ruleout": 14,
+       "rule": 33,
+       "follows+liar+ruleout+trust": 8,
+       "event+follows+ruleout": 31,
+       "event+follows+liar+ruleout+trust": 3
+      },
+      "calls": 187
+     }
+    ]
+   },
+   {
+    "practised": 0.8959537572254336,
+    "story": 0.75,
+    "wording": 0.5192307692307693,
+    "mixGift": 0,
+    "kept-out mix": 1,
+    "mixCarry": 1,
+    "mixLiar": 1,
+    "did": [
+     {
+      "dreams": 844,
+      "right": 776,
+      "wrong": 0,
+      "unsure": 0,
+      "joined": {
+       "event+follows+liar+ruleout": 16,
+       "follows": 195,
+       "follows+ruleout": 105,
+       "follows+liar+ruleout": 68,
+       "event+follows": 148,
+       "event+follows+stays": 83,
+       "carries+event+follows": 148,
+       "rule": 18,
+       "because": 34,
+       "event+follows+ruleout": 29
+      },
+      "calls": 108
+     },
+     {
+      "dreams": 844,
+      "right": 776,
+      "wrong": 0,
+      "unsure": 0,
+      "joined": {
+       "event+follows+liar+ruleout": 16,
+       "follows": 195,
+       "follows+ruleout": 105,
+       "follows+liar+ruleout": 68,
+       "event+follows": 148,
+       "event+follows+stays": 83,
+       "carries+event+follows": 148,
+       "rule": 18,
+       "because": 34,
+       "event+follows+ruleout": 29
+      },
+      "calls": 108
+     }
+    ]
+   },
+   {
+    "practised": 0.838150289017341,
+    "story": 0.6923076923076923,
+    "wording": 0.36538461538461536,
+    "mixGift": 0,
+    "kept-out mix": 1,
+    "mixCarry": 1,
+    "mixLiar": 1,
+    "did": [
+     {
+      "dreams": 836,
+      "right": 790,
+      "wrong": 8,
+      "unsure": 7,
+      "joined": {
+       "carries+event+follows": 235,
+       "follows": 191,
+       "event+follows": 110,
+       "event+follows+liar+ruleout": 16,
+       "follows+ruleout": 114,
+       "because": 28,
+       "follows+liar+ruleout": 70,
+       "event+follows+ruleout": 28,
+       "rule": 29,
+       "follows+liar+ruleout+trust": 12,
+       "event+follows+liar+ruleout+trust": 3
+      },
+      "calls": 164
+     },
+     {
+      "dreams": 836,
+      "right": 790,
+      "wrong": 8,
+      "unsure": 7,
+      "joined": {
+       "carries+event+follows": 235,
+       "follows": 191,
+       "event+follows": 110,
+       "event+follows+liar+ruleout": 16,
+       "follows+ruleout": 114,
+       "because": 28,
+       "follows+liar+ruleout": 70,
+       "event+follows+ruleout": 28,
+       "rule": 29,
+       "follows+liar+ruleout+trust": 12,
+       "event+follows+liar+ruleout+trust": 3
+      },
+      "calls": 164
+     }
+    ]
+   },
+   {
+    "practised": 0.9075144508670521,
+    "story": 0.8846153846153846,
+    "wording": 0.5,
+    "mixGift": 0,
+    "kept-out mix": 1,
+    "mixCarry": 1,
+    "mixLiar": 1,
+    "did": [
+     {
+      "dreams": 846,
+      "right": 745,
+      "wrong": 17,
+      "unsure": 16,
+      "joined": {
+       "event+follows": 127,
+       "event+follows+ruleout": 22,
+       "because": 34,
+       "follows": 221,
+       "follows+ruleout": 106,
+       "event+follows+stays": 102,
+       "carries+event+follows": 99,
+       "follows+liar+ruleout": 52,
+       "follows+liar+ruleout+trust": 28,
+       "rule": 24,
+       "event+follows+liar+ruleout+trust": 5,
+       "event+follows+liar+ruleout": 14,
+       "carries+event+follows+goal+stays": 1,
+       "carries+event+follows+stays": 11
+      },
+      "calls": 152
+     },
+     {
+      "dreams": 846,
+      "right": 745,
+      "wrong": 17,
+      "unsure": 16,
+      "joined": {
+       "event+follows": 127,
+       "event+follows+ruleout": 22,
+       "because": 34,
+       "follows": 221,
+       "follows+ruleout": 106,
+       "event+follows+stays": 102,
+       "carries+event+follows": 99,
+       "follows+liar+ruleout": 52,
+       "follows+liar+ruleout+trust": 28,
+       "rule": 24,
+       "event+follows+liar+ruleout+trust": 5,
+       "event+follows+liar+ruleout": 14,
+       "carries+event+follows+goal+stays": 1,
+       "carries+event+follows+stays": 11
+      },
+      "calls": 152
+     }
+    ]
+   },
+   {
+    "practised": 0.8901734104046243,
+    "story": 0.7692307692307693,
+    "wording": 0.4423076923076923,
+    "mixGift": 0,
+    "kept-out mix": 1,
+    "mixCarry": 1,
+    "mixLiar": 1,
+    "did": [
+     {
+      "dreams": 839,
+      "right": 786,
+      "wrong": 15,
+      "unsure": 12,
+      "joined": {
+       "follows": 219,
+       "follows+ruleout": 110,
+       "because": 29,
+       "carries+event+follows": 216,
+       "follows+liar+ruleout": 60,
+       "event+follows+ruleout": 21,
+       "event+follows": 113,
+       "rule": 25,
+       "event+follows+liar+ruleout": 19,
+       "follows+liar+ruleout+trust": 26,
+       "event+follows+liar+ruleout+trust": 1
+      },
+      "calls": 160
+     },
+     {
+      "dreams": 839,
+      "right": 786,
+      "wrong": 15,
+      "unsure": 12,
+      "joined": {
+       "follows": 219,
+       "follows+ruleout": 110,
+       "because": 29,
+       "carries+event+follows": 216,
+       "follows+liar+ruleout": 60,
+       "event+follows+ruleout": 21,
+       "event+follows": 113,
+       "rule": 25,
+       "event+follows+liar+ruleout": 19,
+       "follows+liar+ruleout+trust": 26,
+       "event+follows+liar+ruleout+trust": 1
+      },
+      "calls": 160
+     }
+    ]
+   },
+   {
+    "practised": 0.930635838150289,
+    "story": 0.8653846153846154,
+    "wording": 0.46153846153846156,
+    "mixGift": 0,
+    "kept-out mix": 1,
+    "mixCarry": 1,
+    "mixLiar": 1,
+    "did": [
+     {
+      "dreams": 842,
+      "right": 773,
+      "wrong": 0,
+      "unsure": 0,
+      "joined": {
+       "follows": 232,
+       "event+follows+stays": 111,
+       "event+follows+ruleout": 24,
+       "event+follows": 124,
+       "carries+event+follows": 127,
+       "event+follows+liar+ruleout": 18,
+       "because": 28,
+       "follows+ruleout": 98,
+       "follows+liar+ruleout": 63,
+       "rule": 17
+      },
+      "calls": 88
+     },
+     {
+      "dreams": 842,
+      "right": 773,
+      "wrong": 0,
+      "unsure": 0,
+      "joined": {
+       "follows": 232,
+       "event+follows+stays": 111,
+       "event+follows+ruleout": 24,
+       "event+follows": 124,
+       "carries+event+follows": 127,
+       "event+follows+liar+ruleout": 18,
+       "because": 28,
+       "follows+ruleout": 98,
+       "follows+liar+ruleout": 63,
+       "rule": 17
+      },
+      "calls": 88
+     }
+    ]
+   },
+   {
+    "practised": 0.8901734104046243,
+    "story": 0.8076923076923077,
+    "wording": 0.4423076923076923,
+    "mixGift": 0,
+    "kept-out mix": 1,
+    "mixCarry": 1,
+    "mixLiar": 1,
+    "did": [
+     {
+      "dreams": 843,
+      "right": 786,
+      "wrong": 14,
+      "unsure": 19,
+      "joined": {
+       "event+follows+stays": 100,
+       "rule": 30,
+       "follows+ruleout": 96,
+       "carries+event+follows": 117,
+       "follows": 212,
+       "follows+liar+ruleout": 78,
+       "event+follows+ruleout": 19,
+       "event+follows": 126,
+       "event+follows+liar+ruleout": 11,
+       "because": 21,
+       "follows+liar+ruleout+trust": 27,
+       "event+follows+liar+ruleout+trust": 6
+      },
+      "calls": 137
+     },
+     {
+      "dreams": 843,
+      "right": 786,
+      "wrong": 14,
+      "unsure": 19,
+      "joined": {
+       "event+follows+stays": 100,
+       "rule": 30,
+       "follows+ruleout": 96,
+       "carries+event+follows": 117,
+       "follows": 212,
+       "follows+liar+ruleout": 78,
+       "event+follows+ruleout": 19,
+       "event+follows": 126,
+       "event+follows+liar+ruleout": 11,
+       "because": 21,
+       "follows+liar+ruleout+trust": 27,
+       "event+follows+liar+ruleout+trust": 6
+      },
+      "calls": 137
+     }
+    ]
+   },
+   {
+    "practised": 0.8728323699421965,
+    "story": 0.8269230769230769,
+    "wording": 0.38461538461538464,
+    "mixGift": 0,
+    "kept-out mix": 1,
+    "mixCarry": 1,
+    "mixLiar": 1,
+    "did": [
+     {
+      "dreams": 847,
+      "right": 758,
+      "wrong": 0,
+      "unsure": 0,
+      "joined": {
+       "follows": 221,
+       "carries+event+follows": 116,
+       "follows+ruleout": 109,
+       "event+follows+stays": 121,
+       "event+follows": 114,
+       "because": 27,
+       "event+follows+ruleout": 24,
+       "follows+liar+ruleout": 62,
+       "event+follows+liar+ruleout": 18,
+       "rule": 35
+      },
+      "calls": 144
+     },
+     {
+      "dreams": 847,
+      "right": 758,
+      "wrong": 0,
+      "unsure": 0,
+      "joined": {
+       "follows": 221,
+       "carries+event+follows": 116,
+       "follows+ruleout": 109,
+       "event+follows+stays": 121,
+       "event+follows": 114,
+       "because": 27,
+       "event+follows+ruleout": 24,
+       "follows+liar+ruleout": 62,
+       "event+follows+liar+ruleout": 18,
+       "rule": 35
+      },
+      "calls": 144
+     }
+    ]
+   },
+   {
+    "practised": 0.861271676300578,
+    "story": 0.8461538461538461,
+    "wording": 0.4423076923076923,
+    "mixGift": 0,
+    "kept-out mix": 1,
+    "mixCarry": 1,
+    "mixLiar": 1,
+    "did": [
+     {
+      "dreams": 836,
+      "right": 803,
+      "wrong": 0,
+      "unsure": 0,
+      "joined": {
+       "event+follows+ruleout": 25,
+       "follows": 212,
+       "follows+ruleout": 89,
+       "rule": 25,
+       "event+follows": 146,
+       "carries+event+follows": 114,
+       "event+follows+stays": 129,
+       "event+follows+liar+ruleout": 13,
+       "follows+liar+ruleout": 55,
+       "because": 28
+      },
+      "calls": 113
+     },
+     {
+      "dreams": 836,
+      "right": 803,
+      "wrong": 0,
+      "unsure": 0,
+      "joined": {
+       "event+follows+ruleout": 25,
+       "follows": 212,
+       "follows+ruleout": 89,
+       "rule": 25,
+       "event+follows": 146,
+       "carries+event+follows": 114,
+       "event+follows+stays": 129,
+       "event+follows+liar+ruleout": 13,
+       "follows+liar+ruleout": 55,
+       "because": 28
+      },
+      "calls": 113
+     }
+    ]
+   },
+   {
+    "practised": 0.8439306358381503,
+    "story": 0.7692307692307693,
+    "wording": 0.36538461538461536,
+    "mixGift": 0,
+    "kept-out mix": 1,
+    "mixCarry": 1,
+    "mixLiar": 1,
+    "did": [
+     {
+      "dreams": 837,
+      "right": 757,
+      "wrong": 0,
+      "unsure": 0,
+      "joined": {
+       "carries+event+follows": 247,
+       "follows": 209,
+       "event+follows": 117,
+       "because": 32,
+       "follows+ruleout": 90,
+       "follows+liar+ruleout": 67,
+       "rule": 35,
+       "event+follows+ruleout": 22,
+       "event+follows+liar+ruleout": 18
+      },
+      "calls": 168
+     },
+     {
+      "dreams": 837,
+      "right": 757,
+      "wrong": 0,
+      "unsure": 0,
+      "joined": {
+       "carries+event+follows": 247,
+       "follows": 209,
+       "event+follows": 117,
+       "because": 32,
+       "follows+ruleout": 90,
+       "follows+liar+ruleout": 67,
+       "rule": 35,
+       "event+follows+ruleout": 22,
+       "event+follows+liar+ruleout": 18
+      },
+      "calls": 168
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "side": "the same, one thought in four",
+  "maps": [
+   {
+    "practised": 0.9479768786127167,
+    "story": 0.8846153846153846,
+    "wording": 0.40384615384615385,
+    "mixGift": 0,
+    "kept-out mix": 1,
+    "mixCarry": 1,
+    "mixLiar": 1,
+    "did": [
+     {
+      "dreams": 425,
+      "right": 385,
+      "wrong": 13,
+      "unsure": 15,
+      "joined": {
+       "carries+event+follows": 113,
+       "event+follows": 58,
+       "follows+liar+ruleout": 27,
+       "follows": 112,
+       "event+follows+liar+ruleout+trust": 5,
+       "follows+ruleout": 50,
+       "rule": 13,
+       "follows+liar+ruleout+trust": 23,
+       "event+follows+liar+ruleout": 5,
+       "because": 13,
+       "event+follows+ruleout": 6
+      },
+      "calls": 134
+     },
+     {
+      "dreams": 425,
+      "right": 385,
+      "wrong": 13,
+      "unsure": 15,
+      "joined": {
+       "carries+event+follows": 113,
+       "event+follows": 58,
+       "follows+liar+ruleout": 27,
+       "follows": 112,
+       "event+follows+liar+ruleout+trust": 5,
+       "follows+ruleout": 50,
+       "rule": 13,
+       "follows+liar+ruleout+trust": 23,
+       "event+follows+liar+ruleout": 5,
+       "because": 13,
+       "event+follows+ruleout": 6
+      },
+      "calls": 134
+     }
+    ]
+   },
+   {
+    "practised": 0.9190751445086706,
+    "story": 0.8461538461538461,
+    "wording": 0.46153846153846156,
+    "mixGift": 0,
+    "kept-out mix": 1,
+    "mixCarry": 1,
+    "mixLiar": 1,
+    "did": [
+     {
+      "dreams": 420,
+      "right": 363,
+      "wrong": 7,
+      "unsure": 18,
+      "joined": {
+       "rule": 11,
+       "follows": 106,
+       "event+follows": 61,
+       "carries+event+follows": 37,
+       "follows+ruleout": 66,
+       "event+follows+liar+ruleout": 9,
+       "event+follows+stays": 42,
+       "because": 17,
+       "event+follows+liar+ruleout+trust": 7,
+       "follows+liar+ruleout": 37,
+       "follows+liar+ruleout+trust": 18,
+       "event+follows+ruleout": 9
+      },
+      "calls": 89
+     },
+     {
+      "dreams": 420,
+      "right": 363,
+      "wrong": 7,
+      "unsure": 18,
+      "joined": {
+       "rule": 11,
+       "follows": 106,
+       "event+follows": 61,
+       "carries+event+follows": 37,
+       "follows+ruleout": 66,
+       "event+follows+liar+ruleout": 9,
+       "event+follows+stays": 42,
+       "because": 17,
+       "event+follows+liar+ruleout+trust": 7,
+       "follows+liar+ruleout": 37,
+       "follows+liar+ruleout+trust": 18,
+       "event+follows+ruleout": 9
+      },
+      "calls": 89
+     }
+    ]
+   },
+   {
+    "practised": 0.9132947976878613,
+    "story": 0.8461538461538461,
+    "wording": 0.3269230769230769,
+    "mixGift": 0,
+    "kept-out mix": 1,
+    "mixCarry": 1,
+    "mixLiar": 1,
+    "did": [
+     {
+      "dreams": 419,
+      "right": 370,
+      "wrong": 1,
+      "unsure": 0,
+      "joined": {
+       "follows+ruleout": 52,
+       "because": 13,
+       "carries+event+follows": 121,
+       "follows+liar+ruleout": 35,
+       "follows": 105,
+       "event+follows": 53,
+       "rule": 10,
+       "event+follows+ruleout": 17,
+       "event+follows+liar+ruleout": 10,
+       "carries+event+follows+stays": 1,
+       "event+follows+stays": 2
+      },
+      "calls": 154
+     },
+     {
+      "dreams": 419,
+      "right": 370,
+      "wrong": 1,
+      "unsure": 0,
+      "joined": {
+       "follows+ruleout": 52,
+       "because": 13,
+       "carries+event+follows": 121,
+       "follows+liar+ruleout": 35,
+       "follows": 105,
+       "event+follows": 53,
+       "rule": 10,
+       "event+follows+ruleout": 17,
+       "event+follows+liar+ruleout": 10,
+       "carries+event+follows+stays": 1,
+       "event+follows+stays": 2
+      },
+      "calls": 154
+     }
+    ]
+   },
+   {
+    "practised": 0.8439306358381503,
+    "story": 0.6923076923076923,
+    "wording": 0.5961538461538461,
+    "mixGift": 0,
+    "kept-out mix": 0.9375,
+    "mixCarry": 1,
+    "mixLiar": 0.875,
+    "did": [
+     {
+      "dreams": 421,
+      "right": 394,
+      "wrong": 8,
+      "unsure": 12,
+      "joined": {
+       "follows": 118,
+       "because": 11,
+       "follows+ruleout": 38,
+       "follows+liar+ruleout+trust": 17,
+       "event+follows+stays": 54,
+       "event+follows": 62,
+       "follows+liar+ruleout": 21,
+       "carries+event+follows": 70,
+       "event+follows+ruleout": 14,
+       "event+follows+liar+ruleout+trust": 3,
+       "rule": 8,
+       "event+follows+liar+ruleout": 5
+      },
+      "calls": 145
+     },
+     {
+      "dreams": 421,
+      "right": 394,
+      "wrong": 8,
+      "unsure": 12,
+      "joined": {
+       "follows": 118,
+       "because": 11,
+       "follows+ruleout": 38,
+       "follows+liar+ruleout+trust": 17,
+       "event+follows+stays": 54,
+       "event+follows": 62,
+       "follows+liar+ruleout": 21,
+       "carries+event+follows": 70,
+       "event+follows+ruleout": 14,
+       "event+follows+liar+ruleout+trust": 3,
+       "rule": 8,
+       "event+follows+liar+ruleout": 5
+      },
+      "calls": 145
+     }
+    ]
+   },
+   {
+    "practised": 0.9017341040462428,
+    "story": 0.75,
+    "wording": 0.46153846153846156,
+    "mixGift": 0,
+    "kept-out mix": 1,
+    "mixCarry": 1,
+    "mixLiar": 1,
+    "did": [
+     {
+      "dreams": 422,
+      "right": 399,
+      "wrong": 10,
+      "unsure": 10,
+      "joined": {
+       "because": 20,
+       "follows+ruleout": 60,
+       "event+follows": 58,
+       "follows": 108,
+       "event+follows+stays": 25,
+       "follows+liar+ruleout": 37,
+       "carries+event+follows": 66,
+       "event+follows+ruleout": 11,
+       "rule": 7,
+       "event+follows+liar+ruleout": 9,
+       "follows+liar+ruleout+trust": 14,
+       "event+follows+liar+ruleout+trust": 6,
+       "carries+event+follows+goal+stays": 1
+      },
+      "calls": 234
+     },
+     {
+      "dreams": 422,
+      "right": 399,
+      "wrong": 10,
+      "unsure": 10,
+      "joined": {
+       "because": 20,
+       "follows+ruleout": 60,
+       "event+follows": 58,
+       "follows": 108,
+       "event+follows+stays": 25,
+       "follows+liar+ruleout": 37,
+       "carries+event+follows": 66,
+       "event+follows+ruleout": 11,
+       "rule": 7,
+       "event+follows+liar+ruleout": 9,
+       "follows+liar+ruleout+trust": 14,
+       "event+follows+liar+ruleout+trust": 6,
+       "carries+event+follows+goal+stays": 1
+      },
+      "calls": 234
+     }
+    ]
+   },
+   {
+    "practised": 0.9364161849710982,
+    "story": 0.8846153846153846,
+    "wording": 0.4230769230769231,
+    "mixGift": 0,
+    "kept-out mix": 1,
+    "mixCarry": 1,
+    "mixLiar": 1,
+    "did": [
+     {
+      "dreams": 424,
+      "right": 399,
+      "wrong": 0,
+      "unsure": 0,
+      "joined": {
+       "event+follows": 57,
+       "follows": 128,
+       "follows+ruleout": 41,
+       "event+follows+stays": 67,
+       "because": 16,
+       "carries+event+follows": 54,
+       "rule": 17,
+       "follows+liar+ruleout": 30,
+       "event+follows+ruleout": 9,
+       "event+follows+liar+ruleout": 5
+      },
+      "calls": 97
+     },
+     {
+      "dreams": 424,
+      "right": 399,
+      "wrong": 0,
+      "unsure": 0,
+      "joined": {
+       "event+follows": 57,
+       "follows": 128,
+       "follows+ruleout": 41,
+       "event+follows+stays": 67,
+       "because": 16,
+       "carries+event+follows": 54,
+       "rule": 17,
+       "follows+liar+ruleout": 30,
+       "event+follows+ruleout": 9,
+       "event+follows+liar+ruleout": 5
+      },
+      "calls": 97
+     }
+    ]
+   },
+   {
+    "practised": 0.861271676300578,
+    "story": 0.7307692307692307,
+    "wording": 0.40384615384615385,
+    "mixGift": 0,
+    "kept-out mix": 1,
+    "mixCarry": 1,
+    "mixLiar": 1,
+    "did": [
+     {
+      "dreams": 416,
+      "right": 386,
+      "wrong": 6,
+      "unsure": 7,
+      "joined": {
+       "follows+liar+ruleout": 32,
+       "because": 15,
+       "follows": 110,
+       "event+follows+stays": 2,
+       "event+follows+liar+ruleout": 7,
+       "event+follows": 63,
+       "carries+event+follows": 95,
+       "follows+ruleout": 54,
+       "rule": 13,
+       "event+follows+ruleout": 12,
+       "follows+liar+ruleout+trust": 10,
+       "event+follows+liar+ruleout+trust": 3
+      },
+      "calls": 152
+     },
+     {
+      "dreams": 416,
+      "right": 386,
+      "wrong": 6,
+      "unsure": 7,
+      "joined": {
+       "follows+liar+ruleout": 32,
+       "because": 15,
+       "follows": 110,
+       "event+follows+stays": 2,
+       "event+follows+liar+ruleout": 7,
+       "event+follows": 63,
+       "carries+event+follows": 95,
+       "follows+ruleout": 54,
+       "rule": 13,
+       "event+follows+ruleout": 12,
+       "follows+liar+ruleout+trust": 10,
+       "event+follows+liar+ruleout+trust": 3
+      },
+      "calls": 152
+     }
+    ]
+   },
+   {
+    "practised": 0.930635838150289,
+    "story": 0.8269230769230769,
+    "wording": 0.4230769230769231,
+    "mixGift": 0,
+    "kept-out mix": 1,
+    "mixCarry": 1,
+    "mixLiar": 1,
+    "did": [
+     {
+      "dreams": 419,
+      "right": 374,
+      "wrong": 0,
+      "unsure": 0,
+      "joined": {
+       "event+follows+liar+ruleout": 6,
+       "follows": 116,
+       "follows+ruleout": 56,
+       "event+follows": 57,
+       "event+follows+stays": 27,
+       "because": 15,
+       "event+follows+ruleout": 14,
+       "follows+liar+ruleout": 38,
+       "rule": 14,
+       "carries+event+follows": 76
+      },
+      "calls": 83
+     },
+     {
+      "dreams": 419,
+      "right": 374,
+      "wrong": 0,
+      "unsure": 0,
+      "joined": {
+       "event+follows+liar+ruleout": 6,
+       "follows": 116,
+       "follows+ruleout": 56,
+       "event+follows": 57,
+       "event+follows+stays": 27,
+       "because": 15,
+       "event+follows+ruleout": 14,
+       "follows+liar+ruleout": 38,
+       "rule": 14,
+       "carries+event+follows": 76
+      },
+      "calls": 83
+     }
+    ]
+   },
+   {
+    "practised": 0.8959537572254336,
+    "story": 0.8653846153846154,
+    "wording": 0.46153846153846156,
+    "mixGift": 0,
+    "kept-out mix": 1,
+    "mixCarry": 1,
+    "mixLiar": 1,
+    "did": [
+     {
+      "dreams": 415,
+      "right": 381,
+      "wrong": 12,
+      "unsure": 8,
+      "joined": {
+       "carries+event+follows": 97,
+       "event+follows": 57,
+       "follows": 105,
+       "event+follows+liar+ruleout": 9,
+       "because": 11,
+       "follows+ruleout": 62,
+       "follows+liar+ruleout": 35,
+       "follows+liar+ruleout+trust": 13,
+       "event+follows+ruleout": 10,
+       "event+follows+liar+ruleout+trust": 3,
+       "rule": 9,
+       "carries+event+follows+goal+stays": 4
+      },
+      "calls": 178
+     },
+     {
+      "dreams": 415,
+      "right": 381,
+      "wrong": 12,
+      "unsure": 8,
+      "joined": {
+       "carries+event+follows": 97,
+       "event+follows": 57,
+       "follows": 105,
+       "event+follows+liar+ruleout": 9,
+       "because": 11,
+       "follows+ruleout": 62,
+       "follows+liar+ruleout": 35,
+       "follows+liar+ruleout+trust": 13,
+       "event+follows+ruleout": 10,
+       "event+follows+liar+ruleout+trust": 3,
+       "rule": 9,
+       "carries+event+follows+goal+stays": 4
+      },
+      "calls": 178
+     }
+    ]
+   },
+   {
+    "practised": 0.9421965317919075,
+    "story": 0.9230769230769231,
+    "wording": 0.46153846153846156,
+    "mixGift": 0,
+    "kept-out mix": 1,
+    "mixCarry": 1,
+    "mixLiar": 1,
+    "did": [
+     {
+      "dreams": 425,
+      "right": 390,
+      "wrong": 3,
+      "unsure": 4,
+      "joined": {
+       "event+follows": 46,
+       "because": 15,
+       "follows": 102,
+       "follows+liar+ruleout": 28,
+       "carries+event+follows": 54,
+       "event+follows+stays": 69,
+       "event+follows+liar+ruleout+trust": 1,
+       "event+follows+liar+ruleout": 5,
+       "follows+ruleout": 64,
+       "rule": 17,
+       "event+follows+ruleout": 14,
+       "carries+event+follows+goal+stays": 4,
+       "follows+liar+ruleout+trust": 6
+      },
+      "calls": 113
+     },
+     {
+      "dreams": 425,
+      "right": 390,
+      "wrong": 3,
+      "unsure": 4,
+      "joined": {
+       "event+follows": 46,
+       "because": 15,
+       "follows": 102,
+       "follows+liar+ruleout": 28,
+       "carries+event+follows": 54,
+       "event+follows+stays": 69,
+       "event+follows+liar+ruleout+trust": 1,
+       "event+follows+liar+ruleout": 5,
+       "follows+ruleout": 64,
+       "rule": 17,
+       "event+follows+ruleout": 14,
+       "carries+event+follows+goal+stays": 4,
+       "follows+liar+ruleout+trust": 6
+      },
+      "calls": 113
+     }
+    ]
+   },
+   {
+    "practised": 0.9248554913294798,
+    "story": 0.8846153846153846,
+    "wording": 0.4423076923076923,
+    "mixGift": 0,
+    "kept-out mix": 1,
+    "mixCarry": 1,
+    "mixLiar": 1,
+    "did": [
+     {
+      "dreams": 420,
+      "right": 400,
+      "wrong": 6,
+      "unsure": 2,
+      "joined": {
+       "follows": 107,
+       "because": 16,
+       "carries+event+follows": 115,
+       "event+follows+ruleout": 18,
+       "follows+ruleout": 51,
+       "event+follows+liar+ruleout": 5,
+       "event+follows": 56,
+       "follows+liar+ruleout": 28,
+       "rule": 13,
+       "event+follows+stays": 2,
+       "follows+liar+ruleout+trust": 7,
+       "carries+event+follows+stays": 1,
+       "event+follows+liar+ruleout+trust": 1
+      },
+      "calls": 166
+     },
+     {
+      "dreams": 420,
+      "right": 400,
+      "wrong": 6,
+      "unsure": 2,
+      "joined": {
+       "follows": 107,
+       "because": 16,
+       "carries+event+follows": 115,
+       "event+follows+ruleout": 18,
+       "follows+ruleout": 51,
+       "event+follows+liar+ruleout": 5,
+       "event+follows": 56,
+       "follows+liar+ruleout": 28,
+       "rule": 13,
+       "event+follows+stays": 2,
+       "follows+liar+ruleout+trust": 7,
+       "carries+event+follows+stays": 1,
+       "event+follows+liar+ruleout+trust": 1
+      },
+      "calls": 166
+     }
+    ]
+   },
+   {
+    "practised": 0.953757225433526,
+    "story": 0.9038461538461539,
+    "wording": 0.5,
+    "mixGift": 0,
+    "kept-out mix": 1,
+    "mixCarry": 1,
+    "mixLiar": 1,
+    "did": [
+     {
+      "dreams": 423,
+      "right": 389,
+      "wrong": 0,
+      "unsure": 0,
+      "joined": {
+       "follows": 121,
+       "event+follows+stays": 52,
+       "event+follows+ruleout": 13,
+       "carries+event+follows": 55,
+       "event+follows+liar+ruleout": 7,
+       "because": 17,
+       "follows+ruleout": 43,
+       "event+follows": 73,
+       "follows+liar+ruleout": 33,
+       "rule": 9
+      },
+      "calls": 98
+     },
+     {
+      "dreams": 423,
+      "right": 389,
+      "wrong": 0,
+      "unsure": 0,
+      "joined": {
+       "follows": 121,
+       "event+follows+stays": 52,
+       "event+follows+ruleout": 13,
+       "carries+event+follows": 55,
+       "event+follows+liar+ruleout": 7,
+       "because": 17,
+       "follows+ruleout": 43,
+       "event+follows": 73,
+       "follows+liar+ruleout": 33,
+       "rule": 9
+      },
+      "calls": 98
+     }
+    ]
+   },
+   {
+    "practised": 0.9595375722543352,
+    "story": 0.8846153846153846,
+    "wording": 0.40384615384615385,
+    "mixGift": 0,
+    "kept-out mix": 1,
+    "mixCarry": 1,
+    "mixLiar": 1,
+    "did": [
+     {
+      "dreams": 412,
+      "right": 385,
+      "wrong": 7,
+      "unsure": 7,
+      "joined": {
+       "event+follows+stays": 58,
+       "follows+ruleout": 40,
+       "follows": 107,
+       "event+follows+ruleout": 7,
+       "event+follows": 54,
+       "event+follows+liar+ruleout": 9,
+       "rule": 14,
+       "carries+event+follows": 62,
+       "follows+liar+ruleout": 36,
+       "because": 11,
+       "follows+liar+ruleout+trust": 13,
+       "event+follows+liar+ruleout+trust": 1
+      },
+      "calls": 127
+     },
+     {
+      "dreams": 412,
+      "right": 385,
+      "wrong": 7,
+      "unsure": 7,
+      "joined": {
+       "event+follows+stays": 58,
+       "follows+ruleout": 40,
+       "follows": 107,
+       "event+follows+ruleout": 7,
+       "event+follows": 54,
+       "event+follows+liar+ruleout": 9,
+       "rule": 14,
+       "carries+event+follows": 62,
+       "follows+liar+ruleout": 36,
+       "because": 11,
+       "follows+liar+ruleout+trust": 13,
+       "event+follows+liar+ruleout+trust": 1
+      },
+      "calls": 127
+     }
+    ]
+   },
+   {
+    "practised": 0.9364161849710982,
+    "story": 0.8846153846153846,
+    "wording": 0.46153846153846156,
+    "mixGift": 0,
+    "kept-out mix": 1,
+    "mixCarry": 1,
+    "mixLiar": 1,
+    "did": [
+     {
+      "dreams": 421,
+      "right": 370,
+      "wrong": 0,
+      "unsure": 0,
+      "joined": {
+       "follows": 117,
+       "carries+event+follows": 62,
+       "follows+ruleout": 44,
+       "event+follows": 65,
+       "because": 17,
+       "event+follows+stays": 57,
+       "event+follows+ruleout": 11,
+       "follows+liar+ruleout": 28,
+       "event+follows+liar+ruleout": 8,
+       "rule": 12
+      },
+      "calls": 137
+     },
+     {
+      "dreams": 421,
+      "right": 370,
+      "wrong": 0,
+      "unsure": 0,
+      "joined": {
+       "follows": 117,
+       "carries+event+follows": 62,
+       "follows+ruleout": 44,
+       "event+follows": 65,
+       "because": 17,
+       "event+follows+stays": 57,
+       "event+follows+ruleout": 11,
+       "follows+liar+ruleout": 28,
+       "event+follows+liar+ruleout": 8,
+       "rule": 12
+      },
+      "calls": 137
+     }
+    ]
+   },
+   {
+    "practised": 0.8901734104046243,
+    "story": 0.9038461538461539,
+    "wording": 0.5192307692307693,
+    "mixGift": 0,
+    "kept-out mix": 1,
+    "mixCarry": 1,
+    "mixLiar": 1,
+    "did": [
+     {
+      "dreams": 418,
+      "right": 375,
+      "wrong": 0,
+      "unsure": 0,
+      "joined": {
+       "event+follows+ruleout": 14,
+       "follows+ruleout": 50,
+       "follows": 133,
+       "carries+event+follows": 60,
+       "event+follows": 63,
+       "event+follows+stays": 51,
+       "follows+liar+ruleout": 19,
+       "because": 16,
+       "rule": 6,
+       "event+follows+liar+ruleout": 6
+      },
+      "calls": 104
+     },
+     {
+      "dreams": 418,
+      "right": 375,
+      "wrong": 0,
+      "unsure": 0,
+      "joined": {
+       "event+follows+ruleout": 14,
+       "follows+ruleout": 50,
+       "follows": 133,
+       "carries+event+follows": 60,
+       "event+follows": 63,
+       "event+follows+stays": 51,
+       "follows+liar+ruleout": 19,
+       "because": 16,
+       "rule": 6,
+       "event+follows+liar+ruleout": 6
+      },
+      "calls": 104
+     }
+    ]
+   },
+   {
+    "practised": 0.8901734104046243,
+    "story": 0.8461538461538461,
+    "wording": 0.38461538461538464,
+    "mixGift": 0,
+    "kept-out mix": 1,
+    "mixCarry": 1,
+    "mixLiar": 1,
+    "did": [
+     {
+      "dreams": 416,
+      "right": 382,
+      "wrong": 0,
+      "unsure": 0,
+      "joined": {
+       "carries+event+follows": 109,
+       "follows": 110,
+       "event+follows": 54,
+       "because": 17,
+       "follows+ruleout": 65,
+       "rule": 19,
+       "follows+liar+ruleout": 25,
+       "event+follows+ruleout": 11,
+       "event+follows+liar+ruleout": 6
+      },
+      "calls": 139
+     },
+     {
+      "dreams": 416,
+      "right": 382,
+      "wrong": 0,
+      "unsure": 0,
+      "joined": {
+       "carries+event+follows": 109,
+       "follows": 110,
+       "event+follows": 54,
+       "because": 17,
+       "follows+ruleout": 65,
+       "rule": 19,
+       "follows+liar+ruleout": 25,
+       "event+follows+ruleout": 11,
+       "event+follows+liar+ruleout": 6
+      },
+      "calls": 139
+     }
+    ]
+   }
+  ]
+ }
+]

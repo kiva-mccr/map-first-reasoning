@@ -1,0 +1,7 @@
+node_modules/
+dist/
+views/lib3d.min.js
+views/iso.min.js
+src/webllm.js
+experiments/by-meaning/results/stories.json
+src/checker.min.js

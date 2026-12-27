@@ -1,0 +1,62 @@
+{
+ "maps": 12,
+ "passes": 15,
+ "table": [
+  {
+   "fill": "table",
+   "local": false,
+   "practised": "88 ±2",
+   "practised none": "2 ±1",
+   "new stories": "87 ±3",
+   "new stories none": "2 ±1",
+   "new wording": "38 ±3",
+   "new wording none": "0 ±0",
+   "mixes": "31 ±4",
+   "mixes none": "0 ±0",
+   "bAbI": "59 ±6",
+   "bAbI none": "0 ±0"
+  },
+  {
+   "fill": "memory",
+   "local": false,
+   "practised": "88 ±2",
+   "practised none": "1 ±1",
+   "new stories": "85 ±3",
+   "new stories none": "3 ±1",
+   "new wording": "41 ±4",
+   "new wording none": "12 ±0",
+   "mixes": "1 ±1",
+   "mixes none": "0 ±0",
+   "bAbI": "0 ±0",
+   "bAbI none": "50 ±0"
+  },
+  {
+   "fill": "table",
+   "local": true,
+   "practised": "90 ±3",
+   "practised none": "1 ±1",
+   "new stories": "87 ±4",
+   "new stories none": "2 ±1",
+   "new wording": "64 ±5",
+   "new wording none": "9 ±3",
+   "mixes": "75 ±7",
+   "mixes none": "3 ±3",
+   "bAbI": "4 ±3",
+   "bAbI none": "0 ±0"
+  },
+  {
+   "fill": "memory",
+   "local": true,
+   "practised": "86 ±2",
+   "practised none": "1 ±1",
+   "new stories": "82 ±2",
+   "new stories none": "3 ±1",
+   "new wording": "54 ±2",
+   "new wording none": "17 ±2",
+   "mixes": "55 ±7",
+   "mixes none": "0 ±0",
+   "bAbI": "0 ±0",
+   "bAbI none": "50 ±0"
+  }
+ ]
+}

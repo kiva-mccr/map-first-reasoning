@@ -1,0 +1,52 @@
+{
+ "rows": [
+  {
+   "side": "without",
+   "round": 0,
+   "short": 0.771,
+   "hard": 0.077,
+   "never": 0.038
+  },
+  {
+   "side": "without",
+   "round": 1,
+   "calls": 199,
+   "coached": 0,
+   "right in practice": 0.496,
+   "short": 0.771,
+   "hard": 0.123,
+   "never": 0.087
+  },
+  {
+   "side": "without",
+   "round": 2,
+   "calls": 261,
+   "coached": 0,
+   "right in practice": 0.558,
+   "short": 0.729,
+   "hard": 0.077,
+   "never": 0.038
+  },
+  {
+   "side": "without",
+   "round": 3,
+   "calls": 309,
+   "coached": 0,
+   "right in practice": 0.566,
+   "short": 0.708,
+   "hard": 0.077,
+   "never": 0.087
+  },
+  {
+   "side": "without",
+   "round": 4,
+   "calls": 408,
+   "coached": 0,
+   "right in practice": 0.566,
+   "short": 0.771,
+   "hard": 0.108,
+   "never": 0.106
+  }
+ ],
+ "notes": []
+}

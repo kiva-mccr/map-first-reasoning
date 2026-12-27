@@ -1,0 +1,100 @@
+[X] entered [place] before [Y], so [X] was there first.
+[event 1] happened before [event 2], and [event 2] before [event 3], so [event 1] came first.
+[X] left [place], so [X] is no longer in [place].
+[X] and [Y] are both in [place], so they can meet.
+[place 1] is north of [place 2], so [place 2] is south of [place 1].
+[thing] is inside [box], and [box] is locked, so nobody can reach [thing] without the key.
+[X] has the key to [box], so [X] can open [box].
+[thing] was in [box] when [box] was moved, so [thing] moved too.
+[X] looked in [box] and found it empty, so [thing] is not in [box].
+[X] sold [thing] to [Y], so [Y] owns [thing] and [X] has the money.
+[X] lent [thing] to [Y], so [Y] must give it back.
+[X] borrowed [thing], so [thing] still belongs to [owner].
+[X] stole [thing] from [Y], so [Y] no longer has [thing].
+[X] lost [thing], so [X] will look for [thing].
+[X] broke [thing], so [thing] cannot be used any more.
+[X] shared [thing] with [Y], so both have some of it.
+[X] traded [thing 1] for [thing 2], so [X] now has [thing 2].
+[X] ate [food], so [food] is gone.
+[X] made [thing] out of [stuff], so [stuff] is used up.
+[X] wants [goal], and [action] leads to [goal], so [X] will do [action].
+[X] did not see [event], so [X] does not know that [claim].
+[X] still believes that [old claim], because nobody told [X] about [change].
+[X] told [Y] that [claim], so [Y] knows that [claim].
+[X] promised to [action], so [X] should [action].
+[X] forgot [thing] at home, so [X] does not have [thing] here.
+[X] is afraid of [danger], so [X] stays away from [danger].
+[X] helped [Y], so [Y] is grateful to [X].
+[X] hurt [Y], so [Y] is angry with [X].
+[X] is hungry, so [X] will look for food.
+[X] is tired, so [X] will rest.
+[X] smiles after [event], so [event] made [X] happy.
+[X] is the parent of [Y], and [Y] of [Z], so [X] is a grandparent of [Z].
+[X] is married to [Y], so [Y] is married to [X].
+[X] and [Y] have the same parents, so they are siblings.
+[X] is as tall as [Y], so what is taller than [X] is taller than [Y].
+[X] weighs more than [Y], so the scale tips towards [X].
+[X] costs twice as much as [Y], so [number] of [Y] cost as much as one [X].
+[total] shared by [number] people gives [share] each.
+[number] groups of [size] make [total].
+Half of [total] is [half].
+[number] is the most anyone has, so [X] wins.
+There are more [things] than [places], so some [place] holds two.
+All but [number] are gone, so [number] are left.
+[X] has [number] and [Y] has [more], so together they have [total].
+[X] has [number] and [Y] has [more], so [Y] has [difference] more.
+It takes [time] and started at [start], so it ends at [end].
+Today is [day], so tomorrow is [next day].
+[event] happens every [time], so the next one is at [end].
+[X] arrived late, so [X] missed [event].
+[X] is older than [Y], so [X] was born before [Y].
+Not every [kind] [trait], so [X] may not [trait].
+No [kind] [trait], and [X] is one, so [X] does not [trait].
+[X] does not [trait], and every [kind] does, so [X] is not a [kind].
+Some [kind] [trait], so at least one of them does.
+[X] is like [Y] in [feature], so [X] may also [trait].
+Every [thing] seen so far was [trait], so the next one probably is too.
+[X] is a [kind], and that is an exception to [rule].
+If [cause] then [result], but [result] did not happen, so [cause] did not happen.
+If [cause] then [result], and if [result] then [end], so [cause] leads to [end].
+[result] can have other causes, so [cause] is not certain.
+Suppose [claim]. That clashes with [fact], so [claim] is false.
+Both [claim 1] and [claim 2] cannot be true, so one of them is wrong.
+[claim 1] and [claim 2] say the same thing in other words.
+Either way, [result], so it does not matter whether [claim].
+[claim] is true exactly when [other claim] is, so [other claim] settles it.
+[X] says that [Y] lies, so if [X] is honest then [Y] is not.
+Two people say [claim] and one says not, so [claim] is more likely.
+[X] would gain from [claim], so do not simply believe [X].
+Nobody has checked [claim], so it is only a guess.
+The story does not say whether [claim], so it is unknown.
+[X] saw [event] with their own eyes, so [claim] is well supported.
+[footprint] is a sign of [animal], so [animal] was here.
+[thing] is wet, so it has been in the water or the rain.
+The light is on, so somebody is probably home.
+Without [part], [thing] cannot work.
+[thing] is made of [stuff], so it breaks when it falls.
+[thing] is lighter than water, so it floats.
+[thing] is hot, so touching it burns.
+[thing 1] does not fit in [thing 2], because [thing 1] is bigger.
+It rained, so the ground is wet.
+[X] planted [seed], so later [plant] will grow.
+The fire was fed with [fuel], so it keeps burning.
+[tool] is for [action], so use [tool] to [action].
+To [goal] you need [tool], and [X] has no [tool], so [X] cannot [goal] yet.
+[action] is not allowed in [place], so [X] must not [action] there.
+[X] may enter only with [ticket], and [X] has one, so [X] may enter.
+It was [X]'s turn, so next it is [Y]'s turn.
+[X] scored more than [Y], so [X] beat [Y].
+[X] blocked the road, so [Y] has to go another way.
+The shortest way from [start] to [end] is through [place].
+[X] is on the left of [Y], so [Y] is on the right of [X].
+[X] is between [Y] and [Z], so [X] is next to both.
+[X] is hiding from [Y], so [Y] does not know where [X] is.
+[X] followed [Y] to [place], so both are in [place].
+[X] called for help, so [Y] came to [X].
+[X] gave up [thing] to get [goal], so [goal] mattered more to [X].
+[X] tried [action] and it failed, so try something else.
+[small problem] is an easier version of [problem], so solve it first.
+What worked for [old problem] may work for [problem].
+[claim] has been shown for [case 1] and [case 2], and there are no other cases, so it always holds.

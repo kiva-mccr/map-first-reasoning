@@ -1,0 +1,23 @@
+/* ---------- nothing on the page moves while it runs, and the newest thought is at the top (with steady.js) ---------- */
+html{scrollbar-gutter:stable}
+/* The thread is as tall as the map beside it. Older lines slide down and are scrolled to. */
+.views{align-items:stretch}.views>section:has(>.reel){contain:size;display:flex;flex-direction:column}
+.reel{flex:1;min-height:0;overflow:hidden auto;overflow-anchor:none;scrollbar-gutter:stable;scrollbar-width:thin;margin-right:-10px;padding:3px}
+#thread{display:flex!important;flex-direction:column-reverse}
+#asked{font-weight:600;min-height:1.5em}
+#verdict{position:sticky;top:-3px;z-index:2;min-height:0;background:var(--card);padding:4px 10px 10px}#verdict:empty{display:none}
+/* Lines of text that change keep the room of their longest usual wording, and scroll if they ever need more. */
+#mapnote,#filenote,#scorenote,#modelnote,#testsum{overflow:auto;scrollbar-width:thin;overflow-wrap:anywhere}
+#mapnote{height:4.5em}#filenote,#filenote:empty{display:block;height:1.5em}#scorenote{height:1.5em}#modelnote,#testsum{height:3em}
+.head:has(#mapname){display:grid;grid-template-columns:1fr auto}#mapname{grid-row:2;grid-column:1/-1;height:1.5em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#one,#keep,#runtests{min-width:144px}
+/* A map that grows new steps scrolls inside the space it started with. */
+.node,.node.used,.node.eligible,.node.chosen{border-width:1.5px}
+.frame{overflow:visible}.frame.over:has(>#web:not(.vflat)){height:var(--tall);overflow:hidden auto;scrollbar-width:thin}
+#picked{height:24em;overflow:auto;scrollbar-width:thin}
+#grownbox:not([hidden]){display:block;height:11em;overflow:auto;scrollbar-width:thin}#grownlist{margin-top:8px}#grownlist:empty::before{content:'Nothing yet.';color:var(--soft)}
+/* The graph sits under the map and keeps its place from the start. */
+#graph[hidden]{display:grid!important}#graph[hidden]>*{visibility:hidden}#graph{position:relative}#graph[hidden]::before{content:'The graph of right answers starts once every puzzle has been tried.';position:absolute;left:16px;top:16px;right:16px;color:var(--soft);font-size:15px}
+@media(max-width:1000px){#mapnote{height:6em}#filenote,#filenote:empty{height:3em}}
+@media(max-width:820px){.views>section:has(>.reel){contain:none;height:min(600px,85svh)}}
+@media(max-width:480px){#mapnote{height:7.5em}#filenote,#filenote:empty{height:4.5em}#scorenote{height:6em}#modelnote{height:4.5em}#testsum{height:6em}#one,#keep{min-width:0}.controls button{min-height:48px}}

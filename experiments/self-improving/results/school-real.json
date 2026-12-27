@@ -1,0 +1,134 @@
+[
+ {
+  "side": "school of 4, agreed, trusted",
+  "seed": 801,
+  "note": {
+   "teaching": 630,
+   "lessons": 300,
+   "lessons right": 0.72,
+   "kept": 169,
+   "kept right": 0.8816568047337278
+  },
+  "rows": [
+   {
+    "round": 1,
+    "calls": 832,
+    "practised": 0.21176470588235294,
+    "never": 0.16346153846153846,
+    "never, hard five": 0
+   },
+   {
+    "round": 2,
+    "calls": 947,
+    "practised": 0.29411764705882354,
+    "never": 0.2980769230769231,
+    "never, hard five": 0.2
+   },
+   {
+    "round": 3,
+    "calls": 1002,
+    "practised": 0.3176470588235294,
+    "never": 0.3557692307692308,
+    "never, hard five": 0.2
+   },
+   {
+    "round": 4,
+    "calls": 1074,
+    "practised": 0.4823529411764706,
+    "never": 0.375,
+    "never, hard five": 0.2
+   },
+   {
+    "round": 5,
+    "calls": 1204,
+    "practised": 0.5058823529411764,
+    "never": 0.3942307692307692,
+    "never, hard five": 0.2
+   }
+  ]
+ },
+ {
+  "side": "our examples",
+  "seed": 801,
+  "note": {},
+  "rows": [
+   {
+    "round": 1,
+    "calls": 28,
+    "practised": 0.6588235294117647,
+    "never": 0.5,
+    "never, hard five": 0.525
+   },
+   {
+    "round": 2,
+    "calls": 40,
+    "practised": 0.6588235294117647,
+    "never": 0.5096153846153846,
+    "never, hard five": 0.55
+   },
+   {
+    "round": 3,
+    "calls": 69,
+    "practised": 0.6823529411764706,
+    "never": 0.6153846153846154,
+    "never, hard five": 0.7
+   },
+   {
+    "round": 4,
+    "calls": 91,
+    "practised": 0.7294117647058823,
+    "never": 0.5,
+    "never, hard five": 0.775
+   },
+   {
+    "round": 5,
+    "calls": 132,
+    "practised": 0.7411764705882353,
+    "never": 0.5865384615384616,
+    "never, hard five": 0.65
+   }
+  ]
+ },
+ {
+  "side": "small start",
+  "seed": 801,
+  "note": {},
+  "rows": [
+   {
+    "round": 1,
+    "calls": 234,
+    "practised": 0.27058823529411763,
+    "never": 0.14423076923076922,
+    "never, hard five": 0
+   },
+   {
+    "round": 2,
+    "calls": 305,
+    "practised": 0.3411764705882353,
+    "never": 0.16346153846153846,
+    "never, hard five": 0
+   },
+   {
+    "round": 3,
+    "calls": 341,
+    "practised": 0.43529411764705883,
+    "never": 0.2403846153846154,
+    "never, hard five": 0.2
+   },
+   {
+    "round": 4,
+    "calls": 427,
+    "practised": 0.47058823529411764,
+    "never": 0.27884615384615385,
+    "never, hard five": 0.2
+   },
+   {
+    "round": 5,
+    "calls": 558,
+    "practised": 0.4470588235294118,
+    "never": 0.2403846153846154,
+    "never, hard five": 0.2
+   }
+  ]
+ }
+]

@@ -1,0 +1,706 @@
+[
+ {
+  "out": [
+   "cause",
+   "least",
+   "giver",
+   "gifts"
+  ],
+  "patterns": 434,
+  "kinds it practised": 0.6388888888888888,
+  "kinds it never practised": 0.1875
+ },
+ {
+  "out": [
+   "least",
+   "count",
+   "nest",
+   "carry"
+  ],
+  "patterns": 432,
+  "kinds it practised": 0.6527777777777778,
+  "kinds it never practised": 0.15625
+ },
+ {
+  "out": [
+   "most",
+   "drop",
+   "count",
+   "gifts"
+  ],
+  "patterns": 432,
+  "kinds it practised": 0.5694444444444444,
+  "kinds it never practised": 0.0625
+ },
+ {
+  "out": [
+   "carry",
+   "least",
+   "gifts",
+   "next"
+  ],
+  "patterns": 432,
+  "kinds it practised": 0.6527777777777778,
+  "kinds it never practised": 0.15625
+ },
+ {
+  "out": [
+   "liars",
+   "gifts",
+   "next",
+   "giver"
+  ],
+  "patterns": 434,
+  "kinds it practised": 0.6666666666666666,
+  "kinds it never practised": 0.0625
+ },
+ {
+  "out": [
+   "kinds",
+   "drop",
+   "gifts",
+   "giver"
+  ],
+  "patterns": 436,
+  "kinds it practised": 0.5833333333333334,
+  "kinds it never practised": 0.09375
+ },
+ {
+  "out": [
+   "least",
+   "next",
+   "carry",
+   "liars"
+  ],
+  "patterns": 433,
+  "kinds it practised": 0.6944444444444444,
+  "kinds it never practised": 0.25
+ },
+ {
+  "out": [
+   "cups",
+   "cause",
+   "least",
+   "carry"
+  ],
+  "patterns": 435,
+  "kinds it practised": 0.7222222222222222,
+  "kinds it never practised": 0.375
+ },
+ {
+  "out": [
+   "liars",
+   "most",
+   "gifts",
+   "carry"
+  ],
+  "patterns": 434,
+  "kinds it practised": 0.4722222222222222,
+  "kinds it never practised": 0.34375
+ },
+ {
+  "out": [
+   "least",
+   "cause",
+   "carry",
+   "count"
+  ],
+  "patterns": 432,
+  "kinds it practised": 0.6666666666666666,
+  "kinds it never practised": 0.21875
+ },
+ {
+  "out": [
+   "nest",
+   "most",
+   "carry",
+   "cause"
+  ],
+  "patterns": 432,
+  "kinds it practised": 0.6388888888888888,
+  "kinds it never practised": 0.1875
+ },
+ {
+  "out": [
+   "cups",
+   "next",
+   "count",
+   "nest"
+  ],
+  "patterns": 436,
+  "kinds it practised": 0.6944444444444444,
+  "kinds it never practised": 0.1875
+ },
+ {
+  "out": [
+   "cause",
+   "count",
+   "least",
+   "next"
+  ],
+  "patterns": 432,
+  "kinds it practised": 0.7222222222222222,
+  "kinds it never practised": 0.09375
+ },
+ {
+  "out": [
+   "cause",
+   "liars",
+   "drop",
+   "most"
+  ],
+  "patterns": 434,
+  "kinds it practised": 0.5555555555555556,
+  "kinds it never practised": 0.03125
+ },
+ {
+  "out": [
+   "carry",
+   "cause",
+   "next",
+   "most"
+  ],
+  "patterns": 433,
+  "kinds it practised": 0.7638888888888888,
+  "kinds it never practised": 0.28125
+ },
+ {
+  "out": [
+   "kinds",
+   "cause",
+   "most",
+   "least"
+  ],
+  "patterns": 435,
+  "kinds it practised": 0.6666666666666666,
+  "kinds it never practised": 0.1875
+ },
+ {
+  "out": [
+   "cause",
+   "least",
+   "giver",
+   "gifts"
+  ],
+  "patterns": 61,
+  "kinds it practised": 0.7361111111111112,
+  "kinds it never practised": 0
+ },
+ {
+  "out": [
+   "least",
+   "count",
+   "nest",
+   "carry"
+  ],
+  "patterns": 70,
+  "kinds it practised": 0.7638888888888888,
+  "kinds it never practised": 0.09375
+ },
+ {
+  "out": [
+   "most",
+   "drop",
+   "count",
+   "gifts"
+  ],
+  "patterns": 66,
+  "kinds it practised": 0.6944444444444444,
+  "kinds it never practised": 0.0625
+ },
+ {
+  "out": [
+   "carry",
+   "least",
+   "gifts",
+   "next"
+  ],
+  "patterns": 73,
+  "kinds it practised": 0.6666666666666666,
+  "kinds it never practised": 0
+ },
+ {
+  "out": [
+   "liars",
+   "gifts",
+   "next",
+   "giver"
+  ],
+  "patterns": 65,
+  "kinds it practised": 0.75,
+  "kinds it never practised": 0
+ },
+ {
+  "out": [
+   "kinds",
+   "drop",
+   "gifts",
+   "giver"
+  ],
+  "patterns": 78,
+  "kinds it practised": 0.6111111111111112,
+  "kinds it never practised": 0.03125
+ },
+ {
+  "out": [
+   "least",
+   "next",
+   "carry",
+   "liars"
+  ],
+  "patterns": 66,
+  "kinds it practised": 0.7638888888888888,
+  "kinds it never practised": 0.21875
+ },
+ {
+  "out": [
+   "cups",
+   "cause",
+   "least",
+   "carry"
+  ],
+  "patterns": 68,
+  "kinds it practised": 0.8333333333333334,
+  "kinds it never practised": 0.1875
+ },
+ {
+  "out": [
+   "liars",
+   "most",
+   "gifts",
+   "carry"
+  ],
+  "patterns": 73,
+  "kinds it practised": 0.5972222222222222,
+  "kinds it never practised": 0.25
+ },
+ {
+  "out": [
+   "least",
+   "cause",
+   "carry",
+   "count"
+  ],
+  "patterns": 49,
+  "kinds it practised": 0.75,
+  "kinds it never practised": 0
+ },
+ {
+  "out": [
+   "nest",
+   "most",
+   "carry",
+   "cause"
+  ],
+  "patterns": 75,
+  "kinds it practised": 0.7638888888888888,
+  "kinds it never practised": 0.15625
+ },
+ {
+  "out": [
+   "cups",
+   "next",
+   "count",
+   "nest"
+  ],
+  "patterns": 61,
+  "kinds it practised": 0.6805555555555556,
+  "kinds it never practised": 0.09375
+ },
+ {
+  "out": [
+   "cause",
+   "count",
+   "least",
+   "next"
+  ],
+  "patterns": 45,
+  "kinds it practised": 0.7777777777777778,
+  "kinds it never practised": 0
+ },
+ {
+  "out": [
+   "cause",
+   "liars",
+   "drop",
+   "most"
+  ],
+  "patterns": 65,
+  "kinds it practised": 0.6944444444444444,
+  "kinds it never practised": 0.09375
+ },
+ {
+  "out": [
+   "carry",
+   "cause",
+   "next",
+   "most"
+  ],
+  "patterns": 57,
+  "kinds it practised": 0.8472222222222222,
+  "kinds it never practised": 0
+ },
+ {
+  "out": [
+   "kinds",
+   "cause",
+   "most",
+   "least"
+  ],
+  "patterns": 64,
+  "kinds it practised": 0.6527777777777778,
+  "kinds it never practised": 0
+ },
+ {
+  "out": [
+   "cause",
+   "least",
+   "giver",
+   "gifts"
+  ],
+  "patterns": 61,
+  "kinds it practised": 0.7361111111111112,
+  "kinds it never practised": 0.1875
+ },
+ {
+  "out": [
+   "least",
+   "count",
+   "nest",
+   "carry"
+  ],
+  "patterns": 70,
+  "kinds it practised": 0.7638888888888888,
+  "kinds it never practised": 0.125
+ },
+ {
+  "out": [
+   "most",
+   "drop",
+   "count",
+   "gifts"
+  ],
+  "patterns": 66,
+  "kinds it practised": 0.6944444444444444,
+  "kinds it never practised": 0.0625
+ },
+ {
+  "out": [
+   "carry",
+   "least",
+   "gifts",
+   "next"
+  ],
+  "patterns": 73,
+  "kinds it practised": 0.6666666666666666,
+  "kinds it never practised": 0.21875
+ },
+ {
+  "out": [
+   "liars",
+   "gifts",
+   "next",
+   "giver"
+  ],
+  "patterns": 65,
+  "kinds it practised": 0.75,
+  "kinds it never practised": 0.15625
+ },
+ {
+  "out": [
+   "kinds",
+   "drop",
+   "gifts",
+   "giver"
+  ],
+  "patterns": 78,
+  "kinds it practised": 0.6111111111111112,
+  "kinds it never practised": 0.15625
+ },
+ {
+  "out": [
+   "least",
+   "next",
+   "carry",
+   "liars"
+  ],
+  "patterns": 66,
+  "kinds it practised": 0.7638888888888888,
+  "kinds it never practised": 0.28125
+ },
+ {
+  "out": [
+   "cups",
+   "cause",
+   "least",
+   "carry"
+  ],
+  "patterns": 68,
+  "kinds it practised": 0.8333333333333334,
+  "kinds it never practised": 0.46875
+ },
+ {
+  "out": [
+   "liars",
+   "most",
+   "gifts",
+   "carry"
+  ],
+  "patterns": 73,
+  "kinds it practised": 0.6111111111111112,
+  "kinds it never practised": 0.28125
+ },
+ {
+  "out": [
+   "least",
+   "cause",
+   "carry",
+   "count"
+  ],
+  "patterns": 49,
+  "kinds it practised": 0.7777777777777778,
+  "kinds it never practised": 0.15625
+ },
+ {
+  "out": [
+   "nest",
+   "most",
+   "carry",
+   "cause"
+  ],
+  "patterns": 75,
+  "kinds it practised": 0.7916666666666666,
+  "kinds it never practised": 0.15625
+ },
+ {
+  "out": [
+   "cups",
+   "next",
+   "count",
+   "nest"
+  ],
+  "patterns": 61,
+  "kinds it practised": 0.6805555555555556,
+  "kinds it never practised": 0.15625
+ },
+ {
+  "out": [
+   "cause",
+   "count",
+   "least",
+   "next"
+  ],
+  "patterns": 45,
+  "kinds it practised": 0.8055555555555556,
+  "kinds it never practised": 0.03125
+ },
+ {
+  "out": [
+   "cause",
+   "liars",
+   "drop",
+   "most"
+  ],
+  "patterns": 65,
+  "kinds it practised": 0.6944444444444444,
+  "kinds it never practised": 0.09375
+ },
+ {
+  "out": [
+   "carry",
+   "cause",
+   "next",
+   "most"
+  ],
+  "patterns": 57,
+  "kinds it practised": 0.875,
+  "kinds it never practised": 0.3125
+ },
+ {
+  "out": [
+   "kinds",
+   "cause",
+   "most",
+   "least"
+  ],
+  "patterns": 64,
+  "kinds it practised": 0.6527777777777778,
+  "kinds it never practised": 0.1875
+ },
+ {
+  "out": [
+   "cause",
+   "least",
+   "giver",
+   "gifts"
+  ],
+  "patterns": 61,
+  "kinds it practised": 0.6388888888888888,
+  "kinds it never practised": 0.1875
+ },
+ {
+  "out": [
+   "least",
+   "count",
+   "nest",
+   "carry"
+  ],
+  "patterns": 70,
+  "kinds it practised": 0.6527777777777778,
+  "kinds it never practised": 0.15625
+ },
+ {
+  "out": [
+   "most",
+   "drop",
+   "count",
+   "gifts"
+  ],
+  "patterns": 66,
+  "kinds it practised": 0.5833333333333334,
+  "kinds it never practised": 0.09375
+ },
+ {
+  "out": [
+   "carry",
+   "least",
+   "gifts",
+   "next"
+  ],
+  "patterns": 73,
+  "kinds it practised": 0.5972222222222222,
+  "kinds it never practised": 0.15625
+ },
+ {
+  "out": [
+   "liars",
+   "gifts",
+   "next",
+   "giver"
+  ],
+  "patterns": 65,
+  "kinds it practised": 0.6666666666666666,
+  "kinds it never practised": 0.125
+ },
+ {
+  "out": [
+   "kinds",
+   "drop",
+   "gifts",
+   "giver"
+  ],
+  "patterns": 78,
+  "kinds it practised": 0.5416666666666666,
+  "kinds it never practised": 0.09375
+ },
+ {
+  "out": [
+   "least",
+   "next",
+   "carry",
+   "liars"
+  ],
+  "patterns": 66,
+  "kinds it practised": 0.6805555555555556,
+  "kinds it never practised": 0.25
+ },
+ {
+  "out": [
+   "cups",
+   "cause",
+   "least",
+   "carry"
+  ],
+  "patterns": 68,
+  "kinds it practised": 0.7638888888888888,
+  "kinds it never practised": 0.375
+ },
+ {
+  "out": [
+   "liars",
+   "most",
+   "gifts",
+   "carry"
+  ],
+  "patterns": 73,
+  "kinds it practised": 0.5138888888888888,
+  "kinds it never practised": 0.25
+ },
+ {
+  "out": [
+   "least",
+   "cause",
+   "carry",
+   "count"
+  ],
+  "patterns": 49,
+  "kinds it practised": 0.6527777777777778,
+  "kinds it never practised": 0.21875
+ },
+ {
+  "out": [
+   "nest",
+   "most",
+   "carry",
+   "cause"
+  ],
+  "patterns": 75,
+  "kinds it practised": 0.625,
+  "kinds it never practised": 0.1875
+ },
+ {
+  "out": [
+   "cups",
+   "next",
+   "count",
+   "nest"
+  ],
+  "patterns": 61,
+  "kinds it practised": 0.6111111111111112,
+  "kinds it never practised": 0.1875
+ },
+ {
+  "out": [
+   "cause",
+   "count",
+   "least",
+   "next"
+  ],
+  "patterns": 45,
+  "kinds it practised": 0.75,
+  "kinds it never practised": 0.09375
+ },
+ {
+  "out": [
+   "cause",
+   "liars",
+   "drop",
+   "most"
+  ],
+  "patterns": 65,
+  "kinds it practised": 0.625,
+  "kinds it never practised": 0.09375
+ },
+ {
+  "out": [
+   "carry",
+   "cause",
+   "next",
+   "most"
+  ],
+  "patterns": 57,
+  "kinds it practised": 0.7638888888888888,
+  "kinds it never practised": 0.28125
+ },
+ {
+  "out": [
+   "kinds",
+   "cause",
+   "most",
+   "least"
+  ],
+  "patterns": 64,
+  "kinds it practised": 0.5694444444444444,
+  "kinds it never practised": 0.1875
+ }
+]

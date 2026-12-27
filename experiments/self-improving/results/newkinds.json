@@ -1,0 +1,4107 @@
+[
+ {
+  "side": "no LLM",
+  "maps": [
+   [
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0,
+     "known": 0.8905109489051095,
+     "practised new kinds": 0.3611111111111111,
+     "never practised, new kinds": 0.3125
+    },
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0,
+     "known": 0.9562043795620438,
+     "practised new kinds": 0.4444444444444444,
+     "never practised, new kinds": 0.34375
+    },
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0,
+     "known": 0.9562043795620438,
+     "practised new kinds": 0.5277777777777778,
+     "never practised, new kinds": 0.375
+    },
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0,
+     "known": 0.948905109489051,
+     "practised new kinds": 0.5555555555555556,
+     "never practised, new kinds": 0.5
+    },
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0,
+     "known": 0.9562043795620438,
+     "practised new kinds": 0.5833333333333334,
+     "never practised, new kinds": 0.53125
+    },
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0,
+     "known": 0.948905109489051,
+     "practised new kinds": 0.6111111111111112,
+     "never practised, new kinds": 0.53125
+    },
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0,
+     "known": 0.948905109489051,
+     "practised new kinds": 0.6111111111111112,
+     "never practised, new kinds": 0.5625
+    }
+   ],
+   [
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0,
+     "known": 0.9051094890510949,
+     "practised new kinds": 0.2777777777777778,
+     "never practised, new kinds": 0.3125
+    },
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0,
+     "known": 0.9124087591240876,
+     "practised new kinds": 0.5277777777777778,
+     "never practised, new kinds": 0.4375
+    },
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0,
+     "known": 0.9051094890510949,
+     "practised new kinds": 0.5277777777777778,
+     "never practised, new kinds": 0.46875
+    },
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0,
+     "known": 0.9124087591240876,
+     "practised new kinds": 0.5277777777777778,
+     "never practised, new kinds": 0.4375
+    },
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0,
+     "known": 0.948905109489051,
+     "practised new kinds": 0.5277777777777778,
+     "never practised, new kinds": 0.46875
+    },
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0,
+     "known": 0.9197080291970803,
+     "practised new kinds": 0.5277777777777778,
+     "never practised, new kinds": 0.46875
+    },
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0,
+     "known": 0.9562043795620438,
+     "practised new kinds": 0.4444444444444444,
+     "never practised, new kinds": 0.40625
+    }
+   ],
+   [
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0,
+     "known": 0.8832116788321168,
+     "practised new kinds": 0.027777777777777776,
+     "never practised, new kinds": 0.03125
+    },
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0,
+     "known": 0.9051094890510949,
+     "practised new kinds": 0.1111111111111111,
+     "never practised, new kinds": 0.0625
+    },
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0,
+     "known": 0.8905109489051095,
+     "practised new kinds": 0.027777777777777776,
+     "never practised, new kinds": 0.03125
+    },
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0,
+     "known": 0.8832116788321168,
+     "practised new kinds": 0.08333333333333333,
+     "never practised, new kinds": 0.03125
+    },
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0,
+     "known": 0.9051094890510949,
+     "practised new kinds": 0.08333333333333333,
+     "never practised, new kinds": 0.03125
+    },
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0,
+     "known": 0.9124087591240876,
+     "practised new kinds": 0.08333333333333333,
+     "never practised, new kinds": 0.03125
+    },
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0,
+     "known": 0.9343065693430657,
+     "practised new kinds": 0.08333333333333333,
+     "never practised, new kinds": 0.03125
+    }
+   ],
+   [
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0,
+     "known": 0.8467153284671532,
+     "practised new kinds": 0.027777777777777776,
+     "never practised, new kinds": 0.03125
+    },
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0,
+     "known": 0.8905109489051095,
+     "practised new kinds": 0.08333333333333333,
+     "never practised, new kinds": 0.0625
+    },
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0,
+     "known": 0.8905109489051095,
+     "practised new kinds": 0.2222222222222222,
+     "never practised, new kinds": 0.15625
+    },
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0,
+     "known": 0.9051094890510949,
+     "practised new kinds": 0.25,
+     "never practised, new kinds": 0.15625
+    },
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0,
+     "known": 0.9343065693430657,
+     "practised new kinds": 0.25,
+     "never practised, new kinds": 0.1875
+    },
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0,
+     "known": 0.927007299270073,
+     "practised new kinds": 0.25,
+     "never practised, new kinds": 0.1875
+    },
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0,
+     "known": 0.927007299270073,
+     "practised new kinds": 0.25,
+     "never practised, new kinds": 0.1875
+    }
+   ],
+   [
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0,
+     "known": 0.9051094890510949,
+     "practised new kinds": 0.027777777777777776,
+     "never practised, new kinds": 0.03125
+    },
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0,
+     "known": 0.948905109489051,
+     "practised new kinds": 0.16666666666666666,
+     "never practised, new kinds": 0.0625
+    },
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0,
+     "known": 0.9343065693430657,
+     "practised new kinds": 0.5555555555555556,
+     "never practised, new kinds": 0.375
+    },
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0,
+     "known": 0.927007299270073,
+     "practised new kinds": 0.5555555555555556,
+     "never practised, new kinds": 0.375
+    },
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0,
+     "known": 0.948905109489051,
+     "practised new kinds": 0.5,
+     "never practised, new kinds": 0.28125
+    },
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0,
+     "known": 0.9197080291970803,
+     "practised new kinds": 0.5,
+     "never practised, new kinds": 0.375
+    },
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0,
+     "known": 0.9197080291970803,
+     "practised new kinds": 0.4444444444444444,
+     "never practised, new kinds": 0.375
+    }
+   ],
+   [
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0,
+     "known": 0.7956204379562044,
+     "practised new kinds": 0.05555555555555555,
+     "never practised, new kinds": 0.125
+    },
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0,
+     "known": 0.8467153284671532,
+     "practised new kinds": 0.08333333333333333,
+     "never practised, new kinds": 0.09375
+    },
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0,
+     "known": 0.9051094890510949,
+     "practised new kinds": 0.1111111111111111,
+     "never practised, new kinds": 0.09375
+    },
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0,
+     "known": 0.9051094890510949,
+     "practised new kinds": 0.16666666666666666,
+     "never practised, new kinds": 0.125
+    },
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0,
+     "known": 0.8832116788321168,
+     "practised new kinds": 0.16666666666666666,
+     "never practised, new kinds": 0.125
+    },
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0,
+     "known": 0.9124087591240876,
+     "practised new kinds": 0.2222222222222222,
+     "never practised, new kinds": 0.15625
+    },
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0,
+     "known": 0.8978102189781022,
+     "practised new kinds": 0.19444444444444445,
+     "never practised, new kinds": 0.09375
+    }
+   ],
+   [
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0,
+     "known": 0.8102189781021898,
+     "practised new kinds": 0.3611111111111111,
+     "never practised, new kinds": 0.3125
+    },
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0,
+     "known": 0.9051094890510949,
+     "practised new kinds": 0.3611111111111111,
+     "never practised, new kinds": 0.3125
+    },
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0,
+     "known": 0.9197080291970803,
+     "practised new kinds": 0.3055555555555556,
+     "never practised, new kinds": 0.25
+    },
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0,
+     "known": 0.8905109489051095,
+     "practised new kinds": 0.2777777777777778,
+     "never practised, new kinds": 0.28125
+    },
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0,
+     "known": 0.948905109489051,
+     "practised new kinds": 0.2777777777777778,
+     "never practised, new kinds": 0.25
+    },
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0,
+     "known": 0.9197080291970803,
+     "practised new kinds": 0.2777777777777778,
+     "never practised, new kinds": 0.28125
+    },
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0,
+     "known": 0.948905109489051,
+     "practised new kinds": 0.3333333333333333,
+     "never practised, new kinds": 0.3125
+    }
+   ],
+   [
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0,
+     "known": 0.8102189781021898,
+     "practised new kinds": 0.2777777777777778,
+     "never practised, new kinds": 0.375
+    },
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0,
+     "known": 0.8686131386861314,
+     "practised new kinds": 0.4444444444444444,
+     "never practised, new kinds": 0.40625
+    },
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0,
+     "known": 0.9124087591240876,
+     "practised new kinds": 0.5277777777777778,
+     "never practised, new kinds": 0.4375
+    },
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0,
+     "known": 0.9343065693430657,
+     "practised new kinds": 0.5,
+     "never practised, new kinds": 0.46875
+    },
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0,
+     "known": 0.9416058394160584,
+     "practised new kinds": 0.4722222222222222,
+     "never practised, new kinds": 0.40625
+    },
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0,
+     "known": 0.9635036496350365,
+     "practised new kinds": 0.5277777777777778,
+     "never practised, new kinds": 0.46875
+    },
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0,
+     "known": 0.927007299270073,
+     "practised new kinds": 0.5277777777777778,
+     "never practised, new kinds": 0.46875
+    }
+   ],
+   [
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0,
+     "known": 0.8248175182481752,
+     "practised new kinds": 0.05555555555555555,
+     "never practised, new kinds": 0.0625
+    },
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0,
+     "known": 0.8759124087591241,
+     "practised new kinds": 0.05555555555555555,
+     "never practised, new kinds": 0.03125
+    },
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0,
+     "known": 0.8467153284671532,
+     "practised new kinds": 0.05555555555555555,
+     "never practised, new kinds": 0.03125
+    },
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0,
+     "known": 0.9051094890510949,
+     "practised new kinds": 0.05555555555555555,
+     "never practised, new kinds": 0.03125
+    },
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0,
+     "known": 0.9197080291970803,
+     "practised new kinds": 0.1111111111111111,
+     "never practised, new kinds": 0.03125
+    },
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0,
+     "known": 0.8905109489051095,
+     "practised new kinds": 0.08333333333333333,
+     "never practised, new kinds": 0.03125
+    },
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0,
+     "known": 0.9124087591240876,
+     "practised new kinds": 0.05555555555555555,
+     "never practised, new kinds": 0.03125
+    }
+   ],
+   [
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0,
+     "known": 0.8540145985401459,
+     "practised new kinds": 0.3055555555555556,
+     "never practised, new kinds": 0.28125
+    },
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0,
+     "known": 0.8759124087591241,
+     "practised new kinds": 0.2777777777777778,
+     "never practised, new kinds": 0.3125
+    },
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0,
+     "known": 0.927007299270073,
+     "practised new kinds": 0.3333333333333333,
+     "never practised, new kinds": 0.3125
+    },
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0,
+     "known": 0.9343065693430657,
+     "practised new kinds": 0.5277777777777778,
+     "never practised, new kinds": 0.4375
+    },
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0,
+     "known": 0.927007299270073,
+     "practised new kinds": 0.5277777777777778,
+     "never practised, new kinds": 0.4375
+    },
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0,
+     "known": 0.9197080291970803,
+     "practised new kinds": 0.4444444444444444,
+     "never practised, new kinds": 0.34375
+    },
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0,
+     "known": 0.9197080291970803,
+     "practised new kinds": 0.5,
+     "never practised, new kinds": 0.40625
+    }
+   ],
+   [
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0,
+     "known": 0.8321167883211679,
+     "practised new kinds": 0.25,
+     "never practised, new kinds": 0.25
+    },
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0,
+     "known": 0.8394160583941606,
+     "practised new kinds": 0.3333333333333333,
+     "never practised, new kinds": 0.34375
+    },
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0,
+     "known": 0.8978102189781022,
+     "practised new kinds": 0.4444444444444444,
+     "never practised, new kinds": 0.4375
+    },
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0,
+     "known": 0.8467153284671532,
+     "practised new kinds": 0.5277777777777778,
+     "never practised, new kinds": 0.5625
+    },
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0,
+     "known": 0.7883211678832117,
+     "practised new kinds": 0.5,
+     "never practised, new kinds": 0.4375
+    },
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0,
+     "known": 0.8613138686131386,
+     "practised new kinds": 0.6111111111111112,
+     "never practised, new kinds": 0.625
+    },
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0,
+     "known": 0.9343065693430657,
+     "practised new kinds": 0.4166666666666667,
+     "never practised, new kinds": 0.375
+    }
+   ],
+   [
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0,
+     "known": 0.8686131386861314,
+     "practised new kinds": 0.3333333333333333,
+     "never practised, new kinds": 0.25
+    },
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0,
+     "known": 0.9416058394160584,
+     "practised new kinds": 0.3611111111111111,
+     "never practised, new kinds": 0.3125
+    },
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0,
+     "known": 0.9416058394160584,
+     "practised new kinds": 0.5,
+     "never practised, new kinds": 0.375
+    },
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0,
+     "known": 0.9416058394160584,
+     "practised new kinds": 0.6111111111111112,
+     "never practised, new kinds": 0.40625
+    },
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0,
+     "known": 0.927007299270073,
+     "practised new kinds": 0.5,
+     "never practised, new kinds": 0.53125
+    },
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0,
+     "known": 0.9124087591240876,
+     "practised new kinds": 0.6111111111111112,
+     "never practised, new kinds": 0.46875
+    },
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0,
+     "known": 0.948905109489051,
+     "practised new kinds": 0.5833333333333334,
+     "never practised, new kinds": 0.46875
+    }
+   ],
+   [
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0,
+     "known": 0.8686131386861314,
+     "practised new kinds": 0.25,
+     "never practised, new kinds": 0.28125
+    },
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0,
+     "known": 0.8613138686131386,
+     "practised new kinds": 0.6388888888888888,
+     "never practised, new kinds": 0.59375
+    },
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0,
+     "known": 0.8759124087591241,
+     "practised new kinds": 0.3055555555555556,
+     "never practised, new kinds": 0.34375
+    },
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0,
+     "known": 0.9197080291970803,
+     "practised new kinds": 0.3333333333333333,
+     "never practised, new kinds": 0.375
+    },
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0,
+     "known": 0.9197080291970803,
+     "practised new kinds": 0.4166666666666667,
+     "never practised, new kinds": 0.40625
+    },
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0,
+     "known": 0.927007299270073,
+     "practised new kinds": 0.4166666666666667,
+     "never practised, new kinds": 0.40625
+    },
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0,
+     "known": 0.9197080291970803,
+     "practised new kinds": 0.4722222222222222,
+     "never practised, new kinds": 0.46875
+    }
+   ],
+   [
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0,
+     "known": 0.7737226277372263,
+     "practised new kinds": 0.3055555555555556,
+     "never practised, new kinds": 0.25
+    },
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0,
+     "known": 0.8832116788321168,
+     "practised new kinds": 0.19444444444444445,
+     "never practised, new kinds": 0.21875
+    },
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0,
+     "known": 0.8759124087591241,
+     "practised new kinds": 0.25,
+     "never practised, new kinds": 0.28125
+    },
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0,
+     "known": 0.8321167883211679,
+     "practised new kinds": 0.3333333333333333,
+     "never practised, new kinds": 0.28125
+    },
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0,
+     "known": 0.9051094890510949,
+     "practised new kinds": 0.5277777777777778,
+     "never practised, new kinds": 0.4375
+    },
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0,
+     "known": 0.8686131386861314,
+     "practised new kinds": 0.5277777777777778,
+     "never practised, new kinds": 0.34375
+    },
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0,
+     "known": 0.927007299270073,
+     "practised new kinds": 0.6111111111111112,
+     "never practised, new kinds": 0.4375
+    }
+   ],
+   [
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0,
+     "known": 0.8248175182481752,
+     "practised new kinds": 0,
+     "never practised, new kinds": 0.09375
+    },
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0,
+     "known": 0.8759124087591241,
+     "practised new kinds": 0.08333333333333333,
+     "never practised, new kinds": 0.03125
+    },
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0,
+     "known": 0.8540145985401459,
+     "practised new kinds": 0.08333333333333333,
+     "never practised, new kinds": 0.03125
+    },
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0,
+     "known": 0.9197080291970803,
+     "practised new kinds": 0.1111111111111111,
+     "never practised, new kinds": 0.15625
+    },
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0,
+     "known": 0.8686131386861314,
+     "practised new kinds": 0.05555555555555555,
+     "never practised, new kinds": 0
+    },
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0,
+     "known": 0.9197080291970803,
+     "practised new kinds": 0.1388888888888889,
+     "never practised, new kinds": 0.125
+    },
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0,
+     "known": 0.927007299270073,
+     "practised new kinds": 0.19444444444444445,
+     "never practised, new kinds": 0.125
+    }
+   ],
+   [
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0,
+     "known": 0.9051094890510949,
+     "practised new kinds": 0.08333333333333333,
+     "never practised, new kinds": 0.0625
+    },
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0,
+     "known": 0.8832116788321168,
+     "practised new kinds": 0.25,
+     "never practised, new kinds": 0.09375
+    },
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0,
+     "known": 0.9343065693430657,
+     "practised new kinds": 0.16666666666666666,
+     "never practised, new kinds": 0.0625
+    },
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0,
+     "known": 0.8978102189781022,
+     "practised new kinds": 0.5277777777777778,
+     "never practised, new kinds": 0.28125
+    },
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0,
+     "known": 0.9416058394160584,
+     "practised new kinds": 0.6111111111111112,
+     "never practised, new kinds": 0.3125
+    },
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0,
+     "known": 0.9416058394160584,
+     "practised new kinds": 0.6111111111111112,
+     "never practised, new kinds": 0.28125
+    },
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0,
+     "known": 0.9197080291970803,
+     "practised new kinds": 0.6111111111111112,
+     "never practised, new kinds": 0.4375
+    }
+   ]
+  ]
+ },
+ {
+  "side": "LLM when stuck",
+  "maps": [
+   [
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0,
+     "known": 0.8905109489051095,
+     "practised new kinds": 0.4166666666666667,
+     "never practised, new kinds": 0.34375
+    },
+    {
+     "calls, known": 0.043795620437956206,
+     "calls, new kinds": 1.25,
+     "known": 0.9562043795620438,
+     "practised new kinds": 0.6388888888888888,
+     "never practised, new kinds": 0.5625
+    },
+    {
+     "calls, known": 0.043795620437956206,
+     "calls, new kinds": 0.8611111111111112,
+     "known": 0.9562043795620438,
+     "practised new kinds": 0.8333333333333334,
+     "never practised, new kinds": 0.78125
+    },
+    {
+     "calls, known": 0.072992700729927,
+     "calls, new kinds": 0.3611111111111111,
+     "known": 0.9562043795620438,
+     "practised new kinds": 0.8611111111111112,
+     "never practised, new kinds": 0.8125
+    },
+    {
+     "calls, known": 0.072992700729927,
+     "calls, new kinds": 0.3333333333333333,
+     "known": 0.948905109489051,
+     "practised new kinds": 0.8611111111111112,
+     "never practised, new kinds": 0.84375
+    },
+    {
+     "calls, known": 0.12408759124087591,
+     "calls, new kinds": 0.5,
+     "known": 0.9343065693430657,
+     "practised new kinds": 0.7777777777777778,
+     "never practised, new kinds": 0.75
+    },
+    {
+     "calls, known": 0.051094890510948905,
+     "calls, new kinds": 0.4166666666666667,
+     "known": 0.9562043795620438,
+     "practised new kinds": 0.7777777777777778,
+     "never practised, new kinds": 0.75
+    }
+   ],
+   [
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0,
+     "known": 0.9051094890510949,
+     "practised new kinds": 0.3611111111111111,
+     "never practised, new kinds": 0.34375
+    },
+    {
+     "calls, known": 0.11678832116788321,
+     "calls, new kinds": 0.8055555555555556,
+     "known": 0.8905109489051095,
+     "practised new kinds": 0.75,
+     "never practised, new kinds": 0.5625
+    },
+    {
+     "calls, known": 0.15328467153284672,
+     "calls, new kinds": 0.3888888888888889,
+     "known": 0.8978102189781022,
+     "practised new kinds": 0.75,
+     "never practised, new kinds": 0.625
+    },
+    {
+     "calls, known": 0.1386861313868613,
+     "calls, new kinds": 0.6944444444444444,
+     "known": 0.9416058394160584,
+     "practised new kinds": 0.7222222222222222,
+     "never practised, new kinds": 0.625
+    },
+    {
+     "calls, known": 0.1386861313868613,
+     "calls, new kinds": 0.6111111111111112,
+     "known": 0.9416058394160584,
+     "practised new kinds": 0.6388888888888888,
+     "never practised, new kinds": 0.59375
+    },
+    {
+     "calls, known": 0.10218978102189781,
+     "calls, new kinds": 0.7777777777777778,
+     "known": 0.9416058394160584,
+     "practised new kinds": 0.6944444444444444,
+     "never practised, new kinds": 0.53125
+    },
+    {
+     "calls, known": 0.051094890510948905,
+     "calls, new kinds": 0.5555555555555556,
+     "known": 0.9343065693430657,
+     "practised new kinds": 0.6944444444444444,
+     "never practised, new kinds": 0.53125
+    }
+   ],
+   [
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0,
+     "known": 0.8832116788321168,
+     "practised new kinds": 0.1111111111111111,
+     "never practised, new kinds": 0.15625
+    },
+    {
+     "calls, known": 0.13138686131386862,
+     "calls, new kinds": 4.138888888888889,
+     "known": 0.9197080291970803,
+     "practised new kinds": 0.3333333333333333,
+     "never practised, new kinds": 0.40625
+    },
+    {
+     "calls, known": 0.1897810218978102,
+     "calls, new kinds": 1.6388888888888888,
+     "known": 0.9197080291970803,
+     "practised new kinds": 0.4166666666666667,
+     "never practised, new kinds": 0.3125
+    },
+    {
+     "calls, known": 0.16058394160583941,
+     "calls, new kinds": 1.25,
+     "known": 0.927007299270073,
+     "practised new kinds": 0.5277777777777778,
+     "never practised, new kinds": 0.46875
+    },
+    {
+     "calls, known": 0.0364963503649635,
+     "calls, new kinds": 0.8888888888888888,
+     "known": 0.948905109489051,
+     "practised new kinds": 0.5277777777777778,
+     "never practised, new kinds": 0.4375
+    },
+    {
+     "calls, known": 0.043795620437956206,
+     "calls, new kinds": 1.1388888888888888,
+     "known": 0.9635036496350365,
+     "practised new kinds": 0.5,
+     "never practised, new kinds": 0.4375
+    },
+    {
+     "calls, known": 0.13138686131386862,
+     "calls, new kinds": 1.2222222222222223,
+     "known": 0.9416058394160584,
+     "practised new kinds": 0.4166666666666667,
+     "never practised, new kinds": 0.4375
+    }
+   ],
+   [
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0,
+     "known": 0.8467153284671532,
+     "practised new kinds": 0.1388888888888889,
+     "never practised, new kinds": 0.0625
+    },
+    {
+     "calls, known": 0.15328467153284672,
+     "calls, new kinds": 3.861111111111111,
+     "known": 0.8905109489051095,
+     "practised new kinds": 0.19444444444444445,
+     "never practised, new kinds": 0.25
+    },
+    {
+     "calls, known": 0.08759124087591241,
+     "calls, new kinds": 3.3055555555555554,
+     "known": 0.8686131386861314,
+     "practised new kinds": 0.3333333333333333,
+     "never practised, new kinds": 0.21875
+    },
+    {
+     "calls, known": 0.051094890510948905,
+     "calls, new kinds": 3.111111111111111,
+     "known": 0.8832116788321168,
+     "practised new kinds": 0.4444444444444444,
+     "never practised, new kinds": 0.3125
+    },
+    {
+     "calls, known": 0.145985401459854,
+     "calls, new kinds": 2.9444444444444446,
+     "known": 0.8686131386861314,
+     "practised new kinds": 0.4444444444444444,
+     "never practised, new kinds": 0.34375
+    },
+    {
+     "calls, known": 0.058394160583941604,
+     "calls, new kinds": 1.9166666666666667,
+     "known": 0.9197080291970803,
+     "practised new kinds": 0.4444444444444444,
+     "never practised, new kinds": 0.40625
+    },
+    {
+     "calls, known": 0.051094890510948905,
+     "calls, new kinds": 1.3055555555555556,
+     "known": 0.9416058394160584,
+     "practised new kinds": 0.4444444444444444,
+     "never practised, new kinds": 0.40625
+    }
+   ],
+   [
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0,
+     "known": 0.9051094890510949,
+     "practised new kinds": 0.05555555555555555,
+     "never practised, new kinds": 0.0625
+    },
+    {
+     "calls, known": 0.08029197080291971,
+     "calls, new kinds": 1.3888888888888888,
+     "known": 0.9343065693430657,
+     "practised new kinds": 0.2777777777777778,
+     "never practised, new kinds": 0.1875
+    },
+    {
+     "calls, known": 0.1386861313868613,
+     "calls, new kinds": 0.6666666666666666,
+     "known": 0.9197080291970803,
+     "practised new kinds": 0.6111111111111112,
+     "never practised, new kinds": 0.53125
+    },
+    {
+     "calls, known": 0.1386861313868613,
+     "calls, new kinds": 0.5555555555555556,
+     "known": 0.8978102189781022,
+     "practised new kinds": 0.5277777777777778,
+     "never practised, new kinds": 0.4375
+    },
+    {
+     "calls, known": 0.16058394160583941,
+     "calls, new kinds": 0.5,
+     "known": 0.8759124087591241,
+     "practised new kinds": 0.5,
+     "never practised, new kinds": 0.40625
+    },
+    {
+     "calls, known": 0.25547445255474455,
+     "calls, new kinds": 0.5555555555555556,
+     "known": 0.8978102189781022,
+     "practised new kinds": 0.6666666666666666,
+     "never practised, new kinds": 0.5625
+    },
+    {
+     "calls, known": 0.1678832116788321,
+     "calls, new kinds": 0.5277777777777778,
+     "known": 0.9051094890510949,
+     "practised new kinds": 0.6944444444444444,
+     "never practised, new kinds": 0.53125
+    }
+   ],
+   [
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0,
+     "known": 0.7956204379562044,
+     "practised new kinds": 0.08333333333333333,
+     "never practised, new kinds": 0.1875
+    },
+    {
+     "calls, known": 0.20437956204379562,
+     "calls, new kinds": 3.4722222222222223,
+     "known": 0.8905109489051095,
+     "practised new kinds": 0.19444444444444445,
+     "never practised, new kinds": 0.28125
+    },
+    {
+     "calls, known": 0.13138686131386862,
+     "calls, new kinds": 2.388888888888889,
+     "known": 0.8613138686131386,
+     "practised new kinds": 0.2222222222222222,
+     "never practised, new kinds": 0.28125
+    },
+    {
+     "calls, known": 0.19708029197080293,
+     "calls, new kinds": 1.4166666666666667,
+     "known": 0.8613138686131386,
+     "practised new kinds": 0.3888888888888889,
+     "never practised, new kinds": 0.375
+    },
+    {
+     "calls, known": 0.17518248175182483,
+     "calls, new kinds": 0.9166666666666666,
+     "known": 0.8832116788321168,
+     "practised new kinds": 0.4166666666666667,
+     "never practised, new kinds": 0.5
+    },
+    {
+     "calls, known": 0.1386861313868613,
+     "calls, new kinds": 1.5277777777777777,
+     "known": 0.8905109489051095,
+     "practised new kinds": 0.4166666666666667,
+     "never practised, new kinds": 0.4375
+    },
+    {
+     "calls, known": 0.13138686131386862,
+     "calls, new kinds": 0.9722222222222222,
+     "known": 0.9051094890510949,
+     "practised new kinds": 0.3888888888888889,
+     "never practised, new kinds": 0.34375
+    }
+   ],
+   [
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0,
+     "known": 0.8102189781021898,
+     "practised new kinds": 0.3611111111111111,
+     "never practised, new kinds": 0.34375
+    },
+    {
+     "calls, known": 0.08029197080291971,
+     "calls, new kinds": 3.9166666666666665,
+     "known": 0.9343065693430657,
+     "practised new kinds": 0.3611111111111111,
+     "never practised, new kinds": 0.40625
+    },
+    {
+     "calls, known": 0.11678832116788321,
+     "calls, new kinds": 3.6944444444444446,
+     "known": 0.9197080291970803,
+     "practised new kinds": 0.19444444444444445,
+     "never practised, new kinds": 0.34375
+    },
+    {
+     "calls, known": 0.13138686131386862,
+     "calls, new kinds": 3.2222222222222223,
+     "known": 0.8978102189781022,
+     "practised new kinds": 0.19444444444444445,
+     "never practised, new kinds": 0.28125
+    },
+    {
+     "calls, known": 0.13138686131386862,
+     "calls, new kinds": 2.5277777777777777,
+     "known": 0.9051094890510949,
+     "practised new kinds": 0.3611111111111111,
+     "never practised, new kinds": 0.46875
+    },
+    {
+     "calls, known": 0.22627737226277372,
+     "calls, new kinds": 2.1666666666666665,
+     "known": 0.9562043795620438,
+     "practised new kinds": 0.2777777777777778,
+     "never practised, new kinds": 0.375
+    },
+    {
+     "calls, known": 0.20437956204379562,
+     "calls, new kinds": 2.138888888888889,
+     "known": 0.8905109489051095,
+     "practised new kinds": 0.4166666666666667,
+     "never practised, new kinds": 0.4375
+    }
+   ],
+   [
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0,
+     "known": 0.8175182481751825,
+     "practised new kinds": 0.3611111111111111,
+     "never practised, new kinds": 0.375
+    },
+    {
+     "calls, known": 0.18248175182481752,
+     "calls, new kinds": 1.3333333333333333,
+     "known": 0.8832116788321168,
+     "practised new kinds": 0.5555555555555556,
+     "never practised, new kinds": 0.5625
+    },
+    {
+     "calls, known": 0.10948905109489052,
+     "calls, new kinds": 0.8888888888888888,
+     "known": 0.927007299270073,
+     "practised new kinds": 0.7777777777777778,
+     "never practised, new kinds": 0.6875
+    },
+    {
+     "calls, known": 0.10948905109489052,
+     "calls, new kinds": 0.4444444444444444,
+     "known": 0.948905109489051,
+     "practised new kinds": 0.8611111111111112,
+     "never practised, new kinds": 0.78125
+    },
+    {
+     "calls, known": 0.051094890510948905,
+     "calls, new kinds": 0.6111111111111112,
+     "known": 0.9562043795620438,
+     "practised new kinds": 0.7777777777777778,
+     "never practised, new kinds": 0.71875
+    },
+    {
+     "calls, known": 0.029197080291970802,
+     "calls, new kinds": 0.4166666666666667,
+     "known": 0.9708029197080292,
+     "practised new kinds": 0.8333333333333334,
+     "never practised, new kinds": 0.78125
+    },
+    {
+     "calls, known": 0.021897810218978103,
+     "calls, new kinds": 0.4444444444444444,
+     "known": 0.9635036496350365,
+     "practised new kinds": 0.7777777777777778,
+     "never practised, new kinds": 0.71875
+    }
+   ],
+   [
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0,
+     "known": 0.8248175182481752,
+     "practised new kinds": 0.1388888888888889,
+     "never practised, new kinds": 0.1875
+    },
+    {
+     "calls, known": 0.13138686131386862,
+     "calls, new kinds": 4.222222222222222,
+     "known": 0.8978102189781022,
+     "practised new kinds": 0.1388888888888889,
+     "never practised, new kinds": 0.09375
+    },
+    {
+     "calls, known": 0.12408759124087591,
+     "calls, new kinds": 2.9722222222222223,
+     "known": 0.8540145985401459,
+     "practised new kinds": 0.2222222222222222,
+     "never practised, new kinds": 0.3125
+    },
+    {
+     "calls, known": 0.1386861313868613,
+     "calls, new kinds": 2,
+     "known": 0.8759124087591241,
+     "practised new kinds": 0.2222222222222222,
+     "never practised, new kinds": 0.125
+    },
+    {
+     "calls, known": 0.15328467153284672,
+     "calls, new kinds": 2.25,
+     "known": 0.8905109489051095,
+     "practised new kinds": 0.4166666666666667,
+     "never practised, new kinds": 0.46875
+    },
+    {
+     "calls, known": 0.1386861313868613,
+     "calls, new kinds": 2.111111111111111,
+     "known": 0.9124087591240876,
+     "practised new kinds": 0.4722222222222222,
+     "never practised, new kinds": 0.5
+    },
+    {
+     "calls, known": 0.0948905109489051,
+     "calls, new kinds": 1.4166666666666667,
+     "known": 0.9197080291970803,
+     "practised new kinds": 0.5,
+     "never practised, new kinds": 0.53125
+    }
+   ],
+   [
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0,
+     "known": 0.8540145985401459,
+     "practised new kinds": 0.3888888888888889,
+     "never practised, new kinds": 0.3125
+    },
+    {
+     "calls, known": 0.12408759124087591,
+     "calls, new kinds": 1.3888888888888888,
+     "known": 0.8905109489051095,
+     "practised new kinds": 0.5833333333333334,
+     "never practised, new kinds": 0.5
+    },
+    {
+     "calls, known": 0.10948905109489052,
+     "calls, new kinds": 0.8055555555555556,
+     "known": 0.9124087591240876,
+     "practised new kinds": 0.8333333333333334,
+     "never practised, new kinds": 0.6875
+    },
+    {
+     "calls, known": 0.08759124087591241,
+     "calls, new kinds": 0.4444444444444444,
+     "known": 0.8978102189781022,
+     "practised new kinds": 0.7777777777777778,
+     "never practised, new kinds": 0.71875
+    },
+    {
+     "calls, known": 0.21897810218978103,
+     "calls, new kinds": 0.4722222222222222,
+     "known": 0.8832116788321168,
+     "practised new kinds": 0.7777777777777778,
+     "never practised, new kinds": 0.71875
+    },
+    {
+     "calls, known": 0.24087591240875914,
+     "calls, new kinds": 0.5833333333333334,
+     "known": 0.8978102189781022,
+     "practised new kinds": 0.6666666666666666,
+     "never practised, new kinds": 0.59375
+    },
+    {
+     "calls, known": 0.16058394160583941,
+     "calls, new kinds": 0.5277777777777778,
+     "known": 0.8394160583941606,
+     "practised new kinds": 0.8333333333333334,
+     "never practised, new kinds": 0.6875
+    }
+   ],
+   [
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0,
+     "known": 0.8321167883211679,
+     "practised new kinds": 0.2777777777777778,
+     "never practised, new kinds": 0.25
+    },
+    {
+     "calls, known": 0.19708029197080293,
+     "calls, new kinds": 0.6666666666666666,
+     "known": 0.8759124087591241,
+     "practised new kinds": 0.6388888888888888,
+     "never practised, new kinds": 0.5625
+    },
+    {
+     "calls, known": 0.12408759124087591,
+     "calls, new kinds": 0.027777777777777776,
+     "known": 0.8467153284671532,
+     "practised new kinds": 0.7222222222222222,
+     "never practised, new kinds": 0.8125
+    },
+    {
+     "calls, known": 0.1386861313868613,
+     "calls, new kinds": 0.05555555555555555,
+     "known": 0.8978102189781022,
+     "practised new kinds": 0.8611111111111112,
+     "never practised, new kinds": 0.90625
+    },
+    {
+     "calls, known": 0.15328467153284672,
+     "calls, new kinds": 0.1111111111111111,
+     "known": 0.8759124087591241,
+     "practised new kinds": 0.7222222222222222,
+     "never practised, new kinds": 0.90625
+    },
+    {
+     "calls, known": 0.1897810218978102,
+     "calls, new kinds": 0.2222222222222222,
+     "known": 0.9197080291970803,
+     "practised new kinds": 0.75,
+     "never practised, new kinds": 0.78125
+    },
+    {
+     "calls, known": 0.08029197080291971,
+     "calls, new kinds": 0.25,
+     "known": 0.927007299270073,
+     "practised new kinds": 0.7222222222222222,
+     "never practised, new kinds": 0.8125
+    }
+   ],
+   [
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0,
+     "known": 0.8686131386861314,
+     "practised new kinds": 0.3888888888888889,
+     "never practised, new kinds": 0.28125
+    },
+    {
+     "calls, known": 0.08029197080291971,
+     "calls, new kinds": 1.5833333333333333,
+     "known": 0.948905109489051,
+     "practised new kinds": 0.6388888888888888,
+     "never practised, new kinds": 0.5
+    },
+    {
+     "calls, known": 0.08029197080291971,
+     "calls, new kinds": 0.6666666666666666,
+     "known": 0.9416058394160584,
+     "practised new kinds": 0.8611111111111112,
+     "never practised, new kinds": 0.84375
+    },
+    {
+     "calls, known": 0.058394160583941604,
+     "calls, new kinds": 0.3611111111111111,
+     "known": 0.9197080291970803,
+     "practised new kinds": 0.8611111111111112,
+     "never practised, new kinds": 0.84375
+    },
+    {
+     "calls, known": 0.08759124087591241,
+     "calls, new kinds": 0.4444444444444444,
+     "known": 0.9416058394160584,
+     "practised new kinds": 0.8055555555555556,
+     "never practised, new kinds": 0.78125
+    },
+    {
+     "calls, known": 0.06569343065693431,
+     "calls, new kinds": 0.3611111111111111,
+     "known": 0.9124087591240876,
+     "practised new kinds": 0.7777777777777778,
+     "never practised, new kinds": 0.78125
+    },
+    {
+     "calls, known": 0.058394160583941604,
+     "calls, new kinds": 0.4722222222222222,
+     "known": 0.9197080291970803,
+     "practised new kinds": 0.6944444444444444,
+     "never practised, new kinds": 0.75
+    }
+   ],
+   [
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0,
+     "known": 0.8686131386861314,
+     "practised new kinds": 0.2777777777777778,
+     "never practised, new kinds": 0.28125
+    },
+    {
+     "calls, known": 0.13138686131386862,
+     "calls, new kinds": 0.5833333333333334,
+     "known": 0.8467153284671532,
+     "practised new kinds": 0.8333333333333334,
+     "never practised, new kinds": 0.8125
+    },
+    {
+     "calls, known": 0.145985401459854,
+     "calls, new kinds": 0.19444444444444445,
+     "known": 0.8686131386861314,
+     "practised new kinds": 0.8333333333333334,
+     "never practised, new kinds": 0.6875
+    },
+    {
+     "calls, known": 0.1386861313868613,
+     "calls, new kinds": 0.2777777777777778,
+     "known": 0.9051094890510949,
+     "practised new kinds": 0.6944444444444444,
+     "never practised, new kinds": 0.71875
+    },
+    {
+     "calls, known": 0.13138686131386862,
+     "calls, new kinds": 0.4444444444444444,
+     "known": 0.9197080291970803,
+     "practised new kinds": 0.7777777777777778,
+     "never practised, new kinds": 0.71875
+    },
+    {
+     "calls, known": 0.10948905109489052,
+     "calls, new kinds": 0.2222222222222222,
+     "known": 0.927007299270073,
+     "practised new kinds": 0.9166666666666666,
+     "never practised, new kinds": 0.84375
+    },
+    {
+     "calls, known": 0.15328467153284672,
+     "calls, new kinds": 0.19444444444444445,
+     "known": 0.927007299270073,
+     "practised new kinds": 0.8611111111111112,
+     "never practised, new kinds": 0.8125
+    }
+   ],
+   [
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0,
+     "known": 0.7737226277372263,
+     "practised new kinds": 0.3611111111111111,
+     "never practised, new kinds": 0.25
+    },
+    {
+     "calls, known": 0.08759124087591241,
+     "calls, new kinds": 1.3333333333333333,
+     "known": 0.9197080291970803,
+     "practised new kinds": 0.3333333333333333,
+     "never practised, new kinds": 0.40625
+    },
+    {
+     "calls, known": 0.1897810218978102,
+     "calls, new kinds": 0.8055555555555556,
+     "known": 0.8394160583941606,
+     "practised new kinds": 0.7777777777777778,
+     "never practised, new kinds": 0.75
+    },
+    {
+     "calls, known": 0.24087591240875914,
+     "calls, new kinds": 0.4444444444444444,
+     "known": 0.9051094890510949,
+     "practised new kinds": 0.8055555555555556,
+     "never practised, new kinds": 0.65625
+    },
+    {
+     "calls, known": 0.10948905109489052,
+     "calls, new kinds": 0.3611111111111111,
+     "known": 0.8613138686131386,
+     "practised new kinds": 0.7777777777777778,
+     "never practised, new kinds": 0.625
+    },
+    {
+     "calls, known": 0.19708029197080293,
+     "calls, new kinds": 0.4444444444444444,
+     "known": 0.8613138686131386,
+     "practised new kinds": 0.8055555555555556,
+     "never practised, new kinds": 0.71875
+    },
+    {
+     "calls, known": 0.21897810218978103,
+     "calls, new kinds": 0.6388888888888888,
+     "known": 0.8978102189781022,
+     "practised new kinds": 0.5555555555555556,
+     "never practised, new kinds": 0.625
+    }
+   ],
+   [
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0,
+     "known": 0.8394160583941606,
+     "practised new kinds": 0.1111111111111111,
+     "never practised, new kinds": 0.15625
+    },
+    {
+     "calls, known": 0.20437956204379562,
+     "calls, new kinds": 3.0277777777777777,
+     "known": 0.8394160583941606,
+     "practised new kinds": 0.1388888888888889,
+     "never practised, new kinds": 0.125
+    },
+    {
+     "calls, known": 0.21897810218978103,
+     "calls, new kinds": 2.1944444444444446,
+     "known": 0.8613138686131386,
+     "practised new kinds": 0.3888888888888889,
+     "never practised, new kinds": 0.40625
+    },
+    {
+     "calls, known": 0.2116788321167883,
+     "calls, new kinds": 1.75,
+     "known": 0.8759124087591241,
+     "practised new kinds": 0.5555555555555556,
+     "never practised, new kinds": 0.5625
+    },
+    {
+     "calls, known": 0.13138686131386862,
+     "calls, new kinds": 1.3888888888888888,
+     "known": 0.8540145985401459,
+     "practised new kinds": 0.5,
+     "never practised, new kinds": 0.5
+    },
+    {
+     "calls, known": 0.13138686131386862,
+     "calls, new kinds": 1.1666666666666667,
+     "known": 0.9124087591240876,
+     "practised new kinds": 0.6666666666666666,
+     "never practised, new kinds": 0.71875
+    },
+    {
+     "calls, known": 0.08759124087591241,
+     "calls, new kinds": 0.6111111111111112,
+     "known": 0.9124087591240876,
+     "practised new kinds": 0.5,
+     "never practised, new kinds": 0.65625
+    }
+   ],
+   [
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0,
+     "known": 0.9051094890510949,
+     "practised new kinds": 0.19444444444444445,
+     "never practised, new kinds": 0.0625
+    },
+    {
+     "calls, known": 0.08029197080291971,
+     "calls, new kinds": 1.7777777777777777,
+     "known": 0.8540145985401459,
+     "practised new kinds": 0.3888888888888889,
+     "never practised, new kinds": 0.34375
+    },
+    {
+     "calls, known": 0.1678832116788321,
+     "calls, new kinds": 0.9444444444444444,
+     "known": 0.8905109489051095,
+     "practised new kinds": 0.8055555555555556,
+     "never practised, new kinds": 0.53125
+    },
+    {
+     "calls, known": 0.24817518248175183,
+     "calls, new kinds": 0.5277777777777778,
+     "known": 0.9124087591240876,
+     "practised new kinds": 0.8055555555555556,
+     "never practised, new kinds": 0.53125
+    },
+    {
+     "calls, known": 0.17518248175182483,
+     "calls, new kinds": 0.4722222222222222,
+     "known": 0.8978102189781022,
+     "practised new kinds": 0.7777777777777778,
+     "never practised, new kinds": 0.53125
+    },
+    {
+     "calls, known": 0.20437956204379562,
+     "calls, new kinds": 0.5833333333333334,
+     "known": 0.9124087591240876,
+     "practised new kinds": 0.7777777777777778,
+     "never practised, new kinds": 0.46875
+    },
+    {
+     "calls, known": 0.17518248175182483,
+     "calls, new kinds": 0.4166666666666667,
+     "known": 0.8759124087591241,
+     "practised new kinds": 0.8333333333333334,
+     "never practised, new kinds": 0.59375
+    }
+   ]
+  ]
+ },
+ {
+  "side": "the same, with notes",
+  "maps": [
+   [
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0,
+     "known": 0.8905109489051095,
+     "practised new kinds": 0.4166666666666667,
+     "never practised, new kinds": 0.34375
+    },
+    {
+     "calls, known": 0.043795620437956206,
+     "calls, new kinds": 1.25,
+     "known": 0.9562043795620438,
+     "practised new kinds": 0.6388888888888888,
+     "never practised, new kinds": 0.5625
+    },
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0.1388888888888889,
+     "known": 0.9562043795620438,
+     "practised new kinds": 0.6388888888888888,
+     "never practised, new kinds": 0.59375
+    },
+    {
+     "calls, known": 0.029197080291970802,
+     "calls, new kinds": 0.027777777777777776,
+     "known": 0.9562043795620438,
+     "practised new kinds": 0.6666666666666666,
+     "never practised, new kinds": 0.59375
+    },
+    {
+     "calls, known": 0.029197080291970802,
+     "calls, new kinds": 0.1388888888888889,
+     "known": 0.948905109489051,
+     "practised new kinds": 0.8611111111111112,
+     "never practised, new kinds": 0.84375
+    },
+    {
+     "calls, known": 0.06569343065693431,
+     "calls, new kinds": 0.19444444444444445,
+     "known": 0.9343065693430657,
+     "practised new kinds": 0.7777777777777778,
+     "never practised, new kinds": 0.75
+    },
+    {
+     "calls, known": 0.0072992700729927005,
+     "calls, new kinds": 0.08333333333333333,
+     "known": 0.9562043795620438,
+     "practised new kinds": 0.7777777777777778,
+     "never practised, new kinds": 0.75
+    }
+   ],
+   [
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0,
+     "known": 0.9051094890510949,
+     "practised new kinds": 0.3611111111111111,
+     "never practised, new kinds": 0.34375
+    },
+    {
+     "calls, known": 0.11678832116788321,
+     "calls, new kinds": 0.8055555555555556,
+     "known": 0.8905109489051095,
+     "practised new kinds": 0.75,
+     "never practised, new kinds": 0.5625
+    },
+    {
+     "calls, known": 0.10218978102189781,
+     "calls, new kinds": 0,
+     "known": 0.8978102189781022,
+     "practised new kinds": 0.7222222222222222,
+     "never practised, new kinds": 0.625
+    },
+    {
+     "calls, known": 0.06569343065693431,
+     "calls, new kinds": 0.19444444444444445,
+     "known": 0.9343065693430657,
+     "practised new kinds": 0.6944444444444444,
+     "never practised, new kinds": 0.5625
+    },
+    {
+     "calls, known": 0.08759124087591241,
+     "calls, new kinds": 0.3888888888888889,
+     "known": 0.9416058394160584,
+     "practised new kinds": 0.6388888888888888,
+     "never practised, new kinds": 0.5625
+    },
+    {
+     "calls, known": 0.021897810218978103,
+     "calls, new kinds": 0.16666666666666666,
+     "known": 0.9708029197080292,
+     "practised new kinds": 0.6666666666666666,
+     "never practised, new kinds": 0.53125
+    },
+    {
+     "calls, known": 0.021897810218978103,
+     "calls, new kinds": 0.05555555555555555,
+     "known": 0.927007299270073,
+     "practised new kinds": 0.6944444444444444,
+     "never practised, new kinds": 0.53125
+    }
+   ],
+   [
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0,
+     "known": 0.8832116788321168,
+     "practised new kinds": 0.1111111111111111,
+     "never practised, new kinds": 0.15625
+    },
+    {
+     "calls, known": 0.13138686131386862,
+     "calls, new kinds": 4.222222222222222,
+     "known": 0.9197080291970803,
+     "practised new kinds": 0.2777777777777778,
+     "never practised, new kinds": 0.3125
+    },
+    {
+     "calls, known": 0.1386861313868613,
+     "calls, new kinds": 0.9166666666666666,
+     "known": 0.927007299270073,
+     "practised new kinds": 0.25,
+     "never practised, new kinds": 0.34375
+    },
+    {
+     "calls, known": 0.072992700729927,
+     "calls, new kinds": 0.9444444444444444,
+     "known": 0.927007299270073,
+     "practised new kinds": 0.3055555555555556,
+     "never practised, new kinds": 0.3125
+    },
+    {
+     "calls, known": 0.10948905109489052,
+     "calls, new kinds": 0.6111111111111112,
+     "known": 0.9197080291970803,
+     "practised new kinds": 0.3888888888888889,
+     "never practised, new kinds": 0.375
+    },
+    {
+     "calls, known": 0.0364963503649635,
+     "calls, new kinds": 0.2222222222222222,
+     "known": 0.9124087591240876,
+     "practised new kinds": 0.5277777777777778,
+     "never practised, new kinds": 0.3125
+    },
+    {
+     "calls, known": 0.0364963503649635,
+     "calls, new kinds": 0.25,
+     "known": 0.9343065693430657,
+     "practised new kinds": 0.5277777777777778,
+     "never practised, new kinds": 0.375
+    }
+   ],
+   [
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0,
+     "known": 0.8467153284671532,
+     "practised new kinds": 0.1388888888888889,
+     "never practised, new kinds": 0.0625
+    },
+    {
+     "calls, known": 0.15328467153284672,
+     "calls, new kinds": 3.7777777777777777,
+     "known": 0.8905109489051095,
+     "practised new kinds": 0.16666666666666666,
+     "never practised, new kinds": 0.28125
+    },
+    {
+     "calls, known": 0.021897810218978103,
+     "calls, new kinds": 0.9444444444444444,
+     "known": 0.8540145985401459,
+     "practised new kinds": 0.4722222222222222,
+     "never practised, new kinds": 0.34375
+    },
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0.7222222222222222,
+     "known": 0.8832116788321168,
+     "practised new kinds": 0.4722222222222222,
+     "never practised, new kinds": 0.40625
+    },
+    {
+     "calls, known": 0.014598540145985401,
+     "calls, new kinds": 1.3888888888888888,
+     "known": 0.927007299270073,
+     "practised new kinds": 0.5,
+     "never practised, new kinds": 0.40625
+    },
+    {
+     "calls, known": 0.029197080291970802,
+     "calls, new kinds": 0.19444444444444445,
+     "known": 0.8978102189781022,
+     "practised new kinds": 0.4722222222222222,
+     "never practised, new kinds": 0.34375
+    },
+    {
+     "calls, known": 0.014598540145985401,
+     "calls, new kinds": 0.16666666666666666,
+     "known": 0.8978102189781022,
+     "practised new kinds": 0.4722222222222222,
+     "never practised, new kinds": 0.375
+    }
+   ],
+   [
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0,
+     "known": 0.9051094890510949,
+     "practised new kinds": 0.05555555555555555,
+     "never practised, new kinds": 0.0625
+    },
+    {
+     "calls, known": 0.08029197080291971,
+     "calls, new kinds": 1.3888888888888888,
+     "known": 0.9343065693430657,
+     "practised new kinds": 0.2777777777777778,
+     "never practised, new kinds": 0.1875
+    },
+    {
+     "calls, known": 0.0948905109489051,
+     "calls, new kinds": 0.1388888888888889,
+     "known": 0.9197080291970803,
+     "practised new kinds": 0.6111111111111112,
+     "never practised, new kinds": 0.53125
+    },
+    {
+     "calls, known": 0.058394160583941604,
+     "calls, new kinds": 0.1111111111111111,
+     "known": 0.8978102189781022,
+     "practised new kinds": 0.5277777777777778,
+     "never practised, new kinds": 0.4375
+    },
+    {
+     "calls, known": 0.10218978102189781,
+     "calls, new kinds": 0.2222222222222222,
+     "known": 0.8759124087591241,
+     "practised new kinds": 0.5,
+     "never practised, new kinds": 0.375
+    },
+    {
+     "calls, known": 0.1386861313868613,
+     "calls, new kinds": 0.027777777777777776,
+     "known": 0.8759124087591241,
+     "practised new kinds": 0.6944444444444444,
+     "never practised, new kinds": 0.53125
+    },
+    {
+     "calls, known": 0.058394160583941604,
+     "calls, new kinds": 0.027777777777777776,
+     "known": 0.8832116788321168,
+     "practised new kinds": 0.6944444444444444,
+     "never practised, new kinds": 0.625
+    }
+   ],
+   [
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0,
+     "known": 0.7956204379562044,
+     "practised new kinds": 0.08333333333333333,
+     "never practised, new kinds": 0.1875
+    },
+    {
+     "calls, known": 0.20437956204379562,
+     "calls, new kinds": 3.388888888888889,
+     "known": 0.8905109489051095,
+     "practised new kinds": 0.19444444444444445,
+     "never practised, new kinds": 0.28125
+    },
+    {
+     "calls, known": 0.06569343065693431,
+     "calls, new kinds": 1.3611111111111112,
+     "known": 0.8613138686131386,
+     "practised new kinds": 0.2222222222222222,
+     "never practised, new kinds": 0.28125
+    },
+    {
+     "calls, known": 0.11678832116788321,
+     "calls, new kinds": 0.4166666666666667,
+     "known": 0.8613138686131386,
+     "practised new kinds": 0.4166666666666667,
+     "never practised, new kinds": 0.375
+    },
+    {
+     "calls, known": 0.043795620437956206,
+     "calls, new kinds": 0.5555555555555556,
+     "known": 0.8905109489051095,
+     "practised new kinds": 0.5555555555555556,
+     "never practised, new kinds": 0.53125
+    },
+    {
+     "calls, known": 0.029197080291970802,
+     "calls, new kinds": 0.6666666666666666,
+     "known": 0.9051094890510949,
+     "practised new kinds": 0.4444444444444444,
+     "never practised, new kinds": 0.5
+    },
+    {
+     "calls, known": 0.072992700729927,
+     "calls, new kinds": 0.8055555555555556,
+     "known": 0.9197080291970803,
+     "practised new kinds": 0.3611111111111111,
+     "never practised, new kinds": 0.28125
+    }
+   ],
+   [
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0,
+     "known": 0.8102189781021898,
+     "practised new kinds": 0.3611111111111111,
+     "never practised, new kinds": 0.34375
+    },
+    {
+     "calls, known": 0.08029197080291971,
+     "calls, new kinds": 3.888888888888889,
+     "known": 0.9343065693430657,
+     "practised new kinds": 0.3888888888888889,
+     "never practised, new kinds": 0.4375
+    },
+    {
+     "calls, known": 0.06569343065693431,
+     "calls, new kinds": 1.1666666666666667,
+     "known": 0.9197080291970803,
+     "practised new kinds": 0.19444444444444445,
+     "never practised, new kinds": 0.34375
+    },
+    {
+     "calls, known": 0.058394160583941604,
+     "calls, new kinds": 1,
+     "known": 0.9124087591240876,
+     "practised new kinds": 0.19444444444444445,
+     "never practised, new kinds": 0.28125
+    },
+    {
+     "calls, known": 0.043795620437956206,
+     "calls, new kinds": 1.4166666666666667,
+     "known": 0.9197080291970803,
+     "practised new kinds": 0.3611111111111111,
+     "never practised, new kinds": 0.40625
+    },
+    {
+     "calls, known": 0.08029197080291971,
+     "calls, new kinds": 0.2222222222222222,
+     "known": 0.948905109489051,
+     "practised new kinds": 0.3055555555555556,
+     "never practised, new kinds": 0.375
+    },
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0.05555555555555555,
+     "known": 0.9635036496350365,
+     "practised new kinds": 0.3055555555555556,
+     "never practised, new kinds": 0.3125
+    }
+   ],
+   [
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0,
+     "known": 0.8175182481751825,
+     "practised new kinds": 0.3611111111111111,
+     "never practised, new kinds": 0.375
+    },
+    {
+     "calls, known": 0.18248175182481752,
+     "calls, new kinds": 1.3333333333333333,
+     "known": 0.8832116788321168,
+     "practised new kinds": 0.5555555555555556,
+     "never practised, new kinds": 0.5625
+    },
+    {
+     "calls, known": 0.08029197080291971,
+     "calls, new kinds": 0.08333333333333333,
+     "known": 0.927007299270073,
+     "practised new kinds": 0.5555555555555556,
+     "never practised, new kinds": 0.46875
+    },
+    {
+     "calls, known": 0.072992700729927,
+     "calls, new kinds": 0.027777777777777776,
+     "known": 0.948905109489051,
+     "practised new kinds": 0.6111111111111112,
+     "never practised, new kinds": 0.53125
+    },
+    {
+     "calls, known": 0.0072992700729927005,
+     "calls, new kinds": 0.3888888888888889,
+     "known": 0.9562043795620438,
+     "practised new kinds": 0.7777777777777778,
+     "never practised, new kinds": 0.71875
+    },
+    {
+     "calls, known": 0.014598540145985401,
+     "calls, new kinds": 0.05555555555555555,
+     "known": 0.9708029197080292,
+     "practised new kinds": 0.8333333333333334,
+     "never practised, new kinds": 0.78125
+    },
+    {
+     "calls, known": 0.021897810218978103,
+     "calls, new kinds": 0.027777777777777776,
+     "known": 0.9635036496350365,
+     "practised new kinds": 0.7777777777777778,
+     "never practised, new kinds": 0.71875
+    }
+   ],
+   [
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0,
+     "known": 0.8248175182481752,
+     "practised new kinds": 0.1388888888888889,
+     "never practised, new kinds": 0.1875
+    },
+    {
+     "calls, known": 0.13138686131386862,
+     "calls, new kinds": 4.083333333333333,
+     "known": 0.8978102189781022,
+     "practised new kinds": 0.16666666666666666,
+     "never practised, new kinds": 0.15625
+    },
+    {
+     "calls, known": 0.08029197080291971,
+     "calls, new kinds": 1.3611111111111112,
+     "known": 0.8540145985401459,
+     "practised new kinds": 0.2222222222222222,
+     "never practised, new kinds": 0.3125
+    },
+    {
+     "calls, known": 0.08029197080291971,
+     "calls, new kinds": 0.9166666666666666,
+     "known": 0.8613138686131386,
+     "practised new kinds": 0.2222222222222222,
+     "never practised, new kinds": 0.21875
+    },
+    {
+     "calls, known": 0.058394160583941604,
+     "calls, new kinds": 0.9166666666666666,
+     "known": 0.8613138686131386,
+     "practised new kinds": 0.25,
+     "never practised, new kinds": 0.25
+    },
+    {
+     "calls, known": 0.0364963503649635,
+     "calls, new kinds": 0.6388888888888888,
+     "known": 0.8613138686131386,
+     "practised new kinds": 0.2777777777777778,
+     "never practised, new kinds": 0.25
+    },
+    {
+     "calls, known": 0.051094890510948905,
+     "calls, new kinds": 0.25,
+     "known": 0.8978102189781022,
+     "practised new kinds": 0.6111111111111112,
+     "never practised, new kinds": 0.59375
+    }
+   ],
+   [
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0,
+     "known": 0.8540145985401459,
+     "practised new kinds": 0.3888888888888889,
+     "never practised, new kinds": 0.3125
+    },
+    {
+     "calls, known": 0.12408759124087591,
+     "calls, new kinds": 1.3888888888888888,
+     "known": 0.8905109489051095,
+     "practised new kinds": 0.5833333333333334,
+     "never practised, new kinds": 0.5
+    },
+    {
+     "calls, known": 0.06569343065693431,
+     "calls, new kinds": 0.25,
+     "known": 0.9124087591240876,
+     "practised new kinds": 0.6111111111111112,
+     "never practised, new kinds": 0.5
+    },
+    {
+     "calls, known": 0.043795620437956206,
+     "calls, new kinds": 0.1388888888888889,
+     "known": 0.8978102189781022,
+     "practised new kinds": 0.5555555555555556,
+     "never practised, new kinds": 0.5
+    },
+    {
+     "calls, known": 0.16058394160583941,
+     "calls, new kinds": 0.4444444444444444,
+     "known": 0.8832116788321168,
+     "practised new kinds": 0.75,
+     "never practised, new kinds": 0.65625
+    },
+    {
+     "calls, known": 0.13138686131386862,
+     "calls, new kinds": 0.25,
+     "known": 0.8978102189781022,
+     "practised new kinds": 0.6666666666666666,
+     "never practised, new kinds": 0.59375
+    },
+    {
+     "calls, known": 0.051094890510948905,
+     "calls, new kinds": 0.027777777777777776,
+     "known": 0.8321167883211679,
+     "practised new kinds": 0.8333333333333334,
+     "never practised, new kinds": 0.6875
+    }
+   ],
+   [
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0,
+     "known": 0.8321167883211679,
+     "practised new kinds": 0.2777777777777778,
+     "never practised, new kinds": 0.25
+    },
+    {
+     "calls, known": 0.19708029197080293,
+     "calls, new kinds": 0.6666666666666666,
+     "known": 0.8759124087591241,
+     "practised new kinds": 0.6388888888888888,
+     "never practised, new kinds": 0.5625
+    },
+    {
+     "calls, known": 0.072992700729927,
+     "calls, new kinds": 0,
+     "known": 0.8467153284671532,
+     "practised new kinds": 0.7222222222222222,
+     "never practised, new kinds": 0.8125
+    },
+    {
+     "calls, known": 0.0948905109489051,
+     "calls, new kinds": 0.05555555555555555,
+     "known": 0.8978102189781022,
+     "practised new kinds": 0.8611111111111112,
+     "never practised, new kinds": 0.90625
+    },
+    {
+     "calls, known": 0.10218978102189781,
+     "calls, new kinds": 0.1111111111111111,
+     "known": 0.8759124087591241,
+     "practised new kinds": 0.7222222222222222,
+     "never practised, new kinds": 0.90625
+    },
+    {
+     "calls, known": 0.10948905109489052,
+     "calls, new kinds": 0.1388888888888889,
+     "known": 0.9197080291970803,
+     "practised new kinds": 0.75,
+     "never practised, new kinds": 0.78125
+    },
+    {
+     "calls, known": 0.0364963503649635,
+     "calls, new kinds": 0.1111111111111111,
+     "known": 0.927007299270073,
+     "practised new kinds": 0.7222222222222222,
+     "never practised, new kinds": 0.8125
+    }
+   ],
+   [
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0,
+     "known": 0.8686131386861314,
+     "practised new kinds": 0.3888888888888889,
+     "never practised, new kinds": 0.28125
+    },
+    {
+     "calls, known": 0.08029197080291971,
+     "calls, new kinds": 1.5833333333333333,
+     "known": 0.948905109489051,
+     "practised new kinds": 0.6388888888888888,
+     "never practised, new kinds": 0.5
+    },
+    {
+     "calls, known": 0.029197080291970802,
+     "calls, new kinds": 0.05555555555555555,
+     "known": 0.9416058394160584,
+     "practised new kinds": 0.6388888888888888,
+     "never practised, new kinds": 0.625
+    },
+    {
+     "calls, known": 0.021897810218978103,
+     "calls, new kinds": 0.027777777777777776,
+     "known": 0.9197080291970803,
+     "practised new kinds": 0.6388888888888888,
+     "never practised, new kinds": 0.625
+    },
+    {
+     "calls, known": 0.029197080291970802,
+     "calls, new kinds": 0.4166666666666667,
+     "known": 0.9343065693430657,
+     "practised new kinds": 0.5833333333333334,
+     "never practised, new kinds": 0.5625
+    },
+    {
+     "calls, known": 0.043795620437956206,
+     "calls, new kinds": 0.1388888888888889,
+     "known": 0.927007299270073,
+     "practised new kinds": 0.5555555555555556,
+     "never practised, new kinds": 0.5625
+    },
+    {
+     "calls, known": 0.014598540145985401,
+     "calls, new kinds": 0.19444444444444445,
+     "known": 0.927007299270073,
+     "practised new kinds": 0.4722222222222222,
+     "never practised, new kinds": 0.5
+    }
+   ],
+   [
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0,
+     "known": 0.8686131386861314,
+     "practised new kinds": 0.2777777777777778,
+     "never practised, new kinds": 0.28125
+    },
+    {
+     "calls, known": 0.13138686131386862,
+     "calls, new kinds": 0.5833333333333334,
+     "known": 0.8467153284671532,
+     "practised new kinds": 0.8333333333333334,
+     "never practised, new kinds": 0.8125
+    },
+    {
+     "calls, known": 0.08759124087591241,
+     "calls, new kinds": 0.05555555555555555,
+     "known": 0.8686131386861314,
+     "practised new kinds": 0.8333333333333334,
+     "never practised, new kinds": 0.6875
+    },
+    {
+     "calls, known": 0.08029197080291971,
+     "calls, new kinds": 0.1388888888888889,
+     "known": 0.9051094890510949,
+     "practised new kinds": 0.6944444444444444,
+     "never practised, new kinds": 0.71875
+    },
+    {
+     "calls, known": 0.06569343065693431,
+     "calls, new kinds": 0.25,
+     "known": 0.9197080291970803,
+     "practised new kinds": 0.7777777777777778,
+     "never practised, new kinds": 0.71875
+    },
+    {
+     "calls, known": 0.043795620437956206,
+     "calls, new kinds": 0.05555555555555555,
+     "known": 0.927007299270073,
+     "practised new kinds": 0.9166666666666666,
+     "never practised, new kinds": 0.84375
+    },
+    {
+     "calls, known": 0.058394160583941604,
+     "calls, new kinds": 0.08333333333333333,
+     "known": 0.927007299270073,
+     "practised new kinds": 0.8611111111111112,
+     "never practised, new kinds": 0.8125
+    }
+   ],
+   [
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0,
+     "known": 0.7737226277372263,
+     "practised new kinds": 0.3611111111111111,
+     "never practised, new kinds": 0.25
+    },
+    {
+     "calls, known": 0.08759124087591241,
+     "calls, new kinds": 1.3333333333333333,
+     "known": 0.9197080291970803,
+     "practised new kinds": 0.3333333333333333,
+     "never practised, new kinds": 0.40625
+    },
+    {
+     "calls, known": 0.1386861313868613,
+     "calls, new kinds": 0.2222222222222222,
+     "known": 0.8540145985401459,
+     "practised new kinds": 0.5833333333333334,
+     "never practised, new kinds": 0.5625
+    },
+    {
+     "calls, known": 0.18248175182481752,
+     "calls, new kinds": 0.08333333333333333,
+     "known": 0.8832116788321168,
+     "practised new kinds": 0.5555555555555556,
+     "never practised, new kinds": 0.4375
+    },
+    {
+     "calls, known": 0.058394160583941604,
+     "calls, new kinds": 0.2222222222222222,
+     "known": 0.8905109489051095,
+     "practised new kinds": 0.75,
+     "never practised, new kinds": 0.625
+    },
+    {
+     "calls, known": 0.058394160583941604,
+     "calls, new kinds": 0.1111111111111111,
+     "known": 0.927007299270073,
+     "practised new kinds": 0.7777777777777778,
+     "never practised, new kinds": 0.65625
+    },
+    {
+     "calls, known": 0.06569343065693431,
+     "calls, new kinds": 0.05555555555555555,
+     "known": 0.948905109489051,
+     "practised new kinds": 0.8611111111111112,
+     "never practised, new kinds": 0.71875
+    }
+   ],
+   [
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0,
+     "known": 0.8394160583941606,
+     "practised new kinds": 0.1111111111111111,
+     "never practised, new kinds": 0.15625
+    },
+    {
+     "calls, known": 0.20437956204379562,
+     "calls, new kinds": 2.9444444444444446,
+     "known": 0.8394160583941606,
+     "practised new kinds": 0.1388888888888889,
+     "never practised, new kinds": 0.125
+    },
+    {
+     "calls, known": 0.10948905109489052,
+     "calls, new kinds": 1.25,
+     "known": 0.8978102189781022,
+     "practised new kinds": 0.1388888888888889,
+     "never practised, new kinds": 0.15625
+    },
+    {
+     "calls, known": 0.10948905109489052,
+     "calls, new kinds": 0.4166666666666667,
+     "known": 0.8613138686131386,
+     "practised new kinds": 0.25,
+     "never practised, new kinds": 0.3125
+    },
+    {
+     "calls, known": 0.021897810218978103,
+     "calls, new kinds": 0.7777777777777778,
+     "known": 0.8686131386861314,
+     "practised new kinds": 0.5833333333333334,
+     "never practised, new kinds": 0.53125
+    },
+    {
+     "calls, known": 0.058394160583941604,
+     "calls, new kinds": 0.5,
+     "known": 0.8978102189781022,
+     "practised new kinds": 0.6944444444444444,
+     "never practised, new kinds": 0.6875
+    },
+    {
+     "calls, known": 0.0072992700729927005,
+     "calls, new kinds": 0.4722222222222222,
+     "known": 0.8905109489051095,
+     "practised new kinds": 0.6111111111111112,
+     "never practised, new kinds": 0.625
+    }
+   ],
+   [
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0,
+     "known": 0.9051094890510949,
+     "practised new kinds": 0.19444444444444445,
+     "never practised, new kinds": 0.0625
+    },
+    {
+     "calls, known": 0.08029197080291971,
+     "calls, new kinds": 1.7777777777777777,
+     "known": 0.8540145985401459,
+     "practised new kinds": 0.3888888888888889,
+     "never practised, new kinds": 0.34375
+    },
+    {
+     "calls, known": 0.13138686131386862,
+     "calls, new kinds": 0.19444444444444445,
+     "known": 0.8905109489051095,
+     "practised new kinds": 0.8055555555555556,
+     "never practised, new kinds": 0.53125
+    },
+    {
+     "calls, known": 0.1678832116788321,
+     "calls, new kinds": 0.05555555555555555,
+     "known": 0.9124087591240876,
+     "practised new kinds": 0.8055555555555556,
+     "never practised, new kinds": 0.53125
+    },
+    {
+     "calls, known": 0.058394160583941604,
+     "calls, new kinds": 0.16666666666666666,
+     "known": 0.8978102189781022,
+     "practised new kinds": 0.7777777777777778,
+     "never practised, new kinds": 0.53125
+    },
+    {
+     "calls, known": 0.072992700729927,
+     "calls, new kinds": 0,
+     "known": 0.9124087591240876,
+     "practised new kinds": 0.7777777777777778,
+     "never practised, new kinds": 0.46875
+    },
+    {
+     "calls, known": 0.051094890510948905,
+     "calls, new kinds": 0,
+     "known": 0.8759124087591241,
+     "practised new kinds": 0.7777777777777778,
+     "never practised, new kinds": 0.5625
+    }
+   ]
+  ]
+ },
+ {
+  "side": "with notes, not after a wrong answer",
+  "maps": [
+   [
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0,
+     "known": 0.8905109489051095,
+     "practised new kinds": 0.4166666666666667,
+     "never practised, new kinds": 0.34375
+    },
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0.7777777777777778,
+     "known": 0.9562043795620438,
+     "practised new kinds": 0.5277777777777778,
+     "never practised, new kinds": 0.4375
+    },
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0.4444444444444444,
+     "known": 0.9562043795620438,
+     "practised new kinds": 0.5277777777777778,
+     "never practised, new kinds": 0.5
+    },
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0,
+     "known": 0.948905109489051,
+     "practised new kinds": 0.6111111111111112,
+     "never practised, new kinds": 0.5625
+    },
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0.05555555555555555,
+     "known": 0.9562043795620438,
+     "practised new kinds": 0.8611111111111112,
+     "never practised, new kinds": 0.84375
+    },
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0.1111111111111111,
+     "known": 0.948905109489051,
+     "practised new kinds": 0.8611111111111112,
+     "never practised, new kinds": 0.84375
+    },
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0,
+     "known": 0.9562043795620438,
+     "practised new kinds": 0.8611111111111112,
+     "never practised, new kinds": 0.84375
+    }
+   ],
+   [
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0,
+     "known": 0.9051094890510949,
+     "practised new kinds": 0.3611111111111111,
+     "never practised, new kinds": 0.34375
+    },
+    {
+     "calls, known": 0.021897810218978103,
+     "calls, new kinds": 0.4444444444444444,
+     "known": 0.9124087591240876,
+     "practised new kinds": 0.7222222222222222,
+     "never practised, new kinds": 0.5625
+    },
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0.25,
+     "known": 0.8978102189781022,
+     "practised new kinds": 0.7222222222222222,
+     "never practised, new kinds": 0.625
+    },
+    {
+     "calls, known": 0.0072992700729927005,
+     "calls, new kinds": 0.2222222222222222,
+     "known": 0.9197080291970803,
+     "practised new kinds": 0.7222222222222222,
+     "never practised, new kinds": 0.59375
+    },
+    {
+     "calls, known": 0.0072992700729927005,
+     "calls, new kinds": 0.05555555555555555,
+     "known": 0.9343065693430657,
+     "practised new kinds": 0.7222222222222222,
+     "never practised, new kinds": 0.625
+    },
+    {
+     "calls, known": 0.0072992700729927005,
+     "calls, new kinds": 0.16666666666666666,
+     "known": 0.9051094890510949,
+     "practised new kinds": 0.6388888888888888,
+     "never practised, new kinds": 0.5625
+    },
+    {
+     "calls, known": 0.0072992700729927005,
+     "calls, new kinds": 0.027777777777777776,
+     "known": 0.9197080291970803,
+     "practised new kinds": 0.75,
+     "never practised, new kinds": 0.65625
+    }
+   ],
+   [
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0,
+     "known": 0.8832116788321168,
+     "practised new kinds": 0.1111111111111111,
+     "never practised, new kinds": 0.15625
+    },
+    {
+     "calls, known": 0.0364963503649635,
+     "calls, new kinds": 4.027777777777778,
+     "known": 0.8832116788321168,
+     "practised new kinds": 0.3333333333333333,
+     "never practised, new kinds": 0.40625
+    },
+    {
+     "calls, known": 0.021897810218978103,
+     "calls, new kinds": 0.25,
+     "known": 0.927007299270073,
+     "practised new kinds": 0.4166666666666667,
+     "never practised, new kinds": 0.375
+    },
+    {
+     "calls, known": 0.0072992700729927005,
+     "calls, new kinds": 0.1388888888888889,
+     "known": 0.9051094890510949,
+     "practised new kinds": 0.4444444444444444,
+     "never practised, new kinds": 0.34375
+    },
+    {
+     "calls, known": 0.0072992700729927005,
+     "calls, new kinds": 0.1388888888888889,
+     "known": 0.9051094890510949,
+     "practised new kinds": 0.5277777777777778,
+     "never practised, new kinds": 0.4375
+    },
+    {
+     "calls, known": 0.014598540145985401,
+     "calls, new kinds": 0.08333333333333333,
+     "known": 0.948905109489051,
+     "practised new kinds": 0.5277777777777778,
+     "never practised, new kinds": 0.4375
+    },
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0.027777777777777776,
+     "known": 0.9635036496350365,
+     "practised new kinds": 0.5277777777777778,
+     "never practised, new kinds": 0.46875
+    }
+   ],
+   [
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0,
+     "known": 0.8467153284671532,
+     "practised new kinds": 0.1388888888888889,
+     "never practised, new kinds": 0.0625
+    },
+    {
+     "calls, known": 0,
+     "calls, new kinds": 3.8333333333333335,
+     "known": 0.9051094890510949,
+     "practised new kinds": 0.1388888888888889,
+     "never practised, new kinds": 0.1875
+    },
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0.6944444444444444,
+     "known": 0.9051094890510949,
+     "practised new kinds": 0.5,
+     "never practised, new kinds": 0.4375
+    },
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0.027777777777777776,
+     "known": 0.8978102189781022,
+     "practised new kinds": 0.5277777777777778,
+     "never practised, new kinds": 0.4375
+    },
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0.19444444444444445,
+     "known": 0.9197080291970803,
+     "practised new kinds": 0.5277777777777778,
+     "never practised, new kinds": 0.4375
+    },
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0.05555555555555555,
+     "known": 0.9197080291970803,
+     "practised new kinds": 0.5,
+     "never practised, new kinds": 0.4375
+    },
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0,
+     "known": 0.927007299270073,
+     "practised new kinds": 0.5,
+     "never practised, new kinds": 0.4375
+    }
+   ],
+   [
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0,
+     "known": 0.9051094890510949,
+     "practised new kinds": 0.05555555555555555,
+     "never practised, new kinds": 0.0625
+    },
+    {
+     "calls, known": 0,
+     "calls, new kinds": 1.0277777777777777,
+     "known": 0.948905109489051,
+     "practised new kinds": 0.2222222222222222,
+     "never practised, new kinds": 0.15625
+    },
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0.05555555555555555,
+     "known": 0.9343065693430657,
+     "practised new kinds": 0.8055555555555556,
+     "never practised, new kinds": 0.6875
+    },
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0,
+     "known": 0.927007299270073,
+     "practised new kinds": 0.7777777777777778,
+     "never practised, new kinds": 0.75
+    },
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0.1388888888888889,
+     "known": 0.948905109489051,
+     "practised new kinds": 0.8055555555555556,
+     "never practised, new kinds": 0.5625
+    },
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0.027777777777777776,
+     "known": 0.927007299270073,
+     "practised new kinds": 0.7222222222222222,
+     "never practised, new kinds": 0.625
+    },
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0.027777777777777776,
+     "known": 0.9197080291970803,
+     "practised new kinds": 0.6388888888888888,
+     "never practised, new kinds": 0.65625
+    }
+   ],
+   [
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0,
+     "known": 0.7956204379562044,
+     "practised new kinds": 0.08333333333333333,
+     "never practised, new kinds": 0.1875
+    },
+    {
+     "calls, known": 0.014598540145985401,
+     "calls, new kinds": 3.2222222222222223,
+     "known": 0.8759124087591241,
+     "practised new kinds": 0.2222222222222222,
+     "never practised, new kinds": 0.25
+    },
+    {
+     "calls, known": 0,
+     "calls, new kinds": 1.0277777777777777,
+     "known": 0.8832116788321168,
+     "practised new kinds": 0.25,
+     "never practised, new kinds": 0.28125
+    },
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0,
+     "known": 0.8905109489051095,
+     "practised new kinds": 0.3333333333333333,
+     "never practised, new kinds": 0.34375
+    },
+    {
+     "calls, known": 0.014598540145985401,
+     "calls, new kinds": 0.08333333333333333,
+     "known": 0.8978102189781022,
+     "practised new kinds": 0.4722222222222222,
+     "never practised, new kinds": 0.4375
+    },
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0.08333333333333333,
+     "known": 0.9051094890510949,
+     "practised new kinds": 0.4722222222222222,
+     "never practised, new kinds": 0.375
+    },
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0,
+     "known": 0.8978102189781022,
+     "practised new kinds": 0.4722222222222222,
+     "never practised, new kinds": 0.34375
+    }
+   ],
+   [
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0,
+     "known": 0.8102189781021898,
+     "practised new kinds": 0.3611111111111111,
+     "never practised, new kinds": 0.34375
+    },
+    {
+     "calls, known": 0,
+     "calls, new kinds": 3.75,
+     "known": 0.9197080291970803,
+     "practised new kinds": 0.3888888888888889,
+     "never practised, new kinds": 0.40625
+    },
+    {
+     "calls, known": 0,
+     "calls, new kinds": 1.1666666666666667,
+     "known": 0.948905109489051,
+     "practised new kinds": 0.4166666666666667,
+     "never practised, new kinds": 0.4375
+    },
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0.7777777777777778,
+     "known": 0.927007299270073,
+     "practised new kinds": 0.3333333333333333,
+     "never practised, new kinds": 0.40625
+    },
+    {
+     "calls, known": 0,
+     "calls, new kinds": 1.25,
+     "known": 0.9416058394160584,
+     "practised new kinds": 0.3333333333333333,
+     "never practised, new kinds": 0.375
+    },
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0.19444444444444445,
+     "known": 0.948905109489051,
+     "practised new kinds": 0.4166666666666667,
+     "never practised, new kinds": 0.4375
+    },
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0.3333333333333333,
+     "known": 0.927007299270073,
+     "practised new kinds": 0.3888888888888889,
+     "never practised, new kinds": 0.4375
+    }
+   ],
+   [
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0,
+     "known": 0.8175182481751825,
+     "practised new kinds": 0.3611111111111111,
+     "never practised, new kinds": 0.375
+    },
+    {
+     "calls, known": 0.0364963503649635,
+     "calls, new kinds": 1,
+     "known": 0.8613138686131386,
+     "practised new kinds": 0.5277777777777778,
+     "never practised, new kinds": 0.53125
+    },
+    {
+     "calls, known": 0.021897810218978103,
+     "calls, new kinds": 0.1388888888888889,
+     "known": 0.9051094890510949,
+     "practised new kinds": 0.5277777777777778,
+     "never practised, new kinds": 0.46875
+    },
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0.027777777777777776,
+     "known": 0.9343065693430657,
+     "practised new kinds": 0.4722222222222222,
+     "never practised, new kinds": 0.4375
+    },
+    {
+     "calls, known": 0.0072992700729927005,
+     "calls, new kinds": 0.1388888888888889,
+     "known": 0.9197080291970803,
+     "practised new kinds": 0.7777777777777778,
+     "never practised, new kinds": 0.6875
+    },
+    {
+     "calls, known": 0.0072992700729927005,
+     "calls, new kinds": 0,
+     "known": 0.9343065693430657,
+     "practised new kinds": 0.8333333333333334,
+     "never practised, new kinds": 0.75
+    },
+    {
+     "calls, known": 0.014598540145985401,
+     "calls, new kinds": 0,
+     "known": 0.948905109489051,
+     "practised new kinds": 0.8333333333333334,
+     "never practised, new kinds": 0.71875
+    }
+   ],
+   [
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0,
+     "known": 0.8248175182481752,
+     "practised new kinds": 0.1388888888888889,
+     "never practised, new kinds": 0.1875
+    },
+    {
+     "calls, known": 0,
+     "calls, new kinds": 3.7222222222222223,
+     "known": 0.8759124087591241,
+     "practised new kinds": 0.16666666666666666,
+     "never practised, new kinds": 0.15625
+    },
+    {
+     "calls, known": 0.014598540145985401,
+     "calls, new kinds": 1.4444444444444444,
+     "known": 0.8321167883211679,
+     "practised new kinds": 0.2222222222222222,
+     "never practised, new kinds": 0.34375
+    },
+    {
+     "calls, known": 0.021897810218978103,
+     "calls, new kinds": 0.5,
+     "known": 0.8540145985401459,
+     "practised new kinds": 0.19444444444444445,
+     "never practised, new kinds": 0.1875
+    },
+    {
+     "calls, known": 0.0072992700729927005,
+     "calls, new kinds": 0.6944444444444444,
+     "known": 0.8540145985401459,
+     "practised new kinds": 0.3611111111111111,
+     "never practised, new kinds": 0.40625
+    },
+    {
+     "calls, known": 0.014598540145985401,
+     "calls, new kinds": 0.5833333333333334,
+     "known": 0.8905109489051095,
+     "practised new kinds": 0.3333333333333333,
+     "never practised, new kinds": 0.34375
+    },
+    {
+     "calls, known": 0.014598540145985401,
+     "calls, new kinds": 0.2222222222222222,
+     "known": 0.8832116788321168,
+     "practised new kinds": 0.6111111111111112,
+     "never practised, new kinds": 0.5625
+    }
+   ],
+   [
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0,
+     "known": 0.8540145985401459,
+     "practised new kinds": 0.3888888888888889,
+     "never practised, new kinds": 0.3125
+    },
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0.9722222222222222,
+     "known": 0.8759124087591241,
+     "practised new kinds": 0.3888888888888889,
+     "never practised, new kinds": 0.40625
+    },
+    {
+     "calls, known": 0.0072992700729927005,
+     "calls, new kinds": 0.2777777777777778,
+     "known": 0.9197080291970803,
+     "practised new kinds": 0.3611111111111111,
+     "never practised, new kinds": 0.40625
+    },
+    {
+     "calls, known": 0.0072992700729927005,
+     "calls, new kinds": 0.08333333333333333,
+     "known": 0.927007299270073,
+     "practised new kinds": 0.5555555555555556,
+     "never practised, new kinds": 0.5
+    },
+    {
+     "calls, known": 0.0072992700729927005,
+     "calls, new kinds": 0.2777777777777778,
+     "known": 0.927007299270073,
+     "practised new kinds": 0.75,
+     "never practised, new kinds": 0.65625
+    },
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0.05555555555555555,
+     "known": 0.9197080291970803,
+     "practised new kinds": 0.6944444444444444,
+     "never practised, new kinds": 0.625
+    },
+    {
+     "calls, known": 0.0072992700729927005,
+     "calls, new kinds": 0,
+     "known": 0.9124087591240876,
+     "practised new kinds": 0.8055555555555556,
+     "never practised, new kinds": 0.6875
+    }
+   ],
+   [
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0,
+     "known": 0.8321167883211679,
+     "practised new kinds": 0.2777777777777778,
+     "never practised, new kinds": 0.25
+    },
+    {
+     "calls, known": 0.0072992700729927005,
+     "calls, new kinds": 0.4722222222222222,
+     "known": 0.8467153284671532,
+     "practised new kinds": 0.5833333333333334,
+     "never practised, new kinds": 0.59375
+    },
+    {
+     "calls, known": 0.021897810218978103,
+     "calls, new kinds": 0,
+     "known": 0.8394160583941606,
+     "practised new kinds": 0.8055555555555556,
+     "never practised, new kinds": 0.75
+    },
+    {
+     "calls, known": 0.021897810218978103,
+     "calls, new kinds": 0,
+     "known": 0.8832116788321168,
+     "practised new kinds": 0.75,
+     "never practised, new kinds": 0.71875
+    },
+    {
+     "calls, known": 0.014598540145985401,
+     "calls, new kinds": 0,
+     "known": 0.8759124087591241,
+     "practised new kinds": 0.8611111111111112,
+     "never practised, new kinds": 0.8125
+    },
+    {
+     "calls, known": 0.0072992700729927005,
+     "calls, new kinds": 0,
+     "known": 0.8905109489051095,
+     "practised new kinds": 0.7777777777777778,
+     "never practised, new kinds": 0.875
+    },
+    {
+     "calls, known": 0.0072992700729927005,
+     "calls, new kinds": 0,
+     "known": 0.8905109489051095,
+     "practised new kinds": 0.8611111111111112,
+     "never practised, new kinds": 0.84375
+    }
+   ],
+   [
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0,
+     "known": 0.8686131386861314,
+     "practised new kinds": 0.3888888888888889,
+     "never practised, new kinds": 0.28125
+    },
+    {
+     "calls, known": 0,
+     "calls, new kinds": 1.2222222222222223,
+     "known": 0.948905109489051,
+     "practised new kinds": 0.3888888888888889,
+     "never practised, new kinds": 0.375
+    },
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0.1111111111111111,
+     "known": 0.9416058394160584,
+     "practised new kinds": 0.5555555555555556,
+     "never practised, new kinds": 0.46875
+    },
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0,
+     "known": 0.948905109489051,
+     "practised new kinds": 0.6388888888888888,
+     "never practised, new kinds": 0.5
+    },
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0.19444444444444445,
+     "known": 0.9343065693430657,
+     "practised new kinds": 0.7222222222222222,
+     "never practised, new kinds": 0.8125
+    },
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0.08333333333333333,
+     "known": 0.9197080291970803,
+     "practised new kinds": 0.8611111111111112,
+     "never practised, new kinds": 0.75
+    },
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0,
+     "known": 0.948905109489051,
+     "practised new kinds": 0.8333333333333334,
+     "never practised, new kinds": 0.75
+    }
+   ],
+   [
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0,
+     "known": 0.8686131386861314,
+     "practised new kinds": 0.2777777777777778,
+     "never practised, new kinds": 0.28125
+    },
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0.8055555555555556,
+     "known": 0.8613138686131386,
+     "practised new kinds": 0.6944444444444444,
+     "never practised, new kinds": 0.65625
+    },
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0.027777777777777776,
+     "known": 0.8759124087591241,
+     "practised new kinds": 0.3333333333333333,
+     "never practised, new kinds": 0.4375
+    },
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0.1388888888888889,
+     "known": 0.9051094890510949,
+     "practised new kinds": 0.3333333333333333,
+     "never practised, new kinds": 0.34375
+    },
+    {
+     "calls, known": 0.021897810218978103,
+     "calls, new kinds": 0.2222222222222222,
+     "known": 0.9343065693430657,
+     "practised new kinds": 0.4722222222222222,
+     "never practised, new kinds": 0.40625
+    },
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0.027777777777777776,
+     "known": 0.9343065693430657,
+     "practised new kinds": 0.4444444444444444,
+     "never practised, new kinds": 0.46875
+    },
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0.027777777777777776,
+     "known": 0.9635036496350365,
+     "practised new kinds": 0.5555555555555556,
+     "never practised, new kinds": 0.46875
+    }
+   ],
+   [
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0,
+     "known": 0.7737226277372263,
+     "practised new kinds": 0.3611111111111111,
+     "never practised, new kinds": 0.25
+    },
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0.9166666666666666,
+     "known": 0.8832116788321168,
+     "practised new kinds": 0.2777777777777778,
+     "never practised, new kinds": 0.25
+    },
+    {
+     "calls, known": 0.0364963503649635,
+     "calls, new kinds": 0.2777777777777778,
+     "known": 0.8686131386861314,
+     "practised new kinds": 0.3333333333333333,
+     "never practised, new kinds": 0.40625
+    },
+    {
+     "calls, known": 0.0072992700729927005,
+     "calls, new kinds": 0.05555555555555555,
+     "known": 0.8978102189781022,
+     "practised new kinds": 0.3611111111111111,
+     "never practised, new kinds": 0.34375
+    },
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0.1388888888888889,
+     "known": 0.9124087591240876,
+     "practised new kinds": 0.75,
+     "never practised, new kinds": 0.6875
+    },
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0.08333333333333333,
+     "known": 0.9124087591240876,
+     "practised new kinds": 0.7777777777777778,
+     "never practised, new kinds": 0.625
+    },
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0,
+     "known": 0.927007299270073,
+     "practised new kinds": 0.8611111111111112,
+     "never practised, new kinds": 0.75
+    }
+   ],
+   [
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0,
+     "known": 0.8394160583941606,
+     "practised new kinds": 0.1111111111111111,
+     "never practised, new kinds": 0.15625
+    },
+    {
+     "calls, known": 0.043795620437956206,
+     "calls, new kinds": 2.9722222222222223,
+     "known": 0.8686131386861314,
+     "practised new kinds": 0.16666666666666666,
+     "never practised, new kinds": 0.15625
+    },
+    {
+     "calls, known": 0.014598540145985401,
+     "calls, new kinds": 1.1666666666666667,
+     "known": 0.8832116788321168,
+     "practised new kinds": 0.16666666666666666,
+     "never practised, new kinds": 0.125
+    },
+    {
+     "calls, known": 0.0072992700729927005,
+     "calls, new kinds": 0.3055555555555556,
+     "known": 0.8905109489051095,
+     "practised new kinds": 0.19444444444444445,
+     "never practised, new kinds": 0.15625
+    },
+    {
+     "calls, known": 0.014598540145985401,
+     "calls, new kinds": 0.3888888888888889,
+     "known": 0.9051094890510949,
+     "practised new kinds": 0.5277777777777778,
+     "never practised, new kinds": 0.4375
+    },
+    {
+     "calls, known": 0.0072992700729927005,
+     "calls, new kinds": 0.2777777777777778,
+     "known": 0.9051094890510949,
+     "practised new kinds": 0.5833333333333334,
+     "never practised, new kinds": 0.53125
+    },
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0.3055555555555556,
+     "known": 0.9124087591240876,
+     "practised new kinds": 0.6666666666666666,
+     "never practised, new kinds": 0.59375
+    }
+   ],
+   [
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0,
+     "known": 0.9051094890510949,
+     "practised new kinds": 0.19444444444444445,
+     "never practised, new kinds": 0.0625
+    },
+    {
+     "calls, known": 0,
+     "calls, new kinds": 1.3888888888888888,
+     "known": 0.8832116788321168,
+     "practised new kinds": 0.3055555555555556,
+     "never practised, new kinds": 0.09375
+    },
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0.1388888888888889,
+     "known": 0.948905109489051,
+     "practised new kinds": 0.4444444444444444,
+     "never practised, new kinds": 0.375
+    },
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0.027777777777777776,
+     "known": 0.9124087591240876,
+     "practised new kinds": 0.6111111111111112,
+     "never practised, new kinds": 0.34375
+    },
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0.05555555555555555,
+     "known": 0.9197080291970803,
+     "practised new kinds": 0.6666666666666666,
+     "never practised, new kinds": 0.375
+    },
+    {
+     "calls, known": 0.014598540145985401,
+     "calls, new kinds": 0.08333333333333333,
+     "known": 0.8978102189781022,
+     "practised new kinds": 0.8611111111111112,
+     "never practised, new kinds": 0.5625
+    },
+    {
+     "calls, known": 0.014598540145985401,
+     "calls, new kinds": 0,
+     "known": 0.8905109489051095,
+     "practised new kinds": 0.8611111111111112,
+     "never practised, new kinds": 0.6875
+    }
+   ]
+  ]
+ },
+ {
+  "side": "today, from the easy puzzles",
+  "maps": [
+   [
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0,
+     "known": 0.19708029197080293,
+     "practised new kinds": 0.1388888888888889,
+     "never practised, new kinds": 0.15625
+    },
+    {
+     "calls, known": 2.343065693430657,
+     "calls, new kinds": 3.6944444444444446,
+     "known": 0.5620437956204379,
+     "practised new kinds": 0.3611111111111111,
+     "never practised, new kinds": 0.375
+    },
+    {
+     "calls, known": 1.7664233576642336,
+     "calls, new kinds": 1,
+     "known": 0.5766423357664233,
+     "practised new kinds": 0.6111111111111112,
+     "never practised, new kinds": 0.5625
+    },
+    {
+     "calls, known": 1.5693430656934306,
+     "calls, new kinds": 0.7222222222222222,
+     "known": 0.5912408759124088,
+     "practised new kinds": 0.6388888888888888,
+     "never practised, new kinds": 0.4375
+    },
+    {
+     "calls, known": 1.4817518248175183,
+     "calls, new kinds": 0.6111111111111112,
+     "known": 0.6423357664233577,
+     "practised new kinds": 0.5833333333333334,
+     "never practised, new kinds": 0.34375
+    },
+    {
+     "calls, known": 1.0656934306569343,
+     "calls, new kinds": 0.4444444444444444,
+     "known": 0.6277372262773723,
+     "practised new kinds": 0.4722222222222222,
+     "never practised, new kinds": 0.375
+    },
+    {
+     "calls, known": 1.1532846715328466,
+     "calls, new kinds": 0.3611111111111111,
+     "known": 0.5985401459854015,
+     "practised new kinds": 0.5555555555555556,
+     "never practised, new kinds": 0.4375
+    }
+   ],
+   [
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0,
+     "known": 0.23357664233576642,
+     "practised new kinds": 0.16666666666666666,
+     "never practised, new kinds": 0.15625
+    },
+    {
+     "calls, known": 2.6204379562043796,
+     "calls, new kinds": 3.8055555555555554,
+     "known": 0.5401459854014599,
+     "practised new kinds": 0.5833333333333334,
+     "never practised, new kinds": 0.53125
+    },
+    {
+     "calls, known": 2.2335766423357666,
+     "calls, new kinds": 1.5,
+     "known": 0.5693430656934306,
+     "practised new kinds": 0.6111111111111112,
+     "never practised, new kinds": 0.5625
+    },
+    {
+     "calls, known": 1.3941605839416058,
+     "calls, new kinds": 0.5555555555555556,
+     "known": 0.6058394160583942,
+     "practised new kinds": 0.6944444444444444,
+     "never practised, new kinds": 0.59375
+    },
+    {
+     "calls, known": 1.2262773722627738,
+     "calls, new kinds": 0.19444444444444445,
+     "known": 0.6204379562043796,
+     "practised new kinds": 0.75,
+     "never practised, new kinds": 0.625
+    },
+    {
+     "calls, known": 1.0364963503649636,
+     "calls, new kinds": 0.16666666666666666,
+     "known": 0.656934306569343,
+     "practised new kinds": 0.75,
+     "never practised, new kinds": 0.65625
+    },
+    {
+     "calls, known": 0.8394160583941606,
+     "calls, new kinds": 0.2222222222222222,
+     "known": 0.6423357664233577,
+     "practised new kinds": 0.7777777777777778,
+     "never practised, new kinds": 0.59375
+    }
+   ],
+   [
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0,
+     "known": 0.15328467153284672,
+     "practised new kinds": 0.1111111111111111,
+     "never practised, new kinds": 0.1875
+    },
+    {
+     "calls, known": 2.8686131386861313,
+     "calls, new kinds": 5.722222222222222,
+     "known": 0.45255474452554745,
+     "practised new kinds": 0.19444444444444445,
+     "never practised, new kinds": 0.15625
+    },
+    {
+     "calls, known": 2.145985401459854,
+     "calls, new kinds": 4.166666666666667,
+     "known": 0.5693430656934306,
+     "practised new kinds": 0.19444444444444445,
+     "never practised, new kinds": 0.125
+    },
+    {
+     "calls, known": 1.7883211678832116,
+     "calls, new kinds": 2.9722222222222223,
+     "known": 0.5766423357664233,
+     "practised new kinds": 0.2222222222222222,
+     "never practised, new kinds": 0.1875
+    },
+    {
+     "calls, known": 1.4744525547445255,
+     "calls, new kinds": 0.9722222222222222,
+     "known": 0.6204379562043796,
+     "practised new kinds": 0.4722222222222222,
+     "never practised, new kinds": 0.5
+    },
+    {
+     "calls, known": 1.2992700729927007,
+     "calls, new kinds": 0.5277777777777778,
+     "known": 0.6496350364963503,
+     "practised new kinds": 0.5277777777777778,
+     "never practised, new kinds": 0.40625
+    },
+    {
+     "calls, known": 1.1532846715328466,
+     "calls, new kinds": 0.6111111111111112,
+     "known": 0.656934306569343,
+     "practised new kinds": 0.5833333333333334,
+     "never practised, new kinds": 0.5
+    }
+   ],
+   [
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0,
+     "known": 0.23357664233576642,
+     "practised new kinds": 0.1111111111111111,
+     "never practised, new kinds": 0.09375
+    },
+    {
+     "calls, known": 2.5693430656934306,
+     "calls, new kinds": 5.083333333333333,
+     "known": 0.6131386861313869,
+     "practised new kinds": 0.05555555555555555,
+     "never practised, new kinds": 0.15625
+    },
+    {
+     "calls, known": 1.6423357664233578,
+     "calls, new kinds": 4.083333333333333,
+     "known": 0.6642335766423357,
+     "practised new kinds": 0.2777777777777778,
+     "never practised, new kinds": 0.375
+    },
+    {
+     "calls, known": 1.2043795620437956,
+     "calls, new kinds": 3.361111111111111,
+     "known": 0.6642335766423357,
+     "practised new kinds": 0.2777777777777778,
+     "never practised, new kinds": 0.34375
+    },
+    {
+     "calls, known": 1.2773722627737227,
+     "calls, new kinds": 3.5833333333333335,
+     "known": 0.6715328467153284,
+     "practised new kinds": 0.3055555555555556,
+     "never practised, new kinds": 0.34375
+    },
+    {
+     "calls, known": 1.167883211678832,
+     "calls, new kinds": 2.5833333333333335,
+     "known": 0.635036496350365,
+     "practised new kinds": 0.3333333333333333,
+     "never practised, new kinds": 0.34375
+    },
+    {
+     "calls, known": 1.145985401459854,
+     "calls, new kinds": 2.5277777777777777,
+     "known": 0.635036496350365,
+     "practised new kinds": 0.4166666666666667,
+     "never practised, new kinds": 0.375
+    }
+   ],
+   [
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0,
+     "known": 0.20437956204379562,
+     "practised new kinds": 0.19444444444444445,
+     "never practised, new kinds": 0.21875
+    },
+    {
+     "calls, known": 2.934306569343066,
+     "calls, new kinds": 5.833333333333333,
+     "known": 0.5255474452554745,
+     "practised new kinds": 0.2777777777777778,
+     "never practised, new kinds": 0.1875
+    },
+    {
+     "calls, known": 2.021897810218978,
+     "calls, new kinds": 1.6666666666666667,
+     "known": 0.6058394160583942,
+     "practised new kinds": 0.6388888888888888,
+     "never practised, new kinds": 0.5625
+    },
+    {
+     "calls, known": 1.686131386861314,
+     "calls, new kinds": 0.8611111111111112,
+     "known": 0.6131386861313869,
+     "practised new kinds": 0.6388888888888888,
+     "never practised, new kinds": 0.5625
+    },
+    {
+     "calls, known": 1.3941605839416058,
+     "calls, new kinds": 1.0555555555555556,
+     "known": 0.583941605839416,
+     "practised new kinds": 0.6388888888888888,
+     "never practised, new kinds": 0.5625
+    },
+    {
+     "calls, known": 1.2116788321167884,
+     "calls, new kinds": 0.8333333333333334,
+     "known": 0.6496350364963503,
+     "practised new kinds": 0.6388888888888888,
+     "never practised, new kinds": 0.5625
+    },
+    {
+     "calls, known": 1.1386861313868613,
+     "calls, new kinds": 1,
+     "known": 0.6496350364963503,
+     "practised new kinds": 0.6111111111111112,
+     "never practised, new kinds": 0.53125
+    }
+   ],
+   [
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0,
+     "known": 0.20437956204379562,
+     "practised new kinds": 0.08333333333333333,
+     "never practised, new kinds": 0.125
+    },
+    {
+     "calls, known": 2.394160583941606,
+     "calls, new kinds": 4.944444444444445,
+     "known": 0.5401459854014599,
+     "practised new kinds": 0.3888888888888889,
+     "never practised, new kinds": 0.34375
+    },
+    {
+     "calls, known": 1.6788321167883211,
+     "calls, new kinds": 3.6666666666666665,
+     "known": 0.708029197080292,
+     "practised new kinds": 0.2222222222222222,
+     "never practised, new kinds": 0.1875
+    },
+    {
+     "calls, known": 1.051094890510949,
+     "calls, new kinds": 2.5833333333333335,
+     "known": 0.6715328467153284,
+     "practised new kinds": 0.3611111111111111,
+     "never practised, new kinds": 0.21875
+    },
+    {
+     "calls, known": 0.8175182481751825,
+     "calls, new kinds": 1.4722222222222223,
+     "known": 0.6861313868613139,
+     "practised new kinds": 0.6666666666666666,
+     "never practised, new kinds": 0.4375
+    },
+    {
+     "calls, known": 0.8248175182481752,
+     "calls, new kinds": 1.0833333333333333,
+     "known": 0.6788321167883211,
+     "practised new kinds": 0.4722222222222222,
+     "never practised, new kinds": 0.3125
+    },
+    {
+     "calls, known": 0.8978102189781022,
+     "calls, new kinds": 1.2222222222222223,
+     "known": 0.6715328467153284,
+     "practised new kinds": 0.5277777777777778,
+     "never practised, new kinds": 0.4375
+    }
+   ],
+   [
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0,
+     "known": 0.25547445255474455,
+     "practised new kinds": 0.08333333333333333,
+     "never practised, new kinds": 0.09375
+    },
+    {
+     "calls, known": 2.7372262773722627,
+     "calls, new kinds": 5.416666666666667,
+     "known": 0.5693430656934306,
+     "practised new kinds": 0.1388888888888889,
+     "never practised, new kinds": 0.21875
+    },
+    {
+     "calls, known": 1.5401459854014599,
+     "calls, new kinds": 4.222222222222222,
+     "known": 0.656934306569343,
+     "practised new kinds": 0.1111111111111111,
+     "never practised, new kinds": 0.125
+    },
+    {
+     "calls, known": 1.6204379562043796,
+     "calls, new kinds": 3.0555555555555554,
+     "known": 0.6715328467153284,
+     "practised new kinds": 0.2777777777777778,
+     "never practised, new kinds": 0.15625
+    },
+    {
+     "calls, known": 1.3284671532846715,
+     "calls, new kinds": 2.3333333333333335,
+     "known": 0.6642335766423357,
+     "practised new kinds": 0.3888888888888889,
+     "never practised, new kinds": 0.3125
+    },
+    {
+     "calls, known": 1.2627737226277371,
+     "calls, new kinds": 2.2777777777777777,
+     "known": 0.6496350364963503,
+     "practised new kinds": 0.3055555555555556,
+     "never practised, new kinds": 0.25
+    },
+    {
+     "calls, known": 1.102189781021898,
+     "calls, new kinds": 1.8611111111111112,
+     "known": 0.6496350364963503,
+     "practised new kinds": 0.2777777777777778,
+     "never practised, new kinds": 0.3125
+    }
+   ],
+   [
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0,
+     "known": 0.24817518248175183,
+     "practised new kinds": 0.1388888888888889,
+     "never practised, new kinds": 0.125
+    },
+    {
+     "calls, known": 3.051094890510949,
+     "calls, new kinds": 3.0277777777777777,
+     "known": 0.40875912408759124,
+     "practised new kinds": 0.4166666666666667,
+     "never practised, new kinds": 0.375
+    },
+    {
+     "calls, known": 2.437956204379562,
+     "calls, new kinds": 1.4722222222222223,
+     "known": 0.5912408759124088,
+     "practised new kinds": 0.5833333333333334,
+     "never practised, new kinds": 0.40625
+    },
+    {
+     "calls, known": 1.9781021897810218,
+     "calls, new kinds": 1.1111111111111112,
+     "known": 0.6131386861313869,
+     "practised new kinds": 0.6111111111111112,
+     "never practised, new kinds": 0.46875
+    },
+    {
+     "calls, known": 1.4233576642335766,
+     "calls, new kinds": 1.1944444444444444,
+     "known": 0.6934306569343066,
+     "practised new kinds": 0.6111111111111112,
+     "never practised, new kinds": 0.5
+    },
+    {
+     "calls, known": 1.27007299270073,
+     "calls, new kinds": 1.1111111111111112,
+     "known": 0.6934306569343066,
+     "practised new kinds": 0.6388888888888888,
+     "never practised, new kinds": 0.46875
+    },
+    {
+     "calls, known": 1.3284671532846715,
+     "calls, new kinds": 1.1111111111111112,
+     "known": 0.6423357664233577,
+     "practised new kinds": 0.5555555555555556,
+     "never practised, new kinds": 0.34375
+    }
+   ],
+   [
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0,
+     "known": 0.16058394160583941,
+     "practised new kinds": 0.1111111111111111,
+     "never practised, new kinds": 0.09375
+    },
+    {
+     "calls, known": 2.1386861313868613,
+     "calls, new kinds": 4.972222222222222,
+     "known": 0.5766423357664233,
+     "practised new kinds": 0.1388888888888889,
+     "never practised, new kinds": 0.125
+    },
+    {
+     "calls, known": 1.7956204379562044,
+     "calls, new kinds": 2.861111111111111,
+     "known": 0.5985401459854015,
+     "practised new kinds": 0.3611111111111111,
+     "never practised, new kinds": 0.3125
+    },
+    {
+     "calls, known": 1.5255474452554745,
+     "calls, new kinds": 2,
+     "known": 0.6204379562043796,
+     "practised new kinds": 0.4166666666666667,
+     "never practised, new kinds": 0.375
+    },
+    {
+     "calls, known": 1.467153284671533,
+     "calls, new kinds": 1.7777777777777777,
+     "known": 0.6423357664233577,
+     "practised new kinds": 0.4722222222222222,
+     "never practised, new kinds": 0.46875
+    },
+    {
+     "calls, known": 1.3722627737226278,
+     "calls, new kinds": 1.5555555555555556,
+     "known": 0.635036496350365,
+     "practised new kinds": 0.5277777777777778,
+     "never practised, new kinds": 0.5
+    },
+    {
+     "calls, known": 1.364963503649635,
+     "calls, new kinds": 1.6111111111111112,
+     "known": 0.6204379562043796,
+     "practised new kinds": 0.6666666666666666,
+     "never practised, new kinds": 0.5625
+    }
+   ],
+   [
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0,
+     "known": 0.19708029197080293,
+     "practised new kinds": 0.05555555555555555,
+     "never practised, new kinds": 0.0625
+    },
+    {
+     "calls, known": 2.678832116788321,
+     "calls, new kinds": 5.138888888888889,
+     "known": 0.5766423357664233,
+     "practised new kinds": 0.16666666666666666,
+     "never practised, new kinds": 0.125
+    },
+    {
+     "calls, known": 1.7372262773722629,
+     "calls, new kinds": 3.2222222222222223,
+     "known": 0.6642335766423357,
+     "practised new kinds": 0.3888888888888889,
+     "never practised, new kinds": 0.34375
+    },
+    {
+     "calls, known": 1.4452554744525548,
+     "calls, new kinds": 2.361111111111111,
+     "known": 0.6788321167883211,
+     "practised new kinds": 0.4166666666666667,
+     "never practised, new kinds": 0.34375
+    },
+    {
+     "calls, known": 1.3211678832116789,
+     "calls, new kinds": 1.5833333333333333,
+     "known": 0.6788321167883211,
+     "practised new kinds": 0.4722222222222222,
+     "never practised, new kinds": 0.4375
+    },
+    {
+     "calls, known": 1.2773722627737227,
+     "calls, new kinds": 1.5555555555555556,
+     "known": 0.6277372262773723,
+     "practised new kinds": 0.5,
+     "never practised, new kinds": 0.46875
+    },
+    {
+     "calls, known": 1.27007299270073,
+     "calls, new kinds": 1.25,
+     "known": 0.656934306569343,
+     "practised new kinds": 0.6666666666666666,
+     "never practised, new kinds": 0.5625
+    }
+   ],
+   [
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0,
+     "known": 0.23357664233576642,
+     "practised new kinds": 0.08333333333333333,
+     "never practised, new kinds": 0.0625
+    },
+    {
+     "calls, known": 2.6861313868613137,
+     "calls, new kinds": 3.861111111111111,
+     "known": 0.5182481751824818,
+     "practised new kinds": 0.5,
+     "never practised, new kinds": 0.5
+    },
+    {
+     "calls, known": 2.2116788321167884,
+     "calls, new kinds": 2.638888888888889,
+     "known": 0.6131386861313869,
+     "practised new kinds": 0.5,
+     "never practised, new kinds": 0.53125
+    },
+    {
+     "calls, known": 1.686131386861314,
+     "calls, new kinds": 2.5555555555555554,
+     "known": 0.6423357664233577,
+     "practised new kinds": 0.4444444444444444,
+     "never practised, new kinds": 0.4375
+    },
+    {
+     "calls, known": 1.437956204379562,
+     "calls, new kinds": 1.8333333333333333,
+     "known": 0.5985401459854015,
+     "practised new kinds": 0.4166666666666667,
+     "never practised, new kinds": 0.46875
+    },
+    {
+     "calls, known": 1.3795620437956204,
+     "calls, new kinds": 1.8611111111111112,
+     "known": 0.5985401459854015,
+     "practised new kinds": 0.4722222222222222,
+     "never practised, new kinds": 0.46875
+    },
+    {
+     "calls, known": 1.3065693430656935,
+     "calls, new kinds": 1.8333333333333333,
+     "known": 0.583941605839416,
+     "practised new kinds": 0.6666666666666666,
+     "never practised, new kinds": 0.65625
+    }
+   ],
+   [
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0,
+     "known": 0.22627737226277372,
+     "practised new kinds": 0.1111111111111111,
+     "never practised, new kinds": 0.0625
+    },
+    {
+     "calls, known": 2.4671532846715327,
+     "calls, new kinds": 5.25,
+     "known": 0.583941605839416,
+     "practised new kinds": 0.19444444444444445,
+     "never practised, new kinds": 0.15625
+    },
+    {
+     "calls, known": 1.8905109489051095,
+     "calls, new kinds": 3.5833333333333335,
+     "known": 0.6423357664233577,
+     "practised new kinds": 0.4444444444444444,
+     "never practised, new kinds": 0.375
+    },
+    {
+     "calls, known": 1.6788321167883211,
+     "calls, new kinds": 2.861111111111111,
+     "known": 0.6131386861313869,
+     "practised new kinds": 0.4444444444444444,
+     "never practised, new kinds": 0.3125
+    },
+    {
+     "calls, known": 1.4598540145985401,
+     "calls, new kinds": 1.9722222222222223,
+     "known": 0.656934306569343,
+     "practised new kinds": 0.3888888888888889,
+     "never practised, new kinds": 0.3125
+    },
+    {
+     "calls, known": 1.2481751824817517,
+     "calls, new kinds": 1.8333333333333333,
+     "known": 0.7007299270072993,
+     "practised new kinds": 0.3888888888888889,
+     "never practised, new kinds": 0.3125
+    },
+    {
+     "calls, known": 1.1240875912408759,
+     "calls, new kinds": 1.6388888888888888,
+     "known": 0.6861313868613139,
+     "practised new kinds": 0.3888888888888889,
+     "never practised, new kinds": 0.3125
+    }
+   ],
+   [
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0,
+     "known": 0.21897810218978103,
+     "practised new kinds": 0.08333333333333333,
+     "never practised, new kinds": 0.125
+    },
+    {
+     "calls, known": 2.781021897810219,
+     "calls, new kinds": 4.861111111111111,
+     "known": 0.5328467153284672,
+     "practised new kinds": 0.5277777777777778,
+     "never practised, new kinds": 0.5625
+    },
+    {
+     "calls, known": 1.9124087591240877,
+     "calls, new kinds": 3,
+     "known": 0.5474452554744526,
+     "practised new kinds": 0.5277777777777778,
+     "never practised, new kinds": 0.59375
+    },
+    {
+     "calls, known": 1.686131386861314,
+     "calls, new kinds": 1.7777777777777777,
+     "known": 0.5620437956204379,
+     "practised new kinds": 0.6111111111111112,
+     "never practised, new kinds": 0.59375
+    },
+    {
+     "calls, known": 1.6496350364963503,
+     "calls, new kinds": 1.0555555555555556,
+     "known": 0.6277372262773723,
+     "practised new kinds": 0.75,
+     "never practised, new kinds": 0.75
+    },
+    {
+     "calls, known": 1.3722627737226278,
+     "calls, new kinds": 1.0555555555555556,
+     "known": 0.6423357664233577,
+     "practised new kinds": 0.7222222222222222,
+     "never practised, new kinds": 0.59375
+    },
+    {
+     "calls, known": 1.2408759124087592,
+     "calls, new kinds": 1.0555555555555556,
+     "known": 0.6496350364963503,
+     "practised new kinds": 0.75,
+     "never practised, new kinds": 0.59375
+    }
+   ],
+   [
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0,
+     "known": 0.2846715328467153,
+     "practised new kinds": 0.05555555555555555,
+     "never practised, new kinds": 0
+    },
+    {
+     "calls, known": 2.3795620437956204,
+     "calls, new kinds": 3.9722222222222223,
+     "known": 0.4744525547445255,
+     "practised new kinds": 0.3888888888888889,
+     "never practised, new kinds": 0.3125
+    },
+    {
+     "calls, known": 1.6131386861313868,
+     "calls, new kinds": 2.6666666666666665,
+     "known": 0.6496350364963503,
+     "practised new kinds": 0.4166666666666667,
+     "never practised, new kinds": 0.28125
+    },
+    {
+     "calls, known": 1.3576642335766422,
+     "calls, new kinds": 2,
+     "known": 0.5620437956204379,
+     "practised new kinds": 0.3333333333333333,
+     "never practised, new kinds": 0.28125
+    },
+    {
+     "calls, known": 1.3430656934306568,
+     "calls, new kinds": 1.8055555555555556,
+     "known": 0.6788321167883211,
+     "practised new kinds": 0.5555555555555556,
+     "never practised, new kinds": 0.375
+    },
+    {
+     "calls, known": 1.1897810218978102,
+     "calls, new kinds": 1.6666666666666667,
+     "known": 0.7299270072992701,
+     "practised new kinds": 0.5833333333333334,
+     "never practised, new kinds": 0.40625
+    },
+    {
+     "calls, known": 1.145985401459854,
+     "calls, new kinds": 1.5555555555555556,
+     "known": 0.7445255474452555,
+     "practised new kinds": 0.5277777777777778,
+     "never practised, new kinds": 0.40625
+    }
+   ],
+   [
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0,
+     "known": 0.2773722627737226,
+     "practised new kinds": 0.1388888888888889,
+     "never practised, new kinds": 0.09375
+    },
+    {
+     "calls, known": 2.54014598540146,
+     "calls, new kinds": 5.166666666666667,
+     "known": 0.39416058394160586,
+     "practised new kinds": 0.2777777777777778,
+     "never practised, new kinds": 0.4375
+    },
+    {
+     "calls, known": 1.6569343065693432,
+     "calls, new kinds": 3.5,
+     "known": 0.583941605839416,
+     "practised new kinds": 0.4166666666666667,
+     "never practised, new kinds": 0.53125
+    },
+    {
+     "calls, known": 1.5912408759124088,
+     "calls, new kinds": 2.5833333333333335,
+     "known": 0.6058394160583942,
+     "practised new kinds": 0.5,
+     "never practised, new kinds": 0.59375
+    },
+    {
+     "calls, known": 1.467153284671533,
+     "calls, new kinds": 2.3055555555555554,
+     "known": 0.5912408759124088,
+     "practised new kinds": 0.5,
+     "never practised, new kinds": 0.59375
+    },
+    {
+     "calls, known": 1.5693430656934306,
+     "calls, new kinds": 1.75,
+     "known": 0.5985401459854015,
+     "practised new kinds": 0.5833333333333334,
+     "never practised, new kinds": 0.5625
+    },
+    {
+     "calls, known": 1.5036496350364963,
+     "calls, new kinds": 1,
+     "known": 0.5912408759124088,
+     "practised new kinds": 0.5833333333333334,
+     "never practised, new kinds": 0.59375
+    }
+   ],
+   [
+    {
+     "calls, known": 0,
+     "calls, new kinds": 0,
+     "known": 0.18248175182481752,
+     "practised new kinds": 0.1111111111111111,
+     "never practised, new kinds": 0.125
+    },
+    {
+     "calls, known": 2.6715328467153285,
+     "calls, new kinds": 4.138888888888889,
+     "known": 0.5255474452554745,
+     "practised new kinds": 0.3888888888888889,
+     "never practised, new kinds": 0.375
+    },
+    {
+     "calls, known": 1.7007299270072993,
+     "calls, new kinds": 1.1944444444444444,
+     "known": 0.6277372262773723,
+     "practised new kinds": 0.6944444444444444,
+     "never practised, new kinds": 0.59375
+    },
+    {
+     "calls, known": 1.5912408759124088,
+     "calls, new kinds": 0.4444444444444444,
+     "known": 0.6277372262773723,
+     "practised new kinds": 0.6944444444444444,
+     "never practised, new kinds": 0.53125
+    },
+    {
+     "calls, known": 1.3795620437956204,
+     "calls, new kinds": 0.4166666666666667,
+     "known": 0.6715328467153284,
+     "practised new kinds": 0.75,
+     "never practised, new kinds": 0.53125
+    },
+    {
+     "calls, known": 1.3576642335766422,
+     "calls, new kinds": 0.2777777777777778,
+     "known": 0.6715328467153284,
+     "practised new kinds": 0.7222222222222222,
+     "never practised, new kinds": 0.5
+    },
+    {
+     "calls, known": 1.3357664233576643,
+     "calls, new kinds": 0.2777777777777778,
+     "known": 0.656934306569343,
+     "practised new kinds": 0.7777777777777778,
+     "never practised, new kinds": 0.53125
+    }
+   ]
+  ]
+ }
+]

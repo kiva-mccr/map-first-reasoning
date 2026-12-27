@@ -1,0 +1,2482 @@
+[
+ {
+  "starter": "easy",
+  "way": "only when stuck",
+  "maps": [
+   [
+    {
+     "round": 1,
+     "calls": 512,
+     "now": 512,
+     "never right": 109,
+     "practised": 0.4913294797687861,
+     "never": 0.2265625,
+     "never, hard five": 0.125
+    },
+    {
+     "round": 4,
+     "calls": 735,
+     "now": 101,
+     "never right": 68,
+     "practised": 0.6069364161849711,
+     "never": 0.3359375,
+     "never, hard five": 0.275
+    },
+    {
+     "round": 8,
+     "calls": 879,
+     "now": 28,
+     "never right": 59,
+     "practised": 0.6473988439306358,
+     "never": 0.3515625,
+     "never, hard five": 0.275
+    },
+    {
+     "round": 16,
+     "calls": 1239,
+     "now": 58,
+     "never right": 58,
+     "practised": 0.630057803468208,
+     "never": 0.34375,
+     "never, hard five": 0.275
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 523,
+     "now": 523,
+     "never right": 117,
+     "practised": 0.3988439306358382,
+     "never": 0.1953125,
+     "never, hard five": 0.1
+    },
+    {
+     "round": 4,
+     "calls": 881,
+     "now": 123,
+     "never right": 69,
+     "practised": 0.5606936416184971,
+     "never": 0.296875,
+     "never, hard five": 0.275
+    },
+    {
+     "round": 8,
+     "calls": 995,
+     "now": 24,
+     "never right": 54,
+     "practised": 0.6473988439306358,
+     "never": 0.3671875,
+     "never, hard five": 0.275
+    },
+    {
+     "round": 16,
+     "calls": 1249,
+     "now": 55,
+     "never right": 53,
+     "practised": 0.6473988439306358,
+     "never": 0.359375,
+     "never, hard five": 0.25
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 464,
+     "now": 464,
+     "never right": 97,
+     "practised": 0.44508670520231214,
+     "never": 0.265625,
+     "never, hard five": 0.15
+    },
+    {
+     "round": 4,
+     "calls": 762,
+     "now": 120,
+     "never right": 73,
+     "practised": 0.5606936416184971,
+     "never": 0.2421875,
+     "never, hard five": 0.1
+    },
+    {
+     "round": 8,
+     "calls": 934,
+     "now": 40,
+     "never right": 63,
+     "practised": 0.5895953757225434,
+     "never": 0.265625,
+     "never, hard five": 0.175
+    },
+    {
+     "round": 16,
+     "calls": 1336,
+     "now": 74,
+     "never right": 62,
+     "practised": 0.6069364161849711,
+     "never": 0.296875,
+     "never, hard five": 0.175
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 423,
+     "now": 423,
+     "never right": 100,
+     "practised": 0.5086705202312138,
+     "never": 0.25,
+     "never, hard five": 0.15
+    },
+    {
+     "round": 4,
+     "calls": 613,
+     "now": 108,
+     "never right": 66,
+     "practised": 0.5549132947976878,
+     "never": 0.25,
+     "never, hard five": 0.125
+    },
+    {
+     "round": 8,
+     "calls": 759,
+     "now": 34,
+     "never right": 59,
+     "practised": 0.6127167630057804,
+     "never": 0.3125,
+     "never, hard five": 0.225
+    },
+    {
+     "round": 16,
+     "calls": 1125,
+     "now": 59,
+     "never right": 57,
+     "practised": 0.6184971098265896,
+     "never": 0.3125,
+     "never, hard five": 0.25
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 473,
+     "now": 473,
+     "never right": 111,
+     "practised": 0.30057803468208094,
+     "never": 0.15625,
+     "never, hard five": 0.15
+    },
+    {
+     "round": 4,
+     "calls": 786,
+     "now": 130,
+     "never right": 67,
+     "practised": 0.5895953757225434,
+     "never": 0.3125,
+     "never, hard five": 0.15
+    },
+    {
+     "round": 8,
+     "calls": 987,
+     "now": 41,
+     "never right": 59,
+     "practised": 0.630057803468208,
+     "never": 0.359375,
+     "never, hard five": 0.275
+    },
+    {
+     "round": 16,
+     "calls": 1402,
+     "now": 70,
+     "never right": 51,
+     "practised": 0.6473988439306358,
+     "never": 0.328125,
+     "never, hard five": 0.275
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 427,
+     "now": 427,
+     "never right": 107,
+     "practised": 0.5838150289017341,
+     "never": 0.3359375,
+     "never, hard five": 0.275
+    },
+    {
+     "round": 4,
+     "calls": 617,
+     "now": 109,
+     "never right": 65,
+     "practised": 0.6242774566473989,
+     "never": 0.3203125,
+     "never, hard five": 0.275
+    },
+    {
+     "round": 8,
+     "calls": 792,
+     "now": 33,
+     "never right": 65,
+     "practised": 0.630057803468208,
+     "never": 0.328125,
+     "never, hard five": 0.275
+    },
+    {
+     "round": 16,
+     "calls": 1206,
+     "now": 61,
+     "never right": 64,
+     "practised": 0.630057803468208,
+     "never": 0.359375,
+     "never, hard five": 0.25
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 491,
+     "now": 491,
+     "never right": 105,
+     "practised": 0.3872832369942196,
+     "never": 0.1953125,
+     "never, hard five": 0.125
+    },
+    {
+     "round": 4,
+     "calls": 712,
+     "now": 103,
+     "never right": 69,
+     "practised": 0.6184971098265896,
+     "never": 0.328125,
+     "never, hard five": 0.275
+    },
+    {
+     "round": 8,
+     "calls": 863,
+     "now": 35,
+     "never right": 60,
+     "practised": 0.630057803468208,
+     "never": 0.359375,
+     "never, hard five": 0.25
+    },
+    {
+     "round": 16,
+     "calls": 1241,
+     "now": 60,
+     "never right": 60,
+     "practised": 0.6242774566473989,
+     "never": 0.3203125,
+     "never, hard five": 0.225
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 416,
+     "now": 416,
+     "never right": 96,
+     "practised": 0.5606936416184971,
+     "never": 0.40625,
+     "never, hard five": 0.125
+    },
+    {
+     "round": 4,
+     "calls": 586,
+     "now": 66,
+     "never right": 47,
+     "practised": 0.7283236994219653,
+     "never": 0.4921875,
+     "never, hard five": 0.35
+    },
+    {
+     "round": 8,
+     "calls": 728,
+     "now": 38,
+     "never right": 42,
+     "practised": 0.7341040462427746,
+     "never": 0.4296875,
+     "never, hard five": 0.35
+    },
+    {
+     "round": 16,
+     "calls": 1026,
+     "now": 38,
+     "never right": 38,
+     "practised": 0.7225433526011561,
+     "never": 0.3984375,
+     "never, hard five": 0.35
+    }
+   ]
+  ]
+ },
+ {
+  "starter": "easy",
+  "way": "also when wrong",
+  "maps": [
+   [
+    {
+     "round": 1,
+     "calls": 584,
+     "now": 584,
+     "never right": 106,
+     "practised": 0.5086705202312138,
+     "never": 0.1953125,
+     "never, hard five": 0.125
+    },
+    {
+     "round": 4,
+     "calls": 951,
+     "now": 137,
+     "never right": 75,
+     "practised": 0.5895953757225434,
+     "never": 0.2890625,
+     "never, hard five": 0.275
+    },
+    {
+     "round": 8,
+     "calls": 1164,
+     "now": 38,
+     "never right": 69,
+     "practised": 0.6069364161849711,
+     "never": 0.3203125,
+     "never, hard five": 0.3
+    },
+    {
+     "round": 16,
+     "calls": 1646,
+     "now": 69,
+     "never right": 43,
+     "practised": 0.6763005780346821,
+     "never": 0.359375,
+     "never, hard five": 0.275
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 457,
+     "now": 457,
+     "never right": 92,
+     "practised": 0.5549132947976878,
+     "never": 0.2578125,
+     "never, hard five": 0.275
+    },
+    {
+     "round": 4,
+     "calls": 820,
+     "now": 139,
+     "never right": 60,
+     "practised": 0.630057803468208,
+     "never": 0.3125,
+     "never, hard five": 0.3
+    },
+    {
+     "round": 8,
+     "calls": 1096,
+     "now": 51,
+     "never right": 50,
+     "practised": 0.653179190751445,
+     "never": 0.3046875,
+     "never, hard five": 0.35
+    },
+    {
+     "round": 16,
+     "calls": 1477,
+     "now": 28,
+     "never right": 37,
+     "practised": 0.6820809248554913,
+     "never": 0.3671875,
+     "never, hard five": 0.35
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 505,
+     "now": 505,
+     "never right": 105,
+     "practised": 0.5664739884393064,
+     "never": 0.25,
+     "never, hard five": 0.125
+    },
+    {
+     "round": 4,
+     "calls": 795,
+     "now": 123,
+     "never right": 65,
+     "practised": 0.6069364161849711,
+     "never": 0.265625,
+     "never, hard five": 0.25
+    },
+    {
+     "round": 8,
+     "calls": 1038,
+     "now": 48,
+     "never right": 54,
+     "practised": 0.6416184971098265,
+     "never": 0.3046875,
+     "never, hard five": 0.3
+    },
+    {
+     "round": 16,
+     "calls": 1481,
+     "now": 31,
+     "never right": 47,
+     "practised": 0.6589595375722543,
+     "never": 0.3125,
+     "never, hard five": 0.275
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 606,
+     "now": 606,
+     "never right": 123,
+     "practised": 0.21965317919075145,
+     "never": 0.140625,
+     "never, hard five": 0.15
+    },
+    {
+     "round": 4,
+     "calls": 1019,
+     "now": 146,
+     "never right": 74,
+     "practised": 0.5838150289017341,
+     "never": 0.234375,
+     "never, hard five": 0.225
+    },
+    {
+     "round": 8,
+     "calls": 1283,
+     "now": 80,
+     "never right": 57,
+     "practised": 0.6011560693641619,
+     "never": 0.2734375,
+     "never, hard five": 0.35
+    },
+    {
+     "round": 16,
+     "calls": 1696,
+     "now": 54,
+     "never right": 40,
+     "practised": 0.6763005780346821,
+     "never": 0.3828125,
+     "never, hard five": 0.375
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 453,
+     "now": 453,
+     "never right": 109,
+     "practised": 0.4913294797687861,
+     "never": 0.203125,
+     "never, hard five": 0.125
+    },
+    {
+     "round": 4,
+     "calls": 614,
+     "now": 96,
+     "never right": 50,
+     "practised": 0.6763005780346821,
+     "never": 0.3125,
+     "never, hard five": 0.25
+    },
+    {
+     "round": 8,
+     "calls": 752,
+     "now": 24,
+     "never right": 40,
+     "practised": 0.6936416184971098,
+     "never": 0.359375,
+     "never, hard five": 0.3
+    },
+    {
+     "round": 16,
+     "calls": 1119,
+     "now": 60,
+     "never right": 40,
+     "practised": 0.6820809248554913,
+     "never": 0.375,
+     "never, hard five": 0.375
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 452,
+     "now": 452,
+     "never right": 99,
+     "practised": 0.5953757225433526,
+     "never": 0.28125,
+     "never, hard five": 0.275
+    },
+    {
+     "round": 4,
+     "calls": 652,
+     "now": 106,
+     "never right": 52,
+     "practised": 0.6936416184971098,
+     "never": 0.328125,
+     "never, hard five": 0.375
+    },
+    {
+     "round": 8,
+     "calls": 826,
+     "now": 34,
+     "never right": 47,
+     "practised": 0.7225433526011561,
+     "never": 0.390625,
+     "never, hard five": 0.375
+    },
+    {
+     "round": 16,
+     "calls": 1245,
+     "now": 62,
+     "never right": 45,
+     "practised": 0.7341040462427746,
+     "never": 0.3984375,
+     "never, hard five": 0.325
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 501,
+     "now": 501,
+     "never right": 100,
+     "practised": 0.49710982658959535,
+     "never": 0.21875,
+     "never, hard five": 0.25
+    },
+    {
+     "round": 4,
+     "calls": 809,
+     "now": 134,
+     "never right": 65,
+     "practised": 0.5838150289017341,
+     "never": 0.3515625,
+     "never, hard five": 0.35
+    },
+    {
+     "round": 8,
+     "calls": 1016,
+     "now": 41,
+     "never right": 50,
+     "practised": 0.6647398843930635,
+     "never": 0.375,
+     "never, hard five": 0.35
+    },
+    {
+     "round": 16,
+     "calls": 1472,
+     "now": 67,
+     "never right": 50,
+     "practised": 0.6763005780346821,
+     "never": 0.359375,
+     "never, hard five": 0.325
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 492,
+     "now": 492,
+     "never right": 100,
+     "practised": 0.5664739884393064,
+     "never": 0.3359375,
+     "never, hard five": 0.125
+    },
+    {
+     "round": 4,
+     "calls": 772,
+     "now": 97,
+     "never right": 49,
+     "practised": 0.6589595375722543,
+     "never": 0.40625,
+     "never, hard five": 0.175
+    },
+    {
+     "round": 8,
+     "calls": 993,
+     "now": 62,
+     "never right": 34,
+     "practised": 0.7052023121387283,
+     "never": 0.40625,
+     "never, hard five": 0.35
+    },
+    {
+     "round": 16,
+     "calls": 1351,
+     "now": 46,
+     "never right": 33,
+     "practised": 0.7283236994219653,
+     "never": 0.46875,
+     "never, hard five": 0.425
+    }
+   ]
+  ]
+ },
+ {
+  "starter": "easy",
+  "way": "more on puzzles that keep failing",
+  "maps": [
+   [
+    {
+     "round": 1,
+     "calls": 512,
+     "now": 512,
+     "never right": 109,
+     "practised": 0.4913294797687861,
+     "never": 0.2265625,
+     "never, hard five": 0.125
+    },
+    {
+     "round": 4,
+     "calls": 735,
+     "now": 101,
+     "never right": 68,
+     "practised": 0.6069364161849711,
+     "never": 0.3359375,
+     "never, hard five": 0.275
+    },
+    {
+     "round": 8,
+     "calls": 1113,
+     "now": 54,
+     "never right": 49,
+     "practised": 0.6763005780346821,
+     "never": 0.3515625,
+     "never, hard five": 0.4
+    },
+    {
+     "round": 16,
+     "calls": 1567,
+     "now": 22,
+     "never right": 47,
+     "practised": 0.6820809248554913,
+     "never": 0.359375,
+     "never, hard five": 0.375
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 523,
+     "now": 523,
+     "never right": 117,
+     "practised": 0.3988439306358382,
+     "never": 0.1953125,
+     "never, hard five": 0.1
+    },
+    {
+     "round": 4,
+     "calls": 881,
+     "now": 123,
+     "never right": 69,
+     "practised": 0.5606936416184971,
+     "never": 0.296875,
+     "never, hard five": 0.275
+    },
+    {
+     "round": 8,
+     "calls": 1251,
+     "now": 55,
+     "never right": 46,
+     "practised": 0.6184971098265896,
+     "never": 0.328125,
+     "never, hard five": 0.375
+    },
+    {
+     "round": 16,
+     "calls": 1606,
+     "now": 13,
+     "never right": 43,
+     "practised": 0.6647398843930635,
+     "never": 0.3671875,
+     "never, hard five": 0.375
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 464,
+     "now": 464,
+     "never right": 97,
+     "practised": 0.44508670520231214,
+     "never": 0.265625,
+     "never, hard five": 0.15
+    },
+    {
+     "round": 4,
+     "calls": 762,
+     "now": 120,
+     "never right": 73,
+     "practised": 0.5606936416184971,
+     "never": 0.2421875,
+     "never, hard five": 0.1
+    },
+    {
+     "round": 8,
+     "calls": 1081,
+     "now": 49,
+     "never right": 48,
+     "practised": 0.630057803468208,
+     "never": 0.2578125,
+     "never, hard five": 0.35
+    },
+    {
+     "round": 16,
+     "calls": 1606,
+     "now": 32,
+     "never right": 46,
+     "practised": 0.6589595375722543,
+     "never": 0.34375,
+     "never, hard five": 0.275
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 423,
+     "now": 423,
+     "never right": 100,
+     "practised": 0.5086705202312138,
+     "never": 0.25,
+     "never, hard five": 0.15
+    },
+    {
+     "round": 4,
+     "calls": 613,
+     "now": 108,
+     "never right": 66,
+     "practised": 0.5549132947976878,
+     "never": 0.25,
+     "never, hard five": 0.125
+    },
+    {
+     "round": 8,
+     "calls": 988,
+     "now": 45,
+     "never right": 47,
+     "practised": 0.6184971098265896,
+     "never": 0.3046875,
+     "never, hard five": 0.4
+    },
+    {
+     "round": 16,
+     "calls": 1380,
+     "now": 28,
+     "never right": 46,
+     "practised": 0.653179190751445,
+     "never": 0.3359375,
+     "never, hard five": 0.375
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 473,
+     "now": 473,
+     "never right": 111,
+     "practised": 0.30057803468208094,
+     "never": 0.15625,
+     "never, hard five": 0.15
+    },
+    {
+     "round": 4,
+     "calls": 786,
+     "now": 130,
+     "never right": 67,
+     "practised": 0.5895953757225434,
+     "never": 0.3125,
+     "never, hard five": 0.15
+    },
+    {
+     "round": 8,
+     "calls": 1157,
+     "now": 46,
+     "never right": 46,
+     "practised": 0.6705202312138728,
+     "never": 0.34375,
+     "never, hard five": 0.35
+    },
+    {
+     "round": 16,
+     "calls": 1637,
+     "now": 19,
+     "never right": 39,
+     "practised": 0.7052023121387283,
+     "never": 0.3671875,
+     "never, hard five": 0.375
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 427,
+     "now": 427,
+     "never right": 107,
+     "practised": 0.5838150289017341,
+     "never": 0.3359375,
+     "never, hard five": 0.275
+    },
+    {
+     "round": 4,
+     "calls": 617,
+     "now": 109,
+     "never right": 65,
+     "practised": 0.6242774566473989,
+     "never": 0.3203125,
+     "never, hard five": 0.275
+    },
+    {
+     "round": 8,
+     "calls": 991,
+     "now": 50,
+     "never right": 52,
+     "practised": 0.6647398843930635,
+     "never": 0.3203125,
+     "never, hard five": 0.35
+    },
+    {
+     "round": 16,
+     "calls": 1463,
+     "now": 22,
+     "never right": 43,
+     "practised": 0.7398843930635838,
+     "never": 0.3828125,
+     "never, hard five": 0.35
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 491,
+     "now": 491,
+     "never right": 105,
+     "practised": 0.3872832369942196,
+     "never": 0.1953125,
+     "never, hard five": 0.125
+    },
+    {
+     "round": 4,
+     "calls": 712,
+     "now": 103,
+     "never right": 69,
+     "practised": 0.6184971098265896,
+     "never": 0.328125,
+     "never, hard five": 0.275
+    },
+    {
+     "round": 8,
+     "calls": 1044,
+     "now": 44,
+     "never right": 48,
+     "practised": 0.6763005780346821,
+     "never": 0.390625,
+     "never, hard five": 0.35
+    },
+    {
+     "round": 16,
+     "calls": 1480,
+     "now": 31,
+     "never right": 48,
+     "practised": 0.6763005780346821,
+     "never": 0.3515625,
+     "never, hard five": 0.325
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 416,
+     "now": 416,
+     "never right": 96,
+     "practised": 0.5606936416184971,
+     "never": 0.40625,
+     "never, hard five": 0.125
+    },
+    {
+     "round": 4,
+     "calls": 586,
+     "now": 66,
+     "never right": 47,
+     "practised": 0.7283236994219653,
+     "never": 0.4921875,
+     "never, hard five": 0.35
+    },
+    {
+     "round": 8,
+     "calls": 974,
+     "now": 67,
+     "never right": 40,
+     "practised": 0.7398843930635838,
+     "never": 0.453125,
+     "never, hard five": 0.35
+    },
+    {
+     "round": 16,
+     "calls": 1321,
+     "now": 30,
+     "never right": 38,
+     "practised": 0.7456647398843931,
+     "never": 0.46875,
+     "never, hard five": 0.375
+    }
+   ]
+  ]
+ },
+ {
+  "starter": "easy",
+  "way": "more, without a limit",
+  "maps": [
+   [
+    {
+     "round": 1,
+     "calls": 512,
+     "now": 512,
+     "never right": 109,
+     "practised": 0.4913294797687861,
+     "never": 0.2265625,
+     "never, hard five": 0.125
+    },
+    {
+     "round": 4,
+     "calls": 735,
+     "now": 101,
+     "never right": 68,
+     "practised": 0.6069364161849711,
+     "never": 0.3359375,
+     "never, hard five": 0.275
+    },
+    {
+     "round": 8,
+     "calls": 1113,
+     "now": 54,
+     "never right": 49,
+     "practised": 0.6763005780346821,
+     "never": 0.3515625,
+     "never, hard five": 0.4
+    },
+    {
+     "round": 16,
+     "calls": 1719,
+     "now": 33,
+     "never right": 46,
+     "practised": 0.6705202312138728,
+     "never": 0.3515625,
+     "never, hard five": 0.375
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 523,
+     "now": 523,
+     "never right": 117,
+     "practised": 0.3988439306358382,
+     "never": 0.1953125,
+     "never, hard five": 0.1
+    },
+    {
+     "round": 4,
+     "calls": 881,
+     "now": 123,
+     "never right": 69,
+     "practised": 0.5606936416184971,
+     "never": 0.296875,
+     "never, hard five": 0.275
+    },
+    {
+     "round": 8,
+     "calls": 1251,
+     "now": 55,
+     "never right": 46,
+     "practised": 0.6184971098265896,
+     "never": 0.328125,
+     "never, hard five": 0.375
+    },
+    {
+     "round": 16,
+     "calls": 1796,
+     "now": 39,
+     "never right": 42,
+     "practised": 0.6705202312138728,
+     "never": 0.375,
+     "never, hard five": 0.375
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 464,
+     "now": 464,
+     "never right": 97,
+     "practised": 0.44508670520231214,
+     "never": 0.265625,
+     "never, hard five": 0.15
+    },
+    {
+     "round": 4,
+     "calls": 762,
+     "now": 120,
+     "never right": 73,
+     "practised": 0.5606936416184971,
+     "never": 0.2421875,
+     "never, hard five": 0.1
+    },
+    {
+     "round": 8,
+     "calls": 1081,
+     "now": 49,
+     "never right": 48,
+     "practised": 0.630057803468208,
+     "never": 0.2578125,
+     "never, hard five": 0.35
+    },
+    {
+     "round": 16,
+     "calls": 1749,
+     "now": 52,
+     "never right": 47,
+     "practised": 0.6647398843930635,
+     "never": 0.3359375,
+     "never, hard five": 0.325
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 423,
+     "now": 423,
+     "never right": 100,
+     "practised": 0.5086705202312138,
+     "never": 0.25,
+     "never, hard five": 0.15
+    },
+    {
+     "round": 4,
+     "calls": 613,
+     "now": 108,
+     "never right": 66,
+     "practised": 0.5549132947976878,
+     "never": 0.25,
+     "never, hard five": 0.125
+    },
+    {
+     "round": 8,
+     "calls": 988,
+     "now": 45,
+     "never right": 47,
+     "practised": 0.6184971098265896,
+     "never": 0.3046875,
+     "never, hard five": 0.4
+    },
+    {
+     "round": 16,
+     "calls": 1599,
+     "now": 31,
+     "never right": 43,
+     "practised": 0.6473988439306358,
+     "never": 0.328125,
+     "never, hard five": 0.375
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 473,
+     "now": 473,
+     "never right": 111,
+     "practised": 0.30057803468208094,
+     "never": 0.15625,
+     "never, hard five": 0.15
+    },
+    {
+     "round": 4,
+     "calls": 786,
+     "now": 130,
+     "never right": 67,
+     "practised": 0.5895953757225434,
+     "never": 0.3125,
+     "never, hard five": 0.15
+    },
+    {
+     "round": 8,
+     "calls": 1157,
+     "now": 46,
+     "never right": 46,
+     "practised": 0.6705202312138728,
+     "never": 0.34375,
+     "never, hard five": 0.35
+    },
+    {
+     "round": 16,
+     "calls": 1730,
+     "now": 26,
+     "never right": 39,
+     "practised": 0.6705202312138728,
+     "never": 0.3828125,
+     "never, hard five": 0.4
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 427,
+     "now": 427,
+     "never right": 107,
+     "practised": 0.5838150289017341,
+     "never": 0.3359375,
+     "never, hard five": 0.275
+    },
+    {
+     "round": 4,
+     "calls": 617,
+     "now": 109,
+     "never right": 65,
+     "practised": 0.6242774566473989,
+     "never": 0.3203125,
+     "never, hard five": 0.275
+    },
+    {
+     "round": 8,
+     "calls": 991,
+     "now": 50,
+     "never right": 52,
+     "practised": 0.6647398843930635,
+     "never": 0.3203125,
+     "never, hard five": 0.35
+    },
+    {
+     "round": 16,
+     "calls": 1494,
+     "now": 27,
+     "never right": 39,
+     "practised": 0.7341040462427746,
+     "never": 0.390625,
+     "never, hard five": 0.35
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 491,
+     "now": 491,
+     "never right": 105,
+     "practised": 0.3872832369942196,
+     "never": 0.1953125,
+     "never, hard five": 0.125
+    },
+    {
+     "round": 4,
+     "calls": 712,
+     "now": 103,
+     "never right": 69,
+     "practised": 0.6184971098265896,
+     "never": 0.328125,
+     "never, hard five": 0.275
+    },
+    {
+     "round": 8,
+     "calls": 1044,
+     "now": 44,
+     "never right": 48,
+     "practised": 0.6763005780346821,
+     "never": 0.390625,
+     "never, hard five": 0.35
+    },
+    {
+     "round": 16,
+     "calls": 1681,
+     "now": 40,
+     "never right": 46,
+     "practised": 0.6705202312138728,
+     "never": 0.3671875,
+     "never, hard five": 0.325
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 416,
+     "now": 416,
+     "never right": 96,
+     "practised": 0.5606936416184971,
+     "never": 0.40625,
+     "never, hard five": 0.125
+    },
+    {
+     "round": 4,
+     "calls": 586,
+     "now": 66,
+     "never right": 47,
+     "practised": 0.7283236994219653,
+     "never": 0.4921875,
+     "never, hard five": 0.35
+    },
+    {
+     "round": 8,
+     "calls": 974,
+     "now": 67,
+     "never right": 40,
+     "practised": 0.7398843930635838,
+     "never": 0.453125,
+     "never, hard five": 0.35
+    },
+    {
+     "round": 16,
+     "calls": 1514,
+     "now": 44,
+     "never right": 33,
+     "practised": 0.7514450867052023,
+     "never": 0.5,
+     "never, hard five": 0.45
+    }
+   ]
+  ]
+ },
+ {
+  "starter": "all",
+  "way": "only when stuck",
+  "maps": [
+   [
+    {
+     "round": 1,
+     "calls": 1,
+     "now": 1,
+     "never right": 62,
+     "practised": 0.7745664739884393,
+     "never": 0.515625,
+     "never, hard five": 0.575
+    },
+    {
+     "round": 4,
+     "calls": 18,
+     "now": 3,
+     "never right": 9,
+     "practised": 0.861271676300578,
+     "never": 0.5078125,
+     "never, hard five": 0.575
+    },
+    {
+     "round": 8,
+     "calls": 31,
+     "now": 0,
+     "never right": 2,
+     "practised": 0.8670520231213873,
+     "never": 0.484375,
+     "never, hard five": 0.55
+    },
+    {
+     "round": 16,
+     "calls": 31,
+     "now": 0,
+     "never right": 2,
+     "practised": 0.9479768786127167,
+     "never": 0.5390625,
+     "never, hard five": 0.575
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 15,
+     "now": 15,
+     "never right": 72,
+     "practised": 0.815028901734104,
+     "never": 0.5390625,
+     "never, hard five": 0.775
+    },
+    {
+     "round": 4,
+     "calls": 23,
+     "now": 0,
+     "never right": 2,
+     "practised": 0.976878612716763,
+     "never": 0.5546875,
+     "never, hard five": 0.575
+    },
+    {
+     "round": 8,
+     "calls": 23,
+     "now": 0,
+     "never right": 2,
+     "practised": 0.953757225433526,
+     "never": 0.5546875,
+     "never, hard five": 0.6
+    },
+    {
+     "round": 16,
+     "calls": 23,
+     "now": 0,
+     "never right": 2,
+     "practised": 0.9190751445086706,
+     "never": 0.5625,
+     "never, hard five": 0.6
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 7,
+     "now": 7,
+     "never right": 75,
+     "practised": 0.8034682080924855,
+     "never": 0.5625,
+     "never, hard five": 0.575
+    },
+    {
+     "round": 4,
+     "calls": 9,
+     "now": 1,
+     "never right": 13,
+     "practised": 0.8092485549132948,
+     "never": 0.5234375,
+     "never, hard five": 0.675
+    },
+    {
+     "round": 8,
+     "calls": 12,
+     "now": 2,
+     "never right": 4,
+     "practised": 0.9364161849710982,
+     "never": 0.5625,
+     "never, hard five": 0.625
+    },
+    {
+     "round": 16,
+     "calls": 18,
+     "now": 0,
+     "never right": 4,
+     "practised": 0.8959537572254336,
+     "never": 0.5390625,
+     "never, hard five": 0.6
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 14,
+     "now": 14,
+     "never right": 76,
+     "practised": 0.6184971098265896,
+     "never": 0.546875,
+     "never, hard five": 0.575
+    },
+    {
+     "round": 4,
+     "calls": 37,
+     "now": 0,
+     "never right": 19,
+     "practised": 0.8497109826589595,
+     "never": 0.515625,
+     "never, hard five": 0.6
+    },
+    {
+     "round": 8,
+     "calls": 39,
+     "now": 0,
+     "never right": 15,
+     "practised": 0.8901734104046243,
+     "never": 0.5234375,
+     "never, hard five": 0.7
+    },
+    {
+     "round": 16,
+     "calls": 48,
+     "now": 2,
+     "never right": 7,
+     "practised": 0.9075144508670521,
+     "never": 0.4453125,
+     "never, hard five": 0.6
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 22,
+     "now": 22,
+     "never right": 97,
+     "practised": 0.6820809248554913,
+     "never": 0.578125,
+     "never, hard five": 0.55
+    },
+    {
+     "round": 4,
+     "calls": 45,
+     "now": 7,
+     "never right": 19,
+     "practised": 0.8265895953757225,
+     "never": 0.46875,
+     "never, hard five": 0.55
+    },
+    {
+     "round": 8,
+     "calls": 54,
+     "now": 1,
+     "never right": 11,
+     "practised": 0.8670520231213873,
+     "never": 0.484375,
+     "never, hard five": 0.575
+    },
+    {
+     "round": 16,
+     "calls": 71,
+     "now": 1,
+     "never right": 4,
+     "practised": 0.8901734104046243,
+     "never": 0.53125,
+     "never, hard five": 0.525
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 8,
+     "now": 8,
+     "never right": 74,
+     "practised": 0.7803468208092486,
+     "never": 0.609375,
+     "never, hard five": 0.5
+    },
+    {
+     "round": 4,
+     "calls": 22,
+     "now": 1,
+     "never right": 12,
+     "practised": 0.815028901734104,
+     "never": 0.515625,
+     "never, hard five": 0.575
+    },
+    {
+     "round": 8,
+     "calls": 34,
+     "now": 2,
+     "never right": 6,
+     "practised": 0.8786127167630058,
+     "never": 0.4921875,
+     "never, hard five": 0.525
+    },
+    {
+     "round": 16,
+     "calls": 34,
+     "now": 0,
+     "never right": 6,
+     "practised": 0.9132947976878613,
+     "never": 0.5234375,
+     "never, hard five": 0.55
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 11,
+     "now": 11,
+     "never right": 73,
+     "practised": 0.5664739884393064,
+     "never": 0.53125,
+     "never, hard five": 0.6
+    },
+    {
+     "round": 4,
+     "calls": 28,
+     "now": 4,
+     "never right": 15,
+     "practised": 0.8323699421965318,
+     "never": 0.4296875,
+     "never, hard five": 0.575
+    },
+    {
+     "round": 8,
+     "calls": 38,
+     "now": 3,
+     "never right": 2,
+     "practised": 0.8728323699421965,
+     "never": 0.4765625,
+     "never, hard five": 0.55
+    },
+    {
+     "round": 16,
+     "calls": 49,
+     "now": 0,
+     "never right": 2,
+     "practised": 0.8959537572254336,
+     "never": 0.484375,
+     "never, hard five": 0.55
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 15,
+     "now": 15,
+     "never right": 70,
+     "practised": 0.7398843930635838,
+     "never": 0.5625,
+     "never, hard five": 0.45
+    },
+    {
+     "round": 4,
+     "calls": 20,
+     "now": 1,
+     "never right": 16,
+     "practised": 0.8728323699421965,
+     "never": 0.5234375,
+     "never, hard five": 0.575
+    },
+    {
+     "round": 8,
+     "calls": 29,
+     "now": 1,
+     "never right": 6,
+     "practised": 0.9421965317919075,
+     "never": 0.53125,
+     "never, hard five": 0.6
+    },
+    {
+     "round": 16,
+     "calls": 31,
+     "now": 0,
+     "never right": 5,
+     "practised": 0.930635838150289,
+     "never": 0.5078125,
+     "never, hard five": 0.525
+    }
+   ]
+  ]
+ },
+ {
+  "starter": "all",
+  "way": "also when wrong",
+  "maps": [
+   [
+    {
+     "round": 1,
+     "calls": 72,
+     "now": 72,
+     "never right": 74,
+     "practised": 0.6994219653179191,
+     "never": 0.5,
+     "never, hard five": 0.6
+    },
+    {
+     "round": 4,
+     "calls": 126,
+     "now": 11,
+     "never right": 16,
+     "practised": 0.815028901734104,
+     "never": 0.5,
+     "never, hard five": 0.575
+    },
+    {
+     "round": 8,
+     "calls": 169,
+     "now": 11,
+     "never right": 9,
+     "practised": 0.9364161849710982,
+     "never": 0.609375,
+     "never, hard five": 0.575
+    },
+    {
+     "round": 16,
+     "calls": 212,
+     "now": 2,
+     "never right": 7,
+     "practised": 0.930635838150289,
+     "never": 0.515625,
+     "never, hard five": 0.6
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 71,
+     "now": 71,
+     "never right": 68,
+     "practised": 0.6647398843930635,
+     "never": 0.4921875,
+     "never, hard five": 0.625
+    },
+    {
+     "round": 4,
+     "calls": 135,
+     "now": 4,
+     "never right": 15,
+     "practised": 0.9132947976878613,
+     "never": 0.5625,
+     "never, hard five": 0.575
+    },
+    {
+     "round": 8,
+     "calls": 153,
+     "now": 4,
+     "never right": 5,
+     "practised": 0.9364161849710982,
+     "never": 0.5546875,
+     "never, hard five": 0.6
+    },
+    {
+     "round": 16,
+     "calls": 179,
+     "now": 0,
+     "never right": 5,
+     "practised": 0.9479768786127167,
+     "never": 0.546875,
+     "never, hard five": 0.65
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 60,
+     "now": 60,
+     "never right": 63,
+     "practised": 0.7976878612716763,
+     "never": 0.609375,
+     "never, hard five": 0.825
+    },
+    {
+     "round": 4,
+     "calls": 99,
+     "now": 7,
+     "never right": 5,
+     "practised": 0.9248554913294798,
+     "never": 0.578125,
+     "never, hard five": 0.675
+    },
+    {
+     "round": 8,
+     "calls": 152,
+     "now": 13,
+     "never right": 5,
+     "practised": 0.9479768786127167,
+     "never": 0.6015625,
+     "never, hard five": 0.625
+    },
+    {
+     "round": 16,
+     "calls": 192,
+     "now": 2,
+     "never right": 3,
+     "practised": 0.9479768786127167,
+     "never": 0.609375,
+     "never, hard five": 0.625
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 80,
+     "now": 80,
+     "never right": 72,
+     "practised": 0.815028901734104,
+     "never": 0.5546875,
+     "never, hard five": 0.55
+    },
+    {
+     "round": 4,
+     "calls": 134,
+     "now": 16,
+     "never right": 10,
+     "practised": 0.8901734104046243,
+     "never": 0.5703125,
+     "never, hard five": 0.6
+    },
+    {
+     "round": 8,
+     "calls": 151,
+     "now": 3,
+     "never right": 2,
+     "practised": 0.9595375722543352,
+     "never": 0.5390625,
+     "never, hard five": 0.575
+    },
+    {
+     "round": 16,
+     "calls": 173,
+     "now": 2,
+     "never right": 2,
+     "practised": 0.9479768786127167,
+     "never": 0.546875,
+     "never, hard five": 0.575
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 54,
+     "now": 54,
+     "never right": 59,
+     "practised": 0.8323699421965318,
+     "never": 0.59375,
+     "never, hard five": 0.675
+    },
+    {
+     "round": 4,
+     "calls": 116,
+     "now": 12,
+     "never right": 15,
+     "practised": 0.8728323699421965,
+     "never": 0.546875,
+     "never, hard five": 0.6
+    },
+    {
+     "round": 8,
+     "calls": 140,
+     "now": 5,
+     "never right": 6,
+     "practised": 0.9017341040462428,
+     "never": 0.5234375,
+     "never, hard five": 0.575
+    },
+    {
+     "round": 16,
+     "calls": 169,
+     "now": 5,
+     "never right": 5,
+     "practised": 0.9364161849710982,
+     "never": 0.546875,
+     "never, hard five": 0.525
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 83,
+     "now": 83,
+     "never right": 74,
+     "practised": 0.7572254335260116,
+     "never": 0.5390625,
+     "never, hard five": 0.575
+    },
+    {
+     "round": 4,
+     "calls": 148,
+     "now": 16,
+     "never right": 13,
+     "practised": 0.838150289017341,
+     "never": 0.4375,
+     "never, hard five": 0.575
+    },
+    {
+     "round": 8,
+     "calls": 184,
+     "now": 7,
+     "never right": 6,
+     "practised": 0.9132947976878613,
+     "never": 0.5625,
+     "never, hard five": 0.575
+    },
+    {
+     "round": 16,
+     "calls": 216,
+     "now": 4,
+     "never right": 5,
+     "practised": 0.9421965317919075,
+     "never": 0.5546875,
+     "never, hard five": 0.575
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 39,
+     "now": 39,
+     "never right": 60,
+     "practised": 0.815028901734104,
+     "never": 0.6640625,
+     "never, hard five": 0.625
+    },
+    {
+     "round": 4,
+     "calls": 110,
+     "now": 17,
+     "never right": 12,
+     "practised": 0.8323699421965318,
+     "never": 0.5859375,
+     "never, hard five": 0.6
+    },
+    {
+     "round": 8,
+     "calls": 153,
+     "now": 11,
+     "never right": 5,
+     "practised": 0.8959537572254336,
+     "never": 0.609375,
+     "never, hard five": 0.625
+    },
+    {
+     "round": 16,
+     "calls": 213,
+     "now": 3,
+     "never right": 3,
+     "practised": 0.9075144508670521,
+     "never": 0.6171875,
+     "never, hard five": 0.625
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 74,
+     "now": 74,
+     "never right": 70,
+     "practised": 0.8092485549132948,
+     "never": 0.5546875,
+     "never, hard five": 0.6
+    },
+    {
+     "round": 4,
+     "calls": 118,
+     "now": 9,
+     "never right": 14,
+     "practised": 0.8901734104046243,
+     "never": 0.4921875,
+     "never, hard five": 0.575
+    },
+    {
+     "round": 8,
+     "calls": 146,
+     "now": 7,
+     "never right": 4,
+     "practised": 0.9190751445086706,
+     "never": 0.4765625,
+     "never, hard five": 0.5
+    },
+    {
+     "round": 16,
+     "calls": 198,
+     "now": 12,
+     "never right": 2,
+     "practised": 0.9132947976878613,
+     "never": 0.53125,
+     "never, hard five": 0.55
+    }
+   ]
+  ]
+ },
+ {
+  "starter": "all",
+  "way": "more on puzzles that keep failing",
+  "maps": [
+   [
+    {
+     "round": 1,
+     "calls": 1,
+     "now": 1,
+     "never right": 62,
+     "practised": 0.7745664739884393,
+     "never": 0.515625,
+     "never, hard five": 0.575
+    },
+    {
+     "round": 4,
+     "calls": 18,
+     "now": 3,
+     "never right": 9,
+     "practised": 0.861271676300578,
+     "never": 0.5078125,
+     "never, hard five": 0.575
+    },
+    {
+     "round": 8,
+     "calls": 80,
+     "now": 6,
+     "never right": 2,
+     "practised": 0.8901734104046243,
+     "never": 0.5234375,
+     "never, hard five": 0.625
+    },
+    {
+     "round": 16,
+     "calls": 148,
+     "now": 8,
+     "never right": 1,
+     "practised": 0.9364161849710982,
+     "never": 0.53125,
+     "never, hard five": 0.575
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 15,
+     "now": 15,
+     "never right": 72,
+     "practised": 0.815028901734104,
+     "never": 0.5390625,
+     "never, hard five": 0.775
+    },
+    {
+     "round": 4,
+     "calls": 23,
+     "now": 0,
+     "never right": 2,
+     "practised": 0.976878612716763,
+     "never": 0.5546875,
+     "never, hard five": 0.575
+    },
+    {
+     "round": 8,
+     "calls": 74,
+     "now": 6,
+     "never right": 2,
+     "practised": 0.9653179190751445,
+     "never": 0.53125,
+     "never, hard five": 0.6
+    },
+    {
+     "round": 16,
+     "calls": 84,
+     "now": 0,
+     "never right": 2,
+     "practised": 0.9364161849710982,
+     "never": 0.5625,
+     "never, hard five": 0.6
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 7,
+     "now": 7,
+     "never right": 75,
+     "practised": 0.8034682080924855,
+     "never": 0.5625,
+     "never, hard five": 0.575
+    },
+    {
+     "round": 4,
+     "calls": 9,
+     "now": 1,
+     "never right": 13,
+     "practised": 0.8092485549132948,
+     "never": 0.5234375,
+     "never, hard five": 0.675
+    },
+    {
+     "round": 8,
+     "calls": 50,
+     "now": 17,
+     "never right": 4,
+     "practised": 0.884393063583815,
+     "never": 0.5703125,
+     "never, hard five": 0.65
+    },
+    {
+     "round": 16,
+     "calls": 121,
+     "now": 5,
+     "never right": 3,
+     "practised": 0.9190751445086706,
+     "never": 0.5546875,
+     "never, hard five": 0.575
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 14,
+     "now": 14,
+     "never right": 76,
+     "practised": 0.6184971098265896,
+     "never": 0.546875,
+     "never, hard five": 0.575
+    },
+    {
+     "round": 4,
+     "calls": 37,
+     "now": 0,
+     "never right": 19,
+     "practised": 0.8497109826589595,
+     "never": 0.515625,
+     "never, hard five": 0.6
+    },
+    {
+     "round": 8,
+     "calls": 113,
+     "now": 11,
+     "never right": 9,
+     "practised": 0.9075144508670521,
+     "never": 0.546875,
+     "never, hard five": 0.6
+    },
+    {
+     "round": 16,
+     "calls": 148,
+     "now": 5,
+     "never right": 5,
+     "practised": 0.9017341040462428,
+     "never": 0.4609375,
+     "never, hard five": 0.575
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 22,
+     "now": 22,
+     "never right": 97,
+     "practised": 0.6820809248554913,
+     "never": 0.578125,
+     "never, hard five": 0.55
+    },
+    {
+     "round": 4,
+     "calls": 45,
+     "now": 7,
+     "never right": 19,
+     "practised": 0.8265895953757225,
+     "never": 0.46875,
+     "never, hard five": 0.55
+    },
+    {
+     "round": 8,
+     "calls": 136,
+     "now": 19,
+     "never right": 10,
+     "practised": 0.8901734104046243,
+     "never": 0.5234375,
+     "never, hard five": 0.575
+    },
+    {
+     "round": 16,
+     "calls": 229,
+     "now": 17,
+     "never right": 4,
+     "practised": 0.930635838150289,
+     "never": 0.5390625,
+     "never, hard five": 0.55
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 8,
+     "now": 8,
+     "never right": 74,
+     "practised": 0.7803468208092486,
+     "never": 0.609375,
+     "never, hard five": 0.5
+    },
+    {
+     "round": 4,
+     "calls": 22,
+     "now": 1,
+     "never right": 12,
+     "practised": 0.815028901734104,
+     "never": 0.515625,
+     "never, hard five": 0.575
+    },
+    {
+     "round": 8,
+     "calls": 137,
+     "now": 23,
+     "never right": 8,
+     "practised": 0.884393063583815,
+     "never": 0.5703125,
+     "never, hard five": 0.6
+    },
+    {
+     "round": 16,
+     "calls": 191,
+     "now": 2,
+     "never right": 3,
+     "practised": 0.9421965317919075,
+     "never": 0.5390625,
+     "never, hard five": 0.6
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 11,
+     "now": 11,
+     "never right": 73,
+     "practised": 0.5664739884393064,
+     "never": 0.53125,
+     "never, hard five": 0.6
+    },
+    {
+     "round": 4,
+     "calls": 28,
+     "now": 4,
+     "never right": 15,
+     "practised": 0.8323699421965318,
+     "never": 0.4296875,
+     "never, hard five": 0.575
+    },
+    {
+     "round": 8,
+     "calls": 134,
+     "now": 17,
+     "never right": 3,
+     "practised": 0.815028901734104,
+     "never": 0.484375,
+     "never, hard five": 0.5
+    },
+    {
+     "round": 16,
+     "calls": 197,
+     "now": 6,
+     "never right": 1,
+     "practised": 0.8728323699421965,
+     "never": 0.5,
+     "never, hard five": 0.525
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 15,
+     "now": 15,
+     "never right": 70,
+     "practised": 0.7398843930635838,
+     "never": 0.5625,
+     "never, hard five": 0.45
+    },
+    {
+     "round": 4,
+     "calls": 20,
+     "now": 1,
+     "never right": 16,
+     "practised": 0.8728323699421965,
+     "never": 0.5234375,
+     "never, hard five": 0.575
+    },
+    {
+     "round": 8,
+     "calls": 101,
+     "now": 17,
+     "never right": 6,
+     "practised": 0.9017341040462428,
+     "never": 0.5546875,
+     "never, hard five": 0.6
+    },
+    {
+     "round": 16,
+     "calls": 160,
+     "now": 13,
+     "never right": 2,
+     "practised": 0.9248554913294798,
+     "never": 0.53125,
+     "never, hard five": 0.525
+    }
+   ]
+  ]
+ },
+ {
+  "starter": "all",
+  "way": "more, without a limit",
+  "maps": [
+   [
+    {
+     "round": 1,
+     "calls": 1,
+     "now": 1,
+     "never right": 62,
+     "practised": 0.7745664739884393,
+     "never": 0.515625,
+     "never, hard five": 0.575
+    },
+    {
+     "round": 4,
+     "calls": 18,
+     "now": 3,
+     "never right": 9,
+     "practised": 0.861271676300578,
+     "never": 0.5078125,
+     "never, hard five": 0.575
+    },
+    {
+     "round": 8,
+     "calls": 80,
+     "now": 6,
+     "never right": 2,
+     "practised": 0.8901734104046243,
+     "never": 0.5234375,
+     "never, hard five": 0.625
+    },
+    {
+     "round": 16,
+     "calls": 149,
+     "now": 9,
+     "never right": 1,
+     "practised": 0.930635838150289,
+     "never": 0.53125,
+     "never, hard five": 0.575
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 15,
+     "now": 15,
+     "never right": 72,
+     "practised": 0.815028901734104,
+     "never": 0.5390625,
+     "never, hard five": 0.775
+    },
+    {
+     "round": 4,
+     "calls": 23,
+     "now": 0,
+     "never right": 2,
+     "practised": 0.976878612716763,
+     "never": 0.5546875,
+     "never, hard five": 0.575
+    },
+    {
+     "round": 8,
+     "calls": 74,
+     "now": 6,
+     "never right": 2,
+     "practised": 0.9653179190751445,
+     "never": 0.53125,
+     "never, hard five": 0.6
+    },
+    {
+     "round": 16,
+     "calls": 113,
+     "now": 9,
+     "never right": 2,
+     "practised": 0.930635838150289,
+     "never": 0.5546875,
+     "never, hard five": 0.6
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 7,
+     "now": 7,
+     "never right": 75,
+     "practised": 0.8034682080924855,
+     "never": 0.5625,
+     "never, hard five": 0.575
+    },
+    {
+     "round": 4,
+     "calls": 9,
+     "now": 1,
+     "never right": 13,
+     "practised": 0.8092485549132948,
+     "never": 0.5234375,
+     "never, hard five": 0.675
+    },
+    {
+     "round": 8,
+     "calls": 50,
+     "now": 17,
+     "never right": 4,
+     "practised": 0.884393063583815,
+     "never": 0.5703125,
+     "never, hard five": 0.65
+    },
+    {
+     "round": 16,
+     "calls": 145,
+     "now": 4,
+     "never right": 2,
+     "practised": 0.9479768786127167,
+     "never": 0.578125,
+     "never, hard five": 0.55
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 14,
+     "now": 14,
+     "never right": 76,
+     "practised": 0.6184971098265896,
+     "never": 0.546875,
+     "never, hard five": 0.575
+    },
+    {
+     "round": 4,
+     "calls": 37,
+     "now": 0,
+     "never right": 19,
+     "practised": 0.8497109826589595,
+     "never": 0.515625,
+     "never, hard five": 0.6
+    },
+    {
+     "round": 8,
+     "calls": 113,
+     "now": 11,
+     "never right": 9,
+     "practised": 0.9075144508670521,
+     "never": 0.546875,
+     "never, hard five": 0.6
+    },
+    {
+     "round": 16,
+     "calls": 189,
+     "now": 11,
+     "never right": 5,
+     "practised": 0.9017341040462428,
+     "never": 0.5546875,
+     "never, hard five": 0.625
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 22,
+     "now": 22,
+     "never right": 97,
+     "practised": 0.6820809248554913,
+     "never": 0.578125,
+     "never, hard five": 0.55
+    },
+    {
+     "round": 4,
+     "calls": 45,
+     "now": 7,
+     "never right": 19,
+     "practised": 0.8265895953757225,
+     "never": 0.46875,
+     "never, hard five": 0.55
+    },
+    {
+     "round": 8,
+     "calls": 136,
+     "now": 19,
+     "never right": 10,
+     "practised": 0.8901734104046243,
+     "never": 0.5234375,
+     "never, hard five": 0.575
+    },
+    {
+     "round": 16,
+     "calls": 238,
+     "now": 5,
+     "never right": 2,
+     "practised": 0.9421965317919075,
+     "never": 0.546875,
+     "never, hard five": 0.575
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 8,
+     "now": 8,
+     "never right": 74,
+     "practised": 0.7803468208092486,
+     "never": 0.609375,
+     "never, hard five": 0.5
+    },
+    {
+     "round": 4,
+     "calls": 22,
+     "now": 1,
+     "never right": 12,
+     "practised": 0.815028901734104,
+     "never": 0.515625,
+     "never, hard five": 0.575
+    },
+    {
+     "round": 8,
+     "calls": 137,
+     "now": 23,
+     "never right": 8,
+     "practised": 0.884393063583815,
+     "never": 0.5703125,
+     "never, hard five": 0.6
+    },
+    {
+     "round": 16,
+     "calls": 219,
+     "now": 4,
+     "never right": 3,
+     "practised": 0.9364161849710982,
+     "never": 0.5078125,
+     "never, hard five": 0.475
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 11,
+     "now": 11,
+     "never right": 73,
+     "practised": 0.5664739884393064,
+     "never": 0.53125,
+     "never, hard five": 0.6
+    },
+    {
+     "round": 4,
+     "calls": 28,
+     "now": 4,
+     "never right": 15,
+     "practised": 0.8323699421965318,
+     "never": 0.4296875,
+     "never, hard five": 0.575
+    },
+    {
+     "round": 8,
+     "calls": 134,
+     "now": 17,
+     "never right": 3,
+     "practised": 0.815028901734104,
+     "never": 0.484375,
+     "never, hard five": 0.5
+    },
+    {
+     "round": 16,
+     "calls": 240,
+     "now": 15,
+     "never right": 1,
+     "practised": 0.861271676300578,
+     "never": 0.5,
+     "never, hard five": 0.55
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 15,
+     "now": 15,
+     "never right": 70,
+     "practised": 0.7398843930635838,
+     "never": 0.5625,
+     "never, hard five": 0.45
+    },
+    {
+     "round": 4,
+     "calls": 20,
+     "now": 1,
+     "never right": 16,
+     "practised": 0.8728323699421965,
+     "never": 0.5234375,
+     "never, hard five": 0.575
+    },
+    {
+     "round": 8,
+     "calls": 101,
+     "now": 17,
+     "never right": 6,
+     "practised": 0.9017341040462428,
+     "never": 0.5546875,
+     "never, hard five": 0.6
+    },
+    {
+     "round": 16,
+     "calls": 171,
+     "now": 11,
+     "never right": 2,
+     "practised": 0.930635838150289,
+     "never": 0.59375,
+     "never, hard five": 0.65
+    }
+   ]
+  ]
+ }
+]

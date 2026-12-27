@@ -1,0 +1,4851 @@
+[
+ {
+  "side": "today",
+  "maps": [
+   [
+    {
+     "calls": 0,
+     "lessons": 0,
+     "repeats": 0,
+     "wrong": 0,
+     "fine though wrong": 0,
+     "practised": 0.1791907514450867,
+     "its calls": 2.2023121387283235,
+     "never": 0.0546875,
+     "never calls": 3.2734375
+    },
+    {
+     "calls": 3.1040462427745665,
+     "lessons": 0.040968342644320296,
+     "repeats": 0,
+     "wrong": 0.07076350093109869,
+     "fine though wrong": 0.632183908045977,
+     "practised": 0.41040462427745666,
+     "its calls": 2.9826589595375723,
+     "never": 0.203125,
+     "never calls": 4.2578125
+    },
+    {
+     "calls": 2.4566473988439306,
+     "lessons": 0.04470588235294118,
+     "repeats": 0.5152941176470588,
+     "wrong": 0.11058823529411765,
+     "fine though wrong": 0.6159695817490495,
+     "practised": 0.5086705202312138,
+     "its calls": 2.398843930635838,
+     "never": 0.2578125,
+     "never calls": 3.328125
+    },
+    {
+     "calls": 1.7514450867052023,
+     "lessons": 0.013201320132013201,
+     "repeats": 0.7128712871287128,
+     "wrong": 0.036303630363036306,
+     "fine though wrong": 0.6193181818181818,
+     "practised": 0.5375722543352601,
+     "its calls": 2.2832369942196533,
+     "never": 0.28125,
+     "never calls": 3.3046875
+    }
+   ],
+   [
+    {
+     "calls": 0,
+     "lessons": 0,
+     "repeats": 0,
+     "wrong": 0,
+     "fine though wrong": 0,
+     "practised": 0.2254335260115607,
+     "its calls": 2.6416184971098264,
+     "never": 0.09375,
+     "never calls": 4.1875
+    },
+    {
+     "calls": 2.439306358381503,
+     "lessons": 0.08056872037914692,
+     "repeats": 0,
+     "wrong": 0.018957345971563982,
+     "fine though wrong": 0.6133828996282528,
+     "practised": 0.5433526011560693,
+     "its calls": 2.341040462427746,
+     "never": 0.2578125,
+     "never calls": 3.2578125
+    },
+    {
+     "calls": 1.7976878612716762,
+     "lessons": 0.01607717041800643,
+     "repeats": 0.5209003215434084,
+     "wrong": 0.1832797427652733,
+     "fine though wrong": 0.6082474226804123,
+     "practised": 0.5895953757225434,
+     "its calls": 1.6820809248554913,
+     "never": 0.2578125,
+     "never calls": 2.4140625
+    },
+    {
+     "calls": 1.606936416184971,
+     "lessons": 0.014388489208633094,
+     "repeats": 0.6762589928057554,
+     "wrong": 0.18345323741007194,
+     "fine though wrong": 0.6153846153846154,
+     "practised": 0.6069364161849711,
+     "its calls": 1.606936416184971,
+     "never": 0.296875,
+     "never calls": 2.5234375
+    }
+   ],
+   [
+    {
+     "calls": 0,
+     "lessons": 0,
+     "repeats": 0,
+     "wrong": 0,
+     "fine though wrong": 0,
+     "practised": 0.2774566473988439,
+     "its calls": 2.514450867052023,
+     "never": 0.09375,
+     "never calls": 3.875
+    },
+    {
+     "calls": 2.976878612716763,
+     "lessons": 0.06796116504854369,
+     "repeats": 0,
+     "wrong": 0.07572815533980583,
+     "fine though wrong": 0.6291390728476821,
+     "practised": 0.48554913294797686,
+     "its calls": 2.8959537572254335,
+     "never": 0.2109375,
+     "never calls": 4.0234375
+    },
+    {
+     "calls": 1.4797687861271676,
+     "lessons": 0.04296875,
+     "repeats": 0.30078125,
+     "wrong": 0.00390625,
+     "fine though wrong": 0.592,
+     "practised": 0.5780346820809249,
+     "its calls": 1.9364161849710984,
+     "never": 0.2734375,
+     "never calls": 2.8125
+    },
+    {
+     "calls": 1.3641618497109826,
+     "lessons": 0.038135593220338986,
+     "repeats": 0.4152542372881356,
+     "wrong": 0.029661016949152543,
+     "fine though wrong": 0.6260162601626016,
+     "practised": 0.6184971098265896,
+     "its calls": 2.121387283236994,
+     "never": 0.28125,
+     "never calls": 3.0234375
+    }
+   ],
+   [
+    {
+     "calls": 0,
+     "lessons": 0,
+     "repeats": 0,
+     "wrong": 0,
+     "fine though wrong": 0,
+     "practised": 0.2138728323699422,
+     "its calls": 2.5838150289017343,
+     "never": 0.09375,
+     "never calls": 3.546875
+    },
+    {
+     "calls": 3.393063583815029,
+     "lessons": 0.056218057921635436,
+     "repeats": 0,
+     "wrong": 0.06643952299829642,
+     "fine though wrong": 0.6203966005665722,
+     "practised": 0.45664739884393063,
+     "its calls": 3.254335260115607,
+     "never": 0.2265625,
+     "never calls": 4.859375
+    },
+    {
+     "calls": 1.7283236994219653,
+     "lessons": 0.04013377926421405,
+     "repeats": 0.45484949832775917,
+     "wrong": 0.023411371237458192,
+     "fine though wrong": 0.6666666666666666,
+     "practised": 0.5722543352601156,
+     "its calls": 2.433526011560694,
+     "never": 0.3125,
+     "never calls": 3.34375
+    },
+    {
+     "calls": 1.4566473988439306,
+     "lessons": 0.031746031746031744,
+     "repeats": 0.7579365079365079,
+     "wrong": 0.03968253968253968,
+     "fine though wrong": 0.6486486486486487,
+     "practised": 0.6184971098265896,
+     "its calls": 1.7514450867052023,
+     "never": 0.3046875,
+     "never calls": 2.3203125
+    }
+   ],
+   [
+    {
+     "calls": 0,
+     "lessons": 0,
+     "repeats": 0,
+     "wrong": 0,
+     "fine though wrong": 0,
+     "practised": 0.1791907514450867,
+     "its calls": 2.3352601156069364,
+     "never": 0.0625,
+     "never calls": 3.3125
+    },
+    {
+     "calls": 3.0346820809248554,
+     "lessons": 0.04380952380952381,
+     "repeats": 0,
+     "wrong": 0.0761904761904762,
+     "fine though wrong": 0.6371951219512195,
+     "practised": 0.49710982658959535,
+     "its calls": 2.791907514450867,
+     "never": 0.203125,
+     "never calls": 3.6640625
+    },
+    {
+     "calls": 2.2890173410404624,
+     "lessons": 0.0025252525252525255,
+     "repeats": 0.5252525252525253,
+     "wrong": 0.09848484848484848,
+     "fine though wrong": 0.6421052631578947,
+     "practised": 0.5606936416184971,
+     "its calls": 2.30635838150289,
+     "never": 0.234375,
+     "never calls": 3.1328125
+    },
+    {
+     "calls": 2.138728323699422,
+     "lessons": 0,
+     "repeats": 0.6459459459459459,
+     "wrong": 0.05405405405405406,
+     "fine though wrong": 0.6293436293436293,
+     "practised": 0.5606936416184971,
+     "its calls": 2.341040462427746,
+     "never": 0.25,
+     "never calls": 2.9765625
+    }
+   ],
+   [
+    {
+     "calls": 0,
+     "lessons": 0,
+     "repeats": 0,
+     "wrong": 0,
+     "fine though wrong": 0,
+     "practised": 0.2254335260115607,
+     "its calls": 2.5722543352601157,
+     "never": 0.0546875,
+     "never calls": 3.5
+    },
+    {
+     "calls": 3.4104046242774566,
+     "lessons": 0.05254237288135593,
+     "repeats": 0,
+     "wrong": 0.0423728813559322,
+     "fine though wrong": 0.6283422459893048,
+     "practised": 0.47398843930635837,
+     "its calls": 2.445086705202312,
+     "never": 0.203125,
+     "never calls": 3.6796875
+    },
+    {
+     "calls": 1.5722543352601157,
+     "lessons": 0.05514705882352941,
+     "repeats": 0.3860294117647059,
+     "wrong": 0.0661764705882353,
+     "fine though wrong": 0.6081081081081081,
+     "practised": 0.7052023121387283,
+     "its calls": 1.6647398843930636,
+     "never": 0.3671875,
+     "never calls": 2.2421875
+    },
+    {
+     "calls": 1.277456647398844,
+     "lessons": 0.03619909502262444,
+     "repeats": 0.5656108597285068,
+     "wrong": 0.013574660633484163,
+     "fine though wrong": 0.5847457627118644,
+     "practised": 0.7398843930635838,
+     "its calls": 1.583815028901734,
+     "never": 0.3984375,
+     "never calls": 2.03125
+    }
+   ],
+   [
+    {
+     "calls": 0,
+     "lessons": 0,
+     "repeats": 0,
+     "wrong": 0,
+     "fine though wrong": 0,
+     "practised": 0.20809248554913296,
+     "its calls": 2.352601156069364,
+     "never": 0.0546875,
+     "never calls": 3.1484375
+    },
+    {
+     "calls": 2.5953757225433525,
+     "lessons": 0.08685968819599109,
+     "repeats": 0,
+     "wrong": 0.004454342984409799,
+     "fine though wrong": 0.6762589928057554,
+     "practised": 0.4393063583815029,
+     "its calls": 2.722543352601156,
+     "never": 0.21875,
+     "never calls": 3.828125
+    },
+    {
+     "calls": 1.8959537572254335,
+     "lessons": 0.012195121951219513,
+     "repeats": 0.5091463414634146,
+     "wrong": 0.018292682926829267,
+     "fine though wrong": 0.6587677725118484,
+     "practised": 0.5722543352601156,
+     "its calls": 2.4566473988439306,
+     "never": 0.21875,
+     "never calls": 3.4453125
+    },
+    {
+     "calls": 1.6127167630057804,
+     "lessons": 0.02867383512544803,
+     "repeats": 0.7025089605734767,
+     "wrong": 0.021505376344086023,
+     "fine though wrong": 0.6511627906976745,
+     "practised": 0.5664739884393064,
+     "its calls": 2.1907514450867054,
+     "never": 0.203125,
+     "never calls": 3.203125
+    }
+   ],
+   [
+    {
+     "calls": 0,
+     "lessons": 0,
+     "repeats": 0,
+     "wrong": 0,
+     "fine though wrong": 0,
+     "practised": 0.16184971098265896,
+     "its calls": 2.479768786127168,
+     "never": 0.0703125,
+     "never calls": 3.2265625
+    },
+    {
+     "calls": 2.61271676300578,
+     "lessons": 0.10176991150442478,
+     "repeats": 0,
+     "wrong": 0.07964601769911504,
+     "fine though wrong": 0.5952380952380952,
+     "practised": 0.5491329479768786,
+     "its calls": 2.8901734104046244,
+     "never": 0.234375,
+     "never calls": 4.0703125
+    },
+    {
+     "calls": 1.5433526011560694,
+     "lessons": 0.06741573033707865,
+     "repeats": 0.31835205992509363,
+     "wrong": 0.299625468164794,
+     "fine though wrong": 0.6268656716417911,
+     "practised": 0.6647398843930635,
+     "its calls": 1.30635838150289,
+     "never": 0.4765625,
+     "never calls": 1.671875
+    },
+    {
+     "calls": 1.1734104046242775,
+     "lessons": 0.04433497536945813,
+     "repeats": 0.41379310344827586,
+     "wrong": 0.08866995073891626,
+     "fine though wrong": 0.6886792452830188,
+     "practised": 0.7630057803468208,
+     "its calls": 1.2023121387283238,
+     "never": 0.4453125,
+     "never calls": 1.203125
+    }
+   ]
+  ]
+ },
+ {
+  "side": "choices from Solo",
+  "maps": [
+   [
+    {
+     "calls": 0,
+     "lessons": 0,
+     "repeats": 0,
+     "wrong": 0,
+     "fine though wrong": 0,
+     "practised": 0.49710982658959535,
+     "its calls": 3.2023121387283235,
+     "never": 0.1953125,
+     "never calls": 4.3828125
+    },
+    {
+     "calls": 2.566473988439306,
+     "lessons": 0.07207207207207207,
+     "repeats": 0,
+     "wrong": 0.01126126126126126,
+     "fine though wrong": 0.6200716845878136,
+     "practised": 0.5549132947976878,
+     "its calls": 3.0578034682080926,
+     "never": 0.2734375,
+     "never calls": 4.40625
+    },
+    {
+     "calls": 1.9421965317919074,
+     "lessons": 0.011904761904761904,
+     "repeats": 0.6130952380952381,
+     "wrong": 0.002976190476190476,
+     "fine though wrong": 0.6387665198237885,
+     "practised": 0.5838150289017341,
+     "its calls": 2.38728323699422,
+     "never": 0.3046875,
+     "never calls": 3.8046875
+    },
+    {
+     "calls": 1.9479768786127167,
+     "lessons": 0.011869436201780416,
+     "repeats": 0.7002967359050445,
+     "wrong": 0.04451038575667656,
+     "fine though wrong": 0.6454545454545455,
+     "practised": 0.5606936416184971,
+     "its calls": 2.254335260115607,
+     "never": 0.3359375,
+     "never calls": 3.6953125
+    }
+   ],
+   [
+    {
+     "calls": 0,
+     "lessons": 0,
+     "repeats": 0,
+     "wrong": 0,
+     "fine though wrong": 0,
+     "practised": 0.5260115606936416,
+     "its calls": 3.3352601156069364,
+     "never": 0.1796875,
+     "never calls": 4.4375
+    },
+    {
+     "calls": 2.2369942196531793,
+     "lessons": 0.1421188630490956,
+     "repeats": 0,
+     "wrong": 0.025839793281653745,
+     "fine though wrong": 0.603448275862069,
+     "practised": 0.6011560693641619,
+     "its calls": 2.3352601156069364,
+     "never": 0.296875,
+     "never calls": 3.5703125
+    },
+    {
+     "calls": 1.6127167630057804,
+     "lessons": 0.0035842293906810036,
+     "repeats": 0.6774193548387096,
+     "wrong": 0.1935483870967742,
+     "fine though wrong": 0.6054054054054054,
+     "practised": 0.6242774566473989,
+     "its calls": 1.4335260115606936,
+     "never": 0.3203125,
+     "never calls": 2.65625
+    },
+    {
+     "calls": 1.5202312138728324,
+     "lessons": 0,
+     "repeats": 0.779467680608365,
+     "wrong": 0.14068441064638784,
+     "fine though wrong": 0.6467065868263473,
+     "practised": 0.6242774566473989,
+     "its calls": 1.3872832369942196,
+     "never": 0.328125,
+     "never calls": 2.6796875
+    }
+   ],
+   [
+    {
+     "calls": 0,
+     "lessons": 0,
+     "repeats": 0,
+     "wrong": 0,
+     "fine though wrong": 0,
+     "practised": 0.5086705202312138,
+     "its calls": 3.3179190751445087,
+     "never": 0.2578125,
+     "never calls": 4.453125
+    },
+    {
+     "calls": 2.531791907514451,
+     "lessons": 0.07990867579908675,
+     "repeats": 0,
+     "wrong": 0.0182648401826484,
+     "fine though wrong": 0.6559139784946236,
+     "practised": 0.5433526011560693,
+     "its calls": 2.832369942196532,
+     "never": 0.2265625,
+     "never calls": 4.2890625
+    },
+    {
+     "calls": 1.7976878612716762,
+     "lessons": 0.022508038585209004,
+     "repeats": 0.617363344051447,
+     "wrong": 0.003215434083601286,
+     "fine though wrong": 0.6262626262626263,
+     "practised": 0.6127167630057804,
+     "its calls": 2.2369942196531793,
+     "never": 0.3046875,
+     "never calls": 3.65625
+    },
+    {
+     "calls": 1.6878612716763006,
+     "lessons": 0.0136986301369863,
+     "repeats": 0.7705479452054794,
+     "wrong": 0.010273972602739725,
+     "fine though wrong": 0.6756756756756757,
+     "practised": 0.6242774566473989,
+     "its calls": 2.2196531791907512,
+     "never": 0.3203125,
+     "never calls": 3.5625
+    }
+   ],
+   [
+    {
+     "calls": 0,
+     "lessons": 0,
+     "repeats": 0,
+     "wrong": 0,
+     "fine though wrong": 0,
+     "practised": 0.4913294797687861,
+     "its calls": 3.3815028901734103,
+     "never": 0.203125,
+     "never calls": 4.5
+    },
+    {
+     "calls": 2.913294797687861,
+     "lessons": 0.07738095238095238,
+     "repeats": 0,
+     "wrong": 0.025793650793650792,
+     "fine though wrong": 0.6574923547400612,
+     "practised": 0.48554913294797686,
+     "its calls": 2.566473988439306,
+     "never": 0.25,
+     "never calls": 3.796875
+    },
+    {
+     "calls": 2.023121387283237,
+     "lessons": 0.045714285714285714,
+     "repeats": 0.6428571428571429,
+     "wrong": 0.04,
+     "fine though wrong": 0.6,
+     "practised": 0.5953757225433526,
+     "its calls": 2.2254335260115607,
+     "never": 0.328125,
+     "never calls": 3.7109375
+    },
+    {
+     "calls": 1.739884393063584,
+     "lessons": 0.0033222591362126247,
+     "repeats": 0.7441860465116279,
+     "wrong": 0.03322259136212625,
+     "fine though wrong": 0.631578947368421,
+     "practised": 0.6127167630057804,
+     "its calls": 2.0751445086705202,
+     "never": 0.3046875,
+     "never calls": 3.4609375
+    }
+   ],
+   [
+    {
+     "calls": 0,
+     "lessons": 0,
+     "repeats": 0,
+     "wrong": 0,
+     "fine though wrong": 0,
+     "practised": 0.3988439306358382,
+     "its calls": 3.2716763005780347,
+     "never": 0.1875,
+     "never calls": 4.328125
+    },
+    {
+     "calls": 2.7745664739884393,
+     "lessons": 0.09166666666666666,
+     "repeats": 0,
+     "wrong": 0.03125,
+     "fine though wrong": 0.6402640264026402,
+     "practised": 0.5202312138728323,
+     "its calls": 2.722543352601156,
+     "never": 0.2890625,
+     "never calls": 3.7421875
+    },
+    {
+     "calls": 1.7803468208092486,
+     "lessons": 0.03571428571428571,
+     "repeats": 0.6071428571428571,
+     "wrong": 0.02922077922077922,
+     "fine though wrong": 0.6702702702702703,
+     "practised": 0.5895953757225434,
+     "its calls": 2.208092485549133,
+     "never": 0.2421875,
+     "never calls": 3.3359375
+    },
+    {
+     "calls": 1.6820809248554913,
+     "lessons": 0.003436426116838488,
+     "repeats": 0.6323024054982818,
+     "wrong": 0.013745704467353952,
+     "fine though wrong": 0.6666666666666666,
+     "practised": 0.5838150289017341,
+     "its calls": 1.8554913294797688,
+     "never": 0.28125,
+     "never calls": 3.0859375
+    }
+   ],
+   [
+    {
+     "calls": 0,
+     "lessons": 0,
+     "repeats": 0,
+     "wrong": 0,
+     "fine though wrong": 0,
+     "practised": 0.5086705202312138,
+     "its calls": 3.2890173410404624,
+     "never": 0.203125,
+     "never calls": 4.5703125
+    },
+    {
+     "calls": 2.9884393063583814,
+     "lessons": 0.08123791102514506,
+     "repeats": 0,
+     "wrong": 0.005802707930367505,
+     "fine though wrong": 0.5747800586510264,
+     "practised": 0.4797687861271676,
+     "its calls": 3.3179190751445087,
+     "never": 0.1953125,
+     "never calls": 4.453125
+    },
+    {
+     "calls": 1.9710982658959537,
+     "lessons": 0.02346041055718475,
+     "repeats": 0.5601173020527859,
+     "wrong": 0.0967741935483871,
+     "fine though wrong": 0.6473214285714286,
+     "practised": 0.5722543352601156,
+     "its calls": 2.346820809248555,
+     "never": 0.265625,
+     "never calls": 3.640625
+    },
+    {
+     "calls": 1.630057803468208,
+     "lessons": 0.014184397163120567,
+     "repeats": 0.7446808510638298,
+     "wrong": 0.1347517730496454,
+     "fine though wrong": 0.6583850931677019,
+     "practised": 0.5838150289017341,
+     "its calls": 1.6473988439306357,
+     "never": 0.3046875,
+     "never calls": 2.96875
+    }
+   ],
+   [
+    {
+     "calls": 0,
+     "lessons": 0,
+     "repeats": 0,
+     "wrong": 0,
+     "fine though wrong": 0,
+     "practised": 0.4797687861271676,
+     "its calls": 3.421965317919075,
+     "never": 0.203125,
+     "never calls": 4.5078125
+    },
+    {
+     "calls": 2.7341040462427744,
+     "lessons": 0.09513742071881606,
+     "repeats": 0,
+     "wrong": 0.004228329809725159,
+     "fine though wrong": 0.6131147540983607,
+     "practised": 0.5317919075144508,
+     "its calls": 2.745664739884393,
+     "never": 0.25,
+     "never calls": 3.8828125
+    },
+    {
+     "calls": 1.9132947976878614,
+     "lessons": 0.030211480362537766,
+     "repeats": 0.6012084592145015,
+     "wrong": 0.054380664652567974,
+     "fine though wrong": 0.6197183098591549,
+     "practised": 0.6011560693641619,
+     "its calls": 2.086705202312139,
+     "never": 0.3125,
+     "never calls": 3.0859375
+    },
+    {
+     "calls": 1.5895953757225434,
+     "lessons": 0.02181818181818182,
+     "repeats": 0.7163636363636363,
+     "wrong": 0.21454545454545454,
+     "fine though wrong": 0.6060606060606061,
+     "practised": 0.6416184971098265,
+     "its calls": 1.5028901734104045,
+     "never": 0.3203125,
+     "never calls": 2.65625
+    }
+   ],
+   [
+    {
+     "calls": 0,
+     "lessons": 0,
+     "repeats": 0,
+     "wrong": 0,
+     "fine though wrong": 0,
+     "practised": 0.5028901734104047,
+     "its calls": 3.277456647398844,
+     "never": 0.2109375,
+     "never calls": 4.390625
+    },
+    {
+     "calls": 2.393063583815029,
+     "lessons": 0.07246376811594203,
+     "repeats": 0,
+     "wrong": 0.004830917874396135,
+     "fine though wrong": 0.6268656716417911,
+     "practised": 0.5491329479768786,
+     "its calls": 2.4971098265895955,
+     "never": 0.265625,
+     "never calls": 3.734375
+    },
+    {
+     "calls": 1.8728323699421965,
+     "lessons": 0.021604938271604937,
+     "repeats": 0.6049382716049383,
+     "wrong": 0.030864197530864196,
+     "fine though wrong": 0.5979899497487438,
+     "practised": 0.5953757225433526,
+     "its calls": 1.9942196531791907,
+     "never": 0.3359375,
+     "never calls": 3.3828125
+    },
+    {
+     "calls": 1.5549132947976878,
+     "lessons": 0.011152416356877323,
+     "repeats": 0.8141263940520446,
+     "wrong": 0.055762081784386616,
+     "fine though wrong": 0.6280487804878049,
+     "practised": 0.6358381502890174,
+     "its calls": 2.0809248554913293,
+     "never": 0.328125,
+     "never calls": 3.2578125
+    }
+   ]
+  ]
+ },
+ {
+  "side": "alone first",
+  "maps": [
+   [
+    {
+     "calls": 0,
+     "lessons": 0,
+     "repeats": 0,
+     "wrong": 0,
+     "fine though wrong": 0,
+     "practised": 0.41040462427745666,
+     "its calls": 2.8034682080924855,
+     "never": 0.171875,
+     "never calls": 3.984375
+    },
+    {
+     "calls": 2.4508670520231215,
+     "lessons": 0.10613207547169812,
+     "repeats": 0,
+     "wrong": 0.054245283018867926,
+     "fine though wrong": 0.6188524590163934,
+     "practised": 0.5202312138728323,
+     "its calls": 2.4566473988439306,
+     "never": 0.296875,
+     "never calls": 3.3046875
+    },
+    {
+     "calls": 1.1791907514450868,
+     "lessons": 0.0392156862745098,
+     "repeats": 0.3382352941176471,
+     "wrong": 0.15196078431372548,
+     "fine though wrong": 0.6306306306306306,
+     "practised": 0.630057803468208,
+     "its calls": 0.9653179190751445,
+     "never": 0.46875,
+     "never calls": 1.375
+    },
+    {
+     "calls": 1.0115606936416186,
+     "lessons": 0.02857142857142857,
+     "repeats": 0.6,
+     "wrong": 0.28,
+     "fine though wrong": 0.6344086021505376,
+     "practised": 0.6763005780346821,
+     "its calls": 0.884393063583815,
+     "never": 0.46875,
+     "never calls": 1.2109375
+    }
+   ],
+   [
+    {
+     "calls": 0,
+     "lessons": 0,
+     "repeats": 0,
+     "wrong": 0,
+     "fine though wrong": 0,
+     "practised": 0.4277456647398844,
+     "its calls": 2.994219653179191,
+     "never": 0.140625,
+     "never calls": 4.140625
+    },
+    {
+     "calls": 2.520231213872832,
+     "lessons": 0.09862385321100918,
+     "repeats": 0,
+     "wrong": 0.07568807339449542,
+     "fine though wrong": 0.664,
+     "practised": 0.5838150289017341,
+     "its calls": 2.300578034682081,
+     "never": 0.3671875,
+     "never calls": 3.34375
+    },
+    {
+     "calls": 1.6242774566473988,
+     "lessons": 0.06405693950177936,
+     "repeats": 0.40213523131672596,
+     "wrong": 0.10676156583629894,
+     "fine though wrong": 0.6778523489932886,
+     "practised": 0.5664739884393064,
+     "its calls": 1.8381502890173411,
+     "never": 0.3671875,
+     "never calls": 2.8125
+    },
+    {
+     "calls": 0.9826589595375722,
+     "lessons": 0.023529411764705882,
+     "repeats": 0.6294117647058823,
+     "wrong": 0.09411764705882353,
+     "fine though wrong": 0.6263736263736264,
+     "practised": 0.6242774566473989,
+     "its calls": 1.4797687861271676,
+     "never": 0.3984375,
+     "never calls": 2.2109375
+    }
+   ],
+   [
+    {
+     "calls": 0,
+     "lessons": 0,
+     "repeats": 0,
+     "wrong": 0,
+     "fine though wrong": 0,
+     "practised": 0.44508670520231214,
+     "its calls": 2.9421965317919074,
+     "never": 0.1875,
+     "never calls": 4.2265625
+    },
+    {
+     "calls": 2.6242774566473988,
+     "lessons": 0.05726872246696035,
+     "repeats": 0,
+     "wrong": 0.05066079295154185,
+     "fine though wrong": 0.6494845360824743,
+     "practised": 0.5086705202312138,
+     "its calls": 3.0346820809248554,
+     "never": 0.2578125,
+     "never calls": 4.25
+    },
+    {
+     "calls": 2.005780346820809,
+     "lessons": 0.025936599423631124,
+     "repeats": 0.5648414985590778,
+     "wrong": 0.04899135446685879,
+     "fine though wrong": 0.625,
+     "practised": 0.5375722543352601,
+     "its calls": 2.439306358381503,
+     "never": 0.234375,
+     "never calls": 3.75
+    },
+    {
+     "calls": 1.9017341040462428,
+     "lessons": 0.015197568389057751,
+     "repeats": 0.668693009118541,
+     "wrong": 0.0060790273556231,
+     "fine though wrong": 0.65,
+     "practised": 0.5317919075144508,
+     "its calls": 2.4508670520231215,
+     "never": 0.2109375,
+     "never calls": 3.5625
+    }
+   ],
+   [
+    {
+     "calls": 0,
+     "lessons": 0,
+     "repeats": 0,
+     "wrong": 0,
+     "fine though wrong": 0,
+     "practised": 0.4277456647398844,
+     "its calls": 2.6820809248554913,
+     "never": 0.15625,
+     "never calls": 3.890625
+    },
+    {
+     "calls": 2.878612716763006,
+     "lessons": 0.06224899598393574,
+     "repeats": 0,
+     "wrong": 0,
+     "fine though wrong": 0.6132075471698113,
+     "practised": 0.5202312138728323,
+     "its calls": 2.8959537572254335,
+     "never": 0.2265625,
+     "never calls": 4.015625
+    },
+    {
+     "calls": 1.8150289017341041,
+     "lessons": 0.03184713375796178,
+     "repeats": 0.23885350318471338,
+     "wrong": 0.03821656050955414,
+     "fine though wrong": 0.5277777777777778,
+     "practised": 0.5664739884393064,
+     "its calls": 2.300578034682081,
+     "never": 0.2890625,
+     "never calls": 3.2890625
+    },
+    {
+     "calls": 1.6184971098265897,
+     "lessons": 0,
+     "repeats": 0.42857142857142855,
+     "wrong": 0,
+     "fine though wrong": 0.5470588235294118,
+     "practised": 0.5606936416184971,
+     "its calls": 2.1445086705202314,
+     "never": 0.296875,
+     "never calls": 2.9765625
+    }
+   ],
+   [
+    {
+     "calls": 0,
+     "lessons": 0,
+     "repeats": 0,
+     "wrong": 0,
+     "fine though wrong": 0,
+     "practised": 0.4046242774566474,
+     "its calls": 2.953757225433526,
+     "never": 0.15625,
+     "never calls": 4.0390625
+    },
+    {
+     "calls": 2.6763005780346822,
+     "lessons": 0.0755939524838013,
+     "repeats": 0,
+     "wrong": 0.012958963282937365,
+     "fine though wrong": 0.6392857142857142,
+     "practised": 0.5664739884393064,
+     "its calls": 2.5433526011560694,
+     "never": 0.265625,
+     "never calls": 3.5859375
+    },
+    {
+     "calls": 1.9017341040462428,
+     "lessons": 0.02735562310030395,
+     "repeats": 0.5501519756838906,
+     "wrong": 0.0060790273556231,
+     "fine though wrong": 0.6386138613861386,
+     "practised": 0.5838150289017341,
+     "its calls": 1.976878612716763,
+     "never": 0.28125,
+     "never calls": 2.8828125
+    },
+    {
+     "calls": 1.6358381502890174,
+     "lessons": 0.014134275618374558,
+     "repeats": 0.7208480565371025,
+     "wrong": 0.17314487632508835,
+     "fine though wrong": 0.6140350877192983,
+     "practised": 0.6127167630057804,
+     "its calls": 1.5144508670520231,
+     "never": 0.2578125,
+     "never calls": 2.046875
+    }
+   ],
+   [
+    {
+     "calls": 0,
+     "lessons": 0,
+     "repeats": 0,
+     "wrong": 0,
+     "fine though wrong": 0,
+     "practised": 0.43352601156069365,
+     "its calls": 2.786127167630058,
+     "never": 0.171875,
+     "never calls": 3.8984375
+    },
+    {
+     "calls": 3.005780346820809,
+     "lessons": 0.04230769230769231,
+     "repeats": 0,
+     "wrong": 0.025,
+     "fine though wrong": 0.6253602305475504,
+     "practised": 0.49710982658959535,
+     "its calls": 2.8439306358381504,
+     "never": 0.21875,
+     "never calls": 3.71875
+    },
+    {
+     "calls": 2.1445086705202314,
+     "lessons": 0.05660377358490566,
+     "repeats": 0.5444743935309974,
+     "wrong": 0.01078167115902965,
+     "fine though wrong": 0.6322869955156951,
+     "practised": 0.5953757225433526,
+     "its calls": 2.4739884393063583,
+     "never": 0.2734375,
+     "never calls": 3.25
+    },
+    {
+     "calls": 1.8439306358381502,
+     "lessons": 0.006269592476489028,
+     "repeats": 0.5924764890282131,
+     "wrong": 0.006269592476489028,
+     "fine though wrong": 0.6078431372549019,
+     "practised": 0.6069364161849711,
+     "its calls": 2.2254335260115607,
+     "never": 0.3046875,
+     "never calls": 2.9921875
+    }
+   ],
+   [
+    {
+     "calls": 0,
+     "lessons": 0,
+     "repeats": 0,
+     "wrong": 0,
+     "fine though wrong": 0,
+     "practised": 0.4046242774566474,
+     "its calls": 2.69364161849711,
+     "never": 0.15625,
+     "never calls": 3.7421875
+    },
+    {
+     "calls": 2.554913294797688,
+     "lessons": 0.08823529411764706,
+     "repeats": 0,
+     "wrong": 0,
+     "fine though wrong": 0.6273764258555133,
+     "practised": 0.4797687861271676,
+     "its calls": 2.739884393063584,
+     "never": 0.2265625,
+     "never calls": 3.921875
+    },
+    {
+     "calls": 1.7572254335260116,
+     "lessons": 0.019736842105263157,
+     "repeats": 0.506578947368421,
+     "wrong": 0.0625,
+     "fine though wrong": 0.6649484536082474,
+     "practised": 0.5375722543352601,
+     "its calls": 2.005780346820809,
+     "never": 0.2578125,
+     "never calls": 3.0546875
+    },
+    {
+     "calls": 1.416184971098266,
+     "lessons": 0.02040816326530612,
+     "repeats": 0.7387755102040816,
+     "wrong": 0.2,
+     "fine though wrong": 0.6830985915492958,
+     "practised": 0.6127167630057804,
+     "its calls": 1.2254335260115607,
+     "never": 0.328125,
+     "never calls": 2
+    }
+   ],
+   [
+    {
+     "calls": 0,
+     "lessons": 0,
+     "repeats": 0,
+     "wrong": 0,
+     "fine though wrong": 0,
+     "practised": 0.4161849710982659,
+     "its calls": 2.786127167630058,
+     "never": 0.1640625,
+     "never calls": 3.78125
+    },
+    {
+     "calls": 2.4508670520231215,
+     "lessons": 0.07783018867924528,
+     "repeats": 0,
+     "wrong": 0.04716981132075472,
+     "fine though wrong": 0.664,
+     "practised": 0.5375722543352601,
+     "its calls": 2.7109826589595376,
+     "never": 0.234375,
+     "never calls": 3.8203125
+    },
+    {
+     "calls": 2.1445086705202314,
+     "lessons": 0.02425876010781671,
+     "repeats": 0.5256064690026954,
+     "wrong": 0.026954177897574125,
+     "fine though wrong": 0.6058091286307054,
+     "practised": 0.5549132947976878,
+     "its calls": 3.005780346820809,
+     "never": 0.265625,
+     "never calls": 3.984375
+    },
+    {
+     "calls": 1.7052023121387283,
+     "lessons": 0.02711864406779661,
+     "repeats": 0.7694915254237288,
+     "wrong": 0.06440677966101695,
+     "fine though wrong": 0.6058823529411764,
+     "practised": 0.6416184971098265,
+     "its calls": 2.0173410404624277,
+     "never": 0.28125,
+     "never calls": 2.8046875
+    }
+   ]
+  ]
+ },
+ {
+  "side": "choices from Solo, alone first",
+  "maps": [
+   [
+    {
+     "calls": 0,
+     "lessons": 0,
+     "repeats": 0,
+     "wrong": 0,
+     "fine though wrong": 0,
+     "practised": 0.49710982658959535,
+     "its calls": 3.23121387283237,
+     "never": 0.1953125,
+     "never calls": 4.5390625
+    },
+    {
+     "calls": 2.554913294797688,
+     "lessons": 0.0746606334841629,
+     "repeats": 0,
+     "wrong": 0,
+     "fine though wrong": 0.631578947368421,
+     "practised": 0.6011560693641619,
+     "its calls": 2.745664739884393,
+     "never": 0.3046875,
+     "never calls": 4.0234375
+    },
+    {
+     "calls": 1.907514450867052,
+     "lessons": 0.021212121212121213,
+     "repeats": 0.6363636363636364,
+     "wrong": 0.006060606060606061,
+     "fine though wrong": 0.641860465116279,
+     "practised": 0.5838150289017341,
+     "its calls": 2.3641618497109826,
+     "never": 0.3125,
+     "never calls": 3.7890625
+    },
+    {
+     "calls": 1.8786127167630058,
+     "lessons": 0.009230769230769232,
+     "repeats": 0.7076923076923077,
+     "wrong": 0.033846153846153845,
+     "fine though wrong": 0.5990566037735849,
+     "practised": 0.5780346820809249,
+     "its calls": 2.1965317919075145,
+     "never": 0.3203125,
+     "never calls": 3.6328125
+    }
+   ],
+   [
+    {
+     "calls": 0,
+     "lessons": 0,
+     "repeats": 0,
+     "wrong": 0,
+     "fine though wrong": 0,
+     "practised": 0.5317919075144508,
+     "its calls": 3.3121387283236996,
+     "never": 0.2109375,
+     "never calls": 4.4609375
+    },
+    {
+     "calls": 2.3641618497109826,
+     "lessons": 0.11735941320293398,
+     "repeats": 0,
+     "wrong": 0,
+     "fine though wrong": 0.637065637065637,
+     "practised": 0.5491329479768786,
+     "its calls": 3.1560693641618496,
+     "never": 0.2421875,
+     "never calls": 4.21875
+    },
+    {
+     "calls": 1.8901734104046244,
+     "lessons": 0.027522935779816515,
+     "repeats": 0.599388379204893,
+     "wrong": 0.021406727828746176,
+     "fine though wrong": 0.6666666666666666,
+     "practised": 0.5780346820809249,
+     "its calls": 1.7052023121387283,
+     "never": 0.28125,
+     "never calls": 2.9765625
+    },
+    {
+     "calls": 1.6011560693641618,
+     "lessons": 0.007220216606498195,
+     "repeats": 0.7436823104693141,
+     "wrong": 0.11191335740072202,
+     "fine though wrong": 0.664804469273743,
+     "practised": 0.5895953757225434,
+     "its calls": 1.884393063583815,
+     "never": 0.265625,
+     "never calls": 2.8984375
+    }
+   ],
+   [
+    {
+     "calls": 0,
+     "lessons": 0,
+     "repeats": 0,
+     "wrong": 0,
+     "fine though wrong": 0,
+     "practised": 0.5144508670520231,
+     "its calls": 3.341040462427746,
+     "never": 0.265625,
+     "never calls": 4.6015625
+    },
+    {
+     "calls": 2.578034682080925,
+     "lessons": 0.08295964125560538,
+     "repeats": 0,
+     "wrong": 0.017937219730941704,
+     "fine though wrong": 0.6411149825783972,
+     "practised": 0.5144508670520231,
+     "its calls": 2.9364161849710984,
+     "never": 0.234375,
+     "never calls": 4.3828125
+    },
+    {
+     "calls": 2.121387283236994,
+     "lessons": 0.021798365122615803,
+     "repeats": 0.6403269754768393,
+     "wrong": 0.021798365122615803,
+     "fine though wrong": 0.5941422594142259,
+     "practised": 0.5664739884393064,
+     "its calls": 2.393063583815029,
+     "never": 0.2734375,
+     "never calls": 3.8671875
+    },
+    {
+     "calls": 1.861271676300578,
+     "lessons": 0.024844720496894408,
+     "repeats": 0.7484472049689441,
+     "wrong": 0.003105590062111801,
+     "fine though wrong": 0.615,
+     "practised": 0.5780346820809249,
+     "its calls": 2.3699421965317917,
+     "never": 0.28125,
+     "never calls": 3.7421875
+    }
+   ],
+   [
+    {
+     "calls": 0,
+     "lessons": 0,
+     "repeats": 0,
+     "wrong": 0,
+     "fine though wrong": 0,
+     "practised": 0.49710982658959535,
+     "its calls": 3.3757225433526012,
+     "never": 0.21875,
+     "never calls": 4.4609375
+    },
+    {
+     "calls": 2.9248554913294798,
+     "lessons": 0.04743083003952569,
+     "repeats": 0,
+     "wrong": 0.015810276679841896,
+     "fine though wrong": 0.6214689265536724,
+     "practised": 0.4624277456647399,
+     "its calls": 2.6416184971098264,
+     "never": 0.2265625,
+     "never calls": 3.9296875
+    },
+    {
+     "calls": 2.115606936416185,
+     "lessons": 0.040983606557377046,
+     "repeats": 0.592896174863388,
+     "wrong": 0.02459016393442623,
+     "fine though wrong": 0.6359832635983264,
+     "practised": 0.5433526011560693,
+     "its calls": 2.514450867052023,
+     "never": 0.2734375,
+     "never calls": 3.8203125
+    },
+    {
+     "calls": 1.861271676300578,
+     "lessons": 0.024844720496894408,
+     "repeats": 0.6304347826086957,
+     "wrong": 0.009316770186335404,
+     "fine though wrong": 0.6172248803827751,
+     "practised": 0.5664739884393064,
+     "its calls": 2.3699421965317917,
+     "never": 0.3046875,
+     "never calls": 3.671875
+    }
+   ],
+   [
+    {
+     "calls": 0,
+     "lessons": 0,
+     "repeats": 0,
+     "wrong": 0,
+     "fine though wrong": 0,
+     "practised": 0.4913294797687861,
+     "its calls": 3.3352601156069364,
+     "never": 0.1953125,
+     "never calls": 4.515625
+    },
+    {
+     "calls": 2.7630057803468207,
+     "lessons": 0.0899581589958159,
+     "repeats": 0,
+     "wrong": 0.008368200836820083,
+     "fine though wrong": 0.6611842105263158,
+     "practised": 0.5780346820809249,
+     "its calls": 2.5838150289017343,
+     "never": 0.296875,
+     "never calls": 3.6015625
+    },
+    {
+     "calls": 1.907514450867052,
+     "lessons": 0.03333333333333333,
+     "repeats": 0.5636363636363636,
+     "wrong": 0.03333333333333333,
+     "fine though wrong": 0.6421568627450981,
+     "practised": 0.5433526011560693,
+     "its calls": 2.300578034682081,
+     "never": 0.2578125,
+     "never calls": 3.4296875
+    },
+    {
+     "calls": 1.630057803468208,
+     "lessons": 0.0070921985815602835,
+     "repeats": 0.6808510638297872,
+     "wrong": 0.12411347517730496,
+     "fine though wrong": 0.6294117647058823,
+     "practised": 0.630057803468208,
+     "its calls": 1.4855491329479769,
+     "never": 0.328125,
+     "never calls": 2.4921875
+    }
+   ],
+   [
+    {
+     "calls": 0,
+     "lessons": 0,
+     "repeats": 0,
+     "wrong": 0,
+     "fine though wrong": 0,
+     "practised": 0.5144508670520231,
+     "its calls": 3.277456647398844,
+     "never": 0.21875,
+     "never calls": 4.6875
+    },
+    {
+     "calls": 2.7109826589595376,
+     "lessons": 0.08528784648187633,
+     "repeats": 0,
+     "wrong": 0.023454157782515993,
+     "fine though wrong": 0.5856164383561644,
+     "practised": 0.4913294797687861,
+     "its calls": 2.8728323699421967,
+     "never": 0.2578125,
+     "never calls": 4.1484375
+    },
+    {
+     "calls": 1.8497109826589595,
+     "lessons": 0.034375,
+     "repeats": 0.61875,
+     "wrong": 0.121875,
+     "fine though wrong": 0.6302083333333334,
+     "practised": 0.5433526011560693,
+     "its calls": 2.1040462427745665,
+     "never": 0.3203125,
+     "never calls": 3.5859375
+    },
+    {
+     "calls": 1.5375722543352601,
+     "lessons": 0.03383458646616541,
+     "repeats": 0.38721804511278196,
+     "wrong": 0.15413533834586465,
+     "fine though wrong": 0.5526315789473685,
+     "practised": 0.6473988439306358,
+     "its calls": 1.606936416184971,
+     "never": 0.375,
+     "never calls": 2.859375
+    }
+   ],
+   [
+    {
+     "calls": 0,
+     "lessons": 0,
+     "repeats": 0,
+     "wrong": 0,
+     "fine though wrong": 0,
+     "practised": 0.48554913294797686,
+     "its calls": 3.4161849710982657,
+     "never": 0.1796875,
+     "never calls": 4.640625
+    },
+    {
+     "calls": 2.8959537572254335,
+     "lessons": 0.07584830339321358,
+     "repeats": 0,
+     "wrong": 0.003992015968063872,
+     "fine though wrong": 0.6109422492401215,
+     "practised": 0.5144508670520231,
+     "its calls": 2.838150289017341,
+     "never": 0.21875,
+     "never calls": 4.0234375
+    },
+    {
+     "calls": 2.138728323699422,
+     "lessons": 0.010810810810810811,
+     "repeats": 0.6216216216216216,
+     "wrong": 0,
+     "fine though wrong": 0.6297709923664122,
+     "practised": 0.5606936416184971,
+     "its calls": 2.167630057803468,
+     "never": 0.265625,
+     "never calls": 3.375
+    },
+    {
+     "calls": 2.023121387283237,
+     "lessons": 0,
+     "repeats": 0.7857142857142857,
+     "wrong": 0.02,
+     "fine though wrong": 0.6194331983805668,
+     "practised": 0.5491329479768786,
+     "its calls": 2.179190751445087,
+     "never": 0.25,
+     "never calls": 3.40625
+    }
+   ],
+   [
+    {
+     "calls": 0,
+     "lessons": 0,
+     "repeats": 0,
+     "wrong": 0,
+     "fine though wrong": 0,
+     "practised": 0.5260115606936416,
+     "its calls": 3.3294797687861273,
+     "never": 0.234375,
+     "never calls": 4.609375
+    },
+    {
+     "calls": 2.179190751445087,
+     "lessons": 0.11140583554376658,
+     "repeats": 0,
+     "wrong": 0.04774535809018567,
+     "fine though wrong": 0.6100917431192661,
+     "practised": 0.630057803468208,
+     "its calls": 1.5375722543352601,
+     "never": 0.3671875,
+     "never calls": 2.5234375
+    },
+    {
+     "calls": 1.3988439306358382,
+     "lessons": 0.004132231404958678,
+     "repeats": 0.35537190082644626,
+     "wrong": 0.19421487603305784,
+     "fine though wrong": 0.5306122448979592,
+     "practised": 0.6763005780346821,
+     "its calls": 1.30635838150289,
+     "never": 0.375,
+     "never calls": 2.734375
+    },
+    {
+     "calls": 1.3179190751445087,
+     "lessons": 0.0043859649122807015,
+     "repeats": 0.8245614035087719,
+     "wrong": 0.17543859649122806,
+     "fine though wrong": 0.553030303030303,
+     "practised": 0.6820809248554913,
+     "its calls": 1.300578034682081,
+     "never": 0.3515625,
+     "never calls": 2.5859375
+    }
+   ]
+  ]
+ },
+ {
+  "side": "Solo's worked examples",
+  "maps": [
+   [
+    {
+     "calls": 0,
+     "lessons": 0,
+     "repeats": 0,
+     "wrong": 0,
+     "fine though wrong": 0,
+     "practised": 0.21965317919075145,
+     "its calls": 0.005780346820809248,
+     "never": 0.125,
+     "never calls": 0.015625
+    },
+    {
+     "calls": 0.930635838150289,
+     "lessons": 0.006211180124223602,
+     "repeats": 0,
+     "wrong": 0.6335403726708074,
+     "fine though wrong": 0.5,
+     "practised": 0.7167630057803468,
+     "its calls": 0.005780346820809248,
+     "never": 0.5390625,
+     "never calls": 0.125
+    },
+    {
+     "calls": 0.24855491329479767,
+     "lessons": 0,
+     "repeats": 0.16279069767441862,
+     "wrong": 0.9069767441860465,
+     "fine though wrong": 0,
+     "practised": 0.7514450867052023,
+     "its calls": 0.04046242774566474,
+     "never": 0.5,
+     "never calls": 0.09375
+    },
+    {
+     "calls": 0.2254335260115607,
+     "lessons": 0,
+     "repeats": 0.4358974358974359,
+     "wrong": 0.717948717948718,
+     "fine though wrong": 0,
+     "practised": 0.838150289017341,
+     "its calls": 0.011560693641618497,
+     "never": 0.5546875,
+     "never calls": 0.0703125
+    }
+   ],
+   [
+    {
+     "calls": 0,
+     "lessons": 0,
+     "repeats": 0,
+     "wrong": 0,
+     "fine though wrong": 0,
+     "practised": 0.2774566473988439,
+     "its calls": 0.017341040462427744,
+     "never": 0.1875,
+     "never calls": 0.0625
+    },
+    {
+     "calls": 0.3236994219653179,
+     "lessons": 0,
+     "repeats": 0,
+     "wrong": 0.8928571428571429,
+     "fine though wrong": 0,
+     "practised": 0.791907514450867,
+     "its calls": 0.03468208092485549,
+     "never": 0.5625,
+     "never calls": 0.1015625
+    },
+    {
+     "calls": 0.15028901734104047,
+     "lessons": 0,
+     "repeats": 0.34615384615384615,
+     "wrong": 0.8076923076923077,
+     "fine though wrong": 0,
+     "practised": 0.861271676300578,
+     "its calls": 0.028901734104046242,
+     "never": 0.546875,
+     "never calls": 0.0859375
+    },
+    {
+     "calls": 0.15028901734104047,
+     "lessons": 0,
+     "repeats": 0.4230769230769231,
+     "wrong": 0.8846153846153846,
+     "fine though wrong": 0,
+     "practised": 0.861271676300578,
+     "its calls": 0.005780346820809248,
+     "never": 0.578125,
+     "never calls": 0.078125
+    }
+   ],
+   [
+    {
+     "calls": 0,
+     "lessons": 0,
+     "repeats": 0,
+     "wrong": 0,
+     "fine though wrong": 0,
+     "practised": 0.3179190751445087,
+     "its calls": 0.023121387283236993,
+     "never": 0.21875,
+     "never calls": 0.046875
+    },
+    {
+     "calls": 0.5202312138728323,
+     "lessons": 0.011111111111111112,
+     "repeats": 0,
+     "wrong": 0.7333333333333333,
+     "fine though wrong": 0.75,
+     "practised": 0.6763005780346821,
+     "its calls": 0.20809248554913296,
+     "never": 0.515625,
+     "never calls": 0.140625
+    },
+    {
+     "calls": 0.32947976878612717,
+     "lessons": 0,
+     "repeats": 0.2807017543859649,
+     "wrong": 0.6491228070175439,
+     "fine though wrong": 1,
+     "practised": 0.7572254335260116,
+     "its calls": 0.08670520231213873,
+     "never": 0.53125,
+     "never calls": 0.09375
+    },
+    {
+     "calls": 0.2658959537572254,
+     "lessons": 0,
+     "repeats": 0.41304347826086957,
+     "wrong": 0.717391304347826,
+     "fine though wrong": 0,
+     "practised": 0.8208092485549133,
+     "its calls": 0.028901734104046242,
+     "never": 0.453125,
+     "never calls": 0.1015625
+    }
+   ],
+   [
+    {
+     "calls": 0,
+     "lessons": 0,
+     "repeats": 0,
+     "wrong": 0,
+     "fine though wrong": 0,
+     "practised": 0.3352601156069364,
+     "its calls": 0.023121387283236993,
+     "never": 0.1953125,
+     "never calls": 0.0546875
+    },
+    {
+     "calls": 0.47398843930635837,
+     "lessons": 0,
+     "repeats": 0,
+     "wrong": 0.7439024390243902,
+     "fine though wrong": 0.6666666666666666,
+     "practised": 0.7976878612716763,
+     "its calls": 0.12716763005780346,
+     "never": 0.5546875,
+     "never calls": 0.125
+    },
+    {
+     "calls": 0.1791907514450867,
+     "lessons": 0,
+     "repeats": 0.22580645161290322,
+     "wrong": 0.6129032258064516,
+     "fine though wrong": 0.3333333333333333,
+     "practised": 0.8497109826589595,
+     "its calls": 0.05202312138728324,
+     "never": 0.5234375,
+     "never calls": 0.078125
+    },
+    {
+     "calls": 0.2543352601156069,
+     "lessons": 0,
+     "repeats": 0.4090909090909091,
+     "wrong": 0.7045454545454546,
+     "fine though wrong": 0,
+     "practised": 0.8092485549132948,
+     "its calls": 0.13872832369942195,
+     "never": 0.4765625,
+     "never calls": 0.09375
+    }
+   ],
+   [
+    {
+     "calls": 0,
+     "lessons": 0,
+     "repeats": 0,
+     "wrong": 0,
+     "fine though wrong": 0,
+     "practised": 0.2832369942196532,
+     "its calls": 0.05202312138728324,
+     "never": 0.2265625,
+     "never calls": 0.015625
+    },
+    {
+     "calls": 0.5144508670520231,
+     "lessons": 0,
+     "repeats": 0,
+     "wrong": 0.8202247191011236,
+     "fine though wrong": 0.5,
+     "practised": 0.7630057803468208,
+     "its calls": 0.04046242774566474,
+     "never": 0.5078125,
+     "never calls": 0.0625
+    },
+    {
+     "calls": 0.2138728323699422,
+     "lessons": 0,
+     "repeats": 0.24324324324324326,
+     "wrong": 0.8108108108108109,
+     "fine though wrong": 0,
+     "practised": 0.815028901734104,
+     "its calls": 0.017341040462427744,
+     "never": 0.5234375,
+     "never calls": 0.078125
+    },
+    {
+     "calls": 0.1329479768786127,
+     "lessons": 0,
+     "repeats": 0.6521739130434783,
+     "wrong": 0.782608695652174,
+     "fine though wrong": 0,
+     "practised": 0.9017341040462428,
+     "its calls": 0.023121387283236993,
+     "never": 0.53125,
+     "never calls": 0.078125
+    }
+   ],
+   [
+    {
+     "calls": 0,
+     "lessons": 0,
+     "repeats": 0,
+     "wrong": 0,
+     "fine though wrong": 0,
+     "practised": 0.26011560693641617,
+     "its calls": 0.03468208092485549,
+     "never": 0.25,
+     "never calls": 0.09375
+    },
+    {
+     "calls": 0.5144508670520231,
+     "lessons": 0,
+     "repeats": 0,
+     "wrong": 0.8876404494382022,
+     "fine though wrong": 0,
+     "practised": 0.7861271676300579,
+     "its calls": 0.017341040462427744,
+     "never": 0.546875,
+     "never calls": 0.0703125
+    },
+    {
+     "calls": 0.15028901734104047,
+     "lessons": 0,
+     "repeats": 0.19230769230769232,
+     "wrong": 0.8076923076923077,
+     "fine though wrong": 0,
+     "practised": 0.815028901734104,
+     "its calls": 0.03468208092485549,
+     "never": 0.5703125,
+     "never calls": 0.0859375
+    },
+    {
+     "calls": 0.13872832369942195,
+     "lessons": 0,
+     "repeats": 0.20833333333333334,
+     "wrong": 0.8333333333333334,
+     "fine though wrong": 0,
+     "practised": 0.8323699421965318,
+     "its calls": 0.028901734104046242,
+     "never": 0.578125,
+     "never calls": 0.078125
+    }
+   ],
+   [
+    {
+     "calls": 0,
+     "lessons": 0,
+     "repeats": 0,
+     "wrong": 0,
+     "fine though wrong": 0,
+     "practised": 0.2947976878612717,
+     "its calls": 0.023121387283236993,
+     "never": 0.15625,
+     "never calls": 0.0546875
+    },
+    {
+     "calls": 0.3930635838150289,
+     "lessons": 0,
+     "repeats": 0,
+     "wrong": 0.75,
+     "fine though wrong": 0.5,
+     "practised": 0.49710982658959535,
+     "its calls": 0.37572254335260113,
+     "never": 0.390625,
+     "never calls": 0.1171875
+    },
+    {
+     "calls": 0.5086705202312138,
+     "lessons": 0,
+     "repeats": 0.06818181818181818,
+     "wrong": 0.5113636363636364,
+     "fine though wrong": 0.7777777777777778,
+     "practised": 0.8265895953757225,
+     "its calls": 0.057803468208092484,
+     "never": 0.578125,
+     "never calls": 0.109375
+    },
+    {
+     "calls": 0.1791907514450867,
+     "lessons": 0,
+     "repeats": 0.3225806451612903,
+     "wrong": 0.8064516129032258,
+     "fine though wrong": 0,
+     "practised": 0.815028901734104,
+     "its calls": 0.03468208092485549,
+     "never": 0.53125,
+     "never calls": 0.1171875
+    }
+   ],
+   [
+    {
+     "calls": 0,
+     "lessons": 0,
+     "repeats": 0,
+     "wrong": 0,
+     "fine though wrong": 0,
+     "practised": 0.2947976878612717,
+     "its calls": 0.03468208092485549,
+     "never": 0.2109375,
+     "never calls": 0.015625
+    },
+    {
+     "calls": 0.3930635838150289,
+     "lessons": 0.014705882352941176,
+     "repeats": 0,
+     "wrong": 0.75,
+     "fine though wrong": 1,
+     "practised": 0.6878612716763006,
+     "its calls": 0.046242774566473986,
+     "never": 0.5078125,
+     "never calls": 0.1171875
+    },
+    {
+     "calls": 0.32947976878612717,
+     "lessons": 0,
+     "repeats": 0.07017543859649122,
+     "wrong": 0.7894736842105263,
+     "fine though wrong": 0,
+     "practised": 0.8323699421965318,
+     "its calls": 0.06358381502890173,
+     "never": 0.5703125,
+     "never calls": 0.09375
+    },
+    {
+     "calls": 0.15606936416184972,
+     "lessons": 0,
+     "repeats": 0.2222222222222222,
+     "wrong": 0.8888888888888888,
+     "fine though wrong": 0,
+     "practised": 0.9017341040462428,
+     "its calls": 0.023121387283236993,
+     "never": 0.4921875,
+     "never calls": 0.09375
+    }
+   ]
+  ]
+ },
+ {
+  "side": "Solo's examples and choices",
+  "maps": [
+   [
+    {
+     "calls": 0,
+     "lessons": 0,
+     "repeats": 0,
+     "wrong": 0,
+     "fine though wrong": 0,
+     "practised": 0.8265895953757225,
+     "its calls": 0,
+     "never": 0.5546875,
+     "never calls": 0.0546875
+    },
+    {
+     "calls": 0.14450867052023122,
+     "lessons": 0,
+     "repeats": 0,
+     "wrong": 1,
+     "fine though wrong": 0.5,
+     "practised": 0.9132947976878613,
+     "its calls": 0,
+     "never": 0.59375,
+     "never calls": 0.109375
+    },
+    {
+     "calls": 0.10404624277456648,
+     "lessons": 0,
+     "repeats": 0.3888888888888889,
+     "wrong": 1,
+     "fine though wrong": 0,
+     "practised": 0.9248554913294798,
+     "its calls": 0,
+     "never": 0.5703125,
+     "never calls": 0.078125
+    },
+    {
+     "calls": 0.10404624277456648,
+     "lessons": 0,
+     "repeats": 0.7777777777777778,
+     "wrong": 0.9444444444444444,
+     "fine though wrong": 0,
+     "practised": 0.9421965317919075,
+     "its calls": 0.005780346820809248,
+     "never": 0.59375,
+     "never calls": 0.0625
+    }
+   ],
+   [
+    {
+     "calls": 0,
+     "lessons": 0,
+     "repeats": 0,
+     "wrong": 0,
+     "fine though wrong": 0,
+     "practised": 0.9364161849710982,
+     "its calls": 0.005780346820809248,
+     "never": 0.5859375,
+     "never calls": 0.09375
+    },
+    {
+     "calls": 0.05202312138728324,
+     "lessons": 0,
+     "repeats": 0,
+     "wrong": 1,
+     "fine though wrong": 0,
+     "practised": 0.9364161849710982,
+     "its calls": 0,
+     "never": 0.5703125,
+     "never calls": 0.078125
+    },
+    {
+     "calls": 0.057803468208092484,
+     "lessons": 0,
+     "repeats": 0.1,
+     "wrong": 0.9,
+     "fine though wrong": 0,
+     "practised": 0.9421965317919075,
+     "its calls": 0,
+     "never": 0.5859375,
+     "never calls": 0.078125
+    },
+    {
+     "calls": 0.057803468208092484,
+     "lessons": 0,
+     "repeats": 0.1,
+     "wrong": 0.8,
+     "fine though wrong": 0,
+     "practised": 0.9479768786127167,
+     "its calls": 0,
+     "never": 0.6015625,
+     "never calls": 0.078125
+    }
+   ],
+   [
+    {
+     "calls": 0,
+     "lessons": 0,
+     "repeats": 0,
+     "wrong": 0,
+     "fine though wrong": 0,
+     "practised": 0.861271676300578,
+     "its calls": 0.011560693641618497,
+     "never": 0.65625,
+     "never calls": 0.1015625
+    },
+    {
+     "calls": 0.20809248554913296,
+     "lessons": 0,
+     "repeats": 0,
+     "wrong": 0.9166666666666666,
+     "fine though wrong": 0,
+     "practised": 0.8901734104046243,
+     "its calls": 0.046242774566473986,
+     "never": 0.625,
+     "never calls": 0.1484375
+    },
+    {
+     "calls": 0.20809248554913296,
+     "lessons": 0,
+     "repeats": 0.4444444444444444,
+     "wrong": 1,
+     "fine though wrong": 0,
+     "practised": 0.9075144508670521,
+     "its calls": 0.057803468208092484,
+     "never": 0.5546875,
+     "never calls": 0.109375
+    },
+    {
+     "calls": 0.20809248554913296,
+     "lessons": 0,
+     "repeats": 0.6111111111111112,
+     "wrong": 0.9166666666666666,
+     "fine though wrong": 0,
+     "practised": 0.8959537572254336,
+     "its calls": 0.046242774566473986,
+     "never": 0.5390625,
+     "never calls": 0.1015625
+    }
+   ],
+   [
+    {
+     "calls": 0,
+     "lessons": 0,
+     "repeats": 0,
+     "wrong": 0,
+     "fine though wrong": 0,
+     "practised": 0.7109826589595376,
+     "its calls": 0.017341040462427744,
+     "never": 0.4453125,
+     "never calls": 0.109375
+    },
+    {
+     "calls": 0.2832369942196532,
+     "lessons": 0,
+     "repeats": 0,
+     "wrong": 0.9387755102040817,
+     "fine though wrong": 0,
+     "practised": 0.8265895953757225,
+     "its calls": 0.011560693641618497,
+     "never": 0.5625,
+     "never calls": 0.1484375
+    },
+    {
+     "calls": 0.21965317919075145,
+     "lessons": 0,
+     "repeats": 0.3684210526315789,
+     "wrong": 0.9210526315789473,
+     "fine though wrong": 0,
+     "practised": 0.861271676300578,
+     "its calls": 0.023121387283236993,
+     "never": 0.484375,
+     "never calls": 0.109375
+    },
+    {
+     "calls": 0.2832369942196532,
+     "lessons": 0,
+     "repeats": 0.5306122448979592,
+     "wrong": 0.7346938775510204,
+     "fine though wrong": 0,
+     "practised": 0.861271676300578,
+     "its calls": 0.017341040462427744,
+     "never": 0.578125,
+     "never calls": 0.09375
+    }
+   ],
+   [
+    {
+     "calls": 0,
+     "lessons": 0,
+     "repeats": 0,
+     "wrong": 0,
+     "fine though wrong": 0,
+     "practised": 0.7745664739884393,
+     "its calls": 0.005780346820809248,
+     "never": 0.5625,
+     "never calls": 0.078125
+    },
+    {
+     "calls": 0.18497109826589594,
+     "lessons": 0,
+     "repeats": 0,
+     "wrong": 1,
+     "fine though wrong": 0,
+     "practised": 0.8959537572254336,
+     "its calls": 0.028901734104046242,
+     "never": 0.5859375,
+     "never calls": 0.1171875
+    },
+    {
+     "calls": 0.10404624277456648,
+     "lessons": 0,
+     "repeats": 0.05555555555555555,
+     "wrong": 0.7777777777777778,
+     "fine though wrong": 0,
+     "practised": 0.930635838150289,
+     "its calls": 0.017341040462427744,
+     "never": 0.5546875,
+     "never calls": 0.1015625
+    },
+    {
+     "calls": 0.05202312138728324,
+     "lessons": 0,
+     "repeats": 0.1111111111111111,
+     "wrong": 0.8888888888888888,
+     "fine though wrong": 0,
+     "practised": 0.9595375722543352,
+     "its calls": 0.005780346820809248,
+     "never": 0.5625,
+     "never calls": 0.0859375
+    }
+   ],
+   [
+    {
+     "calls": 0,
+     "lessons": 0,
+     "repeats": 0,
+     "wrong": 0,
+     "fine though wrong": 0,
+     "practised": 0.8439306358381503,
+     "its calls": 0,
+     "never": 0.6171875,
+     "never calls": 0.1171875
+    },
+    {
+     "calls": 0.2138728323699422,
+     "lessons": 0,
+     "repeats": 0,
+     "wrong": 1,
+     "fine though wrong": 0,
+     "practised": 0.9017341040462428,
+     "its calls": 0.011560693641618497,
+     "never": 0.609375,
+     "never calls": 0.1171875
+    },
+    {
+     "calls": 0.15606936416184972,
+     "lessons": 0,
+     "repeats": 0.5185185185185185,
+     "wrong": 0.9629629629629629,
+     "fine though wrong": 0,
+     "practised": 0.9364161849710982,
+     "its calls": 0,
+     "never": 0.6171875,
+     "never calls": 0.140625
+    },
+    {
+     "calls": 0.07514450867052024,
+     "lessons": 0,
+     "repeats": 0.6153846153846154,
+     "wrong": 1,
+     "fine though wrong": 0,
+     "practised": 0.9653179190751445,
+     "its calls": 0,
+     "never": 0.6015625,
+     "never calls": 0.09375
+    }
+   ],
+   [
+    {
+     "calls": 0,
+     "lessons": 0,
+     "repeats": 0,
+     "wrong": 0,
+     "fine though wrong": 0,
+     "practised": 0.8554913294797688,
+     "its calls": 0.023121387283236993,
+     "never": 0.59375,
+     "never calls": 0.0859375
+    },
+    {
+     "calls": 0.19653179190751446,
+     "lessons": 0,
+     "repeats": 0,
+     "wrong": 0.8235294117647058,
+     "fine though wrong": 0.6666666666666666,
+     "practised": 0.9017341040462428,
+     "its calls": 0.028901734104046242,
+     "never": 0.609375,
+     "never calls": 0.140625
+    },
+    {
+     "calls": 0.1791907514450867,
+     "lessons": 0,
+     "repeats": 0.0967741935483871,
+     "wrong": 0.8387096774193549,
+     "fine though wrong": 1,
+     "practised": 0.9075144508670521,
+     "its calls": 0.011560693641618497,
+     "never": 0.5625,
+     "never calls": 0.0859375
+    },
+    {
+     "calls": 0.09826589595375723,
+     "lessons": 0,
+     "repeats": 0.5294117647058824,
+     "wrong": 0.8823529411764706,
+     "fine though wrong": 0,
+     "practised": 0.9421965317919075,
+     "its calls": 0.017341040462427744,
+     "never": 0.5625,
+     "never calls": 0.078125
+    }
+   ],
+   [
+    {
+     "calls": 0,
+     "lessons": 0,
+     "repeats": 0,
+     "wrong": 0,
+     "fine though wrong": 0,
+     "practised": 0.8323699421965318,
+     "its calls": 0.011560693641618497,
+     "never": 0.5390625,
+     "never calls": 0.0390625
+    },
+    {
+     "calls": 0.1791907514450867,
+     "lessons": 0,
+     "repeats": 0,
+     "wrong": 0.9354838709677419,
+     "fine though wrong": 0,
+     "practised": 0.861271676300578,
+     "its calls": 0.028901734104046242,
+     "never": 0.6640625,
+     "never calls": 0.125
+    },
+    {
+     "calls": 0.12716763005780346,
+     "lessons": 0,
+     "repeats": 0.5,
+     "wrong": 0.7727272727272727,
+     "fine though wrong": 0,
+     "practised": 0.9075144508670521,
+     "its calls": 0.005780346820809248,
+     "never": 0.6015625,
+     "never calls": 0.078125
+    },
+    {
+     "calls": 0.05202312138728324,
+     "lessons": 0,
+     "repeats": 0.6666666666666666,
+     "wrong": 1,
+     "fine though wrong": 0,
+     "practised": 0.9190751445086706,
+     "its calls": 0.011560693641618497,
+     "never": 0.59375,
+     "never calls": 0.078125
+    }
+   ]
+  ]
+ },
+ {
+  "side": "never the same question twice",
+  "maps": [
+   [
+    {
+     "calls": 0,
+     "lessons": 0,
+     "repeats": 0,
+     "wrong": 0,
+     "fine though wrong": 0,
+     "practised": 0.1791907514450867,
+     "its calls": 2.2023121387283235,
+     "never": 0.0546875,
+     "never calls": 3.2734375
+    },
+    {
+     "calls": 3.1040462427745665,
+     "lessons": 0.040968342644320296,
+     "repeats": 0,
+     "wrong": 0.07076350093109869,
+     "fine though wrong": 0.632183908045977,
+     "practised": 0.41040462427745666,
+     "its calls": 2.9826589595375723,
+     "never": 0.203125,
+     "never calls": 4.2578125
+    },
+    {
+     "calls": 0.5953757225433526,
+     "lessons": 0.04854368932038835,
+     "repeats": 1,
+     "wrong": 0.21359223300970873,
+     "fine though wrong": 0.6153846153846154,
+     "practised": 0.49710982658959535,
+     "its calls": 2.398843930635838,
+     "never": 0.21875,
+     "never calls": 3.5078125
+    },
+    {
+     "calls": 0.27167630057803466,
+     "lessons": 0.0851063829787234,
+     "repeats": 2.6595744680851063,
+     "wrong": 0.10638297872340426,
+     "fine though wrong": 0.6857142857142857,
+     "practised": 0.5317919075144508,
+     "its calls": 2.352601156069364,
+     "never": 0.2265625,
+     "never calls": 3.25
+    }
+   ],
+   [
+    {
+     "calls": 0,
+     "lessons": 0,
+     "repeats": 0,
+     "wrong": 0,
+     "fine though wrong": 0,
+     "practised": 0.2254335260115607,
+     "its calls": 2.6416184971098264,
+     "never": 0.09375,
+     "never calls": 4.1875
+    },
+    {
+     "calls": 2.439306358381503,
+     "lessons": 0.08056872037914692,
+     "repeats": 0,
+     "wrong": 0.018957345971563982,
+     "fine though wrong": 0.6133828996282528,
+     "practised": 0.5433526011560693,
+     "its calls": 2.341040462427746,
+     "never": 0.2578125,
+     "never calls": 3.2578125
+    },
+    {
+     "calls": 0.7976878612716763,
+     "lessons": 0.07246376811594203,
+     "repeats": 0.391304347826087,
+     "wrong": 0.37681159420289856,
+     "fine though wrong": 0.6265060240963856,
+     "practised": 0.6473988439306358,
+     "its calls": 1.6416184971098267,
+     "never": 0.296875,
+     "never calls": 2.2265625
+    },
+    {
+     "calls": 0.44508670520231214,
+     "lessons": 0,
+     "repeats": 1.0649350649350648,
+     "wrong": 0.45454545454545453,
+     "fine though wrong": 0.5714285714285714,
+     "practised": 0.6242774566473989,
+     "its calls": 1.560693641618497,
+     "never": 0.3203125,
+     "never calls": 2.15625
+    }
+   ],
+   [
+    {
+     "calls": 0,
+     "lessons": 0,
+     "repeats": 0,
+     "wrong": 0,
+     "fine though wrong": 0,
+     "practised": 0.2774566473988439,
+     "its calls": 2.514450867052023,
+     "never": 0.09375,
+     "never calls": 3.875
+    },
+    {
+     "calls": 2.976878612716763,
+     "lessons": 0.06796116504854369,
+     "repeats": 0,
+     "wrong": 0.07572815533980583,
+     "fine though wrong": 0.6291390728476821,
+     "practised": 0.48554913294797686,
+     "its calls": 2.8959537572254335,
+     "never": 0.2109375,
+     "never calls": 4.0234375
+    },
+    {
+     "calls": 1.1329479768786128,
+     "lessons": 0.03571428571428571,
+     "repeats": 0.3520408163265306,
+     "wrong": 0.00510204081632653,
+     "fine though wrong": 0.575,
+     "practised": 0.5606936416184971,
+     "its calls": 1.9595375722543353,
+     "never": 0.2578125,
+     "never calls": 2.953125
+    },
+    {
+     "calls": 0.5953757225433526,
+     "lessons": 0.009708737864077669,
+     "repeats": 0.941747572815534,
+     "wrong": 0.009708737864077669,
+     "fine though wrong": 0.6575342465753424,
+     "practised": 0.6069364161849711,
+     "its calls": 2.1040462427745665,
+     "never": 0.28125,
+     "never calls": 3.015625
+    }
+   ],
+   [
+    {
+     "calls": 0,
+     "lessons": 0,
+     "repeats": 0,
+     "wrong": 0,
+     "fine though wrong": 0,
+     "practised": 0.2138728323699422,
+     "its calls": 2.5838150289017343,
+     "never": 0.09375,
+     "never calls": 3.546875
+    },
+    {
+     "calls": 3.393063583815029,
+     "lessons": 0.056218057921635436,
+     "repeats": 0,
+     "wrong": 0.06643952299829642,
+     "fine though wrong": 0.6203966005665722,
+     "practised": 0.45664739884393063,
+     "its calls": 3.254335260115607,
+     "never": 0.2265625,
+     "never calls": 4.859375
+    },
+    {
+     "calls": 0.8554913294797688,
+     "lessons": 0.07432432432432433,
+     "repeats": 0.3581081081081081,
+     "wrong": 0.0472972972972973,
+     "fine though wrong": 0.6736842105263158,
+     "practised": 0.5722543352601156,
+     "its calls": 2.4566473988439306,
+     "never": 0.296875,
+     "never calls": 3.5078125
+    },
+    {
+     "calls": 0.3930635838150289,
+     "lessons": 0.11764705882352941,
+     "repeats": 1.3676470588235294,
+     "wrong": 0.25,
+     "fine though wrong": 0.6666666666666666,
+     "practised": 0.630057803468208,
+     "its calls": 1.8381502890173411,
+     "never": 0.3046875,
+     "never calls": 2.1875
+    }
+   ],
+   [
+    {
+     "calls": 0,
+     "lessons": 0,
+     "repeats": 0,
+     "wrong": 0,
+     "fine though wrong": 0,
+     "practised": 0.1791907514450867,
+     "its calls": 2.3352601156069364,
+     "never": 0.0625,
+     "never calls": 3.3125
+    },
+    {
+     "calls": 3.0346820809248554,
+     "lessons": 0.04380952380952381,
+     "repeats": 0,
+     "wrong": 0.0761904761904762,
+     "fine though wrong": 0.6371951219512195,
+     "practised": 0.49710982658959535,
+     "its calls": 2.791907514450867,
+     "never": 0.203125,
+     "never calls": 3.6640625
+    },
+    {
+     "calls": 0.6473988439306358,
+     "lessons": 0.044642857142857144,
+     "repeats": 0.7678571428571429,
+     "wrong": 0.3482142857142857,
+     "fine though wrong": 0.7142857142857143,
+     "practised": 0.5433526011560693,
+     "its calls": 2.46242774566474,
+     "never": 0.2734375,
+     "never calls": 3.453125
+    },
+    {
+     "calls": 0.3352601156069364,
+     "lessons": 0.08620689655172414,
+     "repeats": 1.896551724137931,
+     "wrong": 0.1896551724137931,
+     "fine though wrong": 0.6129032258064516,
+     "practised": 0.6358381502890174,
+     "its calls": 2.2716763005780347,
+     "never": 0.3046875,
+     "never calls": 3.0703125
+    }
+   ],
+   [
+    {
+     "calls": 0,
+     "lessons": 0,
+     "repeats": 0,
+     "wrong": 0,
+     "fine though wrong": 0,
+     "practised": 0.2254335260115607,
+     "its calls": 2.5722543352601157,
+     "never": 0.0546875,
+     "never calls": 3.5
+    },
+    {
+     "calls": 3.4104046242774566,
+     "lessons": 0.05254237288135593,
+     "repeats": 0,
+     "wrong": 0.0423728813559322,
+     "fine though wrong": 0.6283422459893048,
+     "practised": 0.47398843930635837,
+     "its calls": 2.445086705202312,
+     "never": 0.203125,
+     "never calls": 3.6796875
+    },
+    {
+     "calls": 0.7225433526011561,
+     "lessons": 0.088,
+     "repeats": 0.504,
+     "wrong": 0.128,
+     "fine though wrong": 0.5405405405405406,
+     "practised": 0.7283236994219653,
+     "its calls": 1.5260115606936415,
+     "never": 0.3828125,
+     "never calls": 2.1015625
+    },
+    {
+     "calls": 0.17341040462427745,
+     "lessons": 0.03333333333333333,
+     "repeats": 2.8666666666666667,
+     "wrong": 0.1,
+     "fine though wrong": 0.75,
+     "practised": 0.7283236994219653,
+     "its calls": 1.4450867052023122,
+     "never": 0.390625,
+     "never calls": 1.96875
+    }
+   ],
+   [
+    {
+     "calls": 0,
+     "lessons": 0,
+     "repeats": 0,
+     "wrong": 0,
+     "fine though wrong": 0,
+     "practised": 0.20809248554913296,
+     "its calls": 2.352601156069364,
+     "never": 0.0546875,
+     "never calls": 3.1484375
+    },
+    {
+     "calls": 2.5953757225433525,
+     "lessons": 0.08685968819599109,
+     "repeats": 0,
+     "wrong": 0.004454342984409799,
+     "fine though wrong": 0.6762589928057554,
+     "practised": 0.4393063583815029,
+     "its calls": 2.722543352601156,
+     "never": 0.21875,
+     "never calls": 3.828125
+    },
+    {
+     "calls": 0.43352601156069365,
+     "lessons": 0.013333333333333334,
+     "repeats": 1.1066666666666667,
+     "wrong": 0.02666666666666667,
+     "fine though wrong": 0.6122448979591837,
+     "practised": 0.6184971098265896,
+     "its calls": 2.3641618497109826,
+     "never": 0.2890625,
+     "never calls": 3.2421875
+    },
+    {
+     "calls": 0.17341040462427745,
+     "lessons": 0.13333333333333333,
+     "repeats": 3.566666666666667,
+     "wrong": 0.13333333333333333,
+     "fine though wrong": 0.8823529411764706,
+     "practised": 0.6069364161849711,
+     "its calls": 2.023121387283237,
+     "never": 0.28125,
+     "never calls": 2.9453125
+    }
+   ],
+   [
+    {
+     "calls": 0,
+     "lessons": 0,
+     "repeats": 0,
+     "wrong": 0,
+     "fine though wrong": 0,
+     "practised": 0.16184971098265896,
+     "its calls": 2.479768786127168,
+     "never": 0.0703125,
+     "never calls": 3.2265625
+    },
+    {
+     "calls": 2.61271676300578,
+     "lessons": 0.10176991150442478,
+     "repeats": 0,
+     "wrong": 0.07964601769911504,
+     "fine though wrong": 0.5952380952380952,
+     "practised": 0.5491329479768786,
+     "its calls": 2.8901734104046244,
+     "never": 0.234375,
+     "never calls": 4.0703125
+    },
+    {
+     "calls": 1.0115606936416186,
+     "lessons": 0.06857142857142857,
+     "repeats": 0.26857142857142857,
+     "wrong": 0.4514285714285714,
+     "fine though wrong": 0.6896551724137931,
+     "practised": 0.6589595375722543,
+     "its calls": 1.3988439306358382,
+     "never": 0.4609375,
+     "never calls": 1.765625
+    },
+    {
+     "calls": 0.2947976878612717,
+     "lessons": 0.058823529411764705,
+     "repeats": 1.803921568627451,
+     "wrong": 0.27450980392156865,
+     "fine though wrong": 0.8636363636363636,
+     "practised": 0.7225433526011561,
+     "its calls": 1.3410404624277457,
+     "never": 0.390625,
+     "never calls": 1.5078125
+    }
+   ]
+  ]
+ },
+ {
+  "side": "two questions a puzzle",
+  "maps": [
+   [
+    {
+     "calls": 0,
+     "lessons": 0,
+     "repeats": 0,
+     "wrong": 0,
+     "fine though wrong": 0,
+     "practised": 0.1329479768786127,
+     "its calls": 1.0520231213872833,
+     "never": 0.0078125,
+     "never calls": 1.5234375
+    },
+    {
+     "calls": 1.3179190751445087,
+     "lessons": 0.017543859649122806,
+     "repeats": 0,
+     "wrong": 0.07017543859649122,
+     "fine though wrong": 0.7384615384615385,
+     "practised": 0.3815028901734104,
+     "its calls": 1.2023121387283238,
+     "never": 0.109375,
+     "never calls": 1.8203125
+    },
+    {
+     "calls": 1.0635838150289016,
+     "lessons": 0.03260869565217391,
+     "repeats": 0.6684782608695652,
+     "wrong": 0.05434782608695652,
+     "fine though wrong": 0.7029702970297029,
+     "practised": 0.45664739884393063,
+     "its calls": 0.953757225433526,
+     "never": 0.140625,
+     "never calls": 1.515625
+    },
+    {
+     "calls": 0.976878612716763,
+     "lessons": 0,
+     "repeats": 0.8224852071005917,
+     "wrong": 0.047337278106508875,
+     "fine though wrong": 0.6914893617021277,
+     "practised": 0.43352601156069365,
+     "its calls": 0.9653179190751445,
+     "never": 0.1484375,
+     "never calls": 1.5078125
+    }
+   ],
+   [
+    {
+     "calls": 0,
+     "lessons": 0,
+     "repeats": 0,
+     "wrong": 0,
+     "fine though wrong": 0,
+     "practised": 0.1791907514450867,
+     "its calls": 1.1734104046242775,
+     "never": 0.0234375,
+     "never calls": 1.7421875
+    },
+    {
+     "calls": 1.1734104046242775,
+     "lessons": 0.024630541871921183,
+     "repeats": 0,
+     "wrong": 0.029556650246305417,
+     "fine though wrong": 0.7350427350427351,
+     "practised": 0.41040462427745666,
+     "its calls": 1.0057803468208093,
+     "never": 0.1484375,
+     "never calls": 1.578125
+    },
+    {
+     "calls": 1.0173410404624277,
+     "lessons": 0.028409090909090908,
+     "repeats": 0.7159090909090909,
+     "wrong": 0.045454545454545456,
+     "fine though wrong": 0.6979166666666666,
+     "practised": 0.43352601156069365,
+     "its calls": 1.0520231213872833,
+     "never": 0.1328125,
+     "never calls": 1.6875
+    },
+    {
+     "calls": 0.9826589595375722,
+     "lessons": 0,
+     "repeats": 0.8470588235294118,
+     "wrong": 0.0058823529411764705,
+     "fine though wrong": 0.7127659574468085,
+     "practised": 0.4913294797687861,
+     "its calls": 0.9248554913294798,
+     "never": 0.15625,
+     "never calls": 1.5
+    }
+   ],
+   [
+    {
+     "calls": 0,
+     "lessons": 0,
+     "repeats": 0,
+     "wrong": 0,
+     "fine though wrong": 0,
+     "practised": 0.21965317919075145,
+     "its calls": 1.1560693641618498,
+     "never": 0.03125,
+     "never calls": 1.71875
+    },
+    {
+     "calls": 1.1445086705202312,
+     "lessons": 0.030303030303030304,
+     "repeats": 0,
+     "wrong": 0.045454545454545456,
+     "fine though wrong": 0.7457627118644068,
+     "practised": 0.44508670520231214,
+     "its calls": 1.0057803468208093,
+     "never": 0.1484375,
+     "never calls": 1.578125
+    },
+    {
+     "calls": 1,
+     "lessons": 0.011560693641618497,
+     "repeats": 0.7109826589595376,
+     "wrong": 0.005780346820809248,
+     "fine though wrong": 0.7065217391304348,
+     "practised": 0.4797687861271676,
+     "its calls": 1.023121387283237,
+     "never": 0.1640625,
+     "never calls": 1.578125
+    },
+    {
+     "calls": 0.9710982658959537,
+     "lessons": 0,
+     "repeats": 0.8333333333333334,
+     "wrong": 0.011904761904761904,
+     "fine though wrong": 0.7555555555555555,
+     "practised": 0.48554913294797686,
+     "its calls": 0.9942196531791907,
+     "never": 0.1796875,
+     "never calls": 1.5625
+    }
+   ],
+   [
+    {
+     "calls": 0,
+     "lessons": 0,
+     "repeats": 0,
+     "wrong": 0,
+     "fine though wrong": 0,
+     "practised": 0.1676300578034682,
+     "its calls": 1.1791907514450868,
+     "never": 0.03125,
+     "never calls": 1.671875
+    },
+    {
+     "calls": 1.329479768786127,
+     "lessons": 0,
+     "repeats": 0,
+     "wrong": 0.030434782608695653,
+     "fine though wrong": 0.7152777777777778,
+     "practised": 0.37572254335260113,
+     "its calls": 1.2485549132947977,
+     "never": 0.0859375,
+     "never calls": 1.84375
+    },
+    {
+     "calls": 1.0809248554913296,
+     "lessons": 0.0427807486631016,
+     "repeats": 0.6631016042780749,
+     "wrong": 0.0427807486631016,
+     "fine though wrong": 0.7070707070707071,
+     "practised": 0.4393063583815029,
+     "its calls": 0.953757225433526,
+     "never": 0.171875,
+     "never calls": 1.5234375
+    },
+    {
+     "calls": 0.9710982658959537,
+     "lessons": 0.011904761904761904,
+     "repeats": 0.8452380952380952,
+     "wrong": 0.017857142857142856,
+     "fine though wrong": 0.7191011235955056,
+     "practised": 0.43352601156069365,
+     "its calls": 1.046242774566474,
+     "never": 0.1875,
+     "never calls": 1.5078125
+    }
+   ],
+   [
+    {
+     "calls": 0,
+     "lessons": 0,
+     "repeats": 0,
+     "wrong": 0,
+     "fine though wrong": 0,
+     "practised": 0.15606936416184972,
+     "its calls": 1.0982658959537572,
+     "never": 0.015625,
+     "never calls": 1.5625
+    },
+    {
+     "calls": 1.30635838150289,
+     "lessons": 0.01327433628318584,
+     "repeats": 0,
+     "wrong": 0.05752212389380531,
+     "fine though wrong": 0.7014925373134329,
+     "practised": 0.3815028901734104,
+     "its calls": 1.1676300578034682,
+     "never": 0.0859375,
+     "never calls": 1.765625
+    },
+    {
+     "calls": 1.0520231213872833,
+     "lessons": 0.027472527472527472,
+     "repeats": 0.6483516483516484,
+     "wrong": 0.08791208791208792,
+     "fine though wrong": 0.7157894736842105,
+     "practised": 0.47398843930635837,
+     "its calls": 0.9364161849710982,
+     "never": 0.1328125,
+     "never calls": 1.4921875
+    },
+    {
+     "calls": 0.9421965317919075,
+     "lessons": 0.012269938650306749,
+     "repeats": 0.8404907975460123,
+     "wrong": 0.012269938650306749,
+     "fine though wrong": 0.7209302325581395,
+     "practised": 0.4913294797687861,
+     "its calls": 0.9595375722543352,
+     "never": 0.15625,
+     "never calls": 1.515625
+    }
+   ],
+   [
+    {
+     "calls": 0,
+     "lessons": 0,
+     "repeats": 0,
+     "wrong": 0,
+     "fine though wrong": 0,
+     "practised": 0.15606936416184972,
+     "its calls": 1.1502890173410405,
+     "never": 0.0078125,
+     "never calls": 1.625
+    },
+    {
+     "calls": 1.300578034682081,
+     "lessons": 0.013333333333333334,
+     "repeats": 0,
+     "wrong": 0.057777777777777775,
+     "fine though wrong": 0.7153284671532847,
+     "practised": 0.3815028901734104,
+     "its calls": 1.2138728323699421,
+     "never": 0.1015625,
+     "never calls": 1.828125
+    },
+    {
+     "calls": 1.046242774566474,
+     "lessons": 0.03314917127071823,
+     "repeats": 0.6353591160220995,
+     "wrong": 0.04419889502762431,
+     "fine though wrong": 0.6881720430107527,
+     "practised": 0.48554913294797686,
+     "its calls": 0.930635838150289,
+     "never": 0.1328125,
+     "never calls": 1.484375
+    },
+    {
+     "calls": 0.9710982658959537,
+     "lessons": 0,
+     "repeats": 0.8511904761904762,
+     "wrong": 0.03571428571428571,
+     "fine though wrong": 0.6847826086956522,
+     "practised": 0.5086705202312138,
+     "its calls": 0.9595375722543352,
+     "never": 0.1640625,
+     "never calls": 1.5234375
+    }
+   ],
+   [
+    {
+     "calls": 0,
+     "lessons": 0,
+     "repeats": 0,
+     "wrong": 0,
+     "fine though wrong": 0,
+     "practised": 0.17341040462427745,
+     "its calls": 1.1329479768786128,
+     "never": 0,
+     "never calls": 1.5234375
+    },
+    {
+     "calls": 1.283236994219653,
+     "lessons": 0.0045045045045045045,
+     "repeats": 0,
+     "wrong": 0.03153153153153153,
+     "fine though wrong": 0.7142857142857143,
+     "practised": 0.36416184971098264,
+     "its calls": 1.2138728323699421,
+     "never": 0.1015625,
+     "never calls": 1.8203125
+    },
+    {
+     "calls": 1.115606936416185,
+     "lessons": 0.015544041450777202,
+     "repeats": 0.6683937823834197,
+     "wrong": 0.03626943005181347,
+     "fine though wrong": 0.7452830188679245,
+     "practised": 0.44508670520231214,
+     "its calls": 1.0057803468208093,
+     "never": 0.1484375,
+     "never calls": 1.5703125
+    },
+    {
+     "calls": 1.0809248554913296,
+     "lessons": 0.03208556149732621,
+     "repeats": 0.7807486631016043,
+     "wrong": 0.06417112299465241,
+     "fine though wrong": 0.6761904761904762,
+     "practised": 0.43352601156069365,
+     "its calls": 0.9826589595375722,
+     "never": 0.15625,
+     "never calls": 1.5625
+    }
+   ],
+   [
+    {
+     "calls": 0,
+     "lessons": 0,
+     "repeats": 0,
+     "wrong": 0,
+     "fine though wrong": 0,
+     "practised": 0.1329479768786127,
+     "its calls": 1.138728323699422,
+     "never": 0.0390625,
+     "never calls": 1.578125
+    },
+    {
+     "calls": 1.329479768786127,
+     "lessons": 0.017391304347826087,
+     "repeats": 0,
+     "wrong": 0.08695652173913043,
+     "fine though wrong": 0.75,
+     "practised": 0.3815028901734104,
+     "its calls": 1.277456647398844,
+     "never": 0.0859375,
+     "never calls": 1.875
+    },
+    {
+     "calls": 1.1040462427745665,
+     "lessons": 0.010471204188481676,
+     "repeats": 0.6910994764397905,
+     "wrong": 0.05235602094240838,
+     "fine though wrong": 0.76,
+     "practised": 0.4393063583815029,
+     "its calls": 0.9826589595375722,
+     "never": 0.171875,
+     "never calls": 1.5078125
+    },
+    {
+     "calls": 0.9653179190751445,
+     "lessons": 0.011976047904191617,
+     "repeats": 0.8323353293413174,
+     "wrong": 0.017964071856287425,
+     "fine though wrong": 0.7111111111111111,
+     "practised": 0.4797687861271676,
+     "its calls": 0.8901734104046243,
+     "never": 0.171875,
+     "never calls": 1.421875
+    }
+   ]
+  ]
+ },
+ {
+  "side": "notes",
+  "maps": [
+   [
+    {
+     "calls": 0,
+     "lessons": 0,
+     "repeats": 0,
+     "wrong": 0,
+     "fine though wrong": 0,
+     "practised": 0.1791907514450867,
+     "its calls": 2.2023121387283235,
+     "never": 0.0546875,
+     "never calls": 3.2734375
+    },
+    {
+     "calls": 3.1040462427745665,
+     "lessons": 0.040968342644320296,
+     "repeats": 0,
+     "wrong": 0.07076350093109869,
+     "fine though wrong": 0.632183908045977,
+     "practised": 0.41040462427745666,
+     "its calls": 2.9826589595375723,
+     "never": 0.203125,
+     "never calls": 4.2578125
+    },
+    {
+     "calls": 1.5028901734104045,
+     "lessons": 0.05,
+     "repeats": 0.38846153846153847,
+     "wrong": 0.1576923076923077,
+     "fine though wrong": 0.48672566371681414,
+     "practised": 0.5028901734104047,
+     "its calls": 2.3699421965317917,
+     "never": 0.25,
+     "never calls": 3.34375
+    },
+    {
+     "calls": 1.1445086705202312,
+     "lessons": 0.005050505050505051,
+     "repeats": 0.5151515151515151,
+     "wrong": 0.050505050505050504,
+     "fine though wrong": 0.524390243902439,
+     "practised": 0.5549132947976878,
+     "its calls": 2.30635838150289,
+     "never": 0.25,
+     "never calls": 3.328125
+    }
+   ],
+   [
+    {
+     "calls": 0,
+     "lessons": 0,
+     "repeats": 0,
+     "wrong": 0,
+     "fine though wrong": 0,
+     "practised": 0.2254335260115607,
+     "its calls": 2.6416184971098264,
+     "never": 0.09375,
+     "never calls": 4.1875
+    },
+    {
+     "calls": 2.439306358381503,
+     "lessons": 0.08056872037914692,
+     "repeats": 0,
+     "wrong": 0.018957345971563982,
+     "fine though wrong": 0.6133828996282528,
+     "practised": 0.5433526011560693,
+     "its calls": 2.341040462427746,
+     "never": 0.2578125,
+     "never calls": 3.2578125
+    },
+    {
+     "calls": 1.1098265895953756,
+     "lessons": 0.026041666666666668,
+     "repeats": 0.3958333333333333,
+     "wrong": 0.22395833333333334,
+     "fine though wrong": 0.44594594594594594,
+     "practised": 0.5780346820809249,
+     "its calls": 1.6589595375722543,
+     "never": 0.2578125,
+     "never calls": 2.2890625
+    },
+    {
+     "calls": 0.8728323699421965,
+     "lessons": 0.013245033112582781,
+     "repeats": 0.5827814569536424,
+     "wrong": 0.25165562913907286,
+     "fine though wrong": 0.3125,
+     "practised": 0.5838150289017341,
+     "its calls": 1.630057803468208,
+     "never": 0.28125,
+     "never calls": 2.5078125
+    }
+   ],
+   [
+    {
+     "calls": 0,
+     "lessons": 0,
+     "repeats": 0,
+     "wrong": 0,
+     "fine though wrong": 0,
+     "practised": 0.2774566473988439,
+     "its calls": 2.514450867052023,
+     "never": 0.09375,
+     "never calls": 3.875
+    },
+    {
+     "calls": 2.976878612716763,
+     "lessons": 0.06796116504854369,
+     "repeats": 0,
+     "wrong": 0.07572815533980583,
+     "fine though wrong": 0.6291390728476821,
+     "practised": 0.48554913294797686,
+     "its calls": 2.8959537572254335,
+     "never": 0.2109375,
+     "never calls": 4.0234375
+    },
+    {
+     "calls": 1.23121387283237,
+     "lessons": 0.028169014084507043,
+     "repeats": 0.27699530516431925,
+     "wrong": 0.004694835680751174,
+     "fine though wrong": 0.5319148936170213,
+     "practised": 0.5549132947976878,
+     "its calls": 2.4046242774566475,
+     "never": 0.265625,
+     "never calls": 3.4921875
+    },
+    {
+     "calls": 1.1849710982658959,
+     "lessons": 0.05853658536585366,
+     "repeats": 0.3073170731707317,
+     "wrong": 0.03414634146341464,
+     "fine though wrong": 0.47191011235955055,
+     "practised": 0.6184971098265896,
+     "its calls": 2.138728323699422,
+     "never": 0.3046875,
+     "never calls": 3.1015625
+    }
+   ],
+   [
+    {
+     "calls": 0,
+     "lessons": 0,
+     "repeats": 0,
+     "wrong": 0,
+     "fine though wrong": 0,
+     "practised": 0.2138728323699422,
+     "its calls": 2.5838150289017343,
+     "never": 0.09375,
+     "never calls": 3.546875
+    },
+    {
+     "calls": 3.393063583815029,
+     "lessons": 0.056218057921635436,
+     "repeats": 0,
+     "wrong": 0.06643952299829642,
+     "fine though wrong": 0.6203966005665722,
+     "practised": 0.45664739884393063,
+     "its calls": 3.254335260115607,
+     "never": 0.2265625,
+     "never calls": 4.859375
+    },
+    {
+     "calls": 1.1445086705202312,
+     "lessons": 0.06060606060606061,
+     "repeats": 0.3383838383838384,
+     "wrong": 0.09090909090909091,
+     "fine though wrong": 0.611764705882353,
+     "practised": 0.6011560693641619,
+     "its calls": 1.8150289017341041,
+     "never": 0.3203125,
+     "never calls": 2.5078125
+    },
+    {
+     "calls": 0.8034682080924855,
+     "lessons": 0.007194244604316547,
+     "repeats": 0.6187050359712231,
+     "wrong": 0.16546762589928057,
+     "fine though wrong": 0.358974358974359,
+     "practised": 0.6011560693641619,
+     "its calls": 1.7283236994219653,
+     "never": 0.3125,
+     "never calls": 2.34375
+    }
+   ],
+   [
+    {
+     "calls": 0,
+     "lessons": 0,
+     "repeats": 0,
+     "wrong": 0,
+     "fine though wrong": 0,
+     "practised": 0.1791907514450867,
+     "its calls": 2.3352601156069364,
+     "never": 0.0625,
+     "never calls": 3.3125
+    },
+    {
+     "calls": 3.0346820809248554,
+     "lessons": 0.04380952380952381,
+     "repeats": 0,
+     "wrong": 0.0761904761904762,
+     "fine though wrong": 0.6371951219512195,
+     "practised": 0.49710982658959535,
+     "its calls": 2.791907514450867,
+     "never": 0.203125,
+     "never calls": 3.6640625
+    },
+    {
+     "calls": 1.4682080924855492,
+     "lessons": 0,
+     "repeats": 0.3700787401574803,
+     "wrong": 0.14960629921259844,
+     "fine though wrong": 0.5255474452554745,
+     "practised": 0.5491329479768786,
+     "its calls": 2.4046242774566475,
+     "never": 0.2421875,
+     "never calls": 3.2109375
+    },
+    {
+     "calls": 1.1791907514450868,
+     "lessons": 0,
+     "repeats": 0.5196078431372549,
+     "wrong": 0.11764705882352941,
+     "fine though wrong": 0.4157303370786517,
+     "practised": 0.5664739884393064,
+     "its calls": 2.4277456647398843,
+     "never": 0.25,
+     "never calls": 3.1875
+    }
+   ],
+   [
+    {
+     "calls": 0,
+     "lessons": 0,
+     "repeats": 0,
+     "wrong": 0,
+     "fine though wrong": 0,
+     "practised": 0.2254335260115607,
+     "its calls": 2.5722543352601157,
+     "never": 0.0546875,
+     "never calls": 3.5
+    },
+    {
+     "calls": 3.4104046242774566,
+     "lessons": 0.05254237288135593,
+     "repeats": 0,
+     "wrong": 0.0423728813559322,
+     "fine though wrong": 0.6283422459893048,
+     "practised": 0.47398843930635837,
+     "its calls": 2.445086705202312,
+     "never": 0.203125,
+     "never calls": 3.6796875
+    },
+    {
+     "calls": 0.953757225433526,
+     "lessons": 0.05454545454545454,
+     "repeats": 0.4727272727272727,
+     "wrong": 0.15757575757575756,
+     "fine though wrong": 0.43137254901960786,
+     "practised": 0.6589595375722543,
+     "its calls": 1.7283236994219653,
+     "never": 0.328125,
+     "never calls": 2.15625
+    },
+    {
+     "calls": 0.7572254335260116,
+     "lessons": 0,
+     "repeats": 0.7480916030534351,
+     "wrong": 0.007633587786259542,
+     "fine though wrong": 0.2631578947368421,
+     "practised": 0.6647398843930635,
+     "its calls": 1.699421965317919,
+     "never": 0.3515625,
+     "never calls": 2.03125
+    }
+   ],
+   [
+    {
+     "calls": 0,
+     "lessons": 0,
+     "repeats": 0,
+     "wrong": 0,
+     "fine though wrong": 0,
+     "practised": 0.20809248554913296,
+     "its calls": 2.352601156069364,
+     "never": 0.0546875,
+     "never calls": 3.1484375
+    },
+    {
+     "calls": 2.5953757225433525,
+     "lessons": 0.08685968819599109,
+     "repeats": 0,
+     "wrong": 0.004454342984409799,
+     "fine though wrong": 0.6762589928057554,
+     "practised": 0.4393063583815029,
+     "its calls": 2.722543352601156,
+     "never": 0.21875,
+     "never calls": 3.828125
+    },
+    {
+     "calls": 1.1791907514450868,
+     "lessons": 0.0196078431372549,
+     "repeats": 0.3627450980392157,
+     "wrong": 0.029411764705882353,
+     "fine though wrong": 0.5340909090909091,
+     "practised": 0.5722543352601156,
+     "its calls": 2.4566473988439306,
+     "never": 0.21875,
+     "never calls": 3.4453125
+    },
+    {
+     "calls": 0.953757225433526,
+     "lessons": 0.030303030303030304,
+     "repeats": 0.5636363636363636,
+     "wrong": 0.024242424242424242,
+     "fine though wrong": 0.3333333333333333,
+     "practised": 0.6011560693641619,
+     "its calls": 2.421965317919075,
+     "never": 0.2578125,
+     "never calls": 3.3125
+    }
+   ],
+   [
+    {
+     "calls": 0,
+     "lessons": 0,
+     "repeats": 0,
+     "wrong": 0,
+     "fine though wrong": 0,
+     "practised": 0.16184971098265896,
+     "its calls": 2.479768786127168,
+     "never": 0.0703125,
+     "never calls": 3.2265625
+    },
+    {
+     "calls": 2.61271676300578,
+     "lessons": 0.10176991150442478,
+     "repeats": 0,
+     "wrong": 0.07964601769911504,
+     "fine though wrong": 0.5952380952380952,
+     "practised": 0.5491329479768786,
+     "its calls": 2.8901734104046244,
+     "never": 0.234375,
+     "never calls": 4.0703125
+    },
+    {
+     "calls": 1.1965317919075145,
+     "lessons": 0.08695652173913043,
+     "repeats": 0.21256038647342995,
+     "wrong": 0.34299516908212563,
+     "fine though wrong": 0.6052631578947368,
+     "practised": 0.6647398843930635,
+     "its calls": 1.30635838150289,
+     "never": 0.4765625,
+     "never calls": 1.671875
+    },
+    {
+     "calls": 0.7225433526011561,
+     "lessons": 0.024,
+     "repeats": 0.44,
+     "wrong": 0.176,
+     "fine though wrong": 0.65,
+     "practised": 0.7398843930635838,
+     "its calls": 1.2138728323699421,
+     "never": 0.453125,
+     "never calls": 1.3515625
+    }
+   ]
+  ]
+ },
+ {
+  "side": "notes, avoided after one failure",
+  "maps": [
+   [
+    {
+     "calls": 0,
+     "lessons": 0,
+     "repeats": 0,
+     "wrong": 0,
+     "fine though wrong": 0,
+     "practised": 0.1791907514450867,
+     "its calls": 2.2023121387283235,
+     "never": 0.0546875,
+     "never calls": 3.2734375
+    },
+    {
+     "calls": 3.1040462427745665,
+     "lessons": 0.040968342644320296,
+     "repeats": 0,
+     "wrong": 0.07076350093109869,
+     "fine though wrong": 0.632183908045977,
+     "practised": 0.41040462427745666,
+     "its calls": 2.9826589595375723,
+     "never": 0.203125,
+     "never calls": 4.2578125
+    },
+    {
+     "calls": 1.439306358381503,
+     "lessons": 0.020080321285140562,
+     "repeats": 0.39357429718875503,
+     "wrong": 0.06827309236947791,
+     "fine though wrong": 0.4230769230769231,
+     "practised": 0.5144508670520231,
+     "its calls": 2.6763005780346822,
+     "never": 0.2265625,
+     "never calls": 3.6015625
+    },
+    {
+     "calls": 1.1560693641618498,
+     "lessons": 0.01,
+     "repeats": 0.585,
+     "wrong": 0.025,
+     "fine though wrong": 0.4342105263157895,
+     "practised": 0.48554913294797686,
+     "its calls": 2.491329479768786,
+     "never": 0.2109375,
+     "never calls": 3.2890625
+    }
+   ],
+   [
+    {
+     "calls": 0,
+     "lessons": 0,
+     "repeats": 0,
+     "wrong": 0,
+     "fine though wrong": 0,
+     "practised": 0.2254335260115607,
+     "its calls": 2.6416184971098264,
+     "never": 0.09375,
+     "never calls": 4.1875
+    },
+    {
+     "calls": 2.439306358381503,
+     "lessons": 0.08056872037914692,
+     "repeats": 0,
+     "wrong": 0.018957345971563982,
+     "fine though wrong": 0.6133828996282528,
+     "practised": 0.5433526011560693,
+     "its calls": 2.341040462427746,
+     "never": 0.2578125,
+     "never calls": 3.2578125
+    },
+    {
+     "calls": 1.329479768786127,
+     "lessons": 0.0391304347826087,
+     "repeats": 0.2391304347826087,
+     "wrong": 0.23043478260869565,
+     "fine though wrong": 0.4727272727272727,
+     "practised": 0.6473988439306358,
+     "its calls": 1.6127167630057804,
+     "never": 0.3125,
+     "never calls": 2.3125
+    },
+    {
+     "calls": 0.976878612716763,
+     "lessons": 0,
+     "repeats": 0.4437869822485207,
+     "wrong": 0.24260355029585798,
+     "fine though wrong": 0.37333333333333335,
+     "practised": 0.630057803468208,
+     "its calls": 1.5664739884393064,
+     "never": 0.328125,
+     "never calls": 2.2265625
+    }
+   ],
+   [
+    {
+     "calls": 0,
+     "lessons": 0,
+     "repeats": 0,
+     "wrong": 0,
+     "fine though wrong": 0,
+     "practised": 0.2774566473988439,
+     "its calls": 2.514450867052023,
+     "never": 0.09375,
+     "never calls": 3.875
+    },
+    {
+     "calls": 2.976878612716763,
+     "lessons": 0.06796116504854369,
+     "repeats": 0,
+     "wrong": 0.07572815533980583,
+     "fine though wrong": 0.6291390728476821,
+     "practised": 0.48554913294797686,
+     "its calls": 2.8959537572254335,
+     "never": 0.2109375,
+     "never calls": 4.0234375
+    },
+    {
+     "calls": 1.300578034682081,
+     "lessons": 0.03111111111111111,
+     "repeats": 0.28444444444444444,
+     "wrong": 0.08,
+     "fine though wrong": 0.5227272727272727,
+     "practised": 0.5838150289017341,
+     "its calls": 1.5491329479768785,
+     "never": 0.2734375,
+     "never calls": 2.28125
+    },
+    {
+     "calls": 0.8034682080924855,
+     "lessons": 0.06474820143884892,
+     "repeats": 0.5683453237410072,
+     "wrong": 0.16546762589928057,
+     "fine though wrong": 0.5483870967741935,
+     "practised": 0.6473988439306358,
+     "its calls": 0.9942196531791907,
+     "never": 0.3359375,
+     "never calls": 1.3203125
+    }
+   ],
+   [
+    {
+     "calls": 0,
+     "lessons": 0,
+     "repeats": 0,
+     "wrong": 0,
+     "fine though wrong": 0,
+     "practised": 0.2138728323699422,
+     "its calls": 2.5838150289017343,
+     "never": 0.09375,
+     "never calls": 3.546875
+    },
+    {
+     "calls": 3.393063583815029,
+     "lessons": 0.056218057921635436,
+     "repeats": 0,
+     "wrong": 0.06643952299829642,
+     "fine though wrong": 0.6203966005665722,
+     "practised": 0.45664739884393063,
+     "its calls": 3.254335260115607,
+     "never": 0.2265625,
+     "never calls": 4.859375
+    },
+    {
+     "calls": 1.3410404624277457,
+     "lessons": 0.05603448275862069,
+     "repeats": 0.21982758620689655,
+     "wrong": 0.07327586206896551,
+     "fine though wrong": 0.5849056603773585,
+     "practised": 0.6184971098265896,
+     "its calls": 1.7052023121387283,
+     "never": 0.3203125,
+     "never calls": 2.40625
+    },
+    {
+     "calls": 0.7861271676300579,
+     "lessons": 0.007352941176470588,
+     "repeats": 0.5514705882352942,
+     "wrong": 0.022058823529411766,
+     "fine though wrong": 0.41304347826086957,
+     "practised": 0.6763005780346821,
+     "its calls": 1.6127167630057804,
+     "never": 0.3515625,
+     "never calls": 2.078125
+    }
+   ],
+   [
+    {
+     "calls": 0,
+     "lessons": 0,
+     "repeats": 0,
+     "wrong": 0,
+     "fine though wrong": 0,
+     "practised": 0.1791907514450867,
+     "its calls": 2.3352601156069364,
+     "never": 0.0625,
+     "never calls": 3.3125
+    },
+    {
+     "calls": 3.0346820809248554,
+     "lessons": 0.04380952380952381,
+     "repeats": 0,
+     "wrong": 0.0761904761904762,
+     "fine though wrong": 0.6371951219512195,
+     "practised": 0.49710982658959535,
+     "its calls": 2.791907514450867,
+     "never": 0.203125,
+     "never calls": 3.6640625
+    },
+    {
+     "calls": 1.4624277456647399,
+     "lessons": 0.003952569169960474,
+     "repeats": 0.3438735177865613,
+     "wrong": 0.1383399209486166,
+     "fine though wrong": 0.5285714285714286,
+     "practised": 0.5144508670520231,
+     "its calls": 2.479768786127168,
+     "never": 0.265625,
+     "never calls": 3.4140625
+    },
+    {
+     "calls": 1.1329479768786128,
+     "lessons": 0.01020408163265306,
+     "repeats": 0.5459183673469388,
+     "wrong": 0.030612244897959183,
+     "fine though wrong": 0.32894736842105265,
+     "practised": 0.6127167630057804,
+     "its calls": 2.277456647398844,
+     "never": 0.2890625,
+     "never calls": 3.0078125
+    }
+   ],
+   [
+    {
+     "calls": 0,
+     "lessons": 0,
+     "repeats": 0,
+     "wrong": 0,
+     "fine though wrong": 0,
+     "practised": 0.2254335260115607,
+     "its calls": 2.5722543352601157,
+     "never": 0.0546875,
+     "never calls": 3.5
+    },
+    {
+     "calls": 3.4104046242774566,
+     "lessons": 0.05254237288135593,
+     "repeats": 0,
+     "wrong": 0.0423728813559322,
+     "fine though wrong": 0.6283422459893048,
+     "practised": 0.47398843930635837,
+     "its calls": 2.445086705202312,
+     "never": 0.203125,
+     "never calls": 3.6796875
+    },
+    {
+     "calls": 1.2369942196531791,
+     "lessons": 0.014018691588785047,
+     "repeats": 0.29906542056074764,
+     "wrong": 0.17757009345794392,
+     "fine though wrong": 0.4368932038834951,
+     "practised": 0.653179190751445,
+     "its calls": 1.4797687861271676,
+     "never": 0.3203125,
+     "never calls": 2.1484375
+    },
+    {
+     "calls": 0.9942196531791907,
+     "lessons": 0.01744186046511628,
+     "repeats": 0.5174418604651163,
+     "wrong": 0.12790697674418605,
+     "fine though wrong": 0.5,
+     "practised": 0.6705202312138728,
+     "its calls": 1.3872832369942196,
+     "never": 0.359375,
+     "never calls": 1.9296875
+    }
+   ],
+   [
+    {
+     "calls": 0,
+     "lessons": 0,
+     "repeats": 0,
+     "wrong": 0,
+     "fine though wrong": 0,
+     "practised": 0.20809248554913296,
+     "its calls": 2.352601156069364,
+     "never": 0.0546875,
+     "never calls": 3.1484375
+    },
+    {
+     "calls": 2.5953757225433525,
+     "lessons": 0.08685968819599109,
+     "repeats": 0,
+     "wrong": 0.004454342984409799,
+     "fine though wrong": 0.6762589928057554,
+     "practised": 0.4393063583815029,
+     "its calls": 2.722543352601156,
+     "never": 0.21875,
+     "never calls": 3.828125
+    },
+    {
+     "calls": 1.2138728323699421,
+     "lessons": 0.023809523809523808,
+     "repeats": 0.37142857142857144,
+     "wrong": 0.03333333333333333,
+     "fine though wrong": 0.4659090909090909,
+     "practised": 0.6242774566473989,
+     "its calls": 2.352601156069364,
+     "never": 0.2890625,
+     "never calls": 3.3203125
+    },
+    {
+     "calls": 0.976878612716763,
+     "lessons": 0.011834319526627219,
+     "repeats": 0.591715976331361,
+     "wrong": 0.03550295857988166,
+     "fine though wrong": 0.41818181818181815,
+     "practised": 0.630057803468208,
+     "its calls": 2.341040462427746,
+     "never": 0.296875,
+     "never calls": 3.1640625
+    }
+   ],
+   [
+    {
+     "calls": 0,
+     "lessons": 0,
+     "repeats": 0,
+     "wrong": 0,
+     "fine though wrong": 0,
+     "practised": 0.16184971098265896,
+     "its calls": 2.479768786127168,
+     "never": 0.0703125,
+     "never calls": 3.2265625
+    },
+    {
+     "calls": 2.61271676300578,
+     "lessons": 0.10176991150442478,
+     "repeats": 0,
+     "wrong": 0.07964601769911504,
+     "fine though wrong": 0.5952380952380952,
+     "practised": 0.5491329479768786,
+     "its calls": 2.8901734104046244,
+     "never": 0.234375,
+     "never calls": 4.0703125
+    },
+    {
+     "calls": 1.277456647398844,
+     "lessons": 0.05429864253393665,
+     "repeats": 0.21266968325791855,
+     "wrong": 0.29411764705882354,
+     "fine though wrong": 0.625,
+     "practised": 0.6589595375722543,
+     "its calls": 1.2716763005780347,
+     "never": 0.4453125,
+     "never calls": 1.703125
+    },
+    {
+     "calls": 0.791907514450867,
+     "lessons": 0.043795620437956206,
+     "repeats": 0.5401459854014599,
+     "wrong": 0.15328467153284672,
+     "fine though wrong": 0.375,
+     "practised": 0.7341040462427746,
+     "its calls": 1.254335260115607,
+     "never": 0.4296875,
+     "never calls": 1.4453125
+    }
+   ]
+  ]
+ },
+ {
+  "side": "notes, never avoided",
+  "maps": [
+   [
+    {
+     "calls": 0,
+     "lessons": 0,
+     "repeats": 0,
+     "wrong": 0,
+     "fine though wrong": 0,
+     "practised": 0.1791907514450867,
+     "its calls": 2.2023121387283235,
+     "never": 0.0546875,
+     "never calls": 3.2734375
+    },
+    {
+     "calls": 3.1040462427745665,
+     "lessons": 0.040968342644320296,
+     "repeats": 0,
+     "wrong": 0.07076350093109869,
+     "fine though wrong": 0.632183908045977,
+     "practised": 0.41040462427745666,
+     "its calls": 2.9826589595375723,
+     "never": 0.203125,
+     "never calls": 4.2578125
+    },
+    {
+     "calls": 1.5028901734104045,
+     "lessons": 0.05,
+     "repeats": 0.38846153846153847,
+     "wrong": 0.1576923076923077,
+     "fine though wrong": 0.48672566371681414,
+     "practised": 0.5028901734104047,
+     "its calls": 2.3699421965317917,
+     "never": 0.25,
+     "never calls": 3.34375
+    },
+    {
+     "calls": 1.1445086705202312,
+     "lessons": 0.005050505050505051,
+     "repeats": 0.5151515151515151,
+     "wrong": 0.050505050505050504,
+     "fine though wrong": 0.524390243902439,
+     "practised": 0.5549132947976878,
+     "its calls": 2.30635838150289,
+     "never": 0.25,
+     "never calls": 3.328125
+    }
+   ],
+   [
+    {
+     "calls": 0,
+     "lessons": 0,
+     "repeats": 0,
+     "wrong": 0,
+     "fine though wrong": 0,
+     "practised": 0.2254335260115607,
+     "its calls": 2.6416184971098264,
+     "never": 0.09375,
+     "never calls": 4.1875
+    },
+    {
+     "calls": 2.439306358381503,
+     "lessons": 0.08056872037914692,
+     "repeats": 0,
+     "wrong": 0.018957345971563982,
+     "fine though wrong": 0.6133828996282528,
+     "practised": 0.5433526011560693,
+     "its calls": 2.341040462427746,
+     "never": 0.2578125,
+     "never calls": 3.2578125
+    },
+    {
+     "calls": 1.1098265895953756,
+     "lessons": 0.026041666666666668,
+     "repeats": 0.3958333333333333,
+     "wrong": 0.22395833333333334,
+     "fine though wrong": 0.44594594594594594,
+     "practised": 0.5780346820809249,
+     "its calls": 1.6589595375722543,
+     "never": 0.2578125,
+     "never calls": 2.2890625
+    },
+    {
+     "calls": 0.8728323699421965,
+     "lessons": 0.013245033112582781,
+     "repeats": 0.5827814569536424,
+     "wrong": 0.25165562913907286,
+     "fine though wrong": 0.3125,
+     "practised": 0.5838150289017341,
+     "its calls": 1.630057803468208,
+     "never": 0.28125,
+     "never calls": 2.5078125
+    }
+   ],
+   [
+    {
+     "calls": 0,
+     "lessons": 0,
+     "repeats": 0,
+     "wrong": 0,
+     "fine though wrong": 0,
+     "practised": 0.2774566473988439,
+     "its calls": 2.514450867052023,
+     "never": 0.09375,
+     "never calls": 3.875
+    },
+    {
+     "calls": 2.976878612716763,
+     "lessons": 0.06796116504854369,
+     "repeats": 0,
+     "wrong": 0.07572815533980583,
+     "fine though wrong": 0.6291390728476821,
+     "practised": 0.48554913294797686,
+     "its calls": 2.8959537572254335,
+     "never": 0.2109375,
+     "never calls": 4.0234375
+    },
+    {
+     "calls": 1.23121387283237,
+     "lessons": 0.028169014084507043,
+     "repeats": 0.27699530516431925,
+     "wrong": 0.004694835680751174,
+     "fine though wrong": 0.5319148936170213,
+     "practised": 0.5549132947976878,
+     "its calls": 2.4046242774566475,
+     "never": 0.265625,
+     "never calls": 3.4921875
+    },
+    {
+     "calls": 1.1849710982658959,
+     "lessons": 0.05853658536585366,
+     "repeats": 0.3073170731707317,
+     "wrong": 0.03414634146341464,
+     "fine though wrong": 0.47191011235955055,
+     "practised": 0.6184971098265896,
+     "its calls": 2.138728323699422,
+     "never": 0.3046875,
+     "never calls": 3.1015625
+    }
+   ],
+   [
+    {
+     "calls": 0,
+     "lessons": 0,
+     "repeats": 0,
+     "wrong": 0,
+     "fine though wrong": 0,
+     "practised": 0.2138728323699422,
+     "its calls": 2.5838150289017343,
+     "never": 0.09375,
+     "never calls": 3.546875
+    },
+    {
+     "calls": 3.393063583815029,
+     "lessons": 0.056218057921635436,
+     "repeats": 0,
+     "wrong": 0.06643952299829642,
+     "fine though wrong": 0.6203966005665722,
+     "practised": 0.45664739884393063,
+     "its calls": 3.254335260115607,
+     "never": 0.2265625,
+     "never calls": 4.859375
+    },
+    {
+     "calls": 1.1445086705202312,
+     "lessons": 0.06060606060606061,
+     "repeats": 0.3383838383838384,
+     "wrong": 0.09090909090909091,
+     "fine though wrong": 0.611764705882353,
+     "practised": 0.6011560693641619,
+     "its calls": 1.8150289017341041,
+     "never": 0.3203125,
+     "never calls": 2.5078125
+    },
+    {
+     "calls": 0.8034682080924855,
+     "lessons": 0.007194244604316547,
+     "repeats": 0.6187050359712231,
+     "wrong": 0.16546762589928057,
+     "fine though wrong": 0.358974358974359,
+     "practised": 0.6011560693641619,
+     "its calls": 1.7283236994219653,
+     "never": 0.3125,
+     "never calls": 2.34375
+    }
+   ],
+   [
+    {
+     "calls": 0,
+     "lessons": 0,
+     "repeats": 0,
+     "wrong": 0,
+     "fine though wrong": 0,
+     "practised": 0.1791907514450867,
+     "its calls": 2.3352601156069364,
+     "never": 0.0625,
+     "never calls": 3.3125
+    },
+    {
+     "calls": 3.0346820809248554,
+     "lessons": 0.04380952380952381,
+     "repeats": 0,
+     "wrong": 0.0761904761904762,
+     "fine though wrong": 0.6371951219512195,
+     "practised": 0.49710982658959535,
+     "its calls": 2.791907514450867,
+     "never": 0.203125,
+     "never calls": 3.6640625
+    },
+    {
+     "calls": 1.4682080924855492,
+     "lessons": 0,
+     "repeats": 0.3700787401574803,
+     "wrong": 0.14960629921259844,
+     "fine though wrong": 0.5255474452554745,
+     "practised": 0.5491329479768786,
+     "its calls": 2.4046242774566475,
+     "never": 0.2421875,
+     "never calls": 3.2109375
+    },
+    {
+     "calls": 1.1791907514450868,
+     "lessons": 0,
+     "repeats": 0.5196078431372549,
+     "wrong": 0.11764705882352941,
+     "fine though wrong": 0.4157303370786517,
+     "practised": 0.5664739884393064,
+     "its calls": 2.4277456647398843,
+     "never": 0.25,
+     "never calls": 3.1875
+    }
+   ],
+   [
+    {
+     "calls": 0,
+     "lessons": 0,
+     "repeats": 0,
+     "wrong": 0,
+     "fine though wrong": 0,
+     "practised": 0.2254335260115607,
+     "its calls": 2.5722543352601157,
+     "never": 0.0546875,
+     "never calls": 3.5
+    },
+    {
+     "calls": 3.4104046242774566,
+     "lessons": 0.05254237288135593,
+     "repeats": 0,
+     "wrong": 0.0423728813559322,
+     "fine though wrong": 0.6283422459893048,
+     "practised": 0.47398843930635837,
+     "its calls": 2.445086705202312,
+     "never": 0.203125,
+     "never calls": 3.6796875
+    },
+    {
+     "calls": 0.953757225433526,
+     "lessons": 0.05454545454545454,
+     "repeats": 0.4727272727272727,
+     "wrong": 0.15757575757575756,
+     "fine though wrong": 0.43137254901960786,
+     "practised": 0.6589595375722543,
+     "its calls": 1.7283236994219653,
+     "never": 0.328125,
+     "never calls": 2.15625
+    },
+    {
+     "calls": 0.7572254335260116,
+     "lessons": 0,
+     "repeats": 0.7480916030534351,
+     "wrong": 0.007633587786259542,
+     "fine though wrong": 0.2631578947368421,
+     "practised": 0.6647398843930635,
+     "its calls": 1.699421965317919,
+     "never": 0.3515625,
+     "never calls": 2.03125
+    }
+   ],
+   [
+    {
+     "calls": 0,
+     "lessons": 0,
+     "repeats": 0,
+     "wrong": 0,
+     "fine though wrong": 0,
+     "practised": 0.20809248554913296,
+     "its calls": 2.352601156069364,
+     "never": 0.0546875,
+     "never calls": 3.1484375
+    },
+    {
+     "calls": 2.5953757225433525,
+     "lessons": 0.08685968819599109,
+     "repeats": 0,
+     "wrong": 0.004454342984409799,
+     "fine though wrong": 0.6762589928057554,
+     "practised": 0.4393063583815029,
+     "its calls": 2.722543352601156,
+     "never": 0.21875,
+     "never calls": 3.828125
+    },
+    {
+     "calls": 1.1791907514450868,
+     "lessons": 0.0196078431372549,
+     "repeats": 0.3627450980392157,
+     "wrong": 0.029411764705882353,
+     "fine though wrong": 0.5340909090909091,
+     "practised": 0.5722543352601156,
+     "its calls": 2.4566473988439306,
+     "never": 0.21875,
+     "never calls": 3.4453125
+    },
+    {
+     "calls": 0.953757225433526,
+     "lessons": 0.030303030303030304,
+     "repeats": 0.5636363636363636,
+     "wrong": 0.024242424242424242,
+     "fine though wrong": 0.3333333333333333,
+     "practised": 0.6011560693641619,
+     "its calls": 2.421965317919075,
+     "never": 0.2578125,
+     "never calls": 3.3125
+    }
+   ],
+   [
+    {
+     "calls": 0,
+     "lessons": 0,
+     "repeats": 0,
+     "wrong": 0,
+     "fine though wrong": 0,
+     "practised": 0.16184971098265896,
+     "its calls": 2.479768786127168,
+     "never": 0.0703125,
+     "never calls": 3.2265625
+    },
+    {
+     "calls": 2.61271676300578,
+     "lessons": 0.10176991150442478,
+     "repeats": 0,
+     "wrong": 0.07964601769911504,
+     "fine though wrong": 0.5952380952380952,
+     "practised": 0.5491329479768786,
+     "its calls": 2.8901734104046244,
+     "never": 0.234375,
+     "never calls": 4.0703125
+    },
+    {
+     "calls": 1.1965317919075145,
+     "lessons": 0.08695652173913043,
+     "repeats": 0.21256038647342995,
+     "wrong": 0.34299516908212563,
+     "fine though wrong": 0.6052631578947368,
+     "practised": 0.6647398843930635,
+     "its calls": 1.30635838150289,
+     "never": 0.4765625,
+     "never calls": 1.671875
+    },
+    {
+     "calls": 0.7225433526011561,
+     "lessons": 0.024,
+     "repeats": 0.44,
+     "wrong": 0.176,
+     "fine though wrong": 0.65,
+     "practised": 0.7398843930635838,
+     "its calls": 1.2138728323699421,
+     "never": 0.453125,
+     "never calls": 1.3515625
+    }
+   ]
+  ]
+ },
+ {
+  "side": "Solo's examples and choices, notes",
+  "maps": [
+   [
+    {
+     "calls": 0,
+     "lessons": 0,
+     "repeats": 0,
+     "wrong": 0,
+     "fine though wrong": 0,
+     "practised": 0.8265895953757225,
+     "its calls": 0,
+     "never": 0.5546875,
+     "never calls": 0.0546875
+    },
+    {
+     "calls": 0.14450867052023122,
+     "lessons": 0,
+     "repeats": 0,
+     "wrong": 1,
+     "fine though wrong": 0.5,
+     "practised": 0.9132947976878613,
+     "its calls": 0,
+     "never": 0.59375,
+     "never calls": 0.109375
+    },
+    {
+     "calls": 0.10404624277456648,
+     "lessons": 0,
+     "repeats": 0.3888888888888889,
+     "wrong": 1,
+     "fine though wrong": 0,
+     "practised": 0.9248554913294798,
+     "its calls": 0,
+     "never": 0.5703125,
+     "never calls": 0.078125
+    },
+    {
+     "calls": 0.10404624277456648,
+     "lessons": 0,
+     "repeats": 0.7777777777777778,
+     "wrong": 0.9444444444444444,
+     "fine though wrong": 0,
+     "practised": 0.9421965317919075,
+     "its calls": 0.005780346820809248,
+     "never": 0.59375,
+     "never calls": 0.0625
+    }
+   ],
+   [
+    {
+     "calls": 0,
+     "lessons": 0,
+     "repeats": 0,
+     "wrong": 0,
+     "fine though wrong": 0,
+     "practised": 0.9364161849710982,
+     "its calls": 0.005780346820809248,
+     "never": 0.5859375,
+     "never calls": 0.09375
+    },
+    {
+     "calls": 0.05202312138728324,
+     "lessons": 0,
+     "repeats": 0,
+     "wrong": 1,
+     "fine though wrong": 0,
+     "practised": 0.9364161849710982,
+     "its calls": 0,
+     "never": 0.5703125,
+     "never calls": 0.078125
+    },
+    {
+     "calls": 0.057803468208092484,
+     "lessons": 0,
+     "repeats": 0.1,
+     "wrong": 0.9,
+     "fine though wrong": 0,
+     "practised": 0.9421965317919075,
+     "its calls": 0,
+     "never": 0.5859375,
+     "never calls": 0.078125
+    },
+    {
+     "calls": 0.057803468208092484,
+     "lessons": 0,
+     "repeats": 0.1,
+     "wrong": 0.8,
+     "fine though wrong": 0,
+     "practised": 0.9479768786127167,
+     "its calls": 0,
+     "never": 0.6015625,
+     "never calls": 0.078125
+    }
+   ],
+   [
+    {
+     "calls": 0,
+     "lessons": 0,
+     "repeats": 0,
+     "wrong": 0,
+     "fine though wrong": 0,
+     "practised": 0.861271676300578,
+     "its calls": 0.011560693641618497,
+     "never": 0.65625,
+     "never calls": 0.1015625
+    },
+    {
+     "calls": 0.20809248554913296,
+     "lessons": 0,
+     "repeats": 0,
+     "wrong": 0.9166666666666666,
+     "fine though wrong": 0,
+     "practised": 0.8901734104046243,
+     "its calls": 0.046242774566473986,
+     "never": 0.625,
+     "never calls": 0.1484375
+    },
+    {
+     "calls": 0.20809248554913296,
+     "lessons": 0,
+     "repeats": 0.4444444444444444,
+     "wrong": 1,
+     "fine though wrong": 0,
+     "practised": 0.9075144508670521,
+     "its calls": 0.057803468208092484,
+     "never": 0.5546875,
+     "never calls": 0.109375
+    },
+    {
+     "calls": 0.20809248554913296,
+     "lessons": 0,
+     "repeats": 0.6111111111111112,
+     "wrong": 0.9166666666666666,
+     "fine though wrong": 0,
+     "practised": 0.8959537572254336,
+     "its calls": 0.046242774566473986,
+     "never": 0.5390625,
+     "never calls": 0.1015625
+    }
+   ],
+   [
+    {
+     "calls": 0,
+     "lessons": 0,
+     "repeats": 0,
+     "wrong": 0,
+     "fine though wrong": 0,
+     "practised": 0.7109826589595376,
+     "its calls": 0.017341040462427744,
+     "never": 0.4453125,
+     "never calls": 0.109375
+    },
+    {
+     "calls": 0.2832369942196532,
+     "lessons": 0,
+     "repeats": 0,
+     "wrong": 0.9387755102040817,
+     "fine though wrong": 0,
+     "practised": 0.8265895953757225,
+     "its calls": 0.011560693641618497,
+     "never": 0.5625,
+     "never calls": 0.1484375
+    },
+    {
+     "calls": 0.21965317919075145,
+     "lessons": 0,
+     "repeats": 0.3684210526315789,
+     "wrong": 0.9210526315789473,
+     "fine though wrong": 0,
+     "practised": 0.861271676300578,
+     "its calls": 0.023121387283236993,
+     "never": 0.484375,
+     "never calls": 0.109375
+    },
+    {
+     "calls": 0.2832369942196532,
+     "lessons": 0,
+     "repeats": 0.5306122448979592,
+     "wrong": 0.7346938775510204,
+     "fine though wrong": 0,
+     "practised": 0.861271676300578,
+     "its calls": 0.017341040462427744,
+     "never": 0.578125,
+     "never calls": 0.09375
+    }
+   ],
+   [
+    {
+     "calls": 0,
+     "lessons": 0,
+     "repeats": 0,
+     "wrong": 0,
+     "fine though wrong": 0,
+     "practised": 0.7745664739884393,
+     "its calls": 0.005780346820809248,
+     "never": 0.5625,
+     "never calls": 0.078125
+    },
+    {
+     "calls": 0.18497109826589594,
+     "lessons": 0,
+     "repeats": 0,
+     "wrong": 1,
+     "fine though wrong": 0,
+     "practised": 0.8959537572254336,
+     "its calls": 0.028901734104046242,
+     "never": 0.5859375,
+     "never calls": 0.1171875
+    },
+    {
+     "calls": 0.10404624277456648,
+     "lessons": 0,
+     "repeats": 0.05555555555555555,
+     "wrong": 0.7777777777777778,
+     "fine though wrong": 0,
+     "practised": 0.930635838150289,
+     "its calls": 0.017341040462427744,
+     "never": 0.5546875,
+     "never calls": 0.1015625
+    },
+    {
+     "calls": 0.05202312138728324,
+     "lessons": 0,
+     "repeats": 0.1111111111111111,
+     "wrong": 0.8888888888888888,
+     "fine though wrong": 0,
+     "practised": 0.9595375722543352,
+     "its calls": 0.005780346820809248,
+     "never": 0.5625,
+     "never calls": 0.0859375
+    }
+   ],
+   [
+    {
+     "calls": 0,
+     "lessons": 0,
+     "repeats": 0,
+     "wrong": 0,
+     "fine though wrong": 0,
+     "practised": 0.8439306358381503,
+     "its calls": 0,
+     "never": 0.6171875,
+     "never calls": 0.1171875
+    },
+    {
+     "calls": 0.2138728323699422,
+     "lessons": 0,
+     "repeats": 0,
+     "wrong": 1,
+     "fine though wrong": 0,
+     "practised": 0.9017341040462428,
+     "its calls": 0.011560693641618497,
+     "never": 0.609375,
+     "never calls": 0.1171875
+    },
+    {
+     "calls": 0.15606936416184972,
+     "lessons": 0,
+     "repeats": 0.5185185185185185,
+     "wrong": 0.9629629629629629,
+     "fine though wrong": 0,
+     "practised": 0.9364161849710982,
+     "its calls": 0,
+     "never": 0.6171875,
+     "never calls": 0.140625
+    },
+    {
+     "calls": 0.07514450867052024,
+     "lessons": 0,
+     "repeats": 0.6153846153846154,
+     "wrong": 1,
+     "fine though wrong": 0,
+     "practised": 0.9653179190751445,
+     "its calls": 0,
+     "never": 0.6015625,
+     "never calls": 0.09375
+    }
+   ],
+   [
+    {
+     "calls": 0,
+     "lessons": 0,
+     "repeats": 0,
+     "wrong": 0,
+     "fine though wrong": 0,
+     "practised": 0.8554913294797688,
+     "its calls": 0.023121387283236993,
+     "never": 0.59375,
+     "never calls": 0.0859375
+    },
+    {
+     "calls": 0.19653179190751446,
+     "lessons": 0,
+     "repeats": 0,
+     "wrong": 0.8235294117647058,
+     "fine though wrong": 0.6666666666666666,
+     "practised": 0.9017341040462428,
+     "its calls": 0.028901734104046242,
+     "never": 0.609375,
+     "never calls": 0.140625
+    },
+    {
+     "calls": 0.1791907514450867,
+     "lessons": 0,
+     "repeats": 0.0967741935483871,
+     "wrong": 0.8387096774193549,
+     "fine though wrong": 1,
+     "practised": 0.9075144508670521,
+     "its calls": 0.011560693641618497,
+     "never": 0.5625,
+     "never calls": 0.0859375
+    },
+    {
+     "calls": 0.09826589595375723,
+     "lessons": 0,
+     "repeats": 0.5294117647058824,
+     "wrong": 0.8823529411764706,
+     "fine though wrong": 0,
+     "practised": 0.9421965317919075,
+     "its calls": 0.017341040462427744,
+     "never": 0.5625,
+     "never calls": 0.078125
+    }
+   ],
+   [
+    {
+     "calls": 0,
+     "lessons": 0,
+     "repeats": 0,
+     "wrong": 0,
+     "fine though wrong": 0,
+     "practised": 0.8323699421965318,
+     "its calls": 0.011560693641618497,
+     "never": 0.5390625,
+     "never calls": 0.0390625
+    },
+    {
+     "calls": 0.1791907514450867,
+     "lessons": 0,
+     "repeats": 0,
+     "wrong": 0.9354838709677419,
+     "fine though wrong": 0,
+     "practised": 0.861271676300578,
+     "its calls": 0.028901734104046242,
+     "never": 0.6640625,
+     "never calls": 0.125
+    },
+    {
+     "calls": 0.12716763005780346,
+     "lessons": 0,
+     "repeats": 0.5,
+     "wrong": 0.7727272727272727,
+     "fine though wrong": 0,
+     "practised": 0.9075144508670521,
+     "its calls": 0.005780346820809248,
+     "never": 0.6015625,
+     "never calls": 0.078125
+    },
+    {
+     "calls": 0.05202312138728324,
+     "lessons": 0,
+     "repeats": 0.6666666666666666,
+     "wrong": 1,
+     "fine though wrong": 0,
+     "practised": 0.9190751445086706,
+     "its calls": 0.011560693641618497,
+     "never": 0.59375,
+     "never calls": 0.078125
+    }
+   ]
+  ]
+ },
+ {
+  "side": "Solo's examples and choices, notes, not after a wrong answer",
+  "maps": [
+   [
+    {
+     "calls": 0,
+     "lessons": 0,
+     "repeats": 0,
+     "wrong": 0,
+     "fine though wrong": 0,
+     "practised": 0.8265895953757225,
+     "its calls": 0,
+     "never": 0.5546875,
+     "never calls": 0.0546875
+    },
+    {
+     "calls": 0.005780346820809248,
+     "lessons": 0,
+     "repeats": 0,
+     "wrong": 0,
+     "fine though wrong": 0,
+     "practised": 0.8728323699421965,
+     "its calls": 0.011560693641618497,
+     "never": 0.5703125,
+     "never calls": 0.0390625
+    },
+    {
+     "calls": 0,
+     "lessons": 0,
+     "repeats": 0,
+     "wrong": 0,
+     "fine though wrong": 0,
+     "practised": 0.9190751445086706,
+     "its calls": 0.005780346820809248,
+     "never": 0.5625,
+     "never calls": 0.0546875
+    },
+    {
+     "calls": 0,
+     "lessons": 0,
+     "repeats": 0,
+     "wrong": 0,
+     "fine though wrong": 0,
+     "practised": 0.8901734104046243,
+     "its calls": 0.017341040462427744,
+     "never": 0.5390625,
+     "never calls": 0.0859375
+    }
+   ],
+   [
+    {
+     "calls": 0,
+     "lessons": 0,
+     "repeats": 0,
+     "wrong": 0,
+     "fine though wrong": 0,
+     "practised": 0.9364161849710982,
+     "its calls": 0.005780346820809248,
+     "never": 0.5859375,
+     "never calls": 0.09375
+    },
+    {
+     "calls": 0,
+     "lessons": 0,
+     "repeats": 0,
+     "wrong": 0,
+     "fine though wrong": 0,
+     "practised": 0.9190751445086706,
+     "its calls": 0,
+     "never": 0.578125,
+     "never calls": 0.078125
+    },
+    {
+     "calls": 0,
+     "lessons": 0,
+     "repeats": 0,
+     "wrong": 0,
+     "fine though wrong": 0,
+     "practised": 0.930635838150289,
+     "its calls": 0,
+     "never": 0.578125,
+     "never calls": 0.078125
+    },
+    {
+     "calls": 0,
+     "lessons": 0,
+     "repeats": 0,
+     "wrong": 0,
+     "fine though wrong": 0,
+     "practised": 0.9364161849710982,
+     "its calls": 0,
+     "never": 0.5859375,
+     "never calls": 0.078125
+    }
+   ],
+   [
+    {
+     "calls": 0,
+     "lessons": 0,
+     "repeats": 0,
+     "wrong": 0,
+     "fine though wrong": 0,
+     "practised": 0.861271676300578,
+     "its calls": 0.011560693641618497,
+     "never": 0.65625,
+     "never calls": 0.1015625
+    },
+    {
+     "calls": 0.011560693641618497,
+     "lessons": 0,
+     "repeats": 0,
+     "wrong": 0,
+     "fine though wrong": 0,
+     "practised": 0.930635838150289,
+     "its calls": 0,
+     "never": 0.6875,
+     "never calls": 0.0859375
+    },
+    {
+     "calls": 0,
+     "lessons": 0,
+     "repeats": 0,
+     "wrong": 0,
+     "fine though wrong": 0,
+     "practised": 0.9248554913294798,
+     "its calls": 0,
+     "never": 0.5625,
+     "never calls": 0.109375
+    },
+    {
+     "calls": 0.011560693641618497,
+     "lessons": 0,
+     "repeats": 0,
+     "wrong": 0,
+     "fine though wrong": 0,
+     "practised": 0.8959537572254336,
+     "its calls": 0.06936416184971098,
+     "never": 0.53125,
+     "never calls": 0.1015625
+    }
+   ],
+   [
+    {
+     "calls": 0,
+     "lessons": 0,
+     "repeats": 0,
+     "wrong": 0,
+     "fine though wrong": 0,
+     "practised": 0.7109826589595376,
+     "its calls": 0.017341040462427744,
+     "never": 0.4453125,
+     "never calls": 0.109375
+    },
+    {
+     "calls": 0.005780346820809248,
+     "lessons": 0,
+     "repeats": 0,
+     "wrong": 0,
+     "fine though wrong": 0,
+     "practised": 0.8092485549132948,
+     "its calls": 0,
+     "never": 0.5625,
+     "never calls": 0.0859375
+    },
+    {
+     "calls": 0.028901734104046242,
+     "lessons": 0,
+     "repeats": 0,
+     "wrong": 0,
+     "fine though wrong": 0,
+     "practised": 0.7745664739884393,
+     "its calls": 0.028901734104046242,
+     "never": 0.515625,
+     "never calls": 0.171875
+    },
+    {
+     "calls": 0.046242774566473986,
+     "lessons": 0,
+     "repeats": 0,
+     "wrong": 0,
+     "fine though wrong": 0,
+     "practised": 0.8323699421965318,
+     "its calls": 0.017341040462427744,
+     "never": 0.4921875,
+     "never calls": 0.1015625
+    }
+   ],
+   [
+    {
+     "calls": 0,
+     "lessons": 0,
+     "repeats": 0,
+     "wrong": 0,
+     "fine though wrong": 0,
+     "practised": 0.7745664739884393,
+     "its calls": 0.005780346820809248,
+     "never": 0.5625,
+     "never calls": 0.078125
+    },
+    {
+     "calls": 0,
+     "lessons": 0,
+     "repeats": 0,
+     "wrong": 0,
+     "fine though wrong": 0,
+     "practised": 0.9364161849710982,
+     "its calls": 0.005780346820809248,
+     "never": 0.5703125,
+     "never calls": 0.1328125
+    },
+    {
+     "calls": 0,
+     "lessons": 0,
+     "repeats": 0,
+     "wrong": 0,
+     "fine though wrong": 0,
+     "practised": 0.9132947976878613,
+     "its calls": 0.011560693641618497,
+     "never": 0.5078125,
+     "never calls": 0.1015625
+    },
+    {
+     "calls": 0,
+     "lessons": 0,
+     "repeats": 0,
+     "wrong": 0,
+     "fine though wrong": 0,
+     "practised": 0.9364161849710982,
+     "its calls": 0.011560693641618497,
+     "never": 0.53125,
+     "never calls": 0.109375
+    }
+   ],
+   [
+    {
+     "calls": 0,
+     "lessons": 0,
+     "repeats": 0,
+     "wrong": 0,
+     "fine though wrong": 0,
+     "practised": 0.8439306358381503,
+     "its calls": 0,
+     "never": 0.6171875,
+     "never calls": 0.1171875
+    },
+    {
+     "calls": 0.005780346820809248,
+     "lessons": 0,
+     "repeats": 0,
+     "wrong": 0,
+     "fine though wrong": 0,
+     "practised": 0.861271676300578,
+     "its calls": 0.011560693641618497,
+     "never": 0.59375,
+     "never calls": 0.0859375
+    },
+    {
+     "calls": 0.028901734104046242,
+     "lessons": 0,
+     "repeats": 0,
+     "wrong": 0,
+     "fine though wrong": 0,
+     "practised": 0.8901734104046243,
+     "its calls": 0.011560693641618497,
+     "never": 0.6484375,
+     "never calls": 0.1171875
+    },
+    {
+     "calls": 0.005780346820809248,
+     "lessons": 0,
+     "repeats": 0,
+     "wrong": 0,
+     "fine though wrong": 0,
+     "practised": 0.9364161849710982,
+     "its calls": 0,
+     "never": 0.609375,
+     "never calls": 0.109375
+    }
+   ],
+   [
+    {
+     "calls": 0,
+     "lessons": 0,
+     "repeats": 0,
+     "wrong": 0,
+     "fine though wrong": 0,
+     "practised": 0.8554913294797688,
+     "its calls": 0.023121387283236993,
+     "never": 0.59375,
+     "never calls": 0.0859375
+    },
+    {
+     "calls": 0.028901734104046242,
+     "lessons": 0,
+     "repeats": 0,
+     "wrong": 0,
+     "fine though wrong": 0,
+     "practised": 0.8554913294797688,
+     "its calls": 0.09826589595375723,
+     "never": 0.6171875,
+     "never calls": 0.1171875
+    },
+    {
+     "calls": 0.03468208092485549,
+     "lessons": 0,
+     "repeats": 0,
+     "wrong": 0,
+     "fine though wrong": 1,
+     "practised": 0.8901734104046243,
+     "its calls": 0.011560693641618497,
+     "never": 0.546875,
+     "never calls": 0.125
+    },
+    {
+     "calls": 0.011560693641618497,
+     "lessons": 0,
+     "repeats": 0,
+     "wrong": 0,
+     "fine though wrong": 0,
+     "practised": 0.9364161849710982,
+     "its calls": 0,
+     "never": 0.5703125,
+     "never calls": 0.0859375
+    }
+   ],
+   [
+    {
+     "calls": 0,
+     "lessons": 0,
+     "repeats": 0,
+     "wrong": 0,
+     "fine though wrong": 0,
+     "practised": 0.8323699421965318,
+     "its calls": 0.011560693641618497,
+     "never": 0.5390625,
+     "never calls": 0.0390625
+    },
+    {
+     "calls": 0.011560693641618497,
+     "lessons": 0,
+     "repeats": 0,
+     "wrong": 0,
+     "fine though wrong": 0,
+     "practised": 0.9017341040462428,
+     "its calls": 0.005780346820809248,
+     "never": 0.578125,
+     "never calls": 0.0546875
+    },
+    {
+     "calls": 0.011560693641618497,
+     "lessons": 0,
+     "repeats": 0.5,
+     "wrong": 0,
+     "fine though wrong": 0,
+     "practised": 0.9075144508670521,
+     "its calls": 0.011560693641618497,
+     "never": 0.625,
+     "never calls": 0.0546875
+    },
+    {
+     "calls": 0.005780346820809248,
+     "lessons": 0,
+     "repeats": 0,
+     "wrong": 0,
+     "fine though wrong": 0,
+     "practised": 0.9190751445086706,
+     "its calls": 0.005780346820809248,
+     "never": 0.5859375,
+     "never calls": 0.078125
+    }
+   ]
+  ]
+ }
+]

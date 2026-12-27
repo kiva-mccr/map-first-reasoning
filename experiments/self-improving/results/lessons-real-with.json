@@ -1,0 +1,311 @@
+{
+ "rows": [
+  {
+   "side": "with",
+   "round": 0,
+   "short": 0.771,
+   "hard": 0.077,
+   "never": 0.038
+  },
+  {
+   "side": "with",
+   "round": 1,
+   "calls": 199,
+   "coached": 23,
+   "right in practice": 0.496,
+   "short": 0.813,
+   "hard": 0.123,
+   "never": 0.087
+  },
+  {
+   "side": "with",
+   "round": 2,
+   "calls": 261,
+   "coached": 67,
+   "right in practice": 0.575,
+   "short": 0.688,
+   "hard": 0.077,
+   "never": 0.067
+  },
+  {
+   "side": "with",
+   "round": 3,
+   "calls": 324,
+   "coached": 108,
+   "right in practice": 0.602,
+   "short": 0.771,
+   "hard": 0.2,
+   "never": 0.192
+  },
+  {
+   "side": "with",
+   "round": 4,
+   "calls": 425,
+   "coached": 155,
+   "right in practice": 0.619,
+   "short": 0.813,
+   "hard": 0.231,
+   "never": 0.192
+  }
+ ],
+ "notes": [
+  [
+   "no lesson",
+   "m-babi2-6",
+   "Asked about “Where is the apple?”, and no thought ended right.",
+   0
+  ],
+  [
+   "no lesson",
+   "m-babi2-5",
+   "Asked about “Where is the apple?”, and no thought ended right.",
+   0
+  ],
+  [
+   "no lesson",
+   "m-babi15-6",
+   "Asked about “What is jessica afraid of?”, and no thought ended right.",
+   0
+  ],
+  [
+   "no lesson",
+   "m-babi15-4",
+   "Asked about “What is winona afraid of?”, and no thought ended right.",
+   0
+  ],
+  [
+   "no lesson",
+   "m-babi15-7",
+   "Asked about “What is winona afraid of?”, and no thought ended right.",
+   0
+  ],
+  [
+   "no lesson",
+   "m-babi2-5",
+   "Asked about “Where is the apple?”, and no thought ended right.",
+   0
+  ],
+  [
+   "lesson kept",
+   "m-babi2-8",
+   "From “Where is the football?”: From daniel grabbed the football there and daniel went back to the hallway, it follows that the football is in the hallway.",
+   0.2
+  ],
+  [
+   "no lesson",
+   "m-babi15-7",
+   "Asked about “What is winona afraid of?”, and no thought ended right.",
+   0
+  ],
+  [
+   "no lesson",
+   "m-babi2-6",
+   "Asked about “Where is the apple?”, and no thought ended right.",
+   0
+  ],
+  [
+   "lesson on trial",
+   "m-babi2-8",
+   "From “Where is the football?”: ",
+   0
+  ],
+  [
+   "no lesson",
+   "cause-3",
+   "Asked about “What set it all off?”, and no thought ended right.",
+   0
+  ],
+  [
+   "no lesson",
+   "m-babi15-6",
+   "Asked about “What is jessica afraid of?”, and no thought ended right.",
+   0
+  ],
+  [
+   "no lesson",
+   "m-babi15-4",
+   "Asked about “What is winona afraid of?”, and no thought ended right.",
+   0
+  ],
+  [
+   "no lesson",
+   "gifts-2",
+   "Asked about “Who has the cup now?”, and no thought ended right.",
+   0
+  ],
+  [
+   "no lesson",
+   "drop-4",
+   "Asked about “Which place holds the ring?”, and no thought ended right.",
+   0
+  ],
+  [
+   "no lesson",
+   "next-3",
+   "Asked about “What happens in the end?”, and no thought ended right.",
+   0
+  ],
+  [
+   "no lesson",
+   "count-4",
+   "Asked about “How many apples are left with Max?”, and no thought ended right.",
+   0
+  ],
+  [
+   "lesson on trial",
+   "gifts-1",
+   "From “Who has the coin now?”: The event is: eli gave the coin to kai. eli gave the coin to kai, so now kai has the coin. So the answer is kai.",
+   0
+  ],
+  [
+   "no lesson",
+   "cups-3",
+   "Asked about “Which cup hides the ring?”, and no thought ended right.",
+   0
+  ],
+  [
+   "no lesson",
+   "count-4",
+   "Asked about “How many apples are left with Max?”, and no thought ended right.",
+   0
+  ],
+  [
+   "no lesson",
+   "least-4",
+   "Asked about “Who is the slowest of them all?”, and no thought ended right.",
+   0
+  ],
+  [
+   "no lesson",
+   "next-3",
+   "Asked about “What happens in the end?”, and no thought ended right.",
+   0
+  ],
+  [
+   "no lesson",
+   "next-4",
+   "Asked about “What does it all lead to?”, and no thought ended right.",
+   0
+  ],
+  [
+   "no lesson",
+   "cause-2",
+   "Asked about “What set it all off?”, and no thought ended right.",
+   0
+  ],
+  [
+   "lesson on trial",
+   "gifts-5",
+   "From “Who ended up with the coin?”: ",
+   0
+  ],
+  [
+   "no lesson",
+   "liars-5",
+   "Asked about “Which cup is the letter truly under?”, and no thought ended right.",
+   0
+  ],
+  [
+   "no lesson",
+   "cause-4",
+   "Asked about “What started it?”, and no thought ended right.",
+   0
+  ],
+  [
+   "lesson kept",
+   "kinds-3",
+   "From “What is Wren afraid of?”: Every deer is a swimmer, and wren is one, so wren is a swimmer. Every swimmer is a jumper, and wren is one, so wren is a jumper.",
+   1
+  ],
+  [
+   "no lesson",
+   "next-2",
+   "Asked about “What happens in the end?”, and no thought ended right.",
+   0
+  ],
+  [
+   "no lesson",
+   "gifts-3",
+   "Asked about “Who has the cup now?”, and no thought ended right.",
+   0
+  ],
+  [
+   "no lesson",
+   "carry-5",
+   "Asked about “Which place holds the shell?”, and no thought ended right.",
+   0
+  ],
+  [
+   "no lesson",
+   "next-5",
+   "Asked about “What does it all lead to?”, and no thought ended right.",
+   0
+  ],
+  [
+   "lesson on trial",
+   "gifts-4",
+   "From “Who ended up with the lamp?”: The event is: ivo gave the lamp to omar. So the answer is omar.",
+   0
+  ],
+  [
+   "no lesson",
+   "count-5",
+   "Asked about “How many coins are left with Hana?”, and no thought ended right.",
+   0
+  ],
+  [
+   "lesson on trial",
+   "kinds-5",
+   "From “What scares Dot?”: Every goose is a swimmer, and dot is one, so dot is a swimmer.",
+   0
+  ],
+  [
+   "no lesson",
+   "liars-1",
+   "Asked about “Which cup really hides the ticket?”, and no thought ended right.",
+   0
+  ],
+  [
+   "lesson on trial",
+   "kinds-2",
+   "From “What is Wren afraid of?”: ",
+   0
+  ],
+  [
+   "no lesson",
+   "least-3",
+   "Asked about “Who is the lightest?”, and no thought ended right.",
+   0
+  ],
+  [
+   "no lesson",
+   "cause-5",
+   "Asked about “What started it?”, and no thought ended right.",
+   0
+  ],
+  [
+   "lesson on trial",
+   "carry-2",
+   "From “Where is the ticket?”: ",
+   0
+  ],
+  [
+   "no lesson",
+   "liars-2",
+   "Asked about “Which cup really hides the ball?”, and no thought ended right.",
+   0
+  ],
+  [
+   "no lesson",
+   "cause-1",
+   "Asked about “What set it all off?”, and no thought ended right.",
+   0
+  ],
+  [
+   "no lesson",
+   "drop-5",
+   "Asked about “Which place holds the ring?”, and no thought ended right.",
+   0
+  ]
+ ]
+}

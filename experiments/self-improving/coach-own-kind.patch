@@ -1,0 +1,88 @@
+--- src/coach.js	2026-12-27 02:05:45.173886871 +0000
++++ /tmp/coach-ownkind.js	2026-12-27 02:02:31.702014978 +0000
+@@ -10,18 +10,18 @@
+ const CHANGE = { 'hold it back': .5, 'try it first': 1.8 };
+ const leftOver = th => { const used = new Set(th.lines.flatMap(l => l.from ?? l.fillers.map(f => f.line))); return th.lines.some(l => !l.template && !l.asks && !used.has(l.n)); };
+ const SITUATION = { always: () => true, after: (th, x) => th.last === x, word: (th, x) => askWords(th.puzzle).includes(x), unused: th => leftOver(th), early: th => th.hops.length < 3 };
+-const fixPull = (map, th, id) => { let f = 1; for (const x of map.fixes ?? []) if (x.step === id && SITUATION[x.when](th, x.of)) f *= CHANGE[x.change]; return f; };
++const fixPull = (map, th, id) => { let f = 1; for (const x of map.fixes ?? []) if (x.step === id && (!x.only || x.only === MEM.shapeOf(th.puzzle)) && SITUATION[x.when](th, x.of)) f *= CHANGE[x.change]; return f; };
+ const LOOK = ['look at the worst step', 'look at the step a wrong thought ended on', 'look at the one before that', 'look at a step that is missing', 'look at any step'], LAYERS = [LOOK, Object.keys(SITUATION), Object.keys(CHANGE)];
+ const OWN = { always: 'Any time', after: 'Right after a certain step', word: 'A word in the question', unused: 'Unused parts of the story', early: 'The first steps', ...Object.fromEntries([...LOOK, ...Object.keys(CHANGE)].map(x => [x, x[0].toUpperCase() + x.slice(1)])) };   // the coach's own steps
+ const nameOfStep = id => T[id]?.name ?? OWN[id] ?? id;
+ const WHERE = { always: () => '', after: x => ` right after “${nameOfStep(x)}”`, word: x => ` when the question says “${x}”`, unused: () => ' while part of the story is unused', early: () => ' in the first steps' };
+-const say = f => `“${nameOfStep(f.step)}” keeps failing${WHERE[f.when](f.of)}, so ${f.change}.`;
++const say = f => `“${nameOfStep(f.step)}” keeps failing${f.only ? ` in “${f.only}” questions` : ''}${WHERE[f.when](f.of)}, so ${f.change}.`;
+ const newCoach = () => ({ links: {}, fixes: [], tried: [], log: [], recent: [], rounds: 0, luck: 0, trial: null });
+-const linkIn = (c, k) => c.links[k] ??= { strength: .5, uses: 0, wins: 0 }, keyOfFix = f => [f.step, f.when, f.of, f.change].join('|');
++const linkIn = (c, k) => c.links[k] ??= { strength: .5, uses: 0, wins: 0 }, keyOfFix = f => [f.step, f.when, f.of, f.change, ...f.only ? [f.only] : []].join('|');
+ const count = (m, k) => { m[k] = (m[k] ?? 0) + 1; }, top = (m, not) => Object.entries(m).filter(([k]) => !not(k)).sort((a, b) => b[1] - a[1])[0]?.[0];
+ 
+ /* One sentence. seen: [{ steps, words, right }]. SET.coach 'random' picks the parts by pure luck, for comparison. */
+-function propose(c, seen, draw, random) {
++function propose(c, seen, draw, random, only) {
+   const bad = seen.filter(s => !s.right), good = seen.filter(s => s.right), share = (l, id) => l.filter(s => s.steps.includes(id)).length / Math.max(1, l.length), ids = [...new Set(seen.flatMap(s => s.steps))];
+   if (!bad.length) return null;
+   const gap = Object.fromEntries(ids.map(id => [id, share(bad, id) - share(good, id)])), missing = Object.fromEntries(ids.map(id => [id, -gap[id]])), last = {}, prior = {}, before = {}, words = {}, tried = new Set(c.tried);
+@@ -34,21 +34,22 @@
+     }
+     const [look, when, change] = path.map(p => p.split('>')[1]), tries = Math.floor(go / 12), worn = k => tries > 0 && c.tried.filter(x => x.startsWith(k + '|')).length > tries * 3, step = look === LOOK[4] ? ids[Math.floor(draw() * ids.length)] : top([gap, last, prior, missing][LOOK.indexOf(look)], worn);
+     if (!step) continue;
+-    const used = k => tried.has(keyOfFix({ step, when, of: k, change })), of = when === 'after' ? top(before[step] ?? {}, used) : when === 'word' ? top(words, used) : null, fix = { step, when, of: of ?? null, change };
++    const used = k => tried.has(keyOfFix({ step, when, of: k, change, only })), of = when === 'after' ? top(before[step] ?? {}, used) : when === 'word' ? top(words, used) : null, fix = { step, when, of: of ?? null, change, ...only ? { only } : {} };
+     if (when === 'after' && (!of || of === 'start') || when === 'word' && !of || tried.has(keyOfFix(fix))) continue;
+     c.tried.push(keyOfFix(fix)); if (c.tried.length > 400) c.tried.shift(); return { fix, path };
+   }
+   return null;
+ }
+-function paid(c, path, kept) { for (const p of path) { const l = linkIn(c, p); l.uses++; if (kept) l.wins++; l.strength = Math.min(SET.high, Math.max(SET.low, l.strength + (kept ? .3 : -.03))); } }
++/* With SET.coachPay 'near' a refused sentence still tells how close it came in the judge's quick look. */
++function paid(c, path, kept, near = null) { const change = kept ? .3 : near === null || SET.coachPay !== 'near' ? -.03 : Math.max(-.06, Math.min(.12, near - .01)); for (const p of path) { const l = linkIn(c, p); l.uses++; if (kept) l.wins++; l.strength = Math.min(SET.high, Math.max(SET.low, l.strength + change)); } }
+ 
+ /* The judge's tools. A copy shares the memory, because nothing here can change it: every thought is the map alone. */
+ const twin = (map, fixes) => { const { memory, coach, templates, cases, log, ...rest } = map; return { ...structuredClone(rest), memory, templates, cases: [], log: [], fixes }; };
+ function* scored(map, list, from, draws, how) { const out = []; for (let d = 0; d < draws; d++) for (const [i, p] of list.entries()) { map.puzzlesSeen = from + d * 1000 + i; out.push(isRight(solve(map, p, { hormone: how.hormone, learning: false })) ? 1 : 0); if (how.show && i % 10 === 9) yield ['rest']; } return out; }
+ const compared = (a, b) => { const up = b.filter((x, i) => x > a[i]).length, down = b.filter((x, i) => x < a[i]).length; return { gain: (up - down) / a.length, z: (up - down) / Math.sqrt(up + down || 1) }; };
+ function* practised(map, fixes, list, how) { const m = twin(map, fixes); for (let i = 0; i < 2; i++) for (const [k, p] of shuffled(list, map.seed, 900 + i).entries()) { solve(m, p, { hormone: how.hormone, fade: how.fade }); if (how.show && k % 10 === 9) yield ['rest']; } return m; }
+-function* weigh(map, next, gate, rest, need, how) {
+-  const at = 1e6 + map.coach.rounds * 1e4, one = compared(yield* scored(twin(map, map.fixes), gate, at, 2, how), yield* scored(twin(map, next), gate, at, 2, how)); if (one.z < need) return null;
++function* weigh(map, next, gate, rest, need, how, tell = () => 0) {
++  const at = 1e6 + map.coach.rounds * 1e4, one = compared(yield* scored(twin(map, map.fixes), gate, at, 2, how), yield* scored(twin(map, next), gate, at, 2, how)); tell(one.gain); if (one.z < need) return null;
+   const all = [...gate, ...rest], plain = yield* practised(map, map.fixes, all, how), other = yield* practised(map, next, all, how);
+   const two = compared(yield* scored(plain, gate, 3 * at, 4, how), yield* scored(other, gate, 3 * at, 4, how)), old = compared(yield* scored(plain, rest, 5 * at, 2, how), yield* scored(other, rest, 5 * at, 2, how));
+   return two.z >= need + .5 && old.gain > -SET.coachCost ? two.gain : null;
+@@ -117,10 +118,18 @@
+     const i = Math.floor(draw() * map.fixes.length), gain = yield* weigh(map, map.fixes.filter((_, j) => j !== i), puzzles, [], 1, how);
+     if (gain !== null) { const [out] = map.fixes.splice(i, 1); return note({ what: 'undone', says: say(out), gain }); } return null;
+   }
+-  const got = propose(c, known.filter(s => mine.has(PUZZLE[s.p].family)), draw, random); if (!got) return null;
+-  const gain = yield* weigh(map, [...map.fixes, got.fix], gate, rest, 1, how), kept = gain !== null; if (kept) map.fixes = [...map.fixes, got.fix];
+-  const did = note({ what: kept ? 'kept' : 'refused', says: say(got.fix), gain: gain ?? 0 }); if (!random) paid(c, got.path, kept);
+-  if (!random) yield* selfSteps(c, got.path, gain ?? 0, draw, note); return did;
++  /* With SET.coachJudge 'own kind' a fix is made from half the puzzles of one kind that goes wrong, holds only for questions like those, and is
++     weighed on the other half. The other kinds may not suffer. */
++  let from = known.filter(s => mine.has(PUZZLE[s.p].family)), weighOn = gate, spare = rest, only = null, near = null;
++  if (SET.coachJudge === 'own kind') {
++    const poor = kinds.filter(k => known.some(s => !s.right && PUZZLE[s.p].family === k) && puzzles.filter(p => p.family === k).length > 3); if (!poor.length) return null;
++    const k = poor[Math.floor(draw() * poor.length)], own = puzzles.filter(p => p.family === k), half = new Set(own.filter((_, i) => i % 2 === 0).map(p => p.id)); only = MEM.shapeOf(own[0]);
++    from = known.filter(s => half.has(s.p)); weighOn = own.filter(p => !half.has(p.id)); spare = puzzles.filter(p => p.family !== k);
++  }
++  const got = propose(c, from, draw, random, only); if (!got) return null;
++  const gain = yield* weigh(map, [...map.fixes, got.fix], weighOn, spare, 1, how, x => { near = x; }), kept = gain !== null; if (kept) map.fixes = [...map.fixes, got.fix];
++  const did = note({ what: kept ? 'kept' : 'refused', says: say(got.fix), gain: gain ?? 0 }); if (!random) paid(c, got.path, kept, near);
++  if (!random) yield* selfSteps(c, got.path, gain ?? (SET.coachPay === 'near' ? near ?? 0 : 0), draw, note); return did;
+ }
+ /* The coach on itself: its own refused sentences are the thoughts that went wrong. */
+ function* selfSteps(c, path, gain, draw, note) {
+@@ -131,9 +140,10 @@
+   if (!out || out.fix.when !== 'always' && out.fix.when !== 'after') return;
+   c.trial = { tries: 0, was: total(c.past.slice(-n)), fixes: c.fixes, says: say(out.fix) }; c.fixes = [...c.fixes, out.fix]; note({ what: 'trying about itself', says: c.trial.says, gain: 0 });
+ }
+-const okFix = f => f && typeof f === 'object' && typeof f.step === 'string' && Object.hasOwn(SITUATION, f.when) && Object.hasOwn(CHANGE, f.change) && (f.of === null || typeof f.of === 'string' && f.of.length < 60);
++const okFix = f => f && typeof f === 'object' && typeof f.step === 'string' && Object.hasOwn(SITUATION, f.when) && Object.hasOwn(CHANGE, f.change) && (f.of === null || typeof f.of === 'string' && f.of.length < 60) && (f.only === undefined || typeof f.only === 'string' && f.only.length < 200);
++const cleanFix = ({ step, when, of, change, only }) => ({ step, when, of, change, ...only ? { only } : {} });
+ function openCoach(m) {
+-  const c = newCoach(), text = s => typeof s === 'string' && s.length < 400, list = (l, ok) => (Array.isArray(l) ? l : []).filter(ok), whole = n => Math.max(0, Number(n) | 0), fixes = l => list(l, okFix).map(({ step, when, of, change }) => ({ step, when, of, change })), steps = LAYERS.flat();
++  const c = newCoach(), text = s => typeof s === 'string' && s.length < 400, list = (l, ok) => (Array.isArray(l) ? l : []).filter(ok), whole = n => Math.max(0, Number(n) | 0), fixes = l => list(l, okFix).map(cleanFix), steps = LAYERS.flat();
+   c.fixes = fixes(m.fixes).filter(f => steps.includes(f.step)); c.tried = list(m.tried, text).slice(-400); c.rounds = whole(m.rounds); c.luck = whole(m.luck);
+   c.log = list(m.log, x => x && text(x.what) && text(x.says) && Number.isFinite(x.gain) && x.at >= 0).slice(-200); c.recent = list(m.recent, s => s && PUZZLE[s.p] && list(s.steps, id => T[id]).length === s.steps?.length && list(s.words, text).length === s.words?.length && typeof s.right === 'boolean').slice(-SET.coachLooks);
+   for (const [k, l] of Object.entries(m.links || {})) if (k.split('>').every(x => x === 'start' || steps.includes(x)) && l?.strength >= SET.low && l.strength <= SET.high && l.wins >= 0 && l.uses >= l.wins) c.links[k] = { strength: l.strength, uses: l.uses | 0, wins: l.wins | 0 };

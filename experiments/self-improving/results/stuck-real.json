@@ -1,0 +1,447 @@
+[
+ {
+  "name": "off",
+  "seed": 1,
+  "right": 47,
+  "wrong": [
+   "m-babi15-6"
+  ],
+  "fresh": 22,
+  "of": 24,
+  "calls": 35,
+  "coached": 37,
+  "said": [
+   "lesson kept m-babi2-8: From “Where is the football?”: From daniel grabbed the football there and daniel went back to the hallway, it follows that the football is in the hallway.",
+   "lesson on trial m-babi2-7: From “Where is the apple?”: From john went back to the bathroom and john left the apple, it follows that the apple is in the bathroom.",
+   "lesson on trial m-babi2-6: From “Where is the apple?”: From daniel journeyed to the kitchen and daniel put down the apple, it follows that the apple is in the kitchen.",
+   "lesson kept m-babi2-6: From “Where is the apple?”: From daniel picked up the apple there and daniel journeyed to the kitchen, it follows that the apple is in the kitchen.",
+   "lesson kept m-babi15-3: From “What is jessica afraid of?”: From jessica is a cat and cats are afraid of mice, it follows that jessica is afraid of mice.",
+   "lesson on trial m-babi15-6: From “What is jessica afraid of?”: From sheep are afraid of mice and jessica is a sheep, it follows that jessica is afraid of mice."
+  ],
+  "joined": [],
+  "links": []
+ },
+ {
+  "name": "off",
+  "seed": 2,
+  "right": 46,
+  "wrong": [
+   "m-babi15-6",
+   "m-late-8"
+  ],
+  "fresh": 20,
+  "of": 24,
+  "calls": 28,
+  "coached": 60,
+  "said": [
+   "lesson on trial m-babi2-7: From “Where is the apple?”: From john went back to the bathroom and john got the apple there, it follows that the apple is in the bathroom.",
+   "lesson on trial m-babi2-6: From “Where is the apple?”: From daniel journeyed to the kitchen and daniel put down the apple, it follows that the apple is in the kitchen.",
+   "lesson kept m-babi2-5: From “Where is the apple?”: From mary grabbed the apple there and mary went back to the hallway, it follows that the apple is in the hallway.",
+   "lesson on trial m-late-7: From “Which room holds the ring?”: The event is: the jar was moved to the attic.",
+   "lesson kept m-babi15-4: From “What is winona afraid of?”: From winona is a wolf and wolves are afraid of cats, it follows that winona is afraid of cats.",
+   "lesson on trial m-babi15-6: From “What is jessica afraid of?”: From wolves are afraid of cats and sheep are afraid of mice, it follows that the sheep are afraid of mice. From jessica is a sheep and the sheep are afraid of mice, "
+  ],
+  "joined": [],
+  "links": []
+ },
+ {
+  "name": "off",
+  "seed": 3,
+  "right": 45,
+  "wrong": [
+   "m-babi15-6",
+   "m-late-4",
+   "m-late-8"
+  ],
+  "fresh": 20,
+  "of": 24,
+  "calls": 37,
+  "coached": 35,
+  "said": [
+   "lesson kept m-babi2-8: From “Where is the football?”: From daniel grabbed the football there and daniel went back to the hallway, it follows that the football is in the hallway.",
+   "lesson on trial m-babi2-6: From “Where is the apple?”: From daniel journeyed to the kitchen and daniel put down the apple, it follows that the apple is in the kitchen.",
+   "lesson kept m-babi15-4: From “What is winona afraid of?”: From winona is a wolf and wolves are afraid of cats, it follows that winona is afraid of cats.",
+   "lesson on trial m-late-6: From “Which room holds the key?”: The event is: the drawer was moved to the garage.",
+   "lesson on trial m-babi15-6: From “What is jessica afraid of?”: From sheep are afraid of mice and jessica is a sheep, it follows that jessica is afraid of mice."
+  ],
+  "joined": [],
+  "links": []
+ },
+ {
+  "name": "off",
+  "seed": 4,
+  "right": 46,
+  "wrong": [
+   "m-babi15-6",
+   "m-late-4"
+  ],
+  "fresh": 22,
+  "of": 24,
+  "calls": 34,
+  "coached": 58,
+  "said": [
+   "lesson kept m-babi2-5: From “Where is the apple?”: From mary grabbed the apple there and mary went back to the hallway, it follows that the apple is in the hallway.",
+   "lesson kept m-babi2-6: From “Where is the apple?”: From daniel picked up the apple there and daniel journeyed to the kitchen, it follows that the apple is in the kitchen.",
+   "lesson kept m-babi15-7: From “What is winona afraid of?”: From winona is a wolf and wolves are afraid of cats, it follows that winona is afraid of cats.",
+   "lesson on trial m-babi2-5: From “Where is the apple?”: From mary grabbed the apple there and mary went back to the hallway, it follows that the apple is in the hallway.",
+   "lesson on trial m-babi2-7: From “Where is the apple?”: From john went back to the bathroom and john left the apple, it follows that the apple is in the bathroom.",
+   "lesson on trial m-babi2-7: From “Where is the apple?”: From john went back to the bathroom and john left the apple, it follows that the apple is in the bathroom."
+  ],
+  "joined": [],
+  "links": []
+ },
+ {
+  "name": "off",
+  "seed": 5,
+  "right": 45,
+  "wrong": [
+   "m-babi15-6",
+   "m-late-5",
+   "m-late-7"
+  ],
+  "fresh": 21,
+  "of": 24,
+  "calls": 26,
+  "coached": 27,
+  "said": [
+   "lesson on trial m-babi2-6: From “Where is the apple?”: From daniel journeyed to the kitchen and daniel put down the apple, it follows that the apple is in the kitchen.",
+   "lesson kept m-babi2-8: From “Where is the football?”: From daniel grabbed the football there and daniel went back to the hallway, it follows that the football is in the hallway.",
+   "lesson kept m-babi15-2: From “What is gertrude afraid of?”: From gertrude is a wolf and wolves are afraid of mice, it follows that gertrude is afraid of mice.",
+   "lesson on trial m-babi2-7: From “Where is the apple?”: From john went back to the bathroom and john got the apple there, it follows that the apple is in the bathroom.",
+   "lesson on trial m-babi15-6: From “What is jessica afraid of?”: From wolves are afraid of cats and sheep are afraid of mice, it follows that the sheep are afraid of mice. From jessica is a sheep and the sheep are afraid of mice, ",
+   "lesson on trial m-babi15-6: From “What is jessica afraid of?”: From sheep are afraid of mice and jessica is a sheep, it follows that jessica is afraid of mice."
+  ],
+  "joined": [],
+  "links": []
+ },
+ {
+  "name": "off",
+  "seed": 6,
+  "right": 44,
+  "wrong": [
+   "m-babi15-5",
+   "m-babi15-6",
+   "m-babi15-7",
+   "m-late-8"
+  ],
+  "fresh": 20,
+  "of": 24,
+  "calls": 36,
+  "coached": 57,
+  "said": [
+   "lesson kept m-babi2-5: From “Where is the apple?”: From mary grabbed the apple there and mary went back to the hallway, it follows that the apple is in the hallway.",
+   "lesson on trial m-babi2-6: From “Where is the apple?”: From daniel journeyed to the kitchen and daniel put down the apple, it follows that the apple is in the kitchen.",
+   "lesson on trial m-babi15-1: From “What is emily afraid of?”: From cats are afraid of mice and emily is a cat, it follows that emily is afraid of mice.",
+   "lesson on trial m-babi15-3: From “What is jessica afraid of?”: From jessica is a cat and cats are afraid of mice, it follows that jessica is afraid of mice.",
+   "lesson on trial m-babi15-6: From “What is jessica afraid of?”: From sheep are afraid of mice and jessica is a sheep, it follows that jessica is afraid of mice.",
+   "lesson on trial m-babi15-5: From “What is emily afraid of?”: From cats are afraid of sheep and mice are afraid of cats, it follows that mice are afraid of sheep."
+  ],
+  "joined": [],
+  "links": []
+ },
+ {
+  "name": "off",
+  "seed": 7,
+  "right": 45,
+  "wrong": [
+   "m-babi15-4",
+   "m-babi15-6",
+   "m-babi15-7"
+  ],
+  "fresh": 19,
+  "of": 24,
+  "calls": 29,
+  "coached": 69,
+  "said": [
+   "lesson kept m-babi2-8: From “Where is the football?”: From daniel grabbed the football there and daniel went back to the hallway, it follows that the football is in the hallway.",
+   "lesson on trial m-babi2-7: From “Where is the apple?”: From john went back to the bathroom and john left the apple, it follows that the apple is in the bathroom.",
+   "lesson kept m-babi2-6: From “Where is the apple?”: From daniel picked up the apple there and daniel journeyed to the kitchen, it follows that the apple is in the kitchen."
+  ],
+  "joined": [],
+  "links": []
+ },
+ {
+  "name": "off",
+  "seed": 8,
+  "right": 45,
+  "wrong": [
+   "m-babi15-6",
+   "m-late-5",
+   "m-late-7"
+  ],
+  "fresh": 21,
+  "of": 24,
+  "calls": 30,
+  "coached": 57,
+  "said": [
+   "lesson on trial m-late-5: From “Which room holds the ball?”: The event is: the box was moved to the hall.",
+   "lesson on trial m-late-6: From “Which room holds the key?”: The event is: the drawer was moved to the garage.",
+   "lesson on trial m-babi2-7: From “Where is the apple?”: From john went back to the bathroom and john got the apple there, it follows that the apple is in the bathroom.",
+   "lesson kept m-babi2-5: From “Where is the apple?”: From mary grabbed the apple there and mary went back to the hallway, it follows that the apple is in the hallway.",
+   "lesson on trial m-babi2-6: From “Where is the apple?”: From daniel journeyed to the kitchen and daniel put down the apple, it follows that the apple is in the kitchen.",
+   "lesson on trial m-late-6: From “Which room holds the key?”: The event is: the drawer was moved to the garage.",
+   "lesson on trial m-babi15-6: From “What is jessica afraid of?”: From sheep are afraid of mice and jessica is a sheep, it follows that jessica is afraid of mice.",
+   "lesson kept m-babi15-5: From “What is emily afraid of?”: From emily is a cat and cats are afraid of sheep, it follows that emily is afraid of sheep."
+  ],
+  "joined": [],
+  "links": []
+ },
+ {
+  "name": "on",
+  "seed": 1,
+  "right": 48,
+  "wrong": [],
+  "fresh": 24,
+  "of": 24,
+  "calls": 37,
+  "coached": 37,
+  "said": [
+   "lesson kept m-babi2-8: From “Where is the football?”: From daniel grabbed the football there and daniel went back to the hallway, it follows that the football is in the hallway.",
+   "lesson on trial m-babi2-7: From “Where is the apple?”: From john went back to the bathroom and john left the apple, it follows that the apple is in the bathroom.",
+   "lesson kept m-babi2-6: From “Where is the apple?”: From daniel picked up the apple there and daniel journeyed to the kitchen, it follows that the apple is in the kitchen.",
+   "lesson kept m-babi15-3: From “What is jessica afraid of?”: From jessica is a cat and cats are afraid of mice, it follows that jessica is afraid of mice.",
+   "lesson on trial m-babi15-5: From “What is emily afraid of?”: From emily is a cat and cats are afraid of sheep, it follows that emily is afraid of sheep."
+  ],
+  "joined": [
+   "wolf|wolves",
+   "cat|cats"
+  ],
+  "links": [
+   [
+    "wolf|wolves",
+    3
+   ],
+   [
+    "cat|cats",
+    4
+   ]
+  ]
+ },
+ {
+  "name": "on",
+  "seed": 2,
+  "right": 45,
+  "wrong": [
+   "m-babi15-4",
+   "m-babi15-7",
+   "m-late-8"
+  ],
+  "fresh": 21,
+  "of": 24,
+  "calls": 30,
+  "coached": 60,
+  "said": [
+   "lesson on trial m-babi2-7: From “Where is the apple?”: From john went back to the bathroom and john got the apple there, it follows that the apple is in the bathroom.",
+   "lesson on trial m-babi2-6: From “Where is the apple?”: From daniel journeyed to the kitchen and daniel put down the apple, it follows that the apple is in the kitchen.",
+   "lesson kept m-babi2-5: From “Where is the apple?”: From mary grabbed the apple there and mary went back to the hallway, it follows that the apple is in the hallway.",
+   "lesson on trial m-late-7: From “Which room holds the ring?”: The event is: the jar was moved to the attic."
+  ],
+  "joined": [
+   "cat|cats"
+  ],
+  "links": [
+   [
+    "cat|cats",
+    4
+   ]
+  ]
+ },
+ {
+  "name": "on",
+  "seed": 3,
+  "right": 46,
+  "wrong": [
+   "m-late-4",
+   "m-late-8"
+  ],
+  "fresh": 22,
+  "of": 24,
+  "calls": 41,
+  "coached": 57,
+  "said": [
+   "lesson kept m-babi2-8: From “Where is the football?”: From daniel grabbed the football there and daniel went back to the hallway, it follows that the football is in the hallway.",
+   "lesson on trial m-babi2-6: From “Where is the apple?”: From daniel journeyed to the kitchen and daniel put down the apple, it follows that the apple is in the kitchen.",
+   "lesson kept m-babi15-7: From “What is winona afraid of?”: From winona is a wolf and wolves are afraid of cats, it follows that winona is afraid of cats."
+  ],
+  "joined": [
+   "cat|cats",
+   "wolf|wolves"
+  ],
+  "links": [
+   [
+    "cat|cats",
+    4
+   ],
+   [
+    "wolf|wolves",
+    2
+   ]
+  ]
+ },
+ {
+  "name": "on",
+  "seed": 4,
+  "right": 47,
+  "wrong": [
+   "m-late-8"
+  ],
+  "fresh": 24,
+  "of": 24,
+  "calls": 36,
+  "coached": 17,
+  "said": [
+   "lesson kept m-babi2-5: From “Where is the apple?”: From mary grabbed the apple there and mary went back to the hallway, it follows that the apple is in the hallway.",
+   "lesson kept m-babi2-6: From “Where is the apple?”: From daniel picked up the apple there and daniel journeyed to the kitchen, it follows that the apple is in the kitchen.",
+   "lesson kept m-babi15-7: From “What is winona afraid of?”: From winona is a wolf and wolves are afraid of cats, it follows that winona is afraid of cats.",
+   "lesson on trial m-babi2-7: From “Where is the apple?”: From john went back to the bathroom and john got the apple there, it follows that the apple is in the bathroom.",
+   "lesson on trial m-babi2-5: From “Where is the apple?”: From mary grabbed the apple there and mary went back to the hallway, it follows that the apple is in the hallway.",
+   "lesson on trial m-babi2-7: From “Where is the apple?”: From john went back to the bathroom and john left the apple, it follows that the apple is in the bathroom."
+  ],
+  "joined": [
+   "cat|cats",
+   "wolf|wolves"
+  ],
+  "links": [
+   [
+    "cat|cats",
+    4
+   ],
+   [
+    "wolf|wolves",
+    3
+   ]
+  ]
+ },
+ {
+  "name": "on",
+  "seed": 5,
+  "right": 46,
+  "wrong": [
+   "m-late-5",
+   "m-late-7"
+  ],
+  "fresh": 23,
+  "of": 24,
+  "calls": 26,
+  "coached": 21,
+  "said": [
+   "lesson on trial m-babi2-6: From “Where is the apple?”: From daniel journeyed to the kitchen and daniel put down the apple, it follows that the apple is in the kitchen.",
+   "lesson kept m-babi2-5: From “Where is the apple?”: From mary grabbed the apple there and mary went back to the hallway, it follows that the apple is in the hallway.",
+   "lesson on trial m-babi2-7: From “Where is the apple?”: From john went back to the bathroom and john left the apple, it follows that the apple is in the bathroom.",
+   "lesson kept m-babi15-2: From “What is gertrude afraid of?”: From gertrude is a wolf and wolves are afraid of mice, it follows that gertrude is afraid of mice."
+  ],
+  "joined": [
+   "cat|cats",
+   "wolf|wolves"
+  ],
+  "links": [
+   [
+    "cat|cats",
+    4
+   ],
+   [
+    "wolf|wolves",
+    3
+   ]
+  ]
+ },
+ {
+  "name": "on",
+  "seed": 6,
+  "right": 47,
+  "wrong": [
+   "m-late-8"
+  ],
+  "fresh": 21,
+  "of": 24,
+  "calls": 34,
+  "coached": 35,
+  "said": [
+   "lesson kept m-babi2-5: From “Where is the apple?”: From mary grabbed the apple there and mary went back to the hallway, it follows that the apple is in the hallway.",
+   "lesson on trial m-babi2-8: From “Where is the football?”: From daniel grabbed the football there and daniel went back to the hallway, it follows that the football is in the hallway.",
+   "lesson on trial m-babi2-6: From “Where is the apple?”: From daniel journeyed to the kitchen and daniel put down the apple, it follows that the apple is in the kitchen.",
+   "lesson kept m-babi15-8: From “What is emily afraid of?”: From cats are afraid of mice and emily is a cat, it follows that emily is afraid of mice.",
+   "lesson on trial m-babi15-1: From “What is emily afraid of?”: From cats are afraid of mice and mice are afraid of sheep, it follows that cats are afraid of sheep. From sheep are afraid of mice and cats are afraid of sheep, it fol"
+  ],
+  "joined": [
+   "wolf|wolves",
+   "cat|cats"
+  ],
+  "links": [
+   [
+    "wolf|wolves",
+    3
+   ],
+   [
+    "cat|cats",
+    4
+   ]
+  ]
+ },
+ {
+  "name": "on",
+  "seed": 7,
+  "right": 48,
+  "wrong": [],
+  "fresh": 23,
+  "of": 24,
+  "calls": 27,
+  "coached": 48,
+  "said": [
+   "lesson kept m-babi2-8: From “Where is the football?”: From daniel grabbed the football there and daniel went back to the hallway, it follows that the football is in the hallway.",
+   "lesson on trial m-babi2-7: From “Where is the apple?”: From john went back to the bathroom and john left the apple, it follows that the apple is in the bathroom.",
+   "lesson kept m-babi2-6: From “Where is the apple?”: From daniel picked up the apple there and daniel journeyed to the kitchen, it follows that the apple is in the kitchen.",
+   "lesson on trial m-babi2-6: From “Where is the apple?”: From daniel journeyed to the kitchen and daniel put down the apple, it follows that the apple is in the kitchen.",
+   "lesson kept m-babi15-2: From “What is gertrude afraid of?”: From gertrude is a wolf and wolves are afraid of mice, it follows that gertrude is afraid of mice."
+  ],
+  "joined": [
+   "cat|cats",
+   "wolf|wolves"
+  ],
+  "links": [
+   [
+    "cat|cats",
+    4
+   ],
+   [
+    "wolf|wolves",
+    3
+   ]
+  ]
+ },
+ {
+  "name": "on",
+  "seed": 8,
+  "right": 46,
+  "wrong": [
+   "m-late-5",
+   "m-late-7"
+  ],
+  "fresh": 24,
+  "of": 24,
+  "calls": 28,
+  "coached": 13,
+  "said": [
+   "lesson on trial m-late-5: From “Which room holds the ball?”: The event is: the box was moved to the hall.",
+   "lesson on trial m-late-6: From “Which room holds the key?”: The event is: the drawer was moved to the garage.",
+   "lesson on trial m-babi2-7: From “Where is the apple?”: From john went back to the bathroom and john got the apple there, it follows that the apple is in the bathroom.",
+   "lesson kept m-babi2-6: From “Where is the apple?”: From daniel picked up the apple there and daniel journeyed to the kitchen, it follows that the apple is in the kitchen.",
+   "lesson kept m-babi2-5: From “Where is the apple?”: From mary grabbed the apple there and mary went back to the hallway, it follows that the apple is in the hallway.",
+   "lesson kept m-babi15-1: From “What is emily afraid of?”: From cats are afraid of mice and emily is a cat, it follows that emily is afraid of mice."
+  ],
+  "joined": [
+   "wolf|wolves",
+   "cat|cats"
+  ],
+  "links": [
+   [
+    "wolf|wolves",
+    3
+   ],
+   [
+    "cat|cats",
+    4
+   ]
+  ]
+ }
+]

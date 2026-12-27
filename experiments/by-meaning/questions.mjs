@@ -1,0 +1,9 @@
+// The same for questions: which known question does a reworded one mean? The new wordings are the pack's own held-back questions.
+import { E } from './lines.mjs'; import { follows, vectors } from './scorers.mjs'; import { low } from './shapes.mjs';
+const FAM = /^(nest|carry|drop|gifts|giver|most|least|next|cause|cups|liars|kinds|count)$/, about = p => { const s = ' ' + p.story.map(([x]) => low(x)).join(' ') + ' ', w = low(p.ask).split(' '); for (let i = 0; i < w.length; i++) { const t = ['the', 'a'].includes(w[i]) ? w[i] + ' ' + w[i + 1] : null; if (t && s.includes(' ' + t + ' ')) return t; } return p.ask.match(/ ([A-Z][a-z]+)/)?.[1] ?? null; };
+const known = new Map(); for (const p of E.PRACTICE) if (FAM.test(p.family)) { const a = about(p), k = a ? p.ask.replace(a, '{0}') : p.ask; (known.get(k) ?? known.set(k, new Set()).get(k)).add(p.family); }
+const seen = new Set(), xs = E.PUZZLES.filter(p => p.held === 'wording').filter(p => { const a = about(p), k = p.family + p.ask.replace(a ?? '~', ''); return !seen.has(k) && seen.add(k); });
+const same = { nest: 'where', carry: 'where', drop: 'where' }, g = f => same[f] ?? f; console.log(known.size, 'known questions,', xs.length, 'new ones');
+for (const [n, make] of [['follows xsmall-33', () => follows('MoritzLaurer/deberta-v3-xsmall-zeroshot-v1.1-all-33')], ['same question', () => follows('cross-encoder/quora-distilroberta-base')], ['sentence vectors', vectors]]) { const score = await make(); let ok = 0; const rows = [];
+  for (const p of xs) { const a = about(p), os = [...known].filter(([k]) => k.includes('{0}') === !!a).map(([k, f]) => [k.replace('{0}', a), f]), s = await score(os.map(o => [p.ask, o[0]])), i = s.indexOf(Math.max(...s)), good = [...os[i][1]].some(f => g(f) === g(p.family)); ok += good; rows.push(`   ${good ? 'ok ' : 'NO '} ${s[i].toFixed(3)} ${p.ask} -> ${os[i][0]}`); }
+  console.log(n, ok + '/' + xs.length); console.log(rows.join('\n')); }

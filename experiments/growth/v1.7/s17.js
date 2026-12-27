@@ -1,0 +1,4 @@
+const fs=require('fs'),par=require('./par.js');const N=new Function(fs.readFileSync(__dirname+'/engine17.js','utf8')+';return {OLD,PRACTICE,HARDER,newMap,runPass,solve,isRight,average}')();
+const C={};for(const r of ['once','check'])for(const [n,h] of [['1.6',{fade:'all',luck:1}],['never full luck',{fade:'none',luck:1}],['never 1/4',{fade:'none',luck:.25}],['similar 1/4',{fade:'similar',luck:.25}]])C[r+' '+n]={...h,slips:'mixed',repeat:r};
+par(__filename,C,Array.from({length:24},(_,i)=>501+i),(s,h)=>{const m=N.newMap(s),pr=(m,ps,n)=>N.average(ps.map((p,i)=>{m.puzzlesSeen=n+i;return +N.isRight(N.solve(m,p,{...h,learning:false}))}));for(let i=0;i<10;i++)N.runPass(m,N.OLD,h);const o={easyOnly:pr(m,N.OLD,5000)};
+ if(s<513){const k=N.newMap(s);for(let i=0;i<15;i++)N.runPass(k,N.PRACTICE,h);const all=pr(k,N.PRACTICE,5e5);o.all=all}return o});

@@ -1,0 +1,1969 @@
+[
+ {
+  "starter": "easy",
+  "way": "no coach",
+  "maps": [
+   {
+    "rows": [
+     {
+      "round": 1,
+      "calls": 512,
+      "coached": 0,
+      "never right": 125,
+      "practised": 0.3699421965317919,
+      "never": 0.171875,
+      "hard5": 0,
+      "never, may ask": 0.2109375
+     },
+     {
+      "round": 4,
+      "calls": 904,
+      "coached": 0,
+      "never right": 80,
+      "practised": 0.5433526011560693,
+      "never": 0.21875,
+      "hard5": 0.275,
+      "never, may ask": 0.265625
+     },
+     {
+      "round": 8,
+      "calls": 1094,
+      "coached": 0,
+      "never right": 53,
+      "practised": 0.5664739884393064,
+      "never": 0.3203125,
+      "hard5": 0.325,
+      "never, may ask": 0.34375
+     },
+     {
+      "round": 10,
+      "calls": 1175,
+      "coached": 0,
+      "never right": 52,
+      "practised": 0.5838150289017341,
+      "never": 0.328125,
+      "hard5": 0.325,
+      "never, may ask": 0.3515625
+     }
+    ],
+    "did": {}
+   },
+   {
+    "rows": [
+     {
+      "round": 1,
+      "calls": 445,
+      "coached": 0,
+      "never right": 109,
+      "practised": 0.4393063583815029,
+      "never": 0.265625,
+      "hard5": 0.2,
+      "never, may ask": 0.3359375
+     },
+     {
+      "round": 4,
+      "calls": 646,
+      "coached": 0,
+      "never right": 50,
+      "practised": 0.630057803468208,
+      "never": 0.4453125,
+      "hard5": 0.2,
+      "never, may ask": 0.484375
+     },
+     {
+      "round": 8,
+      "calls": 783,
+      "coached": 0,
+      "never right": 47,
+      "practised": 0.6416184971098265,
+      "never": 0.421875,
+      "hard5": 0.2,
+      "never, may ask": 0.4609375
+     },
+     {
+      "round": 10,
+      "calls": 848,
+      "coached": 0,
+      "never right": 47,
+      "practised": 0.6473988439306358,
+      "never": 0.375,
+      "hard5": 0.2,
+      "never, may ask": 0.4140625
+     }
+    ],
+    "did": {}
+   },
+   {
+    "rows": [
+     {
+      "round": 1,
+      "calls": 491,
+      "coached": 0,
+      "never right": 127,
+      "practised": 0.4046242774566474,
+      "never": 0.1328125,
+      "hard5": 0.2,
+      "never, may ask": 0.2421875
+     },
+     {
+      "round": 4,
+      "calls": 828,
+      "coached": 0,
+      "never right": 70,
+      "practised": 0.5260115606936416,
+      "never": 0.1953125,
+      "hard5": 0.3,
+      "never, may ask": 0.2578125
+     },
+     {
+      "round": 8,
+      "calls": 999,
+      "coached": 0,
+      "never right": 68,
+      "practised": 0.5202312138728323,
+      "never": 0.203125,
+      "hard5": 0.3,
+      "never, may ask": 0.2578125
+     },
+     {
+      "round": 10,
+      "calls": 1148,
+      "coached": 0,
+      "never right": 68,
+      "practised": 0.5144508670520231,
+      "never": 0.1953125,
+      "hard5": 0.275,
+      "never, may ask": 0.2578125
+     }
+    ],
+    "did": {}
+   },
+   {
+    "rows": [
+     {
+      "round": 1,
+      "calls": 407,
+      "coached": 0,
+      "never right": 125,
+      "practised": 0.3815028901734104,
+      "never": 0.2109375,
+      "hard5": 0.2,
+      "never, may ask": 0.296875
+     },
+     {
+      "round": 4,
+      "calls": 768,
+      "coached": 0,
+      "never right": 76,
+      "practised": 0.5375722543352601,
+      "never": 0.34375,
+      "hard5": 0.2,
+      "never, may ask": 0.390625
+     },
+     {
+      "round": 8,
+      "calls": 924,
+      "coached": 0,
+      "never right": 47,
+      "practised": 0.6242774566473989,
+      "never": 0.375,
+      "hard5": 0.2,
+      "never, may ask": 0.4140625
+     },
+     {
+      "round": 10,
+      "calls": 996,
+      "coached": 0,
+      "never right": 47,
+      "practised": 0.6242774566473989,
+      "never": 0.3671875,
+      "hard5": 0.2,
+      "never, may ask": 0.40625
+     }
+    ],
+    "did": {}
+   },
+   {
+    "rows": [
+     {
+      "round": 1,
+      "calls": 464,
+      "coached": 0,
+      "never right": 119,
+      "practised": 0.3815028901734104,
+      "never": 0.125,
+      "hard5": 0,
+      "never, may ask": 0.203125
+     },
+     {
+      "round": 4,
+      "calls": 675,
+      "coached": 0,
+      "never right": 71,
+      "practised": 0.5433526011560693,
+      "never": 0.2734375,
+      "hard5": 0.2,
+      "never, may ask": 0.328125
+     },
+     {
+      "round": 8,
+      "calls": 822,
+      "coached": 0,
+      "never right": 65,
+      "practised": 0.5549132947976878,
+      "never": 0.2734375,
+      "hard5": 0.2,
+      "never, may ask": 0.34375
+     },
+     {
+      "round": 10,
+      "calls": 944,
+      "coached": 0,
+      "never right": 65,
+      "practised": 0.5549132947976878,
+      "never": 0.2421875,
+      "hard5": 0.2,
+      "never, may ask": 0.3046875
+     }
+    ],
+    "did": {}
+   },
+   {
+    "rows": [
+     {
+      "round": 1,
+      "calls": 485,
+      "coached": 0,
+      "never right": 115,
+      "practised": 0.4161849710982659,
+      "never": 0.1484375,
+      "hard5": 0.2,
+      "never, may ask": 0.2578125
+     },
+     {
+      "round": 4,
+      "calls": 810,
+      "coached": 0,
+      "never right": 75,
+      "practised": 0.5086705202312138,
+      "never": 0.25,
+      "hard5": 0.4,
+      "never, may ask": 0.3046875
+     },
+     {
+      "round": 8,
+      "calls": 976,
+      "coached": 0,
+      "never right": 65,
+      "practised": 0.5606936416184971,
+      "never": 0.2421875,
+      "hard5": 0.4,
+      "never, may ask": 0.2890625
+     },
+     {
+      "round": 10,
+      "calls": 1073,
+      "coached": 0,
+      "never right": 65,
+      "practised": 0.5375722543352601,
+      "never": 0.234375,
+      "hard5": 0.4,
+      "never, may ask": 0.28125
+     }
+    ],
+    "did": {}
+   },
+   {
+    "rows": [
+     {
+      "round": 1,
+      "calls": 460,
+      "coached": 0,
+      "never right": 136,
+      "practised": 0.13872832369942195,
+      "never": 0.0234375,
+      "hard5": 0,
+      "never, may ask": 0.1171875
+     },
+     {
+      "round": 4,
+      "calls": 727,
+      "coached": 0,
+      "never right": 71,
+      "practised": 0.5144508670520231,
+      "never": 0.203125,
+      "hard5": 0.075,
+      "never, may ask": 0.2734375
+     },
+     {
+      "round": 8,
+      "calls": 925,
+      "coached": 0,
+      "never right": 62,
+      "practised": 0.5491329479768786,
+      "never": 0.1953125,
+      "hard5": 0.075,
+      "never, may ask": 0.265625
+     },
+     {
+      "round": 10,
+      "calls": 1041,
+      "coached": 0,
+      "never right": 61,
+      "practised": 0.5549132947976878,
+      "never": 0.2265625,
+      "hard5": 0.075,
+      "never, may ask": 0.296875
+     }
+    ],
+    "did": {}
+   },
+   {
+    "rows": [
+     {
+      "round": 1,
+      "calls": 528,
+      "coached": 0,
+      "never right": 132,
+      "practised": 0.36416184971098264,
+      "never": 0.09375,
+      "hard5": 0,
+      "never, may ask": 0.1953125
+     },
+     {
+      "round": 4,
+      "calls": 793,
+      "coached": 0,
+      "never right": 71,
+      "practised": 0.5028901734104047,
+      "never": 0.28125,
+      "hard5": 0.2,
+      "never, may ask": 0.3203125
+     },
+     {
+      "round": 8,
+      "calls": 930,
+      "coached": 0,
+      "never right": 60,
+      "practised": 0.5549132947976878,
+      "never": 0.2890625,
+      "hard5": 0.25,
+      "never, may ask": 0.328125
+     },
+     {
+      "round": 10,
+      "calls": 1041,
+      "coached": 0,
+      "never right": 59,
+      "practised": 0.5838150289017341,
+      "never": 0.3125,
+      "hard5": 0.25,
+      "never, may ask": 0.3515625
+     }
+    ],
+    "did": {}
+   }
+  ]
+ },
+ {
+  "starter": "easy",
+  "way": "coach as in 2.8",
+  "maps": [
+   {
+    "rows": [
+     {
+      "round": 1,
+      "calls": 512,
+      "coached": 0,
+      "never right": 125,
+      "practised": 0.3699421965317919,
+      "never": 0.171875,
+      "hard5": 0,
+      "never, may ask": 0.2109375
+     },
+     {
+      "round": 4,
+      "calls": 904,
+      "coached": 0,
+      "never right": 80,
+      "practised": 0.5086705202312138,
+      "never": 0.21875,
+      "hard5": 0.275,
+      "never, may ask": 0.265625
+     },
+     {
+      "round": 8,
+      "calls": 1162,
+      "coached": 0,
+      "never right": 54,
+      "practised": 0.5606936416184971,
+      "never": 0.2265625,
+      "hard5": 0.325,
+      "never, may ask": 0.375
+     },
+     {
+      "round": 10,
+      "calls": 1239,
+      "coached": 0,
+      "never right": 46,
+      "practised": 0.6184971098265896,
+      "never": 0.265625,
+      "hard5": 0.325,
+      "never, may ask": 0.328125
+     }
+    ],
+    "did": {
+     "refused": 106,
+     "trying about itself": 7,
+     "undone about itself": 6,
+     "kept": 1
+    }
+   },
+   {
+    "rows": [
+     {
+      "round": 1,
+      "calls": 445,
+      "coached": 0,
+      "never right": 109,
+      "practised": 0.4393063583815029,
+      "never": 0.265625,
+      "hard5": 0.2,
+      "never, may ask": 0.3359375
+     },
+     {
+      "round": 4,
+      "calls": 646,
+      "coached": 0,
+      "never right": 50,
+      "practised": 0.630057803468208,
+      "never": 0.4453125,
+      "hard5": 0.2,
+      "never, may ask": 0.484375
+     },
+     {
+      "round": 8,
+      "calls": 783,
+      "coached": 0,
+      "never right": 47,
+      "practised": 0.6416184971098265,
+      "never": 0.421875,
+      "hard5": 0.2,
+      "never, may ask": 0.4609375
+     },
+     {
+      "round": 10,
+      "calls": 848,
+      "coached": 0,
+      "never right": 47,
+      "practised": 0.6473988439306358,
+      "never": 0.375,
+      "hard5": 0.2,
+      "never, may ask": 0.4140625
+     }
+    ],
+    "did": {
+     "refused": 121,
+     "trying about itself": 8,
+     "undone about itself": 8
+    }
+   },
+   {
+    "rows": [
+     {
+      "round": 1,
+      "calls": 491,
+      "coached": 0,
+      "never right": 127,
+      "practised": 0.4046242774566474,
+      "never": 0.1328125,
+      "hard5": 0.2,
+      "never, may ask": 0.2421875
+     },
+     {
+      "round": 4,
+      "calls": 828,
+      "coached": 0,
+      "never right": 70,
+      "practised": 0.5260115606936416,
+      "never": 0.1953125,
+      "hard5": 0.3,
+      "never, may ask": 0.2578125
+     },
+     {
+      "round": 8,
+      "calls": 1003,
+      "coached": 0,
+      "never right": 67,
+      "practised": 0.5317919075144508,
+      "never": 0.2109375,
+      "hard5": 0.3,
+      "never, may ask": 0.265625
+     },
+     {
+      "round": 10,
+      "calls": 1151,
+      "coached": 0,
+      "never right": 67,
+      "practised": 0.5202312138728323,
+      "never": 0.203125,
+      "hard5": 0.325,
+      "never, may ask": 0.265625
+     }
+    ],
+    "did": {
+     "refused": 105,
+     "trying about itself": 7,
+     "undone about itself": 5,
+     "kept": 2,
+     "kept about itself": 1
+    }
+   },
+   {
+    "rows": [
+     {
+      "round": 1,
+      "calls": 407,
+      "coached": 0,
+      "never right": 125,
+      "practised": 0.3815028901734104,
+      "never": 0.2109375,
+      "hard5": 0.2,
+      "never, may ask": 0.296875
+     },
+     {
+      "round": 4,
+      "calls": 770,
+      "coached": 0,
+      "never right": 77,
+      "practised": 0.5202312138728323,
+      "never": 0.234375,
+      "hard5": 0.2,
+      "never, may ask": 0.3203125
+     },
+     {
+      "round": 8,
+      "calls": 913,
+      "coached": 0,
+      "never right": 48,
+      "practised": 0.6473988439306358,
+      "never": 0.40625,
+      "hard5": 0.2,
+      "never, may ask": 0.4453125
+     },
+     {
+      "round": 10,
+      "calls": 985,
+      "coached": 0,
+      "never right": 48,
+      "practised": 0.6473988439306358,
+      "never": 0.4140625,
+      "hard5": 0.2,
+      "never, may ask": 0.4609375
+     }
+    ],
+    "did": {
+     "refused": 100,
+     "kept": 2,
+     "trying about itself": 8,
+     "undone about itself": 7
+    }
+   },
+   {
+    "rows": [
+     {
+      "round": 1,
+      "calls": 464,
+      "coached": 0,
+      "never right": 119,
+      "practised": 0.3815028901734104,
+      "never": 0.125,
+      "hard5": 0,
+      "never, may ask": 0.203125
+     },
+     {
+      "round": 4,
+      "calls": 675,
+      "coached": 0,
+      "never right": 71,
+      "practised": 0.5433526011560693,
+      "never": 0.2734375,
+      "hard5": 0.2,
+      "never, may ask": 0.328125
+     },
+     {
+      "round": 8,
+      "calls": 822,
+      "coached": 0,
+      "never right": 65,
+      "practised": 0.5549132947976878,
+      "never": 0.2734375,
+      "hard5": 0.2,
+      "never, may ask": 0.34375
+     },
+     {
+      "round": 10,
+      "calls": 944,
+      "coached": 0,
+      "never right": 65,
+      "practised": 0.5549132947976878,
+      "never": 0.2421875,
+      "hard5": 0.2,
+      "never, may ask": 0.3046875
+     }
+    ],
+    "did": {
+     "refused": 121,
+     "trying about itself": 8,
+     "undone about itself": 7
+    }
+   },
+   {
+    "rows": [
+     {
+      "round": 1,
+      "calls": 485,
+      "coached": 0,
+      "never right": 115,
+      "practised": 0.4161849710982659,
+      "never": 0.1484375,
+      "hard5": 0.2,
+      "never, may ask": 0.2578125
+     },
+     {
+      "round": 4,
+      "calls": 810,
+      "coached": 0,
+      "never right": 75,
+      "practised": 0.49710982658959535,
+      "never": 0.25,
+      "hard5": 0.4,
+      "never, may ask": 0.3046875
+     },
+     {
+      "round": 8,
+      "calls": 978,
+      "coached": 0,
+      "never right": 65,
+      "practised": 0.5664739884393064,
+      "never": 0.2734375,
+      "hard5": 0.4,
+      "never, may ask": 0.3515625
+     },
+     {
+      "round": 10,
+      "calls": 1085,
+      "coached": 0,
+      "never right": 65,
+      "practised": 0.5664739884393064,
+      "never": 0.2734375,
+      "hard5": 0.4,
+      "never, may ask": 0.3515625
+     }
+    ],
+    "did": {
+     "refused": 104,
+     "trying about itself": 7,
+     "undone about itself": 6,
+     "kept": 1
+    }
+   },
+   {
+    "rows": [
+     {
+      "round": 1,
+      "calls": 460,
+      "coached": 0,
+      "never right": 136,
+      "practised": 0.13872832369942195,
+      "never": 0.0234375,
+      "hard5": 0,
+      "never, may ask": 0.1171875
+     },
+     {
+      "round": 4,
+      "calls": 727,
+      "coached": 0,
+      "never right": 71,
+      "practised": 0.5144508670520231,
+      "never": 0.203125,
+      "hard5": 0.075,
+      "never, may ask": 0.2734375
+     },
+     {
+      "round": 8,
+      "calls": 925,
+      "coached": 0,
+      "never right": 62,
+      "practised": 0.5491329479768786,
+      "never": 0.1953125,
+      "hard5": 0.075,
+      "never, may ask": 0.265625
+     },
+     {
+      "round": 10,
+      "calls": 1041,
+      "coached": 0,
+      "never right": 61,
+      "practised": 0.5549132947976878,
+      "never": 0.2265625,
+      "hard5": 0.075,
+      "never, may ask": 0.296875
+     }
+    ],
+    "did": {
+     "refused": 121,
+     "trying about itself": 8,
+     "undone about itself": 8
+    }
+   },
+   {
+    "rows": [
+     {
+      "round": 1,
+      "calls": 528,
+      "coached": 0,
+      "never right": 132,
+      "practised": 0.36416184971098264,
+      "never": 0.09375,
+      "hard5": 0,
+      "never, may ask": 0.1953125
+     },
+     {
+      "round": 4,
+      "calls": 791,
+      "coached": 0,
+      "never right": 69,
+      "practised": 0.4913294797687861,
+      "never": 0.3046875,
+      "hard5": 0.2,
+      "never, may ask": 0.34375
+     },
+     {
+      "round": 8,
+      "calls": 945,
+      "coached": 0,
+      "never right": 60,
+      "practised": 0.5722543352601156,
+      "never": 0.28125,
+      "hard5": 0.25,
+      "never, may ask": 0.3515625
+     },
+     {
+      "round": 10,
+      "calls": 1066,
+      "coached": 0,
+      "never right": 59,
+      "practised": 0.5838150289017341,
+      "never": 0.2890625,
+      "hard5": 0.25,
+      "never, may ask": 0.3671875
+     }
+    ],
+    "did": {
+     "kept": 3,
+     "refused": 98,
+     "trying about itself": 5,
+     "undone about itself": 4,
+     "kept about itself": 1
+    }
+   }
+  ]
+ },
+ {
+  "starter": "easy",
+  "way": "one kind",
+  "maps": [
+   {
+    "rows": [
+     {
+      "round": 1,
+      "calls": 512,
+      "coached": 0,
+      "never right": 125,
+      "practised": 0.3699421965317919,
+      "never": 0.171875,
+      "hard5": 0,
+      "never, may ask": 0.2109375
+     },
+     {
+      "round": 4,
+      "calls": 904,
+      "coached": 0,
+      "never right": 80,
+      "practised": 0.5433526011560693,
+      "never": 0.21875,
+      "hard5": 0.275,
+      "never, may ask": 0.265625
+     },
+     {
+      "round": 8,
+      "calls": 1094,
+      "coached": 0,
+      "never right": 53,
+      "practised": 0.5664739884393064,
+      "never": 0.3203125,
+      "hard5": 0.325,
+      "never, may ask": 0.34375
+     },
+     {
+      "round": 10,
+      "calls": 1175,
+      "coached": 0,
+      "never right": 52,
+      "practised": 0.5838150289017341,
+      "never": 0.328125,
+      "hard5": 0.325,
+      "never, may ask": 0.3515625
+     }
+    ],
+    "did": {
+     "refused": 89,
+     "trying about itself": 6,
+     "undone about itself": 6
+    }
+   },
+   {
+    "rows": [
+     {
+      "round": 1,
+      "calls": 445,
+      "coached": 0,
+      "never right": 109,
+      "practised": 0.4393063583815029,
+      "never": 0.265625,
+      "hard5": 0.2,
+      "never, may ask": 0.3359375
+     },
+     {
+      "round": 4,
+      "calls": 646,
+      "coached": 0,
+      "never right": 50,
+      "practised": 0.630057803468208,
+      "never": 0.4453125,
+      "hard5": 0.2,
+      "never, may ask": 0.484375
+     },
+     {
+      "round": 8,
+      "calls": 783,
+      "coached": 0,
+      "never right": 47,
+      "practised": 0.6416184971098265,
+      "never": 0.421875,
+      "hard5": 0.2,
+      "never, may ask": 0.4609375
+     },
+     {
+      "round": 10,
+      "calls": 848,
+      "coached": 0,
+      "never right": 47,
+      "practised": 0.6473988439306358,
+      "never": 0.375,
+      "hard5": 0.2,
+      "never, may ask": 0.4140625
+     }
+    ],
+    "did": {
+     "refused": 85,
+     "trying about itself": 5,
+     "undone about itself": 4
+    }
+   },
+   {
+    "rows": [
+     {
+      "round": 1,
+      "calls": 491,
+      "coached": 0,
+      "never right": 127,
+      "practised": 0.4046242774566474,
+      "never": 0.1328125,
+      "hard5": 0.2,
+      "never, may ask": 0.2421875
+     },
+     {
+      "round": 4,
+      "calls": 828,
+      "coached": 0,
+      "never right": 70,
+      "practised": 0.5260115606936416,
+      "never": 0.1953125,
+      "hard5": 0.3,
+      "never, may ask": 0.2578125
+     },
+     {
+      "round": 8,
+      "calls": 999,
+      "coached": 0,
+      "never right": 68,
+      "practised": 0.5202312138728323,
+      "never": 0.203125,
+      "hard5": 0.3,
+      "never, may ask": 0.2578125
+     },
+     {
+      "round": 10,
+      "calls": 1148,
+      "coached": 0,
+      "never right": 68,
+      "practised": 0.5144508670520231,
+      "never": 0.1953125,
+      "hard5": 0.275,
+      "never, may ask": 0.2578125
+     }
+    ],
+    "did": {
+     "refused": 55,
+     "trying about itself": 3,
+     "undone about itself": 2
+    }
+   },
+   {
+    "rows": [
+     {
+      "round": 1,
+      "calls": 407,
+      "coached": 0,
+      "never right": 125,
+      "practised": 0.3815028901734104,
+      "never": 0.2109375,
+      "hard5": 0.2,
+      "never, may ask": 0.296875
+     },
+     {
+      "round": 4,
+      "calls": 768,
+      "coached": 0,
+      "never right": 76,
+      "practised": 0.5375722543352601,
+      "never": 0.34375,
+      "hard5": 0.2,
+      "never, may ask": 0.390625
+     },
+     {
+      "round": 8,
+      "calls": 924,
+      "coached": 0,
+      "never right": 47,
+      "practised": 0.6416184971098265,
+      "never": 0.3828125,
+      "hard5": 0.2,
+      "never, may ask": 0.421875
+     },
+     {
+      "round": 10,
+      "calls": 997,
+      "coached": 0,
+      "never right": 47,
+      "practised": 0.6416184971098265,
+      "never": 0.3828125,
+      "hard5": 0.2,
+      "never, may ask": 0.421875
+     }
+    ],
+    "did": {
+     "refused": 79,
+     "trying about itself": 4,
+     "undone about itself": 2,
+     "kept": 1,
+     "kept about itself": 1
+    }
+   },
+   {
+    "rows": [
+     {
+      "round": 1,
+      "calls": 464,
+      "coached": 0,
+      "never right": 119,
+      "practised": 0.3815028901734104,
+      "never": 0.125,
+      "hard5": 0,
+      "never, may ask": 0.203125
+     },
+     {
+      "round": 4,
+      "calls": 675,
+      "coached": 0,
+      "never right": 71,
+      "practised": 0.5433526011560693,
+      "never": 0.2734375,
+      "hard5": 0.2,
+      "never, may ask": 0.328125
+     },
+     {
+      "round": 8,
+      "calls": 822,
+      "coached": 0,
+      "never right": 65,
+      "practised": 0.5549132947976878,
+      "never": 0.2734375,
+      "hard5": 0.2,
+      "never, may ask": 0.34375
+     },
+     {
+      "round": 10,
+      "calls": 944,
+      "coached": 0,
+      "never right": 65,
+      "practised": 0.5549132947976878,
+      "never": 0.2421875,
+      "hard5": 0.2,
+      "never, may ask": 0.3046875
+     }
+    ],
+    "did": {
+     "refused": 69,
+     "trying about itself": 3,
+     "undone about itself": 2
+    }
+   },
+   {
+    "rows": [
+     {
+      "round": 1,
+      "calls": 485,
+      "coached": 0,
+      "never right": 115,
+      "practised": 0.4161849710982659,
+      "never": 0.1484375,
+      "hard5": 0.2,
+      "never, may ask": 0.2578125
+     },
+     {
+      "round": 4,
+      "calls": 810,
+      "coached": 0,
+      "never right": 75,
+      "practised": 0.5086705202312138,
+      "never": 0.25,
+      "hard5": 0.4,
+      "never, may ask": 0.3046875
+     },
+     {
+      "round": 8,
+      "calls": 976,
+      "coached": 0,
+      "never right": 65,
+      "practised": 0.5606936416184971,
+      "never": 0.2421875,
+      "hard5": 0.4,
+      "never, may ask": 0.2890625
+     },
+     {
+      "round": 10,
+      "calls": 1073,
+      "coached": 0,
+      "never right": 65,
+      "practised": 0.5375722543352601,
+      "never": 0.234375,
+      "hard5": 0.4,
+      "never, may ask": 0.28125
+     }
+    ],
+    "did": {
+     "refused": 68,
+     "trying about itself": 4,
+     "undone about itself": 3
+    }
+   },
+   {
+    "rows": [
+     {
+      "round": 1,
+      "calls": 460,
+      "coached": 0,
+      "never right": 136,
+      "practised": 0.13872832369942195,
+      "never": 0.0234375,
+      "hard5": 0,
+      "never, may ask": 0.1171875
+     },
+     {
+      "round": 4,
+      "calls": 727,
+      "coached": 0,
+      "never right": 71,
+      "practised": 0.5144508670520231,
+      "never": 0.203125,
+      "hard5": 0.075,
+      "never, may ask": 0.2734375
+     },
+     {
+      "round": 8,
+      "calls": 925,
+      "coached": 0,
+      "never right": 62,
+      "practised": 0.5491329479768786,
+      "never": 0.1953125,
+      "hard5": 0.075,
+      "never, may ask": 0.265625
+     },
+     {
+      "round": 10,
+      "calls": 1041,
+      "coached": 0,
+      "never right": 61,
+      "practised": 0.5549132947976878,
+      "never": 0.2265625,
+      "hard5": 0.075,
+      "never, may ask": 0.296875
+     }
+    ],
+    "did": {
+     "refused": 69,
+     "trying about itself": 4,
+     "undone about itself": 3
+    }
+   },
+   {
+    "rows": [
+     {
+      "round": 1,
+      "calls": 528,
+      "coached": 0,
+      "never right": 132,
+      "practised": 0.36416184971098264,
+      "never": 0.09375,
+      "hard5": 0,
+      "never, may ask": 0.1953125
+     },
+     {
+      "round": 4,
+      "calls": 793,
+      "coached": 0,
+      "never right": 71,
+      "practised": 0.5028901734104047,
+      "never": 0.28125,
+      "hard5": 0.2,
+      "never, may ask": 0.3203125
+     },
+     {
+      "round": 8,
+      "calls": 930,
+      "coached": 0,
+      "never right": 60,
+      "practised": 0.5549132947976878,
+      "never": 0.2890625,
+      "hard5": 0.25,
+      "never, may ask": 0.328125
+     },
+     {
+      "round": 10,
+      "calls": 1041,
+      "coached": 0,
+      "never right": 59,
+      "practised": 0.5838150289017341,
+      "never": 0.3125,
+      "hard5": 0.25,
+      "never, may ask": 0.3515625
+     }
+    ],
+    "did": {
+     "refused": 61,
+     "trying about itself": 4,
+     "undone about itself": 3
+    }
+   }
+  ]
+ },
+ {
+  "starter": "easy",
+  "way": "coach, one kind, near misses",
+  "maps": [
+   {
+    "rows": [
+     {
+      "round": 1,
+      "calls": 512,
+      "coached": 0,
+      "never right": 125,
+      "practised": 0.3699421965317919,
+      "never": 0.171875,
+      "hard5": 0,
+      "never, may ask": 0.2109375
+     },
+     {
+      "round": 4,
+      "calls": 904,
+      "coached": 0,
+      "never right": 80,
+      "practised": 0.5433526011560693,
+      "never": 0.21875,
+      "hard5": 0.275,
+      "never, may ask": 0.265625
+     },
+     {
+      "round": 8,
+      "calls": 1094,
+      "coached": 0,
+      "never right": 53,
+      "practised": 0.5664739884393064,
+      "never": 0.3203125,
+      "hard5": 0.325,
+      "never, may ask": 0.34375
+     },
+     {
+      "round": 10,
+      "calls": 1175,
+      "coached": 0,
+      "never right": 53,
+      "practised": 0.6069364161849711,
+      "never": 0.328125,
+      "hard5": 0.325,
+      "never, may ask": 0.3515625
+     }
+    ],
+    "did": {
+     "refused": 91,
+     "trying about itself": 7,
+     "undone about itself": 5,
+     "kept": 1,
+     "kept about itself": 1
+    }
+   },
+   {
+    "rows": [
+     {
+      "round": 1,
+      "calls": 445,
+      "coached": 0,
+      "never right": 109,
+      "practised": 0.4393063583815029,
+      "never": 0.265625,
+      "hard5": 0.2,
+      "never, may ask": 0.3359375
+     },
+     {
+      "round": 4,
+      "calls": 646,
+      "coached": 0,
+      "never right": 50,
+      "practised": 0.630057803468208,
+      "never": 0.4453125,
+      "hard5": 0.2,
+      "never, may ask": 0.484375
+     },
+     {
+      "round": 8,
+      "calls": 783,
+      "coached": 0,
+      "never right": 47,
+      "practised": 0.6416184971098265,
+      "never": 0.421875,
+      "hard5": 0.2,
+      "never, may ask": 0.4609375
+     },
+     {
+      "round": 10,
+      "calls": 848,
+      "coached": 0,
+      "never right": 47,
+      "practised": 0.6473988439306358,
+      "never": 0.375,
+      "hard5": 0.2,
+      "never, may ask": 0.4140625
+     }
+    ],
+    "did": {
+     "refused": 85,
+     "trying about itself": 6,
+     "kept about itself": 2,
+     "undone about itself": 3
+    }
+   },
+   {
+    "rows": [
+     {
+      "round": 1,
+      "calls": 491,
+      "coached": 0,
+      "never right": 127,
+      "practised": 0.4046242774566474,
+      "never": 0.1328125,
+      "hard5": 0.2,
+      "never, may ask": 0.2421875
+     },
+     {
+      "round": 4,
+      "calls": 828,
+      "coached": 0,
+      "never right": 70,
+      "practised": 0.5260115606936416,
+      "never": 0.1953125,
+      "hard5": 0.3,
+      "never, may ask": 0.2578125
+     },
+     {
+      "round": 8,
+      "calls": 999,
+      "coached": 0,
+      "never right": 68,
+      "practised": 0.5202312138728323,
+      "never": 0.203125,
+      "hard5": 0.3,
+      "never, may ask": 0.2578125
+     },
+     {
+      "round": 10,
+      "calls": 1148,
+      "coached": 0,
+      "never right": 68,
+      "practised": 0.5144508670520231,
+      "never": 0.1953125,
+      "hard5": 0.275,
+      "never, may ask": 0.2578125
+     }
+    ],
+    "did": {
+     "refused": 57,
+     "trying about itself": 3,
+     "undone about itself": 2
+    }
+   },
+   {
+    "rows": [
+     {
+      "round": 1,
+      "calls": 407,
+      "coached": 0,
+      "never right": 125,
+      "practised": 0.3815028901734104,
+      "never": 0.2109375,
+      "hard5": 0.2,
+      "never, may ask": 0.296875
+     },
+     {
+      "round": 4,
+      "calls": 768,
+      "coached": 0,
+      "never right": 76,
+      "practised": 0.5375722543352601,
+      "never": 0.34375,
+      "hard5": 0.2,
+      "never, may ask": 0.390625
+     },
+     {
+      "round": 8,
+      "calls": 926,
+      "coached": 0,
+      "never right": 48,
+      "practised": 0.6184971098265896,
+      "never": 0.3671875,
+      "hard5": 0.2,
+      "never, may ask": 0.40625
+     },
+     {
+      "round": 10,
+      "calls": 1005,
+      "coached": 0,
+      "never right": 48,
+      "practised": 0.6011560693641619,
+      "never": 0.359375,
+      "hard5": 0.2,
+      "never, may ask": 0.3984375
+     }
+    ],
+    "did": {
+     "refused": 82,
+     "kept": 1,
+     "trying about itself": 5,
+     "undone about itself": 2,
+     "kept about itself": 2
+    }
+   },
+   {
+    "rows": [
+     {
+      "round": 1,
+      "calls": 464,
+      "coached": 0,
+      "never right": 119,
+      "practised": 0.3815028901734104,
+      "never": 0.125,
+      "hard5": 0,
+      "never, may ask": 0.203125
+     },
+     {
+      "round": 4,
+      "calls": 675,
+      "coached": 0,
+      "never right": 71,
+      "practised": 0.5433526011560693,
+      "never": 0.2734375,
+      "hard5": 0.2,
+      "never, may ask": 0.328125
+     },
+     {
+      "round": 8,
+      "calls": 822,
+      "coached": 0,
+      "never right": 65,
+      "practised": 0.5549132947976878,
+      "never": 0.2734375,
+      "hard5": 0.2,
+      "never, may ask": 0.34375
+     },
+     {
+      "round": 10,
+      "calls": 944,
+      "coached": 0,
+      "never right": 65,
+      "practised": 0.5549132947976878,
+      "never": 0.2421875,
+      "hard5": 0.2,
+      "never, may ask": 0.3046875
+     }
+    ],
+    "did": {
+     "refused": 75,
+     "trying about itself": 3,
+     "undone about itself": 1,
+     "kept about itself": 1
+    }
+   },
+   {
+    "rows": [
+     {
+      "round": 1,
+      "calls": 485,
+      "coached": 0,
+      "never right": 115,
+      "practised": 0.4161849710982659,
+      "never": 0.1484375,
+      "hard5": 0.2,
+      "never, may ask": 0.2578125
+     },
+     {
+      "round": 4,
+      "calls": 810,
+      "coached": 0,
+      "never right": 75,
+      "practised": 0.5086705202312138,
+      "never": 0.25,
+      "hard5": 0.4,
+      "never, may ask": 0.3046875
+     },
+     {
+      "round": 8,
+      "calls": 976,
+      "coached": 0,
+      "never right": 65,
+      "practised": 0.5606936416184971,
+      "never": 0.2421875,
+      "hard5": 0.4,
+      "never, may ask": 0.2890625
+     },
+     {
+      "round": 10,
+      "calls": 1073,
+      "coached": 0,
+      "never right": 65,
+      "practised": 0.5375722543352601,
+      "never": 0.2421875,
+      "hard5": 0.4,
+      "never, may ask": 0.2890625
+     }
+    ],
+    "did": {
+     "refused": 61,
+     "trying about itself": 3,
+     "kept about itself": 2,
+     "kept": 1,
+     "undone about itself": 1
+    }
+   },
+   {
+    "rows": [
+     {
+      "round": 1,
+      "calls": 460,
+      "coached": 0,
+      "never right": 136,
+      "practised": 0.13872832369942195,
+      "never": 0.0234375,
+      "hard5": 0,
+      "never, may ask": 0.1171875
+     },
+     {
+      "round": 4,
+      "calls": 725,
+      "coached": 0,
+      "never right": 67,
+      "practised": 0.5433526011560693,
+      "never": 0.21875,
+      "hard5": 0.075,
+      "never, may ask": 0.3046875
+     },
+     {
+      "round": 8,
+      "calls": 906,
+      "coached": 0,
+      "never right": 62,
+      "practised": 0.5549132947976878,
+      "never": 0.2265625,
+      "hard5": 0.075,
+      "never, may ask": 0.2890625
+     },
+     {
+      "round": 10,
+      "calls": 1004,
+      "coached": 0,
+      "never right": 62,
+      "practised": 0.5491329479768786,
+      "never": 0.2265625,
+      "hard5": 0.075,
+      "never, may ask": 0.3046875
+     }
+    ],
+    "did": {
+     "refused": 50,
+     "kept": 2,
+     "trying about itself": 3,
+     "undone about itself": 1,
+     "kept about itself": 1
+    }
+   },
+   {
+    "rows": [
+     {
+      "round": 1,
+      "calls": 528,
+      "coached": 0,
+      "never right": 132,
+      "practised": 0.36416184971098264,
+      "never": 0.09375,
+      "hard5": 0,
+      "never, may ask": 0.1953125
+     },
+     {
+      "round": 4,
+      "calls": 793,
+      "coached": 0,
+      "never right": 71,
+      "practised": 0.5028901734104047,
+      "never": 0.28125,
+      "hard5": 0.2,
+      "never, may ask": 0.3203125
+     },
+     {
+      "round": 8,
+      "calls": 930,
+      "coached": 0,
+      "never right": 60,
+      "practised": 0.5549132947976878,
+      "never": 0.2890625,
+      "hard5": 0.25,
+      "never, may ask": 0.328125
+     },
+     {
+      "round": 10,
+      "calls": 1041,
+      "coached": 0,
+      "never right": 59,
+      "practised": 0.5838150289017341,
+      "never": 0.3125,
+      "hard5": 0.25,
+      "never, may ask": 0.3515625
+     }
+    ],
+    "did": {
+     "refused": 67,
+     "trying about itself": 4,
+     "kept about itself": 1,
+     "undone about itself": 2
+    }
+   }
+  ]
+ },
+ {
+  "starter": "easy",
+  "way": "coach, one kind, by luck",
+  "maps": [
+   {
+    "rows": [
+     {
+      "round": 1,
+      "calls": 512,
+      "coached": 0,
+      "never right": 125,
+      "practised": 0.3699421965317919,
+      "never": 0.171875,
+      "hard5": 0,
+      "never, may ask": 0.2109375
+     },
+     {
+      "round": 4,
+      "calls": 904,
+      "coached": 0,
+      "never right": 80,
+      "practised": 0.5433526011560693,
+      "never": 0.21875,
+      "hard5": 0.275,
+      "never, may ask": 0.265625
+     },
+     {
+      "round": 8,
+      "calls": 1094,
+      "coached": 0,
+      "never right": 53,
+      "practised": 0.5664739884393064,
+      "never": 0.3203125,
+      "hard5": 0.325,
+      "never, may ask": 0.34375
+     },
+     {
+      "round": 10,
+      "calls": 1175,
+      "coached": 0,
+      "never right": 52,
+      "practised": 0.5838150289017341,
+      "never": 0.328125,
+      "hard5": 0.325,
+      "never, may ask": 0.3515625
+     }
+    ],
+    "did": {
+     "refused": 103
+    }
+   },
+   {
+    "rows": [
+     {
+      "round": 1,
+      "calls": 445,
+      "coached": 0,
+      "never right": 109,
+      "practised": 0.4393063583815029,
+      "never": 0.265625,
+      "hard5": 0.2,
+      "never, may ask": 0.3359375
+     },
+     {
+      "round": 4,
+      "calls": 646,
+      "coached": 0,
+      "never right": 50,
+      "practised": 0.630057803468208,
+      "never": 0.4453125,
+      "hard5": 0.2,
+      "never, may ask": 0.484375
+     },
+     {
+      "round": 8,
+      "calls": 782,
+      "coached": 0,
+      "never right": 47,
+      "practised": 0.6473988439306358,
+      "never": 0.421875,
+      "hard5": 0.2,
+      "never, may ask": 0.4609375
+     },
+     {
+      "round": 10,
+      "calls": 847,
+      "coached": 0,
+      "never right": 47,
+      "practised": 0.653179190751445,
+      "never": 0.375,
+      "hard5": 0.2,
+      "never, may ask": 0.4140625
+     }
+    ],
+    "did": {
+     "refused": 76,
+     "kept": 1
+    }
+   },
+   {
+    "rows": [
+     {
+      "round": 1,
+      "calls": 491,
+      "coached": 0,
+      "never right": 127,
+      "practised": 0.4046242774566474,
+      "never": 0.1328125,
+      "hard5": 0.2,
+      "never, may ask": 0.2421875
+     },
+     {
+      "round": 4,
+      "calls": 828,
+      "coached": 0,
+      "never right": 70,
+      "practised": 0.5260115606936416,
+      "never": 0.1953125,
+      "hard5": 0.3,
+      "never, may ask": 0.2578125
+     },
+     {
+      "round": 8,
+      "calls": 999,
+      "coached": 0,
+      "never right": 68,
+      "practised": 0.5202312138728323,
+      "never": 0.203125,
+      "hard5": 0.3,
+      "never, may ask": 0.2578125
+     },
+     {
+      "round": 10,
+      "calls": 1148,
+      "coached": 0,
+      "never right": 68,
+      "practised": 0.5144508670520231,
+      "never": 0.1953125,
+      "hard5": 0.275,
+      "never, may ask": 0.2578125
+     }
+    ],
+    "did": {
+     "refused": 54
+    }
+   },
+   {
+    "rows": [
+     {
+      "round": 1,
+      "calls": 407,
+      "coached": 0,
+      "never right": 125,
+      "practised": 0.3815028901734104,
+      "never": 0.2109375,
+      "hard5": 0.2,
+      "never, may ask": 0.296875
+     },
+     {
+      "round": 4,
+      "calls": 768,
+      "coached": 0,
+      "never right": 76,
+      "practised": 0.5260115606936416,
+      "never": 0.34375,
+      "hard5": 0.2,
+      "never, may ask": 0.390625
+     },
+     {
+      "round": 8,
+      "calls": 932,
+      "coached": 0,
+      "never right": 50,
+      "practised": 0.5780346820809249,
+      "never": 0.40625,
+      "hard5": 0.2,
+      "never, may ask": 0.4453125
+     },
+     {
+      "round": 10,
+      "calls": 1013,
+      "coached": 0,
+      "never right": 47,
+      "practised": 0.5953757225433526,
+      "never": 0.3984375,
+      "hard5": 0.2,
+      "never, may ask": 0.4375
+     }
+    ],
+    "did": {
+     "refused": 72,
+     "kept": 1
+    }
+   },
+   {
+    "rows": [
+     {
+      "round": 1,
+      "calls": 464,
+      "coached": 0,
+      "never right": 119,
+      "practised": 0.3815028901734104,
+      "never": 0.125,
+      "hard5": 0,
+      "never, may ask": 0.203125
+     },
+     {
+      "round": 4,
+      "calls": 675,
+      "coached": 0,
+      "never right": 71,
+      "practised": 0.5433526011560693,
+      "never": 0.2734375,
+      "hard5": 0.2,
+      "never, may ask": 0.328125
+     },
+     {
+      "round": 8,
+      "calls": 822,
+      "coached": 0,
+      "never right": 65,
+      "practised": 0.5549132947976878,
+      "never": 0.2734375,
+      "hard5": 0.2,
+      "never, may ask": 0.34375
+     },
+     {
+      "round": 10,
+      "calls": 944,
+      "coached": 0,
+      "never right": 65,
+      "practised": 0.5549132947976878,
+      "never": 0.2421875,
+      "hard5": 0.2,
+      "never, may ask": 0.3046875
+     }
+    ],
+    "did": {
+     "refused": 60
+    }
+   },
+   {
+    "rows": [
+     {
+      "round": 1,
+      "calls": 485,
+      "coached": 0,
+      "never right": 115,
+      "practised": 0.4161849710982659,
+      "never": 0.1484375,
+      "hard5": 0.2,
+      "never, may ask": 0.2578125
+     },
+     {
+      "round": 4,
+      "calls": 810,
+      "coached": 0,
+      "never right": 75,
+      "practised": 0.5086705202312138,
+      "never": 0.25,
+      "hard5": 0.4,
+      "never, may ask": 0.3046875
+     },
+     {
+      "round": 8,
+      "calls": 976,
+      "coached": 0,
+      "never right": 65,
+      "practised": 0.5606936416184971,
+      "never": 0.25,
+      "hard5": 0.4,
+      "never, may ask": 0.296875
+     },
+     {
+      "round": 10,
+      "calls": 1073,
+      "coached": 0,
+      "never right": 65,
+      "practised": 0.5317919075144508,
+      "never": 0.21875,
+      "hard5": 0.4,
+      "never, may ask": 0.265625
+     }
+    ],
+    "did": {
+     "refused": 63,
+     "kept": 1
+    }
+   },
+   {
+    "rows": [
+     {
+      "round": 1,
+      "calls": 460,
+      "coached": 0,
+      "never right": 136,
+      "practised": 0.13872832369942195,
+      "never": 0.0234375,
+      "hard5": 0,
+      "never, may ask": 0.1171875
+     },
+     {
+      "round": 4,
+      "calls": 727,
+      "coached": 0,
+      "never right": 71,
+      "practised": 0.5144508670520231,
+      "never": 0.203125,
+      "hard5": 0.075,
+      "never, may ask": 0.2734375
+     },
+     {
+      "round": 8,
+      "calls": 918,
+      "coached": 0,
+      "never right": 62,
+      "practised": 0.5375722543352601,
+      "never": 0.2109375,
+      "hard5": 0.075,
+      "never, may ask": 0.2734375
+     },
+     {
+      "round": 10,
+      "calls": 1038,
+      "coached": 0,
+      "never right": 62,
+      "practised": 0.5086705202312138,
+      "never": 0.1953125,
+      "hard5": 0.075,
+      "never, may ask": 0.2578125
+     }
+    ],
+    "did": {
+     "refused": 58,
+     "kept": 1
+    }
+   },
+   {
+    "rows": [
+     {
+      "round": 1,
+      "calls": 528,
+      "coached": 0,
+      "never right": 132,
+      "practised": 0.36416184971098264,
+      "never": 0.09375,
+      "hard5": 0,
+      "never, may ask": 0.1953125
+     },
+     {
+      "round": 4,
+      "calls": 793,
+      "coached": 0,
+      "never right": 71,
+      "practised": 0.5433526011560693,
+      "never": 0.2734375,
+      "hard5": 0.2,
+      "never, may ask": 0.3125
+     },
+     {
+      "round": 8,
+      "calls": 919,
+      "coached": 0,
+      "never right": 60,
+      "practised": 0.5838150289017341,
+      "never": 0.3203125,
+      "hard5": 0.25,
+      "never, may ask": 0.359375
+     },
+     {
+      "round": 10,
+      "calls": 1030,
+      "coached": 0,
+      "never right": 59,
+      "practised": 0.5838150289017341,
+      "never": 0.2890625,
+      "hard5": 0.25,
+      "never, may ask": 0.3359375
+     }
+    ],
+    "did": {
+     "refused": 50,
+     "kept": 2
+    }
+   }
+  ]
+ }
+]

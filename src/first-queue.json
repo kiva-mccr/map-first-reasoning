@@ -1,0 +1,3 @@
+{ "plan": "thought-map", "jobs": [
+  { "ask": "Can this computer think faster?", "kind": "speed", "model": "Qwen3-0.6B" }
+] }

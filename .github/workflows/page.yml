@@ -1,0 +1,26 @@
+name: Page
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+    paths-ignore: ['experiments/**', 'docs/**', '**.md']        # none of these are in the page
+permissions:
+  contents: read
+concurrency:
+  group: page-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  page:
+    name: The page in a real browser
+    if: ${{ !github.event.pull_request.draft }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+        env: { ONNXRUNTIME_NODE_INSTALL: skip }        # leaves out a graphics-card library, downloaded from another site, that nothing here uses
+      - run: npx playwright install --with-deps chromium
+      - run: node checks.mjs page
+      - uses: actions/upload-artifact@v7
+        with: { name: thought-map, path: dist/thought-map.html }

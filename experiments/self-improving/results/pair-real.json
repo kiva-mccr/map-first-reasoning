@@ -1,0 +1,1768 @@
+[
+ {
+  "side": "one big",
+  "seed": 3100,
+  "rounds": 12,
+  "calls": 395,
+  "did": {
+   "swaps": 0,
+   "taken": 0,
+   "faded": 0
+  },
+  "sizes": [
+   441
+  ],
+  "practised": {
+   "pair": 0.7861271676300579,
+   "each": [
+    0.7861271676300579
+   ],
+   "either": 0.7861271676300579
+  },
+  "never": {
+   "pair": 0.4140625,
+   "each": [
+    0.4140625
+   ],
+   "either": 0.4140625
+  },
+  "story": {
+   "pair": 0.6538461538461539,
+   "each": [
+    0.6538461538461539
+   ],
+   "either": 0.6538461538461539
+  },
+  "wording": {
+   "pair": 0.36538461538461536,
+   "each": [
+    0.36538461538461536
+   ],
+   "either": 0.36538461538461536
+  },
+  "mix": {
+   "pair": 0,
+   "each": [
+    0
+   ],
+   "either": 0
+  },
+  "lessons": [
+   [
+    {
+     "says": "From “A has B apples” and “A found C more”: B take away C leaves what is left.",
+     "step": "takes",
+     "trusted": false,
+     "helped": 0,
+     "from": "count-2"
+    },
+    {
+     "says": "From “five” and “cal lost A of them”: Five and A more makes the two added up.",
+     "step": "adds",
+     "trusted": false,
+     "helped": 0,
+     "from": "count-2"
+    },
+    {
+     "says": "From “A , the black B or the red B” and “A or the”: From A , the black B or the red B and A or the, it follows that A.",
+     "step": "follows",
+     "trusted": false,
+     "helped": 0,
+     "from": "liars-9"
+    },
+    {
+     "says": "From “ana says A is not in B” and “A is in C , D or B”: That rules out B, so A is in C or D.",
+     "step": "ruleout",
+     "trusted": false,
+     "helped": 0,
+     "from": "liars-9"
+    },
+    {
+     "says": "From “A had the shell before eli”: So the answer is A.",
+     "step": "answer",
+     "trusted": false,
+     "helped": 0,
+     "from": "giver-4"
+    },
+    {
+     "says": "From “A is B than cal” and “ana is B than hana”: From A is B than cal and ana is B than hana, it follows that ana is B than A.",
+     "step": "follows",
+     "trusted": false,
+     "helped": 0,
+     "from": "most-5"
+    },
+    {
+     "says": "From “A is B than C” and “D is B than C”: From A is B than C and D is B than C, it follows that D is B than A.",
+     "step": "follows",
+     "trusted": true,
+     "helped": 6,
+     "from": "most-5"
+    },
+    {
+     "says": "From “A is B than C” and “D is B than A”: From A is B than C and D is B than A, it follows that D is B than C.",
+     "step": "follows",
+     "trusted": false,
+     "helped": 0,
+     "from": "most-5"
+    },
+    {
+     "says": "From “A had B before C”: So the answer is A.",
+     "step": "answer",
+     "trusted": true,
+     "helped": 2,
+     "from": "giver-6"
+    }
+   ]
+  ]
+ },
+ {
+  "side": "one big, human lessons fade",
+  "seed": 3100,
+  "rounds": 12,
+  "calls": 349,
+  "did": {
+   "swaps": 0,
+   "taken": 0,
+   "faded": 350
+  },
+  "sizes": [
+   89
+  ],
+  "practised": {
+   "pair": 0.884393063583815,
+   "each": [
+    0.884393063583815
+   ],
+   "either": 0.884393063583815
+  },
+  "never": {
+   "pair": 0.578125,
+   "each": [
+    0.578125
+   ],
+   "either": 0.578125
+  },
+  "story": {
+   "pair": 0.7307692307692307,
+   "each": [
+    0.7307692307692307
+   ],
+   "either": 0.7307692307692307
+  },
+  "wording": {
+   "pair": 0.5961538461538461,
+   "each": [
+    0.5961538461538461
+   ],
+   "either": 0.5961538461538461
+  },
+  "mix": {
+   "pair": 0.20833333333333334,
+   "each": [
+    0.20833333333333334
+   ],
+   "either": 0.20833333333333334
+  },
+  "lessons": [
+   [
+    {
+     "says": "From “A has B apples” and “A found C more”: B take away C leaves what is left.",
+     "step": "takes",
+     "trusted": false,
+     "helped": 0,
+     "from": "count-2"
+    },
+    {
+     "says": "From “five” and “cal lost A of them”: Five and A more makes the two added up.",
+     "step": "adds",
+     "trusted": false,
+     "helped": 0,
+     "from": "count-2"
+    },
+    {
+     "says": "From “A , the black B or the red B” and “A or the”: From A , the black B or the red B and A or the, it follows that A.",
+     "step": "follows",
+     "trusted": false,
+     "helped": 0,
+     "from": "liars-9"
+    },
+    {
+     "says": "From “A had the shell before eli”: So the answer is A.",
+     "step": "answer",
+     "trusted": false,
+     "helped": 0,
+     "from": "giver-4"
+    },
+    {
+     "says": "From “A had the ring before that”: So the answer is A.",
+     "step": "answer",
+     "trusted": false,
+     "helped": 0,
+     "from": "giver-6"
+    },
+    {
+     "says": "From “nia says A is not in B” and “A is in C , B or D”: That rules out B, so A is in C or D.",
+     "step": "ruleout",
+     "trusted": false,
+     "helped": 0,
+     "from": "liars-6"
+    },
+    {
+     "says": "From “ana says A is not in B” and “A is in C , D or B”: That rules out B, so A is in C or D.",
+     "step": "ruleout",
+     "trusted": false,
+     "helped": 0,
+     "from": "liars-9"
+    }
+   ]
+  ]
+ },
+ {
+  "side": "one big",
+  "seed": 3101,
+  "rounds": 12,
+  "calls": 503,
+  "did": {
+   "swaps": 0,
+   "taken": 0,
+   "faded": 0
+  },
+  "sizes": [
+   438
+  ],
+  "practised": {
+   "pair": 0.8728323699421965,
+   "each": [
+    0.8728323699421965
+   ],
+   "either": 0.8728323699421965
+  },
+  "never": {
+   "pair": 0.4765625,
+   "each": [
+    0.4765625
+   ],
+   "either": 0.4765625
+  },
+  "story": {
+   "pair": 0.8076923076923077,
+   "each": [
+    0.8076923076923077
+   ],
+   "either": 0.8076923076923077
+  },
+  "wording": {
+   "pair": 0.34615384615384615,
+   "each": [
+    0.34615384615384615
+   ],
+   "either": 0.34615384615384615
+  },
+  "mix": {
+   "pair": 0.041666666666666664,
+   "each": [
+    0.041666666666666664
+   ],
+   "either": 0.041666666666666664
+  },
+  "lessons": [
+   [
+    {
+     "says": "From “A is B than C” and “D is B than C”: A is B than D, so D is older than A.",
+     "step": "flip",
+     "trusted": true,
+     "helped": 5,
+     "from": "most-2"
+    },
+    {
+     "says": "From “A , the black B or the red B” and “A or the”: From A , the black B or the red B and A or the, it follows that A.",
+     "step": "follows",
+     "trusted": false,
+     "helped": 0,
+     "from": "liars-9"
+    },
+    {
+     "says": "From “A had the book before omar”: So the answer is A.",
+     "step": "answer",
+     "trusted": false,
+     "helped": 0,
+     "from": "giver-2"
+    },
+    {
+     "says": "From “A had B before omar”: So the answer is A.",
+     "step": "answer",
+     "trusted": false,
+     "helped": 0,
+     "from": "giver-1"
+    },
+    {
+     "says": "From “A had the book before that”: So the answer is A.",
+     "step": "answer",
+     "trusted": false,
+     "helped": 0,
+     "from": "giver-5"
+    },
+    {
+     "says": "From “A had B before that”: So the answer is A.",
+     "step": "answer",
+     "trusted": false,
+     "helped": 0,
+     "from": "giver-6"
+    }
+   ]
+  ]
+ },
+ {
+  "side": "one big, human lessons fade",
+  "seed": 3101,
+  "rounds": 12,
+  "calls": 444,
+  "did": {
+   "swaps": 0,
+   "taken": 0,
+   "faded": 347
+  },
+  "sizes": [
+   90
+  ],
+  "practised": {
+   "pair": 0.8786127167630058,
+   "each": [
+    0.8786127167630058
+   ],
+   "either": 0.8786127167630058
+  },
+  "never": {
+   "pair": 0.53125,
+   "each": [
+    0.53125
+   ],
+   "either": 0.53125
+  },
+  "story": {
+   "pair": 0.8269230769230769,
+   "each": [
+    0.8269230769230769
+   ],
+   "either": 0.8269230769230769
+  },
+  "wording": {
+   "pair": 0.4807692307692308,
+   "each": [
+    0.4807692307692308
+   ],
+   "either": 0.4807692307692308
+  },
+  "mix": {
+   "pair": 0,
+   "each": [
+    0
+   ],
+   "either": 0
+  },
+  "lessons": [
+   [
+    {
+     "says": "From “A is B than C” and “D is B than C”: A is B than D, so D is older than A.",
+     "step": "flip",
+     "trusted": true,
+     "helped": 6,
+     "from": "most-2"
+    },
+    {
+     "says": "From “A , the black B or the red B” and “A or the”: From A , the black B or the red B and A or the, it follows that A.",
+     "step": "follows",
+     "trusted": false,
+     "helped": 0,
+     "from": "liars-9"
+    },
+    {
+     "says": "From “ivo had the lamp before A”: So the answer is A.",
+     "step": "answer",
+     "trusted": false,
+     "helped": 0,
+     "from": "giver-3"
+    },
+    {
+     "says": "From “A had the lamp before omar”: So the answer is A.",
+     "step": "answer",
+     "trusted": false,
+     "helped": 1,
+     "from": "giver-1"
+    },
+    {
+     "says": "From “A had B before omar”: So the answer is A.",
+     "step": "answer",
+     "trusted": false,
+     "helped": 0,
+     "from": "giver-2"
+    }
+   ]
+  ]
+ },
+ {
+  "side": "one big",
+  "seed": 3102,
+  "rounds": 12,
+  "calls": 202,
+  "did": {
+   "swaps": 0,
+   "taken": 0,
+   "faded": 0
+  },
+  "sizes": [
+   435
+  ],
+  "practised": {
+   "pair": 0.9132947976878613,
+   "each": [
+    0.9132947976878613
+   ],
+   "either": 0.9132947976878613
+  },
+  "never": {
+   "pair": 0.484375,
+   "each": [
+    0.484375
+   ],
+   "either": 0.484375
+  },
+  "story": {
+   "pair": 0.8461538461538461,
+   "each": [
+    0.8461538461538461
+   ],
+   "either": 0.8461538461538461
+  },
+  "wording": {
+   "pair": 0.34615384615384615,
+   "each": [
+    0.34615384615384615
+   ],
+   "either": 0.34615384615384615
+  },
+  "mix": {
+   "pair": 0,
+   "each": [
+    0
+   ],
+   "either": 0
+  },
+  "lessons": [
+   [
+    {
+     "says": "From “A catches the juggler” and “A wins”: Since A catches the juggler, A wins.",
+     "step": "rule",
+     "trusted": false,
+     "helped": 0,
+     "from": "late-7"
+    },
+    {
+     "says": "From “A , the black B or the red B” and “A or the”: From A , the black B or the red B and A or the, it follows that A.",
+     "step": "follows",
+     "trusted": false,
+     "helped": 0,
+     "from": "liars-9"
+    },
+    {
+     "says": "From “ana says A is not in B” and “A is in C , D or B”: That rules out B, so A is in C or D.",
+     "step": "ruleout",
+     "trusted": false,
+     "helped": 0,
+     "from": "liars-9"
+    }
+   ]
+  ]
+ },
+ {
+  "side": "one big, human lessons fade",
+  "seed": 3102,
+  "rounds": 12,
+  "calls": 193,
+  "did": {
+   "swaps": 0,
+   "taken": 0,
+   "faded": 345
+  },
+  "sizes": [
+   92
+  ],
+  "practised": {
+   "pair": 0.9017341040462428,
+   "each": [
+    0.9017341040462428
+   ],
+   "either": 0.9017341040462428
+  },
+  "never": {
+   "pair": 0.578125,
+   "each": [
+    0.578125
+   ],
+   "either": 0.578125
+  },
+  "story": {
+   "pair": 0.9230769230769231,
+   "each": [
+    0.9230769230769231
+   ],
+   "either": 0.9230769230769231
+  },
+  "wording": {
+   "pair": 0.5,
+   "each": [
+    0.5
+   ],
+   "either": 0.5
+  },
+  "mix": {
+   "pair": 0,
+   "each": [
+    0
+   ],
+   "either": 0
+  },
+  "lessons": [
+   [
+    {
+     "says": "From “A catches the juggler” and “A wins”: Since A catches the juggler, A wins.",
+     "step": "rule",
+     "trusted": false,
+     "helped": 0,
+     "from": "late-7"
+    },
+    {
+     "says": "From “A , the black B or the red B” and “A or the”: From A , the black B or the red B and A or the, it follows that A.",
+     "step": "follows",
+     "trusted": false,
+     "helped": 0,
+     "from": "liars-9"
+    },
+    {
+     "says": "From “A is B than cal” and “ana is B than C”: From A is B than cal and ana is B than C, it follows that A is B than C.",
+     "step": "follows",
+     "trusted": false,
+     "helped": 0,
+     "from": "most-5"
+    },
+    {
+     "says": "From “A is B than ana” and “A is B than C”: A is B than C, so C is taller than A.",
+     "step": "flip",
+     "trusted": false,
+     "helped": 1,
+     "from": "most-5"
+    },
+    {
+     "says": "From “june gave A” and “C has B”: A gave B to C, so now C has B.",
+     "step": "gets",
+     "trusted": false,
+     "helped": 0,
+     "from": "gifts-1"
+    }
+   ]
+  ]
+ },
+ {
+  "side": "one big",
+  "seed": 3103,
+  "rounds": 12,
+  "calls": 405,
+  "did": {
+   "swaps": 0,
+   "taken": 0,
+   "faded": 0
+  },
+  "sizes": [
+   442
+  ],
+  "practised": {
+   "pair": 0.791907514450867,
+   "each": [
+    0.791907514450867
+   ],
+   "either": 0.791907514450867
+  },
+  "never": {
+   "pair": 0.3515625,
+   "each": [
+    0.3515625
+   ],
+   "either": 0.3515625
+  },
+  "story": {
+   "pair": 0.6538461538461539,
+   "each": [
+    0.6538461538461539
+   ],
+   "either": 0.6538461538461539
+  },
+  "wording": {
+   "pair": 0.21153846153846154,
+   "each": [
+    0.21153846153846154
+   ],
+   "either": 0.21153846153846154
+  },
+  "mix": {
+   "pair": 0,
+   "each": [
+    0
+   ],
+   "either": 0
+  },
+  "lessons": [
+   [
+    {
+     "says": "From “A , the black B or the red B” and “A or the”: From A , the black B or the red B and A or the, it follows that A.",
+     "step": "follows",
+     "trusted": false,
+     "helped": 0,
+     "from": "liars-9"
+    },
+    {
+     "says": "From “A had the book before omar”: So the answer is A.",
+     "step": "answer",
+     "trusted": false,
+     "helped": 0,
+     "from": "giver-2"
+    },
+    {
+     "says": "From “A C than hana” and “D is E than B” and “F is C than D”: F is E than A, and nobody is E than F.",
+     "step": "top",
+     "trusted": false,
+     "helped": 0,
+     "from": "least-6"
+    },
+    {
+     "says": "From “gus is older than A is , and nobody is older than gus”: So the answer is A.",
+     "step": "answer",
+     "trusted": false,
+     "helped": 0,
+     "from": "least-6"
+    },
+    {
+     "says": "From “A has B apples” and “A found C more”: B take away C leaves what is left.",
+     "step": "takes",
+     "trusted": false,
+     "helped": 0,
+     "from": "count-2"
+    },
+    {
+     "says": "From “five” and “cal lost A of them”: Five and A more makes the two added up.",
+     "step": "adds",
+     "trusted": false,
+     "helped": 0,
+     "from": "count-2"
+    },
+    {
+     "says": "From “A is older than B is , and nobody is older than A”: So the answer is B.",
+     "step": "answer",
+     "trusted": false,
+     "helped": 0,
+     "from": "least-6"
+    },
+    {
+     "says": "From “A had B before C”: So the answer is A.",
+     "step": "answer",
+     "trusted": true,
+     "helped": 2,
+     "from": "giver-9"
+    },
+    {
+     "says": "From “ana says A is not in B” and “A is in C , D or B”: That rules out B, so A is in C or D.",
+     "step": "ruleout",
+     "trusted": false,
+     "helped": 0,
+     "from": "liars-9"
+    },
+    {
+     "says": "From “A gave the coin to cal”: So the answer is A.",
+     "step": "answer",
+     "trusted": false,
+     "helped": 0,
+     "from": "giver-8"
+    }
+   ]
+  ]
+ },
+ {
+  "side": "one big, human lessons fade",
+  "seed": 3103,
+  "rounds": 12,
+  "calls": 334,
+  "did": {
+   "swaps": 0,
+   "taken": 0,
+   "faded": 342
+  },
+  "sizes": [
+   95
+  ],
+  "practised": {
+   "pair": 0.8728323699421965,
+   "each": [
+    0.8728323699421965
+   ],
+   "either": 0.8728323699421965
+  },
+  "never": {
+   "pair": 0.4609375,
+   "each": [
+    0.4609375
+   ],
+   "either": 0.4609375
+  },
+  "story": {
+   "pair": 0.7884615384615384,
+   "each": [
+    0.7884615384615384
+   ],
+   "either": 0.7884615384615384
+  },
+  "wording": {
+   "pair": 0.34615384615384615,
+   "each": [
+    0.34615384615384615
+   ],
+   "either": 0.34615384615384615
+  },
+  "mix": {
+   "pair": 0,
+   "each": [
+    0
+   ],
+   "either": 0
+  },
+  "lessons": [
+   [
+    {
+     "says": "From “A , the black B or the red B” and “A or the”: From A , the black B or the red B and A or the, it follows that A.",
+     "step": "follows",
+     "trusted": false,
+     "helped": 0,
+     "from": "liars-9"
+    },
+    {
+     "says": "From “A had the book before omar”: So the answer is A.",
+     "step": "answer",
+     "trusted": false,
+     "helped": 0,
+     "from": "giver-2"
+    },
+    {
+     "says": "From “A has B apples” and “A found C more”: B take away C leaves what is left.",
+     "step": "takes",
+     "trusted": false,
+     "helped": 0,
+     "from": "count-2"
+    },
+    {
+     "says": "From “five” and “cal lost A of them”: Five and A more makes the two added up.",
+     "step": "adds",
+     "trusted": false,
+     "helped": 0,
+     "from": "count-2"
+    },
+    {
+     "says": "From “A had B before C”: So the answer is A.",
+     "step": "answer",
+     "trusted": false,
+     "helped": 1,
+     "from": "giver-6"
+    }
+   ]
+  ]
+ },
+ {
+  "side": "big and small, swapping",
+  "seed": 3100,
+  "rounds": 8,
+  "calls": 1189,
+  "did": {
+   "swaps": 126,
+   "taken": 56,
+   "faded": 0
+  },
+  "sizes": [
+   448,
+   165
+  ],
+  "practised": {
+   "pair": 0.8034682080924855,
+   "each": [
+    0.791907514450867,
+    0.5953757225433526
+   ],
+   "either": 0.838150289017341
+  },
+  "never": {
+   "pair": 0.515625,
+   "each": [
+    0.515625,
+    0.2734375
+   ],
+   "either": 0.5625
+  },
+  "story": {
+   "pair": 0.6923076923076923,
+   "each": [
+    0.6730769230769231,
+    0.34615384615384615
+   ],
+   "either": 0.6923076923076923
+  },
+  "wording": {
+   "pair": 0.4230769230769231,
+   "each": [
+    0.4423076923076923,
+    0.17307692307692307
+   ],
+   "either": 0.5384615384615384
+  },
+  "mix": {
+   "pair": 0.3333333333333333,
+   "each": [
+    0.3333333333333333,
+    0.3333333333333333
+   ],
+   "either": 0.3333333333333333
+  },
+  "lessons": [
+   [
+    {
+     "says": "From “ana A the lamp to omar”: The event is: ana A the lamp to omar.",
+     "step": "event",
+     "trusted": false,
+     "helped": 0,
+     "from": "giver-1"
+    },
+    {
+     "says": "From “A had the ring before hana”: So the answer is A.",
+     "step": "answer",
+     "trusted": false,
+     "helped": 0,
+     "from": "giver-6"
+    },
+    {
+     "says": "From “A is B than C” and “D is B than A”: From A is B than C and D is B than A, it follows that D is B than C.",
+     "step": "follows",
+     "trusted": false,
+     "helped": 0,
+     "from": "least-5"
+    },
+    {
+     "says": "From “omar is taller than ivo”: So the answer is ivo.",
+     "step": "answer",
+     "trusted": false,
+     "helped": 0,
+     "from": "least-5"
+    },
+    {
+     "says": "From “A had B before C”: So the answer is A.",
+     "step": "answer",
+     "trusted": false,
+     "helped": 0,
+     "from": "giver-2"
+    },
+    {
+     "says": "From “A B the map to max”: The event is: A B the map to max.",
+     "step": "event",
+     "trusted": false,
+     "helped": 0,
+     "from": "giver-9"
+    },
+    {
+     "says": "From “A gave the map to max”: So the answer is A.",
+     "step": "answer",
+     "trusted": false,
+     "helped": 0,
+     "from": "giver-9"
+    },
+    {
+     "says": "From “A went to B” and “C is in the office”: A put down C in B, so C is in B.",
+     "step": "stays",
+     "trusted": false,
+     "helped": 0,
+     "from": "drop-8"
+    },
+    {
+     "says": "From “june is older than kai”: So the answer is kai.",
+     "step": "answer",
+     "trusted": false,
+     "helped": 0,
+     "from": "least-6"
+    },
+    {
+     "says": "From “A B the shell to hana”: The event is: A B the shell to hana.",
+     "step": "event",
+     "trusted": false,
+     "helped": 0,
+     "from": "giver-7"
+    },
+    {
+     "says": "From “A gave B to C”: So the answer is A.",
+     "step": "answer",
+     "trusted": false,
+     "helped": 0,
+     "from": "giver-7"
+    },
+    {
+     "says": "From “ana is heavier than dora”: So the answer is dora.",
+     "step": "answer",
+     "trusted": false,
+     "helped": 0,
+     "from": "least-7"
+    },
+    {
+     "says": "From “A is B than C” and “D is E than A”: C is B than D, so D is E than C.",
+     "step": "flip",
+     "trusted": false,
+     "helped": 0,
+     "from": "least-1"
+    },
+    {
+     "says": "From “A is shorter than B” and “ivo is C than A”: B is C than A, and A is not C than anyone.",
+     "step": "bottom",
+     "trusted": false,
+     "helped": 0,
+     "from": "least-1"
+    },
+    {
+     "says": "From “A went to B” and “C is in the barn”: A has C and went to B, so C is in B.",
+     "step": "carries",
+     "trusted": false,
+     "helped": 0,
+     "from": "carry-7"
+    },
+    {
+     "says": "From “A went to B” and “C is in D”: A has C and went to B, so C is in B.",
+     "step": "carries",
+     "trusted": false,
+     "helped": 1,
+     "from": "carry-7"
+    }
+   ],
+   [
+    {
+     "says": "From “eli is heavier than A”: So the answer is A.",
+     "step": "answer",
+     "trusted": false,
+     "helped": 0,
+     "from": "least-7"
+    },
+    {
+     "says": "From “A gave the lamp to omar”: So the answer is A.",
+     "step": "answer",
+     "trusted": false,
+     "helped": 0,
+     "from": "giver-1"
+    },
+    {
+     "says": "From “A is B than C” and “D is B than C”: A is B than D, and D is not B than anyone.",
+     "step": "bottom",
+     "trusted": false,
+     "helped": 1,
+     "from": "most-2"
+    },
+    {
+     "says": "From “A had the shell before hana”: So the answer is A.",
+     "step": "answer",
+     "trusted": false,
+     "helped": 0,
+     "from": "giver-7"
+    },
+    {
+     "says": "From “A”: So the answer is A.",
+     "step": "answer",
+     "trusted": false,
+     "helped": 0,
+     "from": "next-4"
+    },
+    {
+     "says": "From “A is B than C” and “C is younger than D”: D is B than A, and nobody is B than D.",
+     "step": "top",
+     "trusted": false,
+     "helped": 0,
+     "from": "most-4"
+    },
+    {
+     "says": "From “A is the faster of the than cal”: So the answer is A.",
+     "step": "answer",
+     "trusted": false,
+     "helped": 0,
+     "from": "most-4"
+    },
+    {
+     "says": "From “A gave B to C”: A gave B to C, so A had B before that.",
+     "step": "hadit",
+     "trusted": true,
+     "helped": 4,
+     "from": "giver-9"
+    },
+    {
+     "says": "From “A had the map”: So the answer is A.",
+     "step": "answer",
+     "trusted": false,
+     "helped": 0,
+     "from": "giver-9"
+    },
+    {
+     "says": "From “A or C” and “B is not in C”: From A or C and B is not in C, it follows that A.",
+     "step": "follows",
+     "trusted": true,
+     "helped": 2,
+     "from": "cups-4"
+    },
+    {
+     "says": "From “A is not in B” and “C or B”: That rules out B, so C.",
+     "step": "ruleout",
+     "trusted": false,
+     "helped": 0,
+     "from": "cups-4"
+    },
+    {
+     "says": "From “A had B”: So the answer is A.",
+     "step": "answer",
+     "trusted": true,
+     "helped": 2,
+     "from": "giver-5"
+    },
+    {
+     "says": "From “A is a B” and “every B is C of D”: From A is a B and every B is C of D, it follows that A is C of D.",
+     "step": "follows",
+     "trusted": true,
+     "helped": 2,
+     "from": "kinds-1"
+    },
+    {
+     "says": "From “every A B” and “C B”: Every A B, and C is one, so C B.",
+     "step": "belongs",
+     "trusted": false,
+     "helped": 0,
+     "from": "kinds-1"
+    },
+    {
+     "says": "From “pip is afraid of A”: So the answer is A.",
+     "step": "answer",
+     "trusted": false,
+     "helped": 0,
+     "from": "kinds-1"
+    },
+    {
+     "says": "From “A went to B” and “A picked up C”: A put down C in B, so C is in B.",
+     "step": "stays",
+     "trusted": true,
+     "helped": 2,
+     "from": "drop-4"
+    },
+    {
+     "says": "From “A is in B” and “C put down A”: C has A and went to B, so A is in B.",
+     "step": "carries",
+     "trusted": false,
+     "helped": 0,
+     "from": "drop-4"
+    },
+    {
+     "says": "From “A is B than max” and “C is B than omar”: From A is B than max and C is B than omar, it follows that C is B than A.",
+     "step": "follows",
+     "trusted": false,
+     "helped": 0,
+     "from": "least-9"
+    },
+    {
+     "says": "From “A is B than C” and “D is B than A”: From A is B than C and D is B than A, it follows that D is B than C.",
+     "step": "follows",
+     "trusted": true,
+     "helped": 11,
+     "from": "least-9"
+    },
+    {
+     "says": "From “A is afraid of B”: So the answer is B.",
+     "step": "answer",
+     "trusted": true,
+     "helped": 7,
+     "from": "kinds-7"
+    },
+    {
+     "says": "From “A had B before C”: So the answer is A.",
+     "step": "answer",
+     "trusted": true,
+     "helped": 4,
+     "from": "giver-5"
+    },
+    {
+     "says": "From “A always lies” and “A says B”: A lies, so it is not true that B.",
+     "step": "liar",
+     "trusted": true,
+     "helped": 4,
+     "from": "liars-7"
+    },
+    {
+     "says": "From “it is not true that A is in B” and “A is in B or C”: That rules out B, so A is in C.",
+     "step": "ruleout",
+     "trusted": true,
+     "helped": 4,
+     "from": "liars-7"
+    },
+    {
+     "says": "From “A has B marbles” and “A found C more”: B and C more makes the two added up.",
+     "step": "adds",
+     "trusted": false,
+     "helped": 1,
+     "from": "count-6"
+    },
+    {
+     "says": "From “four” and “gus lost A of them”: Four take away A leaves what is left.",
+     "step": "takes",
+     "trusted": false,
+     "helped": 0,
+     "from": "count-6"
+    },
+    {
+     "says": "From “three” and “gus found A more”: Three and A more makes the two added up.",
+     "step": "adds",
+     "trusted": false,
+     "helped": 0,
+     "from": "count-6"
+    },
+    {
+     "says": "From “five”: So the answer is five.",
+     "step": "answer",
+     "trusted": false,
+     "helped": 0,
+     "from": "count-6"
+    },
+    {
+     "says": "From “A B one more”: The event is: A B one more.",
+     "step": "event",
+     "trusted": false,
+     "helped": 0,
+     "from": "count-6"
+    },
+    {
+     "says": "From “A B one of them”: The event is: A B one of them.",
+     "step": "event",
+     "trusted": true,
+     "helped": 5,
+     "from": "count-6"
+    },
+    {
+     "says": "From “A B C”: The event is: A B C.",
+     "step": "event",
+     "trusted": true,
+     "helped": 5,
+     "from": "carry-6"
+    },
+    {
+     "says": "From “A went to B”: The event is: A went to B.",
+     "step": "event",
+     "trusted": true,
+     "helped": 5,
+     "from": "carry-6"
+    },
+    {
+     "says": "From “A went to B” and “C is in the yard”: A has C and went to B, so C is in B.",
+     "step": "carries",
+     "trusted": false,
+     "helped": 0,
+     "from": "carry-6"
+    },
+    {
+     "says": "From “A gave the map to max”: So the answer is A.",
+     "step": "answer",
+     "trusted": false,
+     "helped": 0,
+     "from": "giver-9"
+    },
+    {
+     "says": "From “A” and “if A , B”: Since A, B.",
+     "step": "rule",
+     "trusted": true,
+     "helped": 5,
+     "from": "next-2"
+    },
+    {
+     "says": "From “if A , the mouse comes B” and “the light goes B”: Since the light goes B, A.",
+     "step": "rule",
+     "trusted": false,
+     "helped": 0,
+     "from": "next-2"
+    },
+    {
+     "says": "From “if A , B” and “if the light goes C , A”: Since A, B.",
+     "step": "rule",
+     "trusted": false,
+     "helped": 0,
+     "from": "next-2"
+    },
+    {
+     "says": "From “A”: So the answer is A.",
+     "step": "answer",
+     "trusted": true,
+     "helped": 2,
+     "from": "next-2"
+    },
+    {
+     "says": "From “A went to B” and “C is in D”: A has C and went to B, so C is in B.",
+     "step": "carries",
+     "trusted": true,
+     "helped": 4,
+     "from": "carry-4"
+    },
+    {
+     "says": "From “A B two more”: The event is: A B two more.",
+     "step": "event",
+     "trusted": true,
+     "helped": 5,
+     "from": "count-3"
+    },
+    {
+     "says": "From “A” and “B lost C of them”: A take away C leaves what is left.",
+     "step": "takes",
+     "trusted": true,
+     "helped": 5,
+     "from": "count-3"
+    },
+    {
+     "says": "From “A”: So the answer is A.",
+     "step": "answer",
+     "trusted": true,
+     "helped": 5,
+     "from": "count-3"
+    },
+    {
+     "says": "From “A is older than B”: A is older than B, so B is younger than A.",
+     "step": "flip",
+     "trusted": false,
+     "helped": 0,
+     "from": "most-2"
+    },
+    {
+     "says": "From “A is B than C” and “C is B than D”: From A is B than C and C is B than D, it follows that A is B than D.",
+     "step": "follows",
+     "trusted": false,
+     "helped": 0,
+     "from": "least-1"
+    },
+    {
+     "says": "From “A is taller than B”: A is taller than B, so B is shorter than A.",
+     "step": "flip",
+     "trusted": false,
+     "helped": 0,
+     "from": "least-1"
+    },
+    {
+     "says": "From “A is shorter than ivo”: So the answer is A.",
+     "step": "answer",
+     "trusted": false,
+     "helped": 0,
+     "from": "least-1"
+    },
+    {
+     "says": "From “A is B than C”: So the answer is A.",
+     "step": "answer",
+     "trusted": false,
+     "helped": 0,
+     "from": "most-1"
+    },
+    {
+     "says": "From “the door slams” and “if A , the owl flies off”: Since the door slams, A.",
+     "step": "rule",
+     "trusted": false,
+     "helped": 0,
+     "from": "next-8"
+    },
+    {
+     "says": "From “if A , B” and “if the door slams , the light goes C”: Since A, B.",
+     "step": "rule",
+     "trusted": true,
+     "helped": 2,
+     "from": "next-8"
+    },
+    {
+     "says": "From “A”: So the answer is A.",
+     "step": "answer",
+     "trusted": true,
+     "helped": 2,
+     "from": "next-8"
+    },
+    {
+     "says": "From “every A B” and “C is a A”: Every A B, and C is one, so C B.",
+     "step": "belongs",
+     "trusted": true,
+     "helped": 8,
+     "from": "kinds-8"
+    },
+    {
+     "says": "From “the vase falls” and “if the dog wakes up , A”: The vase falls because A.",
+     "step": "because",
+     "trusted": false,
+     "helped": 0,
+     "from": "cause-4"
+    },
+    {
+     "says": "From “if A , B” and “if B , the vase falls”: B because A.",
+     "step": "because",
+     "trusted": false,
+     "helped": 0,
+     "from": "cause-4"
+    },
+    {
+     "says": "From “A”: So the answer is A.",
+     "step": "answer",
+     "trusted": true,
+     "helped": 2,
+     "from": "cause-4"
+    },
+    {
+     "says": "From “A is older than B , and B is not older than anyone”: A is older than B, so B is younger than A.",
+     "step": "flip",
+     "trusted": false,
+     "helped": 0,
+     "from": "most-2"
+    },
+    {
+     "says": "From “A is faster than B , and B is not faster than anyone”: A is faster than B, so B is slower than A.",
+     "step": "flip",
+     "trusted": false,
+     "helped": 0,
+     "from": "least-4"
+    },
+    {
+     "says": "From “A is B than C”: So the answer is A.",
+     "step": "answer",
+     "trusted": false,
+     "helped": 0,
+     "from": "least-4"
+    },
+    {
+     "says": "From “A” and “if B , A”: A because B.",
+     "step": "because",
+     "trusted": true,
+     "helped": 4,
+     "from": "cause-7"
+    },
+    {
+     "says": "From “if A , B” and “if the phone rings , the meeting ends”: B because A.",
+     "step": "because",
+     "trusted": false,
+     "helped": 0,
+     "from": "cause-7"
+    },
+    {
+     "says": "From “A”: So the answer is A.",
+     "step": "answer",
+     "trusted": true,
+     "helped": 2,
+     "from": "cause-7"
+    },
+    {
+     "says": "From “A is B than ivo”: So the answer is A.",
+     "step": "answer",
+     "trusted": false,
+     "helped": 0,
+     "from": "most-8"
+    },
+    {
+     "says": "From “A gave the ticket to B”: The event is: A gave the ticket to B.",
+     "step": "event",
+     "trusted": false,
+     "helped": 0,
+     "from": "gifts-8"
+    },
+    {
+     "says": "From “A gave B to C”: A gave B to C, so now C has B.",
+     "step": "gets",
+     "trusted": false,
+     "helped": 0,
+     "from": "gifts-8"
+    },
+    {
+     "says": "From “A has the ticket”: So the answer is A.",
+     "step": "answer",
+     "trusted": false,
+     "helped": 0,
+     "from": "gifts-8"
+    },
+    {
+     "says": "From “A is in B , C or D” and “A is not in D”: That rules out B, so A is in C or D.",
+     "step": "ruleout",
+     "trusted": false,
+     "helped": 0,
+     "from": "cups-3"
+    },
+    {
+     "says": "From “A or C” and “B is not in C”: That rules out C, so A.",
+     "step": "ruleout",
+     "trusted": false,
+     "helped": 0,
+     "from": "cups-3"
+    },
+    {
+     "says": "From “A in” and “if B , A in”: A in because B.",
+     "step": "because",
+     "trusted": false,
+     "helped": 0,
+     "from": "cause-8"
+    },
+    {
+     "says": "From “A is B than C”: So the answer is A.",
+     "step": "answer",
+     "trusted": false,
+     "helped": 0,
+     "from": "most-7"
+    },
+    {
+     "says": "From “A gave the letter to B”: The event is: A gave the letter to B.",
+     "step": "event",
+     "trusted": false,
+     "helped": 0,
+     "from": "gifts-9"
+    },
+    {
+     "says": "From “A has B”: So the answer is A.",
+     "step": "answer",
+     "trusted": false,
+     "helped": 0,
+     "from": "gifts-9"
+    },
+    {
+     "says": "From “A has B C” and “A found D more”: B and D more makes the two added up.",
+     "step": "adds",
+     "trusted": true,
+     "helped": 6,
+     "from": "count-9"
+    },
+    {
+     "says": "From “A is B than C”: So the answer is A.",
+     "step": "answer",
+     "trusted": false,
+     "helped": 0,
+     "from": "most-5"
+    },
+    {
+     "says": "From “A is B than C”: So the answer is A.",
+     "step": "answer",
+     "trusted": false,
+     "helped": 0,
+     "from": "most-4"
+    },
+    {
+     "says": "From “A” and “if A , B”: Since A, B.",
+     "step": "rule",
+     "trusted": false,
+     "helped": 0,
+     "from": "next-5"
+    },
+    {
+     "says": "From “if A , the guard runs in” and “the alarm sounds”: Since the alarm sounds, A.",
+     "step": "rule",
+     "trusted": false,
+     "helped": 0,
+     "from": "next-5"
+    },
+    {
+     "says": "From “if A , B” and “if the alarm sounds , A”: Since A, B.",
+     "step": "rule",
+     "trusted": false,
+     "helped": 0,
+     "from": "next-5"
+    },
+    {
+     "says": "From “the guard runs in”: So the answer is the guard runs in.",
+     "step": "answer",
+     "trusted": false,
+     "helped": 0,
+     "from": "next-5"
+    },
+    {
+     "says": "From “A gave the book to B”: The event is: A gave the book to B.",
+     "step": "event",
+     "trusted": true,
+     "helped": 2,
+     "from": "gifts-7"
+    },
+    {
+     "says": "From “A is B than C”: So the answer is C.",
+     "step": "answer",
+     "trusted": false,
+     "helped": 0,
+     "from": "least-6"
+    },
+    {
+     "says": "From “A says B” and “C is in the white E , the black E or D”: A lies, so it is not true that B.",
+     "step": "liar",
+     "trusted": false,
+     "helped": 0,
+     "from": "liars-2"
+    },
+    {
+     "says": "From “A says B” and “C is in the white E , D or the blue E”: A lies, so it is not true that B.",
+     "step": "liar",
+     "trusted": false,
+     "helped": 0,
+     "from": "liars-2"
+    },
+    {
+     "says": "From “it is not true that A is in B” and “D , B or the blue C”: That rules out B, so D.",
+     "step": "ruleout",
+     "trusted": false,
+     "helped": 0,
+     "from": "liars-2"
+    },
+    {
+     "says": "From “if A , B” and “if the milk spills , the floor gets wet”: B because A.",
+     "step": "because",
+     "trusted": false,
+     "helped": 1,
+     "from": "cause-1"
+    },
+    {
+     "says": "From “A”: So the answer is A.",
+     "step": "answer",
+     "trusted": true,
+     "helped": 2,
+     "from": "cause-1"
+    },
+    {
+     "says": "From “A is in B , D , the green C or the black C” and “A is not in B”: From A is in B , D , the green C or the black C and A is not in B, it follows that A is in D or the.",
+     "step": "follows",
+     "trusted": false,
+     "helped": 0,
+     "from": "cups-9"
+    },
+    {
+     "says": "From “A is in the red B , C , the green B or the black B” and “D or the”: From A is in the red B , C , the green B or the black B and D or the, it follows that D.",
+     "step": "follows",
+     "trusted": false,
+     "helped": 0,
+     "from": "cups-9"
+    },
+    {
+     "says": "From “A is in B , C or D” and “A is not in B”: That rules out C, so A is in B or D.",
+     "step": "ruleout",
+     "trusted": false,
+     "helped": 0,
+     "from": "cups-2"
+    },
+    {
+     "says": "From “A is in B or C” and “A is not in B”: That rules out B, so A is in C.",
+     "step": "ruleout",
+     "trusted": false,
+     "helped": 0,
+     "from": "cups-2"
+    },
+    {
+     "says": "From “if A , B” and “if the soup burns , the guests leave”: Since A, B.",
+     "step": "rule",
+     "trusted": false,
+     "helped": 0,
+     "from": "next-6"
+    },
+    {
+     "says": "From “if A , B” and “if B , the guests leave”: Since A, B.",
+     "step": "rule",
+     "trusted": false,
+     "helped": 0,
+     "from": "next-6"
+    },
+    {
+     "says": "From “if A , B” and “if the milk spills , the floor gets wet”: Since A, B.",
+     "step": "rule",
+     "trusted": false,
+     "helped": 1,
+     "from": "next-6"
+    },
+    {
+     "says": "From “it is not true that A is in B” and “A is in the white cup , C or B”: That rules out B, so A is in the white cup or C.",
+     "step": "ruleout",
+     "trusted": false,
+     "helped": 0,
+     "from": "liars-2"
+    },
+    {
+     "says": "From “it is not true that A is in B” and “A is in B , C or D”: That rules out B, so A is in C or D.",
+     "step": "ruleout",
+     "trusted": false,
+     "helped": 1,
+     "from": "liars-8"
+    },
+    {
+     "says": "From “A says B” and “C is in F E , the black E or D”: A lies, so it is not true that B.",
+     "step": "liar",
+     "trusted": false,
+     "helped": 0,
+     "from": "liars-8"
+    },
+    {
+     "says": "From “it is not true that A is in B” and “A is in the blue C , D or B”: That rules out B, so A is in D.",
+     "step": "ruleout",
+     "trusted": false,
+     "helped": 0,
+     "from": "liars-8"
+    },
+    {
+     "says": "From “A is younger than B”: So the answer is B.",
+     "step": "answer",
+     "trusted": false,
+     "helped": 0,
+     "from": "most-2"
+    },
+    {
+     "says": "From “pia is A than B”: So the answer is pia.",
+     "step": "answer",
+     "trusted": false,
+     "helped": 0,
+     "from": "most-2"
+    },
+    {
+     "says": "From “A gave the cup to B”: The event is: A gave the cup to B.",
+     "step": "event",
+     "trusted": false,
+     "helped": 0,
+     "from": "gifts-3"
+    },
+    {
+     "says": "From “A is B than C”: So the answer is A.",
+     "step": "answer",
+     "trusted": false,
+     "helped": 0,
+     "from": "most-3"
+    },
+    {
+     "says": "From “A is B than C”: So the answer is A.",
+     "step": "answer",
+     "trusted": false,
+     "helped": 0,
+     "from": "most-6"
+    },
+    {
+     "says": "From “A B two of them”: The event is: A B two of them.",
+     "step": "event",
+     "trusted": false,
+     "helped": 1,
+     "from": "count-4"
+    },
+    {
+     "says": "From “A has B apples” and “A lost C of them”: B take away C leaves C.",
+     "step": "takes",
+     "trusted": false,
+     "helped": 0,
+     "from": "count-4"
+    },
+    {
+     "says": "From “max lost A of them” and “two”: Two take away A leaves A.",
+     "step": "takes",
+     "trusted": false,
+     "helped": 0,
+     "from": "count-4"
+    },
+    {
+     "says": "From “A” and “B found C more”: A and C more makes the two added up.",
+     "step": "adds",
+     "trusted": false,
+     "helped": 0,
+     "from": "count-4"
+    },
+    {
+     "says": "From “if the window steams up , A” and “the soup burns”: The soup burns because A.",
+     "step": "because",
+     "trusted": false,
+     "helped": 0,
+     "from": "cause-3"
+    },
+    {
+     "says": "From “if A , B” and “if B , C D”: B because A.",
+     "step": "because",
+     "trusted": true,
+     "helped": 2,
+     "from": "cause-3"
+    },
+    {
+     "says": "From “if A , B” and “if the cook looks away , the soup burns”: B because A.",
+     "step": "because",
+     "trusted": false,
+     "helped": 1,
+     "from": "cause-3"
+    },
+    {
+     "says": "From “A”: So the answer is A.",
+     "step": "answer",
+     "trusted": false,
+     "helped": 0,
+     "from": "cause-3"
+    },
+    {
+     "says": "From “A picked up B” and “A went to C”: A has B and went to C, so B is in C.",
+     "step": "carries",
+     "trusted": true,
+     "helped": 3,
+     "from": "carry-9"
+    },
+    {
+     "says": "From “A is in B , C or D” and “A is not in C”: That rules out B, so A is in C or D.",
+     "step": "ruleout",
+     "trusted": false,
+     "helped": 0,
+     "from": "cups-5"
+    },
+    {
+     "says": "From “the dog wakes up” and “if A , the vase falls”: Since the dog wakes up, A.",
+     "step": "rule",
+     "trusted": false,
+     "helped": 0,
+     "from": "next-1"
+    },
+    {
+     "says": "From “A has B stamps” and “A lost C of them”: B and C more makes the two added up.",
+     "step": "adds",
+     "trusted": false,
+     "helped": 0,
+     "from": "count-8"
+    },
+    {
+     "says": "From “A is B than C”: So the answer is C.",
+     "step": "answer",
+     "trusted": false,
+     "helped": 0,
+     "from": "least-7"
+    },
+    {
+     "says": "From “A is in B , C , D or E” and “A is not in D”: That rules out C, so A is in B , D or E.",
+     "step": "ruleout",
+     "trusted": false,
+     "helped": 0,
+     "from": "cups-6"
+    },
+    {
+     "says": "From “A gave the coin to B”: The event is: A gave the coin to B.",
+     "step": "event",
+     "trusted": false,
+     "helped": 0,
+     "from": "gifts-5"
+    },
+    {
+     "says": "From “A is B than C”: So the answer is A.",
+     "step": "answer",
+     "trusted": false,
+     "helped": 0,
+     "from": "most-9"
+    },
+    {
+     "says": "From “A is faster than B”: A is faster than B, so B is slower than A.",
+     "step": "flip",
+     "trusted": false,
+     "helped": 0,
+     "from": "least-8"
+    },
+    {
+     "says": "From “A is B than C”: So the answer is A.",
+     "step": "answer",
+     "trusted": false,
+     "helped": 0,
+     "from": "least-8"
+    }
+   ]
+  ]
+ }
+]

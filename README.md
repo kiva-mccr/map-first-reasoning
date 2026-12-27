@@ -1,0 +1,48 @@
+# Map-First Reasoning
+
+An AI you can watch think. It takes one small step at a time by filling in sentences with blanks. A map that learns from experience picks the next step, and every step is written into a thread you can read. It is a research prototype, called Thought-Map AI until version 2.13.
+
+**To try it**, download the newest page from [releases](releases) and open it in Chrome. Version 2.13 works with or without a language model: “No model” is a choice in its Model menu. A real model is downloaded the first time, and needs the page saved to your computer. Versions 1 to 1.7 have no model, 2 and 2.1 always need one.
+
+## What is where
+
+| Folder | What it holds |
+| --- | --- |
+| `src/` | The page, in parts, with and without a language model. It can be ahead of the newest release. |
+| `views/` | The 3D map, the ways each step could have gone, what keeps the page still, and the browser checks |
+| `packs/` | The harder puzzles and the thinking puzzles, with the scripts that write them |
+| `test/` | The tests that need no browser, and the list of those known to fail |
+| `docs/test-results.md` | What every version's tests showed |
+| `releases/` | Finished pages, never changed afterwards |
+| `experiments/` | Trial scripts, kept as a record |
+
+## Build and test
+
+Needs Node 22.
+
+```
+npm ci
+npm run build      # joins the parts into dist/thought-map.html
+npm test           # the page's own tests that need no model, about a minute on four cores
+node test/same.mjs # with the switches of 1.7 or 2.1, it still does exactly what they did
+npm test -- swap   # only the tests you name
+npm run checks     # every check there is, in Node and in a real browser, about ten minutes on four cores
+node test/queue.mjs                                # one part by itself: each other file in test/ works like this
+node views/check-setups.cjs dist/thought-map.html  # one part in a real browser: each check-*.cjs in views/ works like this
+```
+
+Each file says at its top what it checks. `npm run checks` runs all of them. GitHub runs them once more when a pull request is ready, and leaves out the browser for changes to only `experiments/`, `docs/` or notes. None use a real model. Where a browser check needs a model, a stand-in answers.
+
+A part is put in wherever a file names it, like `/*{{src/engine.js}}*/`.
+
+## The queue
+
+“Let it run by itself” on the page works through a list of questions. Each compares two or three choices of switches on fresh maps, and it can be paused or closed at any time. Its maps and results sit in their own browser storage. New work is pasted in as a plan, which is plain data and is checked first. [src/first-queue.json](src/first-queue.json) is an example, and [src/plan.js](src/plan.js) says what a plan may hold.
+
+## Known failures
+
+Some tests fail on purpose: they are targets that no version has reached yet. They are listed with the reason in [test/known-failures.json](test/known-failures.json) and still run every time. The checks on a pull request fail if any other test fails, and also if a listed one starts to pass, so the list stays true.
+
+## Reuse
+
+This code is public so that anyone can read it and see how the map thinks. It has no license, so please ask before you copy, change or share it. Work by others inside it keeps its own license, listed in [THIRD-PARTY.md](THIRD-PARTY.md).

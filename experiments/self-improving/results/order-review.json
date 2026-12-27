@@ -1,0 +1,6792 @@
+[
+ {
+  "starter": "easy",
+  "order": "levels",
+  "review": 0,
+  "maps": [
+   [
+    {
+     "round": 1,
+     "calls": 193,
+     "easy": 0.875,
+     "level": 1,
+     "practised": 0.4393063583815029,
+     "never": 0.1875,
+     "never, hard five": 0.15,
+     "never, no LLM": 0.0859375
+    },
+    {
+     "round": 2,
+     "calls": 366,
+     "easy": 0.875,
+     "level": 1,
+     "practised": 0.49710982658959535,
+     "never": 0.25,
+     "never, hard five": 0.125,
+     "never, no LLM": 0.171875
+    },
+    {
+     "round": 3,
+     "calls": 614,
+     "easy": 0.7142857142857143,
+     "level": 2,
+     "practised": 0.5317919075144508,
+     "never": 0.3359375,
+     "never, hard five": 0.275,
+     "never, no LLM": 0.296875
+    },
+    {
+     "round": 6,
+     "calls": 774,
+     "easy": 0.8571428571428571,
+     "level": 3,
+     "practised": 0.5895953757225434,
+     "never": 0.3359375,
+     "never, hard five": 0.25,
+     "never, no LLM": 0.3046875
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 162,
+     "easy": 0.875,
+     "level": 1,
+     "practised": 0.48554913294797686,
+     "never": 0.1875,
+     "never, hard five": 0.075,
+     "never, no LLM": 0.140625
+    },
+    {
+     "round": 2,
+     "calls": 379,
+     "easy": 0.875,
+     "level": 1,
+     "practised": 0.5202312138728323,
+     "never": 0.2578125,
+     "never, hard five": 0.125,
+     "never, no LLM": 0.171875
+    },
+    {
+     "round": 3,
+     "calls": 677,
+     "easy": 0.9285714285714286,
+     "level": 2,
+     "practised": 0.5780346820809249,
+     "never": 0.390625,
+     "never, hard five": 0.15,
+     "never, no LLM": 0.3125
+    },
+    {
+     "round": 6,
+     "calls": 911,
+     "easy": 0.875,
+     "level": 3,
+     "practised": 0.5895953757225434,
+     "never": 0.40625,
+     "never, hard five": 0.1,
+     "never, no LLM": 0.3203125
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 249,
+     "easy": 0.30357142857142855,
+     "level": 1,
+     "practised": 0.20809248554913296,
+     "never": 0.1328125,
+     "never, hard five": 0.15,
+     "never, no LLM": 0.0546875
+    },
+    {
+     "round": 2,
+     "calls": 515,
+     "easy": 0.7142857142857143,
+     "level": 2,
+     "practised": 0.5144508670520231,
+     "never": 0.3125,
+     "never, hard five": 0.275,
+     "never, no LLM": 0.25
+    },
+    {
+     "round": 3,
+     "calls": 694,
+     "easy": 0.5892857142857143,
+     "level": 3,
+     "practised": 0.4797687861271676,
+     "never": 0.3359375,
+     "never, hard five": 0.275,
+     "never, no LLM": 0.2890625
+    },
+    {
+     "round": 6,
+     "calls": 826,
+     "easy": 0.8928571428571429,
+     "level": 3,
+     "practised": 0.5722543352601156,
+     "never": 0.3046875,
+     "never, hard five": 0.275,
+     "never, no LLM": 0.2578125
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 161,
+     "easy": 0.875,
+     "level": 1,
+     "practised": 0.4624277456647399,
+     "never": 0.1953125,
+     "never, hard five": 0.075,
+     "never, no LLM": 0.140625
+    },
+    {
+     "round": 2,
+     "calls": 402,
+     "easy": 0.75,
+     "level": 2,
+     "practised": 0.5895953757225434,
+     "never": 0.453125,
+     "never, hard five": 0.275,
+     "never, no LLM": 0.40625
+    },
+    {
+     "round": 3,
+     "calls": 450,
+     "easy": 0.9285714285714286,
+     "level": 3,
+     "practised": 0.7052023121387283,
+     "never": 0.4453125,
+     "never, hard five": 0.3,
+     "never, no LLM": 0.375
+    },
+    {
+     "round": 6,
+     "calls": 518,
+     "easy": 0.9821428571428571,
+     "level": 3,
+     "practised": 0.7572254335260116,
+     "never": 0.4453125,
+     "never, hard five": 0.35,
+     "never, no LLM": 0.4140625
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 133,
+     "easy": 0.9821428571428571,
+     "level": 1,
+     "practised": 0.5491329479768786,
+     "never": 0.28125,
+     "never, hard five": 0.125,
+     "never, no LLM": 0.140625
+    },
+    {
+     "round": 2,
+     "calls": 267,
+     "easy": 0.9821428571428571,
+     "level": 1,
+     "practised": 0.5953757225433526,
+     "never": 0.328125,
+     "never, hard five": 0.275,
+     "never, no LLM": 0.234375
+    },
+    {
+     "round": 3,
+     "calls": 550,
+     "easy": 0.7321428571428571,
+     "level": 2,
+     "practised": 0.49710982658959535,
+     "never": 0.28125,
+     "never, hard five": 0.275,
+     "never, no LLM": 0.2421875
+    },
+    {
+     "round": 6,
+     "calls": 718,
+     "easy": 0.9821428571428571,
+     "level": 3,
+     "practised": 0.6127167630057804,
+     "never": 0.3046875,
+     "never, hard five": 0.275,
+     "never, no LLM": 0.265625
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 155,
+     "easy": 0.875,
+     "level": 1,
+     "practised": 0.44508670520231214,
+     "never": 0.2109375,
+     "never, hard five": 0.125,
+     "never, no LLM": 0.109375
+    },
+    {
+     "round": 2,
+     "calls": 325,
+     "easy": 0.625,
+     "level": 1,
+     "practised": 0.45664739884393063,
+     "never": 0.3046875,
+     "never, hard five": 0.275,
+     "never, no LLM": 0.234375
+    },
+    {
+     "round": 3,
+     "calls": 612,
+     "easy": 0.5535714285714286,
+     "level": 2,
+     "practised": 0.43352601156069365,
+     "never": 0.296875,
+     "never, hard five": 0.275,
+     "never, no LLM": 0.2265625
+    },
+    {
+     "round": 6,
+     "calls": 909,
+     "easy": 0.875,
+     "level": 3,
+     "practised": 0.5549132947976878,
+     "never": 0.3125,
+     "never, hard five": 0.225,
+     "never, no LLM": 0.2265625
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 212,
+     "easy": 0.7142857142857143,
+     "level": 1,
+     "practised": 0.3699421965317919,
+     "never": 0.1875,
+     "never, hard five": 0.05,
+     "never, no LLM": 0.03125
+    },
+    {
+     "round": 2,
+     "calls": 357,
+     "easy": 0.875,
+     "level": 1,
+     "practised": 0.5317919075144508,
+     "never": 0.3125,
+     "never, hard five": 0.25,
+     "never, no LLM": 0.234375
+    },
+    {
+     "round": 3,
+     "calls": 610,
+     "easy": 0.875,
+     "level": 2,
+     "practised": 0.5664739884393064,
+     "never": 0.328125,
+     "never, hard five": 0.275,
+     "never, no LLM": 0.234375
+    },
+    {
+     "round": 6,
+     "calls": 797,
+     "easy": 0.875,
+     "level": 3,
+     "practised": 0.5780346820809249,
+     "never": 0.3515625,
+     "never, hard five": 0.275,
+     "never, no LLM": 0.296875
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 172,
+     "easy": 0.9285714285714286,
+     "level": 1,
+     "practised": 0.4508670520231214,
+     "never": 0.234375,
+     "never, hard five": 0.15,
+     "never, no LLM": 0.0625
+    },
+    {
+     "round": 2,
+     "calls": 298,
+     "easy": 0.6964285714285714,
+     "level": 1,
+     "practised": 0.5144508670520231,
+     "never": 0.34375,
+     "never, hard five": 0.3,
+     "never, no LLM": 0.28125
+    },
+    {
+     "round": 3,
+     "calls": 522,
+     "easy": 0.625,
+     "level": 2,
+     "practised": 0.49710982658959535,
+     "never": 0.3671875,
+     "never, hard five": 0.35,
+     "never, no LLM": 0.296875
+    },
+    {
+     "round": 6,
+     "calls": 621,
+     "easy": 0.6607142857142857,
+     "level": 3,
+     "practised": 0.5086705202312138,
+     "never": 0.3046875,
+     "never, hard five": 0.325,
+     "never, no LLM": 0.2265625
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 172,
+     "easy": 0.7857142857142857,
+     "level": 1,
+     "practised": 0.42196531791907516,
+     "never": 0.2109375,
+     "never, hard five": 0.125,
+     "never, no LLM": 0.1484375
+    },
+    {
+     "round": 2,
+     "calls": 345,
+     "easy": 0.75,
+     "level": 2,
+     "practised": 0.5144508670520231,
+     "never": 0.3203125,
+     "never, hard five": 0.15,
+     "never, no LLM": 0.234375
+    },
+    {
+     "round": 3,
+     "calls": 568,
+     "easy": 0.8392857142857143,
+     "level": 3,
+     "practised": 0.5491329479768786,
+     "never": 0.2890625,
+     "never, hard five": 0.15,
+     "never, no LLM": 0.2265625
+    },
+    {
+     "round": 6,
+     "calls": 683,
+     "easy": 0.8571428571428571,
+     "level": 3,
+     "practised": 0.5433526011560693,
+     "never": 0.3203125,
+     "never, hard five": 0.3,
+     "never, no LLM": 0.2734375
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 237,
+     "easy": 0.9821428571428571,
+     "level": 1,
+     "practised": 0.45664739884393063,
+     "never": 0.15625,
+     "never, hard five": 0.15,
+     "never, no LLM": 0.0078125
+    },
+    {
+     "round": 2,
+     "calls": 389,
+     "easy": 0.875,
+     "level": 1,
+     "practised": 0.5549132947976878,
+     "never": 0.3046875,
+     "never, hard five": 0.275,
+     "never, no LLM": 0.234375
+    },
+    {
+     "round": 3,
+     "calls": 679,
+     "easy": 0.875,
+     "level": 2,
+     "practised": 0.5606936416184971,
+     "never": 0.3125,
+     "never, hard five": 0.275,
+     "never, no LLM": 0.234375
+    },
+    {
+     "round": 6,
+     "calls": 933,
+     "easy": 0.875,
+     "level": 3,
+     "practised": 0.6069364161849711,
+     "never": 0.390625,
+     "never, hard five": 0.275,
+     "never, no LLM": 0.25
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 221,
+     "easy": 0.8392857142857143,
+     "level": 1,
+     "practised": 0.47398843930635837,
+     "never": 0.1640625,
+     "never, hard five": 0.15,
+     "never, no LLM": 0.0390625
+    },
+    {
+     "round": 2,
+     "calls": 357,
+     "easy": 0.8392857142857143,
+     "level": 1,
+     "practised": 0.5086705202312138,
+     "never": 0.234375,
+     "never, hard five": 0.275,
+     "never, no LLM": 0.1796875
+    },
+    {
+     "round": 3,
+     "calls": 657,
+     "easy": 0.5178571428571429,
+     "level": 2,
+     "practised": 0.41040462427745666,
+     "never": 0.2421875,
+     "never, hard five": 0.275,
+     "never, no LLM": 0.1875
+    },
+    {
+     "round": 6,
+     "calls": 873,
+     "easy": 0.9821428571428571,
+     "level": 3,
+     "practised": 0.5491329479768786,
+     "never": 0.2421875,
+     "never, hard five": 0.275,
+     "never, no LLM": 0.1875
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 178,
+     "easy": 0.875,
+     "level": 1,
+     "practised": 0.4508670520231214,
+     "never": 0.1875,
+     "never, hard five": 0.15,
+     "never, no LLM": 0.1484375
+    },
+    {
+     "round": 2,
+     "calls": 340,
+     "easy": 0.875,
+     "level": 1,
+     "practised": 0.5317919075144508,
+     "never": 0.2890625,
+     "never, hard five": 0.275,
+     "never, no LLM": 0.2109375
+    },
+    {
+     "round": 3,
+     "calls": 619,
+     "easy": 0.875,
+     "level": 2,
+     "practised": 0.5260115606936416,
+     "never": 0.28125,
+     "never, hard five": 0.275,
+     "never, no LLM": 0.21875
+    },
+    {
+     "round": 6,
+     "calls": 865,
+     "easy": 0.875,
+     "level": 3,
+     "practised": 0.5722543352601156,
+     "never": 0.3125,
+     "never, hard five": 0.275,
+     "never, no LLM": 0.265625
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 179,
+     "easy": 0.8035714285714286,
+     "level": 1,
+     "practised": 0.45664739884393063,
+     "never": 0.2109375,
+     "never, hard five": 0.275,
+     "never, no LLM": 0.1015625
+    },
+    {
+     "round": 2,
+     "calls": 312,
+     "easy": 0.8035714285714286,
+     "level": 1,
+     "practised": 0.5606936416184971,
+     "never": 0.3203125,
+     "never, hard five": 0.325,
+     "never, no LLM": 0.25
+    },
+    {
+     "round": 3,
+     "calls": 552,
+     "easy": 0.6785714285714286,
+     "level": 2,
+     "practised": 0.5317919075144508,
+     "never": 0.375,
+     "never, hard five": 0.325,
+     "never, no LLM": 0.2890625
+    },
+    {
+     "round": 6,
+     "calls": 749,
+     "easy": 0.9821428571428571,
+     "level": 3,
+     "practised": 0.5895953757225434,
+     "never": 0.328125,
+     "never, hard five": 0.3,
+     "never, no LLM": 0.25
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 214,
+     "easy": 0.875,
+     "level": 1,
+     "practised": 0.4913294797687861,
+     "never": 0.203125,
+     "never, hard five": 0.1,
+     "never, no LLM": 0.0625
+    },
+    {
+     "round": 2,
+     "calls": 414,
+     "easy": 0.875,
+     "level": 2,
+     "practised": 0.5549132947976878,
+     "never": 0.3046875,
+     "never, hard five": 0.275,
+     "never, no LLM": 0.234375
+    },
+    {
+     "round": 3,
+     "calls": 757,
+     "easy": 0.8392857142857143,
+     "level": 3,
+     "practised": 0.5433526011560693,
+     "never": 0.328125,
+     "never, hard five": 0.275,
+     "never, no LLM": 0.2421875
+    },
+    {
+     "round": 6,
+     "calls": 1030,
+     "easy": 0.9821428571428571,
+     "level": 3,
+     "practised": 0.6184971098265896,
+     "never": 0.359375,
+     "never, hard five": 0.225,
+     "never, no LLM": 0.2421875
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 194,
+     "easy": 0.875,
+     "level": 1,
+     "practised": 0.4797687861271676,
+     "never": 0.1953125,
+     "never, hard five": 0.075,
+     "never, no LLM": 0.140625
+    },
+    {
+     "round": 2,
+     "calls": 337,
+     "easy": 0.875,
+     "level": 1,
+     "practised": 0.5549132947976878,
+     "never": 0.28125,
+     "never, hard five": 0.25,
+     "never, no LLM": 0.234375
+    },
+    {
+     "round": 3,
+     "calls": 630,
+     "easy": 0.8035714285714286,
+     "level": 2,
+     "practised": 0.5260115606936416,
+     "never": 0.28125,
+     "never, hard five": 0.275,
+     "never, no LLM": 0.2109375
+    },
+    {
+     "round": 6,
+     "calls": 901,
+     "easy": 0.875,
+     "level": 3,
+     "practised": 0.5549132947976878,
+     "never": 0.28125,
+     "never, hard five": 0.225,
+     "never, no LLM": 0.2421875
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 222,
+     "easy": 0.9821428571428571,
+     "level": 1,
+     "practised": 0.45664739884393063,
+     "never": 0.1796875,
+     "never, hard five": 0.1,
+     "never, no LLM": 0.0625
+    },
+    {
+     "round": 2,
+     "calls": 394,
+     "easy": 0.9821428571428571,
+     "level": 1,
+     "practised": 0.5606936416184971,
+     "never": 0.2734375,
+     "never, hard five": 0.1,
+     "never, no LLM": 0.1484375
+    },
+    {
+     "round": 3,
+     "calls": 625,
+     "easy": 0.9642857142857143,
+     "level": 2,
+     "practised": 0.5260115606936416,
+     "never": 0.2578125,
+     "never, hard five": 0.1,
+     "never, no LLM": 0.1953125
+    },
+    {
+     "round": 6,
+     "calls": 815,
+     "easy": 0.9821428571428571,
+     "level": 3,
+     "practised": 0.6242774566473989,
+     "never": 0.3046875,
+     "never, hard five": 0.225,
+     "never, no LLM": 0.265625
+    }
+   ]
+  ]
+ },
+ {
+  "starter": "easy",
+  "order": "levels",
+  "review": 0.1,
+  "maps": [
+   [
+    {
+     "round": 1,
+     "calls": 162,
+     "easy": 0.9464285714285714,
+     "level": 1,
+     "practised": 0.4624277456647399,
+     "never": 0.2265625,
+     "never, hard five": 0.15,
+     "never, no LLM": 0.0546875
+    },
+    {
+     "round": 2,
+     "calls": 346,
+     "easy": 0.875,
+     "level": 1,
+     "practised": 0.5606936416184971,
+     "never": 0.2890625,
+     "never, hard five": 0.275,
+     "never, no LLM": 0.234375
+    },
+    {
+     "round": 3,
+     "calls": 572,
+     "easy": 0.8214285714285714,
+     "level": 2,
+     "practised": 0.5375722543352601,
+     "never": 0.3203125,
+     "never, hard five": 0.275,
+     "never, no LLM": 0.234375
+    },
+    {
+     "round": 6,
+     "calls": 939,
+     "easy": 0.9821428571428571,
+     "level": 3,
+     "practised": 0.5838150289017341,
+     "never": 0.2734375,
+     "never, hard five": 0.25,
+     "never, no LLM": 0.203125
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 147,
+     "easy": 0.875,
+     "level": 1,
+     "practised": 0.47398843930635837,
+     "never": 0.203125,
+     "never, hard five": 0.1,
+     "never, no LLM": 0.125
+    },
+    {
+     "round": 2,
+     "calls": 360,
+     "easy": 0.875,
+     "level": 1,
+     "practised": 0.48554913294797686,
+     "never": 0.25,
+     "never, hard five": 0.1,
+     "never, no LLM": 0.171875
+    },
+    {
+     "round": 3,
+     "calls": 628,
+     "easy": 0.875,
+     "level": 2,
+     "practised": 0.5549132947976878,
+     "never": 0.3125,
+     "never, hard five": 0.25,
+     "never, no LLM": 0.265625
+    },
+    {
+     "round": 6,
+     "calls": 812,
+     "easy": 0.9821428571428571,
+     "level": 3,
+     "practised": 0.6416184971098265,
+     "never": 0.3671875,
+     "never, hard five": 0.275,
+     "never, no LLM": 0.3046875
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 185,
+     "easy": 0.9821428571428571,
+     "level": 1,
+     "practised": 0.47398843930635837,
+     "never": 0.21875,
+     "never, hard five": 0.075,
+     "never, no LLM": 0.0859375
+    },
+    {
+     "round": 2,
+     "calls": 427,
+     "easy": 0.8571428571428571,
+     "level": 2,
+     "practised": 0.5549132947976878,
+     "never": 0.3125,
+     "never, hard five": 0.275,
+     "never, no LLM": 0.234375
+    },
+    {
+     "round": 3,
+     "calls": 587,
+     "easy": 0.875,
+     "level": 3,
+     "practised": 0.5664739884393064,
+     "never": 0.3203125,
+     "never, hard five": 0.275,
+     "never, no LLM": 0.234375
+    },
+    {
+     "round": 6,
+     "calls": 694,
+     "easy": 0.9464285714285714,
+     "level": 3,
+     "practised": 0.6242774566473989,
+     "never": 0.3515625,
+     "never, hard five": 0.275,
+     "never, no LLM": 0.28125
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 152,
+     "easy": 0.9285714285714286,
+     "level": 1,
+     "practised": 0.4797687861271676,
+     "never": 0.1953125,
+     "never, hard five": 0.05,
+     "never, no LLM": 0.140625
+    },
+    {
+     "round": 2,
+     "calls": 301,
+     "easy": 0.9107142857142857,
+     "level": 1,
+     "practised": 0.5838150289017341,
+     "never": 0.296875,
+     "never, hard five": 0.275,
+     "never, no LLM": 0.25
+    },
+    {
+     "round": 3,
+     "calls": 524,
+     "easy": 0.8928571428571429,
+     "level": 2,
+     "practised": 0.5606936416184971,
+     "never": 0.328125,
+     "never, hard five": 0.275,
+     "never, no LLM": 0.28125
+    },
+    {
+     "round": 6,
+     "calls": 688,
+     "easy": 0.9821428571428571,
+     "level": 3,
+     "practised": 0.6011560693641619,
+     "never": 0.34375,
+     "never, hard five": 0.275,
+     "never, no LLM": 0.2890625
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 169,
+     "easy": 0.9821428571428571,
+     "level": 1,
+     "practised": 0.5144508670520231,
+     "never": 0.234375,
+     "never, hard five": 0.125,
+     "never, no LLM": 0.09375
+    },
+    {
+     "round": 2,
+     "calls": 317,
+     "easy": 0.9821428571428571,
+     "level": 1,
+     "practised": 0.5606936416184971,
+     "never": 0.28125,
+     "never, hard five": 0.1,
+     "never, no LLM": 0.171875
+    },
+    {
+     "round": 3,
+     "calls": 512,
+     "easy": 0.9821428571428571,
+     "level": 2,
+     "practised": 0.5722543352601156,
+     "never": 0.2890625,
+     "never, hard five": 0.15,
+     "never, no LLM": 0.1953125
+    },
+    {
+     "round": 6,
+     "calls": 689,
+     "easy": 0.9821428571428571,
+     "level": 3,
+     "practised": 0.5953757225433526,
+     "never": 0.296875,
+     "never, hard five": 0.15,
+     "never, no LLM": 0.2421875
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 158,
+     "easy": 0.9821428571428571,
+     "level": 1,
+     "practised": 0.4797687861271676,
+     "never": 0.1796875,
+     "never, hard five": 0.125,
+     "never, no LLM": 0.0859375
+    },
+    {
+     "round": 2,
+     "calls": 339,
+     "easy": 0.875,
+     "level": 1,
+     "practised": 0.5317919075144508,
+     "never": 0.296875,
+     "never, hard five": 0.275,
+     "never, no LLM": 0.234375
+    },
+    {
+     "round": 3,
+     "calls": 598,
+     "easy": 0.875,
+     "level": 2,
+     "practised": 0.6069364161849711,
+     "never": 0.375,
+     "never, hard five": 0.25,
+     "never, no LLM": 0.296875
+    },
+    {
+     "round": 6,
+     "calls": 783,
+     "easy": 0.9642857142857143,
+     "level": 3,
+     "practised": 0.6416184971098265,
+     "never": 0.3359375,
+     "never, hard five": 0.275,
+     "never, no LLM": 0.265625
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 189,
+     "easy": 0.7321428571428571,
+     "level": 1,
+     "practised": 0.3815028901734104,
+     "never": 0.1953125,
+     "never, hard five": 0.075,
+     "never, no LLM": 0.0546875
+    },
+    {
+     "round": 2,
+     "calls": 359,
+     "easy": 0.9821428571428571,
+     "level": 1,
+     "practised": 0.5722543352601156,
+     "never": 0.3125,
+     "never, hard five": 0.275,
+     "never, no LLM": 0.234375
+    },
+    {
+     "round": 3,
+     "calls": 616,
+     "easy": 0.9285714285714286,
+     "level": 2,
+     "practised": 0.5606936416184971,
+     "never": 0.2890625,
+     "never, hard five": 0.275,
+     "never, no LLM": 0.234375
+    },
+    {
+     "round": 6,
+     "calls": 817,
+     "easy": 0.875,
+     "level": 3,
+     "practised": 0.6011560693641619,
+     "never": 0.3671875,
+     "never, hard five": 0.275,
+     "never, no LLM": 0.296875
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 137,
+     "easy": 0.6785714285714286,
+     "level": 1,
+     "practised": 0.4046242774566474,
+     "never": 0.2890625,
+     "never, hard five": 0.275,
+     "never, no LLM": 0.125
+    },
+    {
+     "round": 2,
+     "calls": 373,
+     "easy": 0.8392857142857143,
+     "level": 2,
+     "practised": 0.5664739884393064,
+     "never": 0.40625,
+     "never, hard five": 0.275,
+     "never, no LLM": 0.3671875
+    },
+    {
+     "round": 3,
+     "calls": 449,
+     "easy": 0.8571428571428571,
+     "level": 3,
+     "practised": 0.6242774566473989,
+     "never": 0.4609375,
+     "never, hard five": 0.3,
+     "never, no LLM": 0.390625
+    },
+    {
+     "round": 6,
+     "calls": 531,
+     "easy": 0.9107142857142857,
+     "level": 3,
+     "practised": 0.6763005780346821,
+     "never": 0.3984375,
+     "never, hard five": 0.3,
+     "never, no LLM": 0.3515625
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 237,
+     "easy": 0.6964285714285714,
+     "level": 1,
+     "practised": 0.37572254335260113,
+     "never": 0.1953125,
+     "never, hard five": 0.175,
+     "never, no LLM": 0.0625
+    },
+    {
+     "round": 2,
+     "calls": 412,
+     "easy": 0.8571428571428571,
+     "level": 1,
+     "practised": 0.5028901734104047,
+     "never": 0.2578125,
+     "never, hard five": 0.125,
+     "never, no LLM": 0.171875
+    },
+    {
+     "round": 3,
+     "calls": 697,
+     "easy": 0.875,
+     "level": 2,
+     "practised": 0.5606936416184971,
+     "never": 0.296875,
+     "never, hard five": 0.3,
+     "never, no LLM": 0.234375
+    },
+    {
+     "round": 6,
+     "calls": 978,
+     "easy": 0.9642857142857143,
+     "level": 3,
+     "practised": 0.6011560693641619,
+     "never": 0.3359375,
+     "never, hard five": 0.275,
+     "never, no LLM": 0.25
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 212,
+     "easy": 0.9821428571428571,
+     "level": 1,
+     "practised": 0.47398843930635837,
+     "never": 0.1953125,
+     "never, hard five": 0.15,
+     "never, no LLM": 0.03125
+    },
+    {
+     "round": 2,
+     "calls": 373,
+     "easy": 0.875,
+     "level": 1,
+     "practised": 0.5202312138728323,
+     "never": 0.25,
+     "never, hard five": 0.125,
+     "never, no LLM": 0.1953125
+    },
+    {
+     "round": 3,
+     "calls": 621,
+     "easy": 0.875,
+     "level": 2,
+     "practised": 0.5260115606936416,
+     "never": 0.2734375,
+     "never, hard five": 0.125,
+     "never, no LLM": 0.1953125
+    },
+    {
+     "round": 6,
+     "calls": 945,
+     "easy": 0.9821428571428571,
+     "level": 3,
+     "practised": 0.5780346820809249,
+     "never": 0.2890625,
+     "never, hard five": 0.125,
+     "never, no LLM": 0.1796875
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 172,
+     "easy": 0.875,
+     "level": 1,
+     "practised": 0.4624277456647399,
+     "never": 0.1875,
+     "never, hard five": 0.1,
+     "never, no LLM": 0.0859375
+    },
+    {
+     "round": 2,
+     "calls": 332,
+     "easy": 0.875,
+     "level": 1,
+     "practised": 0.5202312138728323,
+     "never": 0.2578125,
+     "never, hard five": 0.275,
+     "never, no LLM": 0.2109375
+    },
+    {
+     "round": 3,
+     "calls": 575,
+     "easy": 0.875,
+     "level": 2,
+     "practised": 0.5317919075144508,
+     "never": 0.296875,
+     "never, hard five": 0.275,
+     "never, no LLM": 0.2109375
+    },
+    {
+     "round": 6,
+     "calls": 851,
+     "easy": 0.9821428571428571,
+     "level": 3,
+     "practised": 0.5780346820809249,
+     "never": 0.3359375,
+     "never, hard five": 0.275,
+     "never, no LLM": 0.2578125
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 187,
+     "easy": 0.875,
+     "level": 1,
+     "practised": 0.45664739884393063,
+     "never": 0.171875,
+     "never, hard five": 0.175,
+     "never, no LLM": 0.0625
+    },
+    {
+     "round": 2,
+     "calls": 372,
+     "easy": 0.9642857142857143,
+     "level": 1,
+     "practised": 0.5664739884393064,
+     "never": 0.296875,
+     "never, hard five": 0.25,
+     "never, no LLM": 0.2109375
+    },
+    {
+     "round": 3,
+     "calls": 658,
+     "easy": 0.875,
+     "level": 2,
+     "practised": 0.5375722543352601,
+     "never": 0.296875,
+     "never, hard five": 0.25,
+     "never, no LLM": 0.2109375
+    },
+    {
+     "round": 6,
+     "calls": 999,
+     "easy": 0.875,
+     "level": 3,
+     "practised": 0.5375722543352601,
+     "never": 0.2890625,
+     "never, hard five": 0.25,
+     "never, no LLM": 0.2109375
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 168,
+     "easy": 0.8035714285714286,
+     "level": 1,
+     "practised": 0.45664739884393063,
+     "never": 0.234375,
+     "never, hard five": 0.25,
+     "never, no LLM": 0.140625
+    },
+    {
+     "round": 2,
+     "calls": 323,
+     "easy": 0.875,
+     "level": 1,
+     "practised": 0.5433526011560693,
+     "never": 0.2890625,
+     "never, hard five": 0.275,
+     "never, no LLM": 0.234375
+    },
+    {
+     "round": 3,
+     "calls": 578,
+     "easy": 0.875,
+     "level": 2,
+     "practised": 0.5664739884393064,
+     "never": 0.3203125,
+     "never, hard five": 0.25,
+     "never, no LLM": 0.234375
+    },
+    {
+     "round": 6,
+     "calls": 877,
+     "easy": 0.9821428571428571,
+     "level": 3,
+     "practised": 0.6069364161849711,
+     "never": 0.3359375,
+     "never, hard five": 0.25,
+     "never, no LLM": 0.234375
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 199,
+     "easy": 0.875,
+     "level": 1,
+     "practised": 0.47398843930635837,
+     "never": 0.21875,
+     "never, hard five": 0.1,
+     "never, no LLM": 0.0625
+    },
+    {
+     "round": 2,
+     "calls": 480,
+     "easy": 0.9107142857142857,
+     "level": 2,
+     "practised": 0.5491329479768786,
+     "never": 0.3203125,
+     "never, hard five": 0.275,
+     "never, no LLM": 0.2421875
+    },
+    {
+     "round": 3,
+     "calls": 728,
+     "easy": 0.9821428571428571,
+     "level": 3,
+     "practised": 0.5895953757225434,
+     "never": 0.3125,
+     "never, hard five": 0.275,
+     "never, no LLM": 0.234375
+    },
+    {
+     "round": 6,
+     "calls": 842,
+     "easy": 0.9821428571428571,
+     "level": 3,
+     "practised": 0.6069364161849711,
+     "never": 0.328125,
+     "never, hard five": 0.275,
+     "never, no LLM": 0.2734375
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 194,
+     "easy": 0.875,
+     "level": 1,
+     "practised": 0.3872832369942196,
+     "never": 0.1015625,
+     "never, hard five": 0.1,
+     "never, no LLM": 0.0625
+    },
+    {
+     "round": 2,
+     "calls": 332,
+     "easy": 0.875,
+     "level": 1,
+     "practised": 0.5375722543352601,
+     "never": 0.2734375,
+     "never, hard five": 0.275,
+     "never, no LLM": 0.234375
+    },
+    {
+     "round": 3,
+     "calls": 585,
+     "easy": 0.875,
+     "level": 2,
+     "practised": 0.5491329479768786,
+     "never": 0.296875,
+     "never, hard five": 0.275,
+     "never, no LLM": 0.234375
+    },
+    {
+     "round": 6,
+     "calls": 894,
+     "easy": 0.875,
+     "level": 3,
+     "practised": 0.5433526011560693,
+     "never": 0.2890625,
+     "never, hard five": 0.275,
+     "never, no LLM": 0.234375
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 200,
+     "easy": 0.9821428571428571,
+     "level": 1,
+     "practised": 0.4393063583815029,
+     "never": 0.1875,
+     "never, hard five": 0.2,
+     "never, no LLM": 0.0625
+    },
+    {
+     "round": 2,
+     "calls": 419,
+     "easy": 0.9821428571428571,
+     "level": 1,
+     "practised": 0.5144508670520231,
+     "never": 0.25,
+     "never, hard five": 0.1,
+     "never, no LLM": 0.171875
+    },
+    {
+     "round": 3,
+     "calls": 687,
+     "easy": 0.9821428571428571,
+     "level": 2,
+     "practised": 0.6127167630057804,
+     "never": 0.3203125,
+     "never, hard five": 0.275,
+     "never, no LLM": 0.234375
+    },
+    {
+     "round": 6,
+     "calls": 921,
+     "easy": 0.9821428571428571,
+     "level": 3,
+     "practised": 0.6069364161849711,
+     "never": 0.328125,
+     "never, hard five": 0.25,
+     "never, no LLM": 0.28125
+    }
+   ]
+  ]
+ },
+ {
+  "starter": "easy",
+  "order": "levels",
+  "review": 0.2,
+  "maps": [
+   [
+    {
+     "round": 1,
+     "calls": 147,
+     "easy": 0.9821428571428571,
+     "level": 1,
+     "practised": 0.48554913294797686,
+     "never": 0.21875,
+     "never, hard five": 0.15,
+     "never, no LLM": 0.078125
+    },
+    {
+     "round": 2,
+     "calls": 330,
+     "easy": 0.875,
+     "level": 1,
+     "practised": 0.4797687861271676,
+     "never": 0.2578125,
+     "never, hard five": 0.125,
+     "never, no LLM": 0.171875
+    },
+    {
+     "round": 3,
+     "calls": 517,
+     "easy": 0.875,
+     "level": 2,
+     "practised": 0.5433526011560693,
+     "never": 0.3046875,
+     "never, hard five": 0.275,
+     "never, no LLM": 0.234375
+    },
+    {
+     "round": 6,
+     "calls": 875,
+     "easy": 0.9821428571428571,
+     "level": 3,
+     "practised": 0.6127167630057804,
+     "never": 0.3125,
+     "never, hard five": 0.25,
+     "never, no LLM": 0.234375
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 135,
+     "easy": 0.9285714285714286,
+     "level": 1,
+     "practised": 0.4913294797687861,
+     "never": 0.203125,
+     "never, hard five": 0.1,
+     "never, no LLM": 0.1171875
+    },
+    {
+     "round": 2,
+     "calls": 349,
+     "easy": 0.875,
+     "level": 1,
+     "practised": 0.49710982658959535,
+     "never": 0.2265625,
+     "never, hard five": 0.125,
+     "never, no LLM": 0.171875
+    },
+    {
+     "round": 3,
+     "calls": 607,
+     "easy": 0.875,
+     "level": 2,
+     "practised": 0.5549132947976878,
+     "never": 0.3125,
+     "never, hard five": 0.275,
+     "never, no LLM": 0.234375
+    },
+    {
+     "round": 6,
+     "calls": 933,
+     "easy": 0.875,
+     "level": 3,
+     "practised": 0.5491329479768786,
+     "never": 0.3125,
+     "never, hard five": 0.275,
+     "never, no LLM": 0.2578125
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 188,
+     "easy": 0.32142857142857145,
+     "level": 1,
+     "practised": 0.24277456647398843,
+     "never": 0.1328125,
+     "never, hard five": 0.1,
+     "never, no LLM": 0.0234375
+    },
+    {
+     "round": 2,
+     "calls": 385,
+     "easy": 0.6071428571428571,
+     "level": 1,
+     "practised": 0.45664739884393063,
+     "never": 0.25,
+     "never, hard five": 0.25,
+     "never, no LLM": 0.140625
+    },
+    {
+     "round": 3,
+     "calls": 584,
+     "easy": 0.6785714285714286,
+     "level": 2,
+     "practised": 0.4797687861271676,
+     "never": 0.3203125,
+     "never, hard five": 0.275,
+     "never, no LLM": 0.234375
+    },
+    {
+     "round": 6,
+     "calls": 914,
+     "easy": 0.875,
+     "level": 3,
+     "practised": 0.6011560693641619,
+     "never": 0.3203125,
+     "never, hard five": 0.3,
+     "never, no LLM": 0.265625
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 144,
+     "easy": 0.9464285714285714,
+     "level": 1,
+     "practised": 0.48554913294797686,
+     "never": 0.21875,
+     "never, hard five": 0.05,
+     "never, no LLM": 0.1171875
+    },
+    {
+     "round": 2,
+     "calls": 336,
+     "easy": 0.8571428571428571,
+     "level": 1,
+     "practised": 0.47398843930635837,
+     "never": 0.2265625,
+     "never, hard five": 0.1,
+     "never, no LLM": 0.171875
+    },
+    {
+     "round": 3,
+     "calls": 550,
+     "easy": 0.75,
+     "level": 2,
+     "practised": 0.49710982658959535,
+     "never": 0.2734375,
+     "never, hard five": 0.25,
+     "never, no LLM": 0.234375
+    },
+    {
+     "round": 6,
+     "calls": 866,
+     "easy": 0.9642857142857143,
+     "level": 3,
+     "practised": 0.5722543352601156,
+     "never": 0.2890625,
+     "never, hard five": 0.275,
+     "never, no LLM": 0.234375
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 158,
+     "easy": 0.9821428571428571,
+     "level": 1,
+     "practised": 0.5028901734104047,
+     "never": 0.1640625,
+     "never, hard five": 0.125,
+     "never, no LLM": 0.0234375
+    },
+    {
+     "round": 2,
+     "calls": 347,
+     "easy": 0.9821428571428571,
+     "level": 1,
+     "practised": 0.5375722543352601,
+     "never": 0.2578125,
+     "never, hard five": 0.175,
+     "never, no LLM": 0.1484375
+    },
+    {
+     "round": 3,
+     "calls": 488,
+     "easy": 0.9821428571428571,
+     "level": 2,
+     "practised": 0.5202312138728323,
+     "never": 0.2265625,
+     "never, hard five": 0.15,
+     "never, no LLM": 0.1484375
+    },
+    {
+     "round": 6,
+     "calls": 821,
+     "easy": 0.9821428571428571,
+     "level": 3,
+     "practised": 0.5664739884393064,
+     "never": 0.2578125,
+     "never, hard five": 0.175,
+     "never, no LLM": 0.1640625
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 134,
+     "easy": 0.9821428571428571,
+     "level": 1,
+     "practised": 0.45664739884393063,
+     "never": 0.1484375,
+     "never, hard five": 0.1,
+     "never, no LLM": 0.03125
+    },
+    {
+     "round": 2,
+     "calls": 312,
+     "easy": 0.9821428571428571,
+     "level": 1,
+     "practised": 0.5664739884393064,
+     "never": 0.296875,
+     "never, hard five": 0.275,
+     "never, no LLM": 0.234375
+    },
+    {
+     "round": 3,
+     "calls": 562,
+     "easy": 0.875,
+     "level": 2,
+     "practised": 0.5375722543352601,
+     "never": 0.2890625,
+     "never, hard five": 0.275,
+     "never, no LLM": 0.21875
+    },
+    {
+     "round": 6,
+     "calls": 748,
+     "easy": 0.9821428571428571,
+     "level": 3,
+     "practised": 0.6069364161849711,
+     "never": 0.328125,
+     "never, hard five": 0.275,
+     "never, no LLM": 0.2578125
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 169,
+     "easy": 0.8214285714285714,
+     "level": 1,
+     "practised": 0.4797687861271676,
+     "never": 0.203125,
+     "never, hard five": 0.025,
+     "never, no LLM": 0.109375
+    },
+    {
+     "round": 2,
+     "calls": 295,
+     "easy": 0.875,
+     "level": 1,
+     "practised": 0.5549132947976878,
+     "never": 0.3203125,
+     "never, hard five": 0.225,
+     "never, no LLM": 0.234375
+    },
+    {
+     "round": 3,
+     "calls": 485,
+     "easy": 0.9821428571428571,
+     "level": 2,
+     "practised": 0.5895953757225434,
+     "never": 0.3359375,
+     "never, hard five": 0.25,
+     "never, no LLM": 0.234375
+    },
+    {
+     "round": 6,
+     "calls": 720,
+     "easy": 0.9642857142857143,
+     "level": 3,
+     "practised": 0.6184971098265896,
+     "never": 0.375,
+     "never, hard five": 0.25,
+     "never, no LLM": 0.296875
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 115,
+     "easy": 0.9821428571428571,
+     "level": 1,
+     "practised": 0.45664739884393063,
+     "never": 0.1875,
+     "never, hard five": 0.15,
+     "never, no LLM": 0.0625
+    },
+    {
+     "round": 2,
+     "calls": 284,
+     "easy": 0.9642857142857143,
+     "level": 1,
+     "practised": 0.5144508670520231,
+     "never": 0.234375,
+     "never, hard five": 0.125,
+     "never, no LLM": 0.1484375
+    },
+    {
+     "round": 3,
+     "calls": 423,
+     "easy": 0.875,
+     "level": 2,
+     "practised": 0.5549132947976878,
+     "never": 0.296875,
+     "never, hard five": 0.1,
+     "never, no LLM": 0.2109375
+    },
+    {
+     "round": 6,
+     "calls": 723,
+     "easy": 0.875,
+     "level": 3,
+     "practised": 0.5606936416184971,
+     "never": 0.2890625,
+     "never, hard five": 0.1,
+     "never, no LLM": 0.2265625
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 163,
+     "easy": 0.875,
+     "level": 1,
+     "practised": 0.4393063583815029,
+     "never": 0.1953125,
+     "never, hard five": 0.125,
+     "never, no LLM": 0.0859375
+    },
+    {
+     "round": 2,
+     "calls": 317,
+     "easy": 0.9821428571428571,
+     "level": 1,
+     "practised": 0.5664739884393064,
+     "never": 0.296875,
+     "never, hard five": 0.275,
+     "never, no LLM": 0.234375
+    },
+    {
+     "round": 3,
+     "calls": 521,
+     "easy": 0.9821428571428571,
+     "level": 2,
+     "practised": 0.5838150289017341,
+     "never": 0.296875,
+     "never, hard five": 0.25,
+     "never, no LLM": 0.234375
+    },
+    {
+     "round": 6,
+     "calls": 958,
+     "easy": 0.9821428571428571,
+     "level": 3,
+     "practised": 0.6069364161849711,
+     "never": 0.3203125,
+     "never, hard five": 0.3,
+     "never, no LLM": 0.234375
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 183,
+     "easy": 0.9285714285714286,
+     "level": 1,
+     "practised": 0.49710982658959535,
+     "never": 0.1953125,
+     "never, hard five": 0.1,
+     "never, no LLM": 0.046875
+    },
+    {
+     "round": 2,
+     "calls": 389,
+     "easy": 0.875,
+     "level": 2,
+     "practised": 0.5375722543352601,
+     "never": 0.3203125,
+     "never, hard five": 0.275,
+     "never, no LLM": 0.234375
+    },
+    {
+     "round": 3,
+     "calls": 656,
+     "easy": 0.875,
+     "level": 2,
+     "practised": 0.5838150289017341,
+     "never": 0.3515625,
+     "never, hard five": 0.275,
+     "never, no LLM": 0.296875
+    },
+    {
+     "round": 6,
+     "calls": 781,
+     "easy": 0.9821428571428571,
+     "level": 3,
+     "practised": 0.6011560693641619,
+     "never": 0.34375,
+     "never, hard five": 0.25,
+     "never, no LLM": 0.28125
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 181,
+     "easy": 0.875,
+     "level": 1,
+     "practised": 0.4393063583815029,
+     "never": 0.1640625,
+     "never, hard five": 0.1,
+     "never, no LLM": 0.0546875
+    },
+    {
+     "round": 2,
+     "calls": 346,
+     "easy": 0.875,
+     "level": 1,
+     "practised": 0.5549132947976878,
+     "never": 0.265625,
+     "never, hard five": 0.275,
+     "never, no LLM": 0.203125
+    },
+    {
+     "round": 3,
+     "calls": 610,
+     "easy": 0.875,
+     "level": 2,
+     "practised": 0.5549132947976878,
+     "never": 0.3359375,
+     "never, hard five": 0.275,
+     "never, no LLM": 0.234375
+    },
+    {
+     "round": 6,
+     "calls": 911,
+     "easy": 0.875,
+     "level": 3,
+     "practised": 0.5606936416184971,
+     "never": 0.328125,
+     "never, hard five": 0.25,
+     "never, no LLM": 0.203125
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 206,
+     "easy": 0.9642857142857143,
+     "level": 1,
+     "practised": 0.44508670520231214,
+     "never": 0.125,
+     "never, hard five": 0.15,
+     "never, no LLM": 0.03125
+    },
+    {
+     "round": 2,
+     "calls": 401,
+     "easy": 0.9821428571428571,
+     "level": 1,
+     "practised": 0.5895953757225434,
+     "never": 0.28125,
+     "never, hard five": 0.275,
+     "never, no LLM": 0.2109375
+    },
+    {
+     "round": 3,
+     "calls": 578,
+     "easy": 0.875,
+     "level": 2,
+     "practised": 0.5317919075144508,
+     "never": 0.296875,
+     "never, hard five": 0.275,
+     "never, no LLM": 0.2109375
+    },
+    {
+     "round": 6,
+     "calls": 949,
+     "easy": 0.875,
+     "level": 3,
+     "practised": 0.5375722543352601,
+     "never": 0.296875,
+     "never, hard five": 0.275,
+     "never, no LLM": 0.2109375
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 141,
+     "easy": 0.8928571428571429,
+     "level": 1,
+     "practised": 0.44508670520231214,
+     "never": 0.15625,
+     "never, hard five": 0.25,
+     "never, no LLM": 0.0703125
+    },
+    {
+     "round": 2,
+     "calls": 262,
+     "easy": 0.9285714285714286,
+     "level": 1,
+     "practised": 0.5780346820809249,
+     "never": 0.375,
+     "never, hard five": 0.325,
+     "never, no LLM": 0.3046875
+    },
+    {
+     "round": 3,
+     "calls": 411,
+     "easy": 0.625,
+     "level": 2,
+     "practised": 0.5491329479768786,
+     "never": 0.484375,
+     "never, hard five": 0.3,
+     "never, no LLM": 0.4375
+    },
+    {
+     "round": 6,
+     "calls": 523,
+     "easy": 0.9821428571428571,
+     "level": 3,
+     "practised": 0.6416184971098265,
+     "never": 0.4296875,
+     "never, hard five": 0.3,
+     "never, no LLM": 0.390625
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 186,
+     "easy": 0.9821428571428571,
+     "level": 1,
+     "practised": 0.44508670520231214,
+     "never": 0.125,
+     "never, hard five": 0.075,
+     "never, no LLM": 0
+    },
+    {
+     "round": 2,
+     "calls": 359,
+     "easy": 0.875,
+     "level": 2,
+     "practised": 0.5375722543352601,
+     "never": 0.3046875,
+     "never, hard five": 0.275,
+     "never, no LLM": 0.234375
+    },
+    {
+     "round": 3,
+     "calls": 629,
+     "easy": 0.875,
+     "level": 2,
+     "practised": 0.6069364161849711,
+     "never": 0.421875,
+     "never, hard five": 0.25,
+     "never, no LLM": 0.3671875
+    },
+    {
+     "round": 6,
+     "calls": 760,
+     "easy": 0.875,
+     "level": 3,
+     "practised": 0.6184971098265896,
+     "never": 0.3828125,
+     "never, hard five": 0.25,
+     "never, no LLM": 0.328125
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 171,
+     "easy": 0.875,
+     "level": 1,
+     "practised": 0.3815028901734104,
+     "never": 0.1015625,
+     "never, hard five": 0.1,
+     "never, no LLM": 0.0234375
+    },
+    {
+     "round": 2,
+     "calls": 342,
+     "easy": 0.875,
+     "level": 1,
+     "practised": 0.5202312138728323,
+     "never": 0.25,
+     "never, hard five": 0.15,
+     "never, no LLM": 0.171875
+    },
+    {
+     "round": 3,
+     "calls": 483,
+     "easy": 0.875,
+     "level": 2,
+     "practised": 0.5260115606936416,
+     "never": 0.21875,
+     "never, hard five": 0.175,
+     "never, no LLM": 0.15625
+    },
+    {
+     "round": 6,
+     "calls": 935,
+     "easy": 0.875,
+     "level": 3,
+     "practised": 0.5433526011560693,
+     "never": 0.3046875,
+     "never, hard five": 0.175,
+     "never, no LLM": 0.171875
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 172,
+     "easy": 0.9821428571428571,
+     "level": 1,
+     "practised": 0.4393063583815029,
+     "never": 0.1796875,
+     "never, hard five": 0.175,
+     "never, no LLM": 0.0625
+    },
+    {
+     "round": 2,
+     "calls": 411,
+     "easy": 0.9821428571428571,
+     "level": 1,
+     "practised": 0.5144508670520231,
+     "never": 0.2109375,
+     "never, hard five": 0.125,
+     "never, no LLM": 0.1484375
+    },
+    {
+     "round": 3,
+     "calls": 561,
+     "easy": 0.9821428571428571,
+     "level": 2,
+     "practised": 0.5433526011560693,
+     "never": 0.2890625,
+     "never, hard five": 0.05,
+     "never, no LLM": 0.1953125
+    },
+    {
+     "round": 6,
+     "calls": 893,
+     "easy": 0.9821428571428571,
+     "level": 3,
+     "practised": 0.5780346820809249,
+     "never": 0.3125,
+     "never, hard five": 0.275,
+     "never, no LLM": 0.2265625
+    }
+   ]
+  ]
+ },
+ {
+  "starter": "easy",
+  "order": "levels",
+  "review": 0.35,
+  "maps": [
+   [
+    {
+     "round": 1,
+     "calls": 136,
+     "easy": 0.9285714285714286,
+     "level": 1,
+     "practised": 0.4682080924855491,
+     "never": 0.1953125,
+     "never, hard five": 0.125,
+     "never, no LLM": 0.0859375
+    },
+    {
+     "round": 2,
+     "calls": 320,
+     "easy": 0.7857142857142857,
+     "level": 1,
+     "practised": 0.4393063583815029,
+     "never": 0.21875,
+     "never, hard five": 0.15,
+     "never, no LLM": 0.171875
+    },
+    {
+     "round": 3,
+     "calls": 385,
+     "easy": 0.9821428571428571,
+     "level": 1,
+     "practised": 0.5895953757225434,
+     "never": 0.3203125,
+     "never, hard five": 0.275,
+     "never, no LLM": 0.234375
+    },
+    {
+     "round": 6,
+     "calls": 729,
+     "easy": 0.9821428571428571,
+     "level": 3,
+     "practised": 0.5838150289017341,
+     "never": 0.296875,
+     "never, hard five": 0.275,
+     "never, no LLM": 0.265625
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 151,
+     "easy": 0.9821428571428571,
+     "level": 1,
+     "practised": 0.5028901734104047,
+     "never": 0.1953125,
+     "never, hard five": 0.1,
+     "never, no LLM": 0.1015625
+    },
+    {
+     "round": 2,
+     "calls": 337,
+     "easy": 0.8928571428571429,
+     "level": 1,
+     "practised": 0.5260115606936416,
+     "never": 0.234375,
+     "never, hard five": 0.3,
+     "never, no LLM": 0.1640625
+    },
+    {
+     "round": 3,
+     "calls": 422,
+     "easy": 0.9285714285714286,
+     "level": 1,
+     "practised": 0.6127167630057804,
+     "never": 0.2734375,
+     "never, hard five": 0.4,
+     "never, no LLM": 0.1953125
+    },
+    {
+     "round": 6,
+     "calls": 856,
+     "easy": 0.9821428571428571,
+     "level": 3,
+     "practised": 0.6416184971098265,
+     "never": 0.390625,
+     "never, hard five": 0.4,
+     "never, no LLM": 0.234375
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 126,
+     "easy": 0.30357142857142855,
+     "level": 1,
+     "practised": 0.19653179190751446,
+     "never": 0.125,
+     "never, hard five": 0.1,
+     "never, no LLM": 0.0234375
+    },
+    {
+     "round": 2,
+     "calls": 345,
+     "easy": 0.7857142857142857,
+     "level": 1,
+     "practised": 0.47398843930635837,
+     "never": 0.2421875,
+     "never, hard five": 0.125,
+     "never, no LLM": 0.1640625
+    },
+    {
+     "round": 3,
+     "calls": 413,
+     "easy": 0.8214285714285714,
+     "level": 1,
+     "practised": 0.5086705202312138,
+     "never": 0.2421875,
+     "never, hard five": 0.1,
+     "never, no LLM": 0.1484375
+    },
+    {
+     "round": 6,
+     "calls": 878,
+     "easy": 0.875,
+     "level": 3,
+     "practised": 0.5549132947976878,
+     "never": 0.3125,
+     "never, hard five": 0.275,
+     "never, no LLM": 0.234375
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 117,
+     "easy": 0.9821428571428571,
+     "level": 1,
+     "practised": 0.4682080924855491,
+     "never": 0.1640625,
+     "never, hard five": 0.05,
+     "never, no LLM": 0.125
+    },
+    {
+     "round": 2,
+     "calls": 274,
+     "easy": 0.9821428571428571,
+     "level": 1,
+     "practised": 0.5375722543352601,
+     "never": 0.234375,
+     "never, hard five": 0.125,
+     "never, no LLM": 0.1953125
+    },
+    {
+     "round": 3,
+     "calls": 343,
+     "easy": 0.9464285714285714,
+     "level": 1,
+     "practised": 0.5838150289017341,
+     "never": 0.3125,
+     "never, hard five": 0.15,
+     "never, no LLM": 0.25
+    },
+    {
+     "round": 6,
+     "calls": 702,
+     "easy": 0.9821428571428571,
+     "level": 3,
+     "practised": 0.5664739884393064,
+     "never": 0.2890625,
+     "never, hard five": 0.15,
+     "never, no LLM": 0.2421875
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 126,
+     "easy": 0.9821428571428571,
+     "level": 1,
+     "practised": 0.48554913294797686,
+     "never": 0.1328125,
+     "never, hard five": 0.075,
+     "never, no LLM": 0.015625
+    },
+    {
+     "round": 2,
+     "calls": 291,
+     "easy": 0.9821428571428571,
+     "level": 1,
+     "practised": 0.5433526011560693,
+     "never": 0.2421875,
+     "never, hard five": 0.15,
+     "never, no LLM": 0.140625
+    },
+    {
+     "round": 3,
+     "calls": 362,
+     "easy": 0.9821428571428571,
+     "level": 1,
+     "practised": 0.5491329479768786,
+     "never": 0.2265625,
+     "never, hard five": 0.125,
+     "never, no LLM": 0.1640625
+    },
+    {
+     "round": 6,
+     "calls": 727,
+     "easy": 0.9821428571428571,
+     "level": 3,
+     "practised": 0.6647398843930635,
+     "never": 0.359375,
+     "never, hard five": 0.275,
+     "never, no LLM": 0.328125
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 124,
+     "easy": 0.9821428571428571,
+     "level": 1,
+     "practised": 0.44508670520231214,
+     "never": 0.109375,
+     "never, hard five": 0.125,
+     "never, no LLM": 0
+    },
+    {
+     "round": 2,
+     "calls": 284,
+     "easy": 0.9821428571428571,
+     "level": 1,
+     "practised": 0.6011560693641619,
+     "never": 0.296875,
+     "never, hard five": 0.25,
+     "never, no LLM": 0.234375
+    },
+    {
+     "round": 3,
+     "calls": 474,
+     "easy": 0.875,
+     "level": 2,
+     "practised": 0.5549132947976878,
+     "never": 0.328125,
+     "never, hard five": 0.25,
+     "never, no LLM": 0.2421875
+    },
+    {
+     "round": 6,
+     "calls": 678,
+     "easy": 0.875,
+     "level": 3,
+     "practised": 0.6358381502890174,
+     "never": 0.390625,
+     "never, hard five": 0.25,
+     "never, no LLM": 0.328125
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 137,
+     "easy": 0.9821428571428571,
+     "level": 1,
+     "practised": 0.4393063583815029,
+     "never": 0.1484375,
+     "never, hard five": 0.075,
+     "never, no LLM": 0.0390625
+    },
+    {
+     "round": 2,
+     "calls": 283,
+     "easy": 0.9464285714285714,
+     "level": 1,
+     "practised": 0.5953757225433526,
+     "never": 0.296875,
+     "never, hard five": 0.275,
+     "never, no LLM": 0.234375
+    },
+    {
+     "round": 3,
+     "calls": 350,
+     "easy": 0.9821428571428571,
+     "level": 1,
+     "practised": 0.5953757225433526,
+     "never": 0.2890625,
+     "never, hard five": 0.275,
+     "never, no LLM": 0.234375
+    },
+    {
+     "round": 6,
+     "calls": 528,
+     "easy": 0.875,
+     "level": 3,
+     "practised": 0.6589595375722543,
+     "never": 0.46875,
+     "never, hard five": 0.3,
+     "never, no LLM": 0.4140625
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 113,
+     "easy": 0.9821428571428571,
+     "level": 1,
+     "practised": 0.4393063583815029,
+     "never": 0.171875,
+     "never, hard five": 0.075,
+     "never, no LLM": 0.0390625
+    },
+    {
+     "round": 2,
+     "calls": 273,
+     "easy": 0.9821428571428571,
+     "level": 1,
+     "practised": 0.5549132947976878,
+     "never": 0.25,
+     "never, hard five": 0.275,
+     "never, no LLM": 0.1875
+    },
+    {
+     "round": 3,
+     "calls": 363,
+     "easy": 0.9642857142857143,
+     "level": 1,
+     "practised": 0.5317919075144508,
+     "never": 0.2578125,
+     "never, hard five": 0.275,
+     "never, no LLM": 0.2109375
+    },
+    {
+     "round": 6,
+     "calls": 837,
+     "easy": 0.875,
+     "level": 3,
+     "practised": 0.5606936416184971,
+     "never": 0.296875,
+     "never, hard five": 0.275,
+     "never, no LLM": 0.2265625
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 132,
+     "easy": 0.9464285714285714,
+     "level": 1,
+     "practised": 0.45664739884393063,
+     "never": 0.171875,
+     "never, hard five": 0.075,
+     "never, no LLM": 0.0546875
+    },
+    {
+     "round": 2,
+     "calls": 236,
+     "easy": 0.9821428571428571,
+     "level": 1,
+     "practised": 0.5375722543352601,
+     "never": 0.25,
+     "never, hard five": 0.125,
+     "never, no LLM": 0.171875
+    },
+    {
+     "round": 3,
+     "calls": 313,
+     "easy": 0.875,
+     "level": 2,
+     "practised": 0.5722543352601156,
+     "never": 0.3203125,
+     "never, hard five": 0.325,
+     "never, no LLM": 0.265625
+    },
+    {
+     "round": 6,
+     "calls": 628,
+     "easy": 0.875,
+     "level": 3,
+     "practised": 0.6416184971098265,
+     "never": 0.375,
+     "never, hard five": 0.325,
+     "never, no LLM": 0.3046875
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 157,
+     "easy": 0.9821428571428571,
+     "level": 1,
+     "practised": 0.42196531791907516,
+     "never": 0.15625,
+     "never, hard five": 0.125,
+     "never, no LLM": 0.0078125
+    },
+    {
+     "round": 2,
+     "calls": 297,
+     "easy": 0.9821428571428571,
+     "level": 1,
+     "practised": 0.6069364161849711,
+     "never": 0.3046875,
+     "never, hard five": 0.275,
+     "never, no LLM": 0.234375
+    },
+    {
+     "round": 3,
+     "calls": 571,
+     "easy": 0.875,
+     "level": 2,
+     "practised": 0.5433526011560693,
+     "never": 0.296875,
+     "never, hard five": 0.275,
+     "never, no LLM": 0.234375
+    },
+    {
+     "round": 6,
+     "calls": 713,
+     "easy": 0.875,
+     "level": 3,
+     "practised": 0.5895953757225434,
+     "never": 0.328125,
+     "never, hard five": 0.225,
+     "never, no LLM": 0.28125
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 151,
+     "easy": 0.9821428571428571,
+     "level": 1,
+     "practised": 0.43352601156069365,
+     "never": 0.140625,
+     "never, hard five": 0.1,
+     "never, no LLM": 0.0234375
+    },
+    {
+     "round": 2,
+     "calls": 310,
+     "easy": 0.875,
+     "level": 1,
+     "practised": 0.5317919075144508,
+     "never": 0.2421875,
+     "never, hard five": 0.275,
+     "never, no LLM": 0.2109375
+    },
+    {
+     "round": 3,
+     "calls": 360,
+     "easy": 0.9642857142857143,
+     "level": 1,
+     "practised": 0.5664739884393064,
+     "never": 0.265625,
+     "never, hard five": 0.275,
+     "never, no LLM": 0.2265625
+    },
+    {
+     "round": 6,
+     "calls": 886,
+     "easy": 0.875,
+     "level": 3,
+     "practised": 0.5433526011560693,
+     "never": 0.265625,
+     "never, hard five": 0.25,
+     "never, no LLM": 0.203125
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 145,
+     "easy": 0.9821428571428571,
+     "level": 1,
+     "practised": 0.44508670520231214,
+     "never": 0.1484375,
+     "never, hard five": 0.125,
+     "never, no LLM": 0.03125
+    },
+    {
+     "round": 2,
+     "calls": 338,
+     "easy": 0.9821428571428571,
+     "level": 1,
+     "practised": 0.5491329479768786,
+     "never": 0.265625,
+     "never, hard five": 0.275,
+     "never, no LLM": 0.2109375
+    },
+    {
+     "round": 3,
+     "calls": 401,
+     "easy": 0.9464285714285714,
+     "level": 1,
+     "practised": 0.5606936416184971,
+     "never": 0.2890625,
+     "never, hard five": 0.3,
+     "never, no LLM": 0.234375
+    },
+    {
+     "round": 6,
+     "calls": 865,
+     "easy": 0.875,
+     "level": 3,
+     "practised": 0.5838150289017341,
+     "never": 0.3359375,
+     "never, hard five": 0.275,
+     "never, no LLM": 0.2421875
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 118,
+     "easy": 0.8214285714285714,
+     "level": 1,
+     "practised": 0.42196531791907516,
+     "never": 0.1796875,
+     "never, hard five": 0.225,
+     "never, no LLM": 0.0625
+    },
+    {
+     "round": 2,
+     "calls": 258,
+     "easy": 0.9821428571428571,
+     "level": 1,
+     "practised": 0.5202312138728323,
+     "never": 0.2265625,
+     "never, hard five": 0.275,
+     "never, no LLM": 0.171875
+    },
+    {
+     "round": 3,
+     "calls": 330,
+     "easy": 0.9642857142857143,
+     "level": 1,
+     "practised": 0.5606936416184971,
+     "never": 0.28125,
+     "never, hard five": 0.3,
+     "never, no LLM": 0.2265625
+    },
+    {
+     "round": 6,
+     "calls": 690,
+     "easy": 0.875,
+     "level": 3,
+     "practised": 0.5838150289017341,
+     "never": 0.3203125,
+     "never, hard five": 0.225,
+     "never, no LLM": 0.2734375
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 143,
+     "easy": 0.9821428571428571,
+     "level": 1,
+     "practised": 0.4277456647398844,
+     "never": 0.1875,
+     "never, hard five": 0.25,
+     "never, no LLM": 0.046875
+    },
+    {
+     "round": 2,
+     "calls": 328,
+     "easy": 0.9642857142857143,
+     "level": 1,
+     "practised": 0.5895953757225434,
+     "never": 0.3359375,
+     "never, hard five": 0.275,
+     "never, no LLM": 0.234375
+    },
+    {
+     "round": 3,
+     "calls": 602,
+     "easy": 0.9821428571428571,
+     "level": 2,
+     "practised": 0.5953757225433526,
+     "never": 0.3515625,
+     "never, hard five": 0.275,
+     "never, no LLM": 0.2265625
+    },
+    {
+     "round": 6,
+     "calls": 831,
+     "easy": 0.875,
+     "level": 3,
+     "practised": 0.5838150289017341,
+     "never": 0.3515625,
+     "never, hard five": 0.275,
+     "never, no LLM": 0.2890625
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 146,
+     "easy": 0.875,
+     "level": 1,
+     "practised": 0.36416184971098264,
+     "never": 0.1015625,
+     "never, hard five": 0.1,
+     "never, no LLM": 0.0234375
+    },
+    {
+     "round": 2,
+     "calls": 297,
+     "easy": 0.875,
+     "level": 1,
+     "practised": 0.45664739884393063,
+     "never": 0.203125,
+     "never, hard five": 0.1,
+     "never, no LLM": 0.1484375
+    },
+    {
+     "round": 3,
+     "calls": 364,
+     "easy": 0.875,
+     "level": 1,
+     "practised": 0.5028901734104047,
+     "never": 0.2421875,
+     "never, hard five": 0.125,
+     "never, no LLM": 0.1484375
+    },
+    {
+     "round": 6,
+     "calls": 852,
+     "easy": 0.9821428571428571,
+     "level": 3,
+     "practised": 0.5317919075144508,
+     "never": 0.265625,
+     "never, hard five": 0.125,
+     "never, no LLM": 0.1484375
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 106,
+     "easy": 0.9821428571428571,
+     "level": 1,
+     "practised": 0.45664739884393063,
+     "never": 0.1953125,
+     "never, hard five": 0.125,
+     "never, no LLM": 0.0625
+    },
+    {
+     "round": 2,
+     "calls": 321,
+     "easy": 0.9821428571428571,
+     "level": 1,
+     "practised": 0.5202312138728323,
+     "never": 0.2578125,
+     "never, hard five": 0.1,
+     "never, no LLM": 0.171875
+    },
+    {
+     "round": 3,
+     "calls": 381,
+     "easy": 0.9821428571428571,
+     "level": 1,
+     "practised": 0.5664739884393064,
+     "never": 0.2578125,
+     "never, hard five": 0.05,
+     "never, no LLM": 0.171875
+    },
+    {
+     "round": 6,
+     "calls": 719,
+     "easy": 0.9821428571428571,
+     "level": 3,
+     "practised": 0.6416184971098265,
+     "never": 0.375,
+     "never, hard five": 0.25,
+     "never, no LLM": 0.3125
+    }
+   ]
+  ]
+ },
+ {
+  "starter": "easy",
+  "order": "levels",
+  "review": 0.5,
+  "maps": [
+   [
+    {
+     "round": 1,
+     "calls": 94,
+     "easy": 0.9464285714285714,
+     "level": 1,
+     "practised": 0.4277456647398844,
+     "never": 0.09375,
+     "never, hard five": 0.1,
+     "never, no LLM": 0.0390625
+    },
+    {
+     "round": 2,
+     "calls": 271,
+     "easy": 0.9821428571428571,
+     "level": 1,
+     "practised": 0.5606936416184971,
+     "never": 0.2890625,
+     "never, hard five": 0.275,
+     "never, no LLM": 0.234375
+    },
+    {
+     "round": 3,
+     "calls": 326,
+     "easy": 0.9464285714285714,
+     "level": 1,
+     "practised": 0.5722543352601156,
+     "never": 0.2578125,
+     "never, hard five": 0.275,
+     "never, no LLM": 0.2109375
+    },
+    {
+     "round": 6,
+     "calls": 742,
+     "easy": 0.9821428571428571,
+     "level": 3,
+     "practised": 0.5780346820809249,
+     "never": 0.2890625,
+     "never, hard five": 0.25,
+     "never, no LLM": 0.2109375
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 120,
+     "easy": 0.9821428571428571,
+     "level": 1,
+     "practised": 0.47398843930635837,
+     "never": 0.140625,
+     "never, hard five": 0.075,
+     "never, no LLM": 0.0625
+    },
+    {
+     "round": 2,
+     "calls": 297,
+     "easy": 0.9285714285714286,
+     "level": 1,
+     "practised": 0.5260115606936416,
+     "never": 0.2265625,
+     "never, hard five": 0.1,
+     "never, no LLM": 0.171875
+    },
+    {
+     "round": 3,
+     "calls": 374,
+     "easy": 0.9285714285714286,
+     "level": 1,
+     "practised": 0.5433526011560693,
+     "never": 0.2265625,
+     "never, hard five": 0.1,
+     "never, no LLM": 0.171875
+    },
+    {
+     "round": 6,
+     "calls": 824,
+     "easy": 0.875,
+     "level": 3,
+     "practised": 0.5260115606936416,
+     "never": 0.3046875,
+     "never, hard five": 0.15,
+     "never, no LLM": 0.1953125
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 111,
+     "easy": 0.9821428571428571,
+     "level": 1,
+     "practised": 0.43352601156069365,
+     "never": 0.1171875,
+     "never, hard five": 0.075,
+     "never, no LLM": 0.015625
+    },
+    {
+     "round": 2,
+     "calls": 297,
+     "easy": 0.9821428571428571,
+     "level": 1,
+     "practised": 0.5260115606936416,
+     "never": 0.2265625,
+     "never, hard five": 0.1,
+     "never, no LLM": 0.140625
+    },
+    {
+     "round": 3,
+     "calls": 349,
+     "easy": 0.9821428571428571,
+     "level": 1,
+     "practised": 0.5433526011560693,
+     "never": 0.234375,
+     "never, hard five": 0.1,
+     "never, no LLM": 0.140625
+    },
+    {
+     "round": 6,
+     "calls": 791,
+     "easy": 0.875,
+     "level": 2,
+     "practised": 0.5317919075144508,
+     "never": 0.3046875,
+     "never, hard five": 0.275,
+     "never, no LLM": 0.234375
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 94,
+     "easy": 0.9464285714285714,
+     "level": 1,
+     "practised": 0.43352601156069365,
+     "never": 0.1171875,
+     "never, hard five": 0,
+     "never, no LLM": 0.0234375
+    },
+    {
+     "round": 2,
+     "calls": 226,
+     "easy": 0.9464285714285714,
+     "level": 1,
+     "practised": 0.5664739884393064,
+     "never": 0.28125,
+     "never, hard five": 0.275,
+     "never, no LLM": 0.2109375
+    },
+    {
+     "round": 3,
+     "calls": 281,
+     "easy": 0.9464285714285714,
+     "level": 1,
+     "practised": 0.5780346820809249,
+     "never": 0.3046875,
+     "never, hard five": 0.275,
+     "never, no LLM": 0.2265625
+    },
+    {
+     "round": 6,
+     "calls": 665,
+     "easy": 0.875,
+     "level": 3,
+     "practised": 0.5606936416184971,
+     "never": 0.3359375,
+     "never, hard five": 0.3,
+     "never, no LLM": 0.2265625
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 104,
+     "easy": 0.9821428571428571,
+     "level": 1,
+     "practised": 0.4682080924855491,
+     "never": 0.125,
+     "never, hard five": 0.125,
+     "never, no LLM": 0.0078125
+    },
+    {
+     "round": 2,
+     "calls": 330,
+     "easy": 0.9821428571428571,
+     "level": 1,
+     "practised": 0.5260115606936416,
+     "never": 0.171875,
+     "never, hard five": 0.1,
+     "never, no LLM": 0.0703125
+    },
+    {
+     "round": 3,
+     "calls": 402,
+     "easy": 0.9821428571428571,
+     "level": 1,
+     "practised": 0.5260115606936416,
+     "never": 0.1875,
+     "never, hard five": 0.1,
+     "never, no LLM": 0.0703125
+    },
+    {
+     "round": 6,
+     "calls": 794,
+     "easy": 0.9821428571428571,
+     "level": 2,
+     "practised": 0.5780346820809249,
+     "never": 0.2421875,
+     "never, hard five": 0.275,
+     "never, no LLM": 0.171875
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 86,
+     "easy": 0.9821428571428571,
+     "level": 1,
+     "practised": 0.4277456647398844,
+     "never": 0.1015625,
+     "never, hard five": 0.1,
+     "never, no LLM": 0
+    },
+    {
+     "round": 2,
+     "calls": 270,
+     "easy": 0.9821428571428571,
+     "level": 1,
+     "practised": 0.5317919075144508,
+     "never": 0.2265625,
+     "never, hard five": 0.275,
+     "never, no LLM": 0.1796875
+    },
+    {
+     "round": 3,
+     "calls": 318,
+     "easy": 0.9821428571428571,
+     "level": 2,
+     "practised": 0.6416184971098265,
+     "never": 0.28125,
+     "never, hard five": 0.325,
+     "never, no LLM": 0.1875
+    },
+    {
+     "round": 6,
+     "calls": 647,
+     "easy": 0.875,
+     "level": 3,
+     "practised": 0.6358381502890174,
+     "never": 0.375,
+     "never, hard five": 0.35,
+     "never, no LLM": 0.2890625
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 107,
+     "easy": 0.9821428571428571,
+     "level": 1,
+     "practised": 0.43352601156069365,
+     "never": 0.1484375,
+     "never, hard five": 0.1,
+     "never, no LLM": 0.03125
+    },
+    {
+     "round": 2,
+     "calls": 264,
+     "easy": 0.9821428571428571,
+     "level": 1,
+     "practised": 0.5895953757225434,
+     "never": 0.296875,
+     "never, hard five": 0.25,
+     "never, no LLM": 0.234375
+    },
+    {
+     "round": 3,
+     "calls": 327,
+     "easy": 0.9642857142857143,
+     "level": 1,
+     "practised": 0.6011560693641619,
+     "never": 0.3046875,
+     "never, hard five": 0.275,
+     "never, no LLM": 0.234375
+    },
+    {
+     "round": 6,
+     "calls": 685,
+     "easy": 0.875,
+     "level": 3,
+     "practised": 0.6416184971098265,
+     "never": 0.5078125,
+     "never, hard five": 0.3,
+     "never, no LLM": 0.3515625
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 100,
+     "easy": 0.9821428571428571,
+     "level": 1,
+     "practised": 0.4393063583815029,
+     "never": 0.1484375,
+     "never, hard five": 0.125,
+     "never, no LLM": 0
+    },
+    {
+     "round": 2,
+     "calls": 278,
+     "easy": 0.9821428571428571,
+     "level": 1,
+     "practised": 0.4913294797687861,
+     "never": 0.2265625,
+     "never, hard five": 0.125,
+     "never, no LLM": 0.125
+    },
+    {
+     "round": 3,
+     "calls": 325,
+     "easy": 0.9642857142857143,
+     "level": 1,
+     "practised": 0.5086705202312138,
+     "never": 0.2421875,
+     "never, hard five": 0.125,
+     "never, no LLM": 0.1484375
+    },
+    {
+     "round": 6,
+     "calls": 753,
+     "easy": 0.875,
+     "level": 2,
+     "practised": 0.5433526011560693,
+     "never": 0.3046875,
+     "never, hard five": 0.275,
+     "never, no LLM": 0.2109375
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 129,
+     "easy": 0.9821428571428571,
+     "level": 1,
+     "practised": 0.4508670520231214,
+     "never": 0.1484375,
+     "never, hard five": 0.15,
+     "never, no LLM": 0.03125
+    },
+    {
+     "round": 2,
+     "calls": 292,
+     "easy": 0.9642857142857143,
+     "level": 1,
+     "practised": 0.5144508670520231,
+     "never": 0.28125,
+     "never, hard five": 0.2,
+     "never, no LLM": 0.1171875
+    },
+    {
+     "round": 3,
+     "calls": 327,
+     "easy": 0.9285714285714286,
+     "level": 1,
+     "practised": 0.5433526011560693,
+     "never": 0.3046875,
+     "never, hard five": 0.325,
+     "never, no LLM": 0.203125
+    },
+    {
+     "round": 6,
+     "calls": 586,
+     "easy": 0.9464285714285714,
+     "level": 3,
+     "practised": 0.6763005780346821,
+     "never": 0.4765625,
+     "never, hard five": 0.275,
+     "never, no LLM": 0.40625
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 116,
+     "easy": 0.9821428571428571,
+     "level": 1,
+     "practised": 0.42196531791907516,
+     "never": 0.1328125,
+     "never, hard five": 0.1,
+     "never, no LLM": 0
+    },
+    {
+     "round": 2,
+     "calls": 251,
+     "easy": 0.9821428571428571,
+     "level": 1,
+     "practised": 0.6416184971098265,
+     "never": 0.3203125,
+     "never, hard five": 0.15,
+     "never, no LLM": 0.2421875
+    },
+    {
+     "round": 3,
+     "calls": 384,
+     "easy": 0.9107142857142857,
+     "level": 2,
+     "practised": 0.5375722543352601,
+     "never": 0.3046875,
+     "never, hard five": 0.175,
+     "never, no LLM": 0.2421875
+    },
+    {
+     "round": 6,
+     "calls": 593,
+     "easy": 0.9821428571428571,
+     "level": 3,
+     "practised": 0.5722543352601156,
+     "never": 0.2734375,
+     "never, hard five": 0.15,
+     "never, no LLM": 0.2265625
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 119,
+     "easy": 0.9821428571428571,
+     "level": 1,
+     "practised": 0.3988439306358382,
+     "never": 0.09375,
+     "never, hard five": 0.075,
+     "never, no LLM": 0
+    },
+    {
+     "round": 2,
+     "calls": 249,
+     "easy": 0.9107142857142857,
+     "level": 1,
+     "practised": 0.5028901734104047,
+     "never": 0.2109375,
+     "never, hard five": 0.275,
+     "never, no LLM": 0.1640625
+    },
+    {
+     "round": 3,
+     "calls": 294,
+     "easy": 0.9821428571428571,
+     "level": 1,
+     "practised": 0.5780346820809249,
+     "never": 0.25,
+     "never, hard five": 0.275,
+     "never, no LLM": 0.203125
+    },
+    {
+     "round": 6,
+     "calls": 760,
+     "easy": 0.875,
+     "level": 2,
+     "practised": 0.5780346820809249,
+     "never": 0.3671875,
+     "never, hard five": 0.275,
+     "never, no LLM": 0.234375
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 104,
+     "easy": 0.9821428571428571,
+     "level": 1,
+     "practised": 0.4508670520231214,
+     "never": 0.1953125,
+     "never, hard five": 0.175,
+     "never, no LLM": 0.0546875
+    },
+    {
+     "round": 2,
+     "calls": 285,
+     "easy": 0.9821428571428571,
+     "level": 1,
+     "practised": 0.5086705202312138,
+     "never": 0.21875,
+     "never, hard five": 0.125,
+     "never, no LLM": 0.1484375
+    },
+    {
+     "round": 3,
+     "calls": 345,
+     "easy": 0.9107142857142857,
+     "level": 1,
+     "practised": 0.5491329479768786,
+     "never": 0.265625,
+     "never, hard five": 0.25,
+     "never, no LLM": 0.203125
+    },
+    {
+     "round": 6,
+     "calls": 760,
+     "easy": 0.875,
+     "level": 3,
+     "practised": 0.5664739884393064,
+     "never": 0.2734375,
+     "never, hard five": 0.275,
+     "never, no LLM": 0.2109375
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 110,
+     "easy": 0.9107142857142857,
+     "level": 1,
+     "practised": 0.41040462427745666,
+     "never": 0.1328125,
+     "never, hard five": 0.1,
+     "never, no LLM": 0.015625
+    },
+    {
+     "round": 2,
+     "calls": 241,
+     "easy": 0.9642857142857143,
+     "level": 1,
+     "practised": 0.5202312138728323,
+     "never": 0.2421875,
+     "never, hard five": 0.125,
+     "never, no LLM": 0.171875
+    },
+    {
+     "round": 3,
+     "calls": 314,
+     "easy": 0.9821428571428571,
+     "level": 1,
+     "practised": 0.5317919075144508,
+     "never": 0.2421875,
+     "never, hard five": 0.075,
+     "never, no LLM": 0.171875
+    },
+    {
+     "round": 6,
+     "calls": 699,
+     "easy": 0.875,
+     "level": 2,
+     "practised": 0.5780346820809249,
+     "never": 0.34375,
+     "never, hard five": 0.225,
+     "never, no LLM": 0.2109375
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 101,
+     "easy": 0.9821428571428571,
+     "level": 1,
+     "practised": 0.4797687861271676,
+     "never": 0.15625,
+     "never, hard five": 0.075,
+     "never, no LLM": 0.015625
+    },
+    {
+     "round": 2,
+     "calls": 257,
+     "easy": 0.9821428571428571,
+     "level": 1,
+     "practised": 0.5375722543352601,
+     "never": 0.28125,
+     "never, hard five": 0.1,
+     "never, no LLM": 0.171875
+    },
+    {
+     "round": 3,
+     "calls": 304,
+     "easy": 0.9821428571428571,
+     "level": 1,
+     "practised": 0.5433526011560693,
+     "never": 0.2421875,
+     "never, hard five": 0.1,
+     "never, no LLM": 0.171875
+    },
+    {
+     "round": 6,
+     "calls": 772,
+     "easy": 0.875,
+     "level": 3,
+     "practised": 0.5028901734104047,
+     "never": 0.296875,
+     "never, hard five": 0.075,
+     "never, no LLM": 0.1796875
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 125,
+     "easy": 0.9821428571428571,
+     "level": 1,
+     "practised": 0.45664739884393063,
+     "never": 0.09375,
+     "never, hard five": 0.1,
+     "never, no LLM": 0
+    },
+    {
+     "round": 2,
+     "calls": 280,
+     "easy": 0.9821428571428571,
+     "level": 1,
+     "practised": 0.5202312138728323,
+     "never": 0.171875,
+     "never, hard five": 0.25,
+     "never, no LLM": 0.125
+    },
+    {
+     "round": 3,
+     "calls": 331,
+     "easy": 0.9821428571428571,
+     "level": 1,
+     "practised": 0.5433526011560693,
+     "never": 0.2265625,
+     "never, hard five": 0.225,
+     "never, no LLM": 0.171875
+    },
+    {
+     "round": 6,
+     "calls": 722,
+     "easy": 0.875,
+     "level": 2,
+     "practised": 0.5606936416184971,
+     "never": 0.2421875,
+     "never, hard five": 0.375,
+     "never, no LLM": 0.1953125
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 64,
+     "easy": 0.9821428571428571,
+     "level": 1,
+     "practised": 0.4046242774566474,
+     "never": 0.109375,
+     "never, hard five": 0.1,
+     "never, no LLM": 0.0078125
+    },
+    {
+     "round": 2,
+     "calls": 307,
+     "easy": 0.9821428571428571,
+     "level": 1,
+     "practised": 0.5491329479768786,
+     "never": 0.2421875,
+     "never, hard five": 0.1,
+     "never, no LLM": 0.1640625
+    },
+    {
+     "round": 3,
+     "calls": 367,
+     "easy": 0.9821428571428571,
+     "level": 1,
+     "practised": 0.5606936416184971,
+     "never": 0.265625,
+     "never, hard five": 0.1,
+     "never, no LLM": 0.1640625
+    },
+    {
+     "round": 6,
+     "calls": 719,
+     "easy": 0.9821428571428571,
+     "level": 3,
+     "practised": 0.7052023121387283,
+     "never": 0.3828125,
+     "never, hard five": 0.25,
+     "never, no LLM": 0.3515625
+    }
+   ]
+  ]
+ },
+ {
+  "starter": "all",
+  "order": "levels",
+  "review": 0,
+  "maps": [
+   [
+    {
+     "round": 1,
+     "calls": 8,
+     "easy": 0.875,
+     "level": 1,
+     "practised": 0.6589595375722543,
+     "never": 0.3984375,
+     "never, hard five": 0.45,
+     "never, no LLM": 0.3984375
+    },
+    {
+     "round": 2,
+     "calls": 34,
+     "easy": 0.8392857142857143,
+     "level": 2,
+     "practised": 0.6878612716763006,
+     "never": 0.6015625,
+     "never, hard five": 0.45,
+     "never, no LLM": 0.59375
+    },
+    {
+     "round": 3,
+     "calls": 53,
+     "easy": 0.875,
+     "level": 3,
+     "practised": 0.8034682080924855,
+     "never": 0.515625,
+     "never, hard five": 0.525,
+     "never, no LLM": 0.5078125
+    },
+    {
+     "round": 6,
+     "calls": 54,
+     "easy": 0.9821428571428571,
+     "level": 3,
+     "practised": 0.9017341040462428,
+     "never": 0.46875,
+     "never, hard five": 0.625,
+     "never, no LLM": 0.4609375
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 1,
+     "easy": 0.875,
+     "level": 1,
+     "practised": 0.5953757225433526,
+     "never": 0.3828125,
+     "never, hard five": 0.375,
+     "never, no LLM": 0.375
+    },
+    {
+     "round": 2,
+     "calls": 11,
+     "easy": 0.8928571428571429,
+     "level": 2,
+     "practised": 0.7803468208092486,
+     "never": 0.6171875,
+     "never, hard five": 0.7,
+     "never, no LLM": 0.609375
+    },
+    {
+     "round": 3,
+     "calls": 17,
+     "easy": 0.9821428571428571,
+     "level": 3,
+     "practised": 0.8959537572254336,
+     "never": 0.640625,
+     "never, hard five": 0.675,
+     "never, no LLM": 0.6328125
+    },
+    {
+     "round": 6,
+     "calls": 31,
+     "easy": 0.9107142857142857,
+     "level": 3,
+     "practised": 0.9190751445086706,
+     "never": 0.59375,
+     "never, hard five": 0.625,
+     "never, no LLM": 0.5859375
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 2,
+     "easy": 0.7857142857142857,
+     "level": 1,
+     "practised": 0.6416184971098265,
+     "never": 0.34375,
+     "never, hard five": 0.275,
+     "never, no LLM": 0.3359375
+    },
+    {
+     "round": 2,
+     "calls": 13,
+     "easy": 0.8392857142857143,
+     "level": 2,
+     "practised": 0.7745664739884393,
+     "never": 0.5,
+     "never, hard five": 0.45,
+     "never, no LLM": 0.4921875
+    },
+    {
+     "round": 3,
+     "calls": 26,
+     "easy": 0.875,
+     "level": 3,
+     "practised": 0.7861271676300579,
+     "never": 0.5703125,
+     "never, hard five": 0.6,
+     "never, no LLM": 0.5625
+    },
+    {
+     "round": 6,
+     "calls": 39,
+     "easy": 0.875,
+     "level": 3,
+     "practised": 0.8208092485549133,
+     "never": 0.578125,
+     "never, hard five": 0.55,
+     "never, no LLM": 0.5546875
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 0,
+     "easy": 0.8571428571428571,
+     "level": 1,
+     "practised": 0.6069364161849711,
+     "never": 0.3828125,
+     "never, hard five": 0.35,
+     "never, no LLM": 0.375
+    },
+    {
+     "round": 2,
+     "calls": 11,
+     "easy": 0.75,
+     "level": 2,
+     "practised": 0.7225433526011561,
+     "never": 0.6015625,
+     "never, hard five": 0.55,
+     "never, no LLM": 0.578125
+    },
+    {
+     "round": 3,
+     "calls": 34,
+     "easy": 0.875,
+     "level": 3,
+     "practised": 0.8034682080924855,
+     "never": 0.546875,
+     "never, hard five": 0.575,
+     "never, no LLM": 0.53125
+    },
+    {
+     "round": 6,
+     "calls": 36,
+     "easy": 0.9285714285714286,
+     "level": 3,
+     "practised": 0.8670520231213873,
+     "never": 0.5546875,
+     "never, hard five": 0.625,
+     "never, no LLM": 0.546875
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 1,
+     "easy": 0.8571428571428571,
+     "level": 1,
+     "practised": 0.6127167630057804,
+     "never": 0.421875,
+     "never, hard five": 0.325,
+     "never, no LLM": 0.4140625
+    },
+    {
+     "round": 2,
+     "calls": 11,
+     "easy": 0.8928571428571429,
+     "level": 2,
+     "practised": 0.7861271676300579,
+     "never": 0.4921875,
+     "never, hard five": 0.35,
+     "never, no LLM": 0.484375
+    },
+    {
+     "round": 3,
+     "calls": 21,
+     "easy": 0.9821428571428571,
+     "level": 3,
+     "practised": 0.8670520231213873,
+     "never": 0.5078125,
+     "never, hard five": 0.7,
+     "never, no LLM": 0.4921875
+    },
+    {
+     "round": 6,
+     "calls": 24,
+     "easy": 0.9107142857142857,
+     "level": 3,
+     "practised": 0.9248554913294798,
+     "never": 0.5703125,
+     "never, hard five": 0.675,
+     "never, no LLM": 0.5625
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 2,
+     "easy": 0.7321428571428571,
+     "level": 1,
+     "practised": 0.6127167630057804,
+     "never": 0.4140625,
+     "never, hard five": 0.575,
+     "never, no LLM": 0.40625
+    },
+    {
+     "round": 2,
+     "calls": 29,
+     "easy": 0.6785714285714286,
+     "level": 2,
+     "practised": 0.5433526011560693,
+     "never": 0.421875,
+     "never, hard five": 0.45,
+     "never, no LLM": 0.40625
+    },
+    {
+     "round": 3,
+     "calls": 60,
+     "easy": 0.875,
+     "level": 3,
+     "practised": 0.7976878612716763,
+     "never": 0.5234375,
+     "never, hard five": 0.5,
+     "never, no LLM": 0.515625
+    },
+    {
+     "round": 6,
+     "calls": 60,
+     "easy": 0.875,
+     "level": 3,
+     "practised": 0.861271676300578,
+     "never": 0.515625,
+     "never, hard five": 0.625,
+     "never, no LLM": 0.5
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 4,
+     "easy": 0.875,
+     "level": 1,
+     "practised": 0.6473988439306358,
+     "never": 0.4140625,
+     "never, hard five": 0.475,
+     "never, no LLM": 0.40625
+    },
+    {
+     "round": 2,
+     "calls": 11,
+     "easy": 0.875,
+     "level": 2,
+     "practised": 0.7687861271676301,
+     "never": 0.578125,
+     "never, hard five": 0.575,
+     "never, no LLM": 0.5703125
+    },
+    {
+     "round": 3,
+     "calls": 13,
+     "easy": 0.9642857142857143,
+     "level": 3,
+     "practised": 0.8265895953757225,
+     "never": 0.53125,
+     "never, hard five": 0.5,
+     "never, no LLM": 0.515625
+    },
+    {
+     "round": 6,
+     "calls": 28,
+     "easy": 0.875,
+     "level": 3,
+     "practised": 0.791907514450867,
+     "never": 0.59375,
+     "never, hard five": 0.6,
+     "never, no LLM": 0.5859375
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 1,
+     "easy": 0.875,
+     "level": 1,
+     "practised": 0.6705202312138728,
+     "never": 0.5390625,
+     "never, hard five": 0.45,
+     "never, no LLM": 0.5390625
+    },
+    {
+     "round": 2,
+     "calls": 8,
+     "easy": 0.6607142857142857,
+     "level": 2,
+     "practised": 0.7225433526011561,
+     "never": 0.6328125,
+     "never, hard five": 0.725,
+     "never, no LLM": 0.6328125
+    },
+    {
+     "round": 3,
+     "calls": 20,
+     "easy": 0.875,
+     "level": 3,
+     "practised": 0.8034682080924855,
+     "never": 0.640625,
+     "never, hard five": 0.65,
+     "never, no LLM": 0.6328125
+    },
+    {
+     "round": 6,
+     "calls": 31,
+     "easy": 0.875,
+     "level": 3,
+     "practised": 0.8959537572254336,
+     "never": 0.59375,
+     "never, hard five": 0.575,
+     "never, no LLM": 0.5859375
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 5,
+     "easy": 0.875,
+     "level": 1,
+     "practised": 0.6242774566473989,
+     "never": 0.390625,
+     "never, hard five": 0.35,
+     "never, no LLM": 0.390625
+    },
+    {
+     "round": 2,
+     "calls": 17,
+     "easy": 0.875,
+     "level": 2,
+     "practised": 0.8034682080924855,
+     "never": 0.4765625,
+     "never, hard five": 0.5,
+     "never, no LLM": 0.4609375
+    },
+    {
+     "round": 3,
+     "calls": 23,
+     "easy": 0.9821428571428571,
+     "level": 3,
+     "practised": 0.8670520231213873,
+     "never": 0.5078125,
+     "never, hard five": 0.55,
+     "never, no LLM": 0.4921875
+    },
+    {
+     "round": 6,
+     "calls": 29,
+     "easy": 0.9107142857142857,
+     "level": 3,
+     "practised": 0.8901734104046243,
+     "never": 0.53125,
+     "never, hard five": 0.675,
+     "never, no LLM": 0.5234375
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 10,
+     "easy": 0.8571428571428571,
+     "level": 1,
+     "practised": 0.6184971098265896,
+     "never": 0.3671875,
+     "never, hard five": 0.65,
+     "never, no LLM": 0.3671875
+    },
+    {
+     "round": 2,
+     "calls": 27,
+     "easy": 0.9821428571428571,
+     "level": 2,
+     "practised": 0.7803468208092486,
+     "never": 0.5546875,
+     "never, hard five": 0.55,
+     "never, no LLM": 0.5390625
+    },
+    {
+     "round": 3,
+     "calls": 32,
+     "easy": 0.9464285714285714,
+     "level": 3,
+     "practised": 0.861271676300578,
+     "never": 0.4609375,
+     "never, hard five": 0.65,
+     "never, no LLM": 0.453125
+    },
+    {
+     "round": 6,
+     "calls": 36,
+     "easy": 0.9285714285714286,
+     "level": 3,
+     "practised": 0.884393063583815,
+     "never": 0.5,
+     "never, hard five": 0.625,
+     "never, no LLM": 0.4921875
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 2,
+     "easy": 0.875,
+     "level": 1,
+     "practised": 0.653179190751445,
+     "never": 0.40625,
+     "never, hard five": 0.425,
+     "never, no LLM": 0.40625
+    },
+    {
+     "round": 2,
+     "calls": 15,
+     "easy": 0.875,
+     "level": 2,
+     "practised": 0.8092485549132948,
+     "never": 0.6015625,
+     "never, hard five": 0.65,
+     "never, no LLM": 0.59375
+    },
+    {
+     "round": 3,
+     "calls": 19,
+     "easy": 0.9821428571428571,
+     "level": 3,
+     "practised": 0.8959537572254336,
+     "never": 0.546875,
+     "never, hard five": 0.65,
+     "never, no LLM": 0.5390625
+    },
+    {
+     "round": 6,
+     "calls": 29,
+     "easy": 0.875,
+     "level": 3,
+     "practised": 0.8439306358381503,
+     "never": 0.5234375,
+     "never, hard five": 0.6,
+     "never, no LLM": 0.515625
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 2,
+     "easy": 0.875,
+     "level": 1,
+     "practised": 0.6763005780346821,
+     "never": 0.3828125,
+     "never, hard five": 0.325,
+     "never, no LLM": 0.3828125
+    },
+    {
+     "round": 2,
+     "calls": 13,
+     "easy": 0.875,
+     "level": 2,
+     "practised": 0.7687861271676301,
+     "never": 0.546875,
+     "never, hard five": 0.5,
+     "never, no LLM": 0.5390625
+    },
+    {
+     "round": 3,
+     "calls": 17,
+     "easy": 0.875,
+     "level": 3,
+     "practised": 0.815028901734104,
+     "never": 0.6015625,
+     "never, hard five": 0.625,
+     "never, no LLM": 0.59375
+    },
+    {
+     "round": 6,
+     "calls": 27,
+     "easy": 0.875,
+     "level": 3,
+     "practised": 0.8554913294797688,
+     "never": 0.5078125,
+     "never, hard five": 0.55,
+     "never, no LLM": 0.5
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 5,
+     "easy": 0.9285714285714286,
+     "level": 1,
+     "practised": 0.6184971098265896,
+     "never": 0.3828125,
+     "never, hard five": 0.625,
+     "never, no LLM": 0.3828125
+    },
+    {
+     "round": 2,
+     "calls": 16,
+     "easy": 0.8571428571428571,
+     "level": 2,
+     "practised": 0.7283236994219653,
+     "never": 0.5625,
+     "never, hard five": 0.575,
+     "never, no LLM": 0.546875
+    },
+    {
+     "round": 3,
+     "calls": 41,
+     "easy": 0.7678571428571429,
+     "level": 3,
+     "practised": 0.7109826589595376,
+     "never": 0.5703125,
+     "never, hard five": 0.6,
+     "never, no LLM": 0.5546875
+    },
+    {
+     "round": 6,
+     "calls": 44,
+     "easy": 0.875,
+     "level": 3,
+     "practised": 0.838150289017341,
+     "never": 0.5078125,
+     "never, hard five": 0.6,
+     "never, no LLM": 0.5
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 2,
+     "easy": 0.9107142857142857,
+     "level": 1,
+     "practised": 0.5780346820809249,
+     "never": 0.3125,
+     "never, hard five": 0.325,
+     "never, no LLM": 0.3046875
+    },
+    {
+     "round": 2,
+     "calls": 13,
+     "easy": 0.6428571428571429,
+     "level": 2,
+     "practised": 0.6763005780346821,
+     "never": 0.5234375,
+     "never, hard five": 0.35,
+     "never, no LLM": 0.515625
+    },
+    {
+     "round": 3,
+     "calls": 18,
+     "easy": 0.8928571428571429,
+     "level": 3,
+     "practised": 0.8439306358381503,
+     "never": 0.5859375,
+     "never, hard five": 0.575,
+     "never, no LLM": 0.578125
+    },
+    {
+     "round": 6,
+     "calls": 27,
+     "easy": 0.9642857142857143,
+     "level": 3,
+     "practised": 0.8497109826589595,
+     "never": 0.578125,
+     "never, hard five": 0.575,
+     "never, no LLM": 0.5703125
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 4,
+     "easy": 0.8392857142857143,
+     "level": 1,
+     "practised": 0.5722543352601156,
+     "never": 0.359375,
+     "never, hard five": 0.475,
+     "never, no LLM": 0.3359375
+    },
+    {
+     "round": 2,
+     "calls": 32,
+     "easy": 0.875,
+     "level": 2,
+     "practised": 0.7398843930635838,
+     "never": 0.6484375,
+     "never, hard five": 0.625,
+     "never, no LLM": 0.609375
+    },
+    {
+     "round": 3,
+     "calls": 56,
+     "easy": 0.875,
+     "level": 3,
+     "practised": 0.8092485549132948,
+     "never": 0.53125,
+     "never, hard five": 0.575,
+     "never, no LLM": 0.5078125
+    },
+    {
+     "round": 6,
+     "calls": 58,
+     "easy": 0.8928571428571429,
+     "level": 3,
+     "practised": 0.884393063583815,
+     "never": 0.4921875,
+     "never, hard five": 0.6,
+     "never, no LLM": 0.484375
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 1,
+     "easy": 0.9821428571428571,
+     "level": 1,
+     "practised": 0.6820809248554913,
+     "never": 0.40625,
+     "never, hard five": 0.35,
+     "never, no LLM": 0.3984375
+    },
+    {
+     "round": 2,
+     "calls": 10,
+     "easy": 0.9821428571428571,
+     "level": 2,
+     "practised": 0.8208092485549133,
+     "never": 0.625,
+     "never, hard five": 0.525,
+     "never, no LLM": 0.6171875
+    },
+    {
+     "round": 3,
+     "calls": 15,
+     "easy": 0.9821428571428571,
+     "level": 3,
+     "practised": 0.8439306358381503,
+     "never": 0.546875,
+     "never, hard five": 0.55,
+     "never, no LLM": 0.5390625
+    },
+    {
+     "round": 6,
+     "calls": 18,
+     "easy": 0.9821428571428571,
+     "level": 3,
+     "practised": 0.8901734104046243,
+     "never": 0.5546875,
+     "never, hard five": 0.65,
+     "never, no LLM": 0.546875
+    }
+   ]
+  ]
+ },
+ {
+  "starter": "all",
+  "order": "levels",
+  "review": 0.1,
+  "maps": [
+   [
+    {
+     "round": 1,
+     "calls": 7,
+     "easy": 0.9107142857142857,
+     "level": 1,
+     "practised": 0.6127167630057804,
+     "never": 0.359375,
+     "never, hard five": 0.375,
+     "never, no LLM": 0.359375
+    },
+    {
+     "round": 2,
+     "calls": 13,
+     "easy": 0.6607142857142857,
+     "level": 2,
+     "practised": 0.7225433526011561,
+     "never": 0.53125,
+     "never, hard five": 0.5,
+     "never, no LLM": 0.53125
+    },
+    {
+     "round": 3,
+     "calls": 13,
+     "easy": 0.9464285714285714,
+     "level": 3,
+     "practised": 0.8439306358381503,
+     "never": 0.5703125,
+     "never, hard five": 0.5,
+     "never, no LLM": 0.5546875
+    },
+    {
+     "round": 6,
+     "calls": 16,
+     "easy": 0.9464285714285714,
+     "level": 3,
+     "practised": 0.8670520231213873,
+     "never": 0.5,
+     "never, hard five": 0.525,
+     "never, no LLM": 0.4921875
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 1,
+     "easy": 0.9285714285714286,
+     "level": 1,
+     "practised": 0.6242774566473989,
+     "never": 0.40625,
+     "never, hard five": 0.25,
+     "never, no LLM": 0.3984375
+    },
+    {
+     "round": 2,
+     "calls": 10,
+     "easy": 0.875,
+     "level": 2,
+     "practised": 0.7630057803468208,
+     "never": 0.59375,
+     "never, hard five": 0.5,
+     "never, no LLM": 0.5859375
+    },
+    {
+     "round": 3,
+     "calls": 17,
+     "easy": 0.9107142857142857,
+     "level": 3,
+     "practised": 0.8728323699421965,
+     "never": 0.6015625,
+     "never, hard five": 0.5,
+     "never, no LLM": 0.59375
+    },
+    {
+     "round": 6,
+     "calls": 20,
+     "easy": 0.9821428571428571,
+     "level": 3,
+     "practised": 0.9075144508670521,
+     "never": 0.5859375,
+     "never, hard five": 0.575,
+     "never, no LLM": 0.5703125
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 2,
+     "easy": 0.8928571428571429,
+     "level": 1,
+     "practised": 0.6184971098265896,
+     "never": 0.453125,
+     "never, hard five": 0.45,
+     "never, no LLM": 0.4375
+    },
+    {
+     "round": 2,
+     "calls": 20,
+     "easy": 0.625,
+     "level": 2,
+     "practised": 0.6358381502890174,
+     "never": 0.59375,
+     "never, hard five": 0.55,
+     "never, no LLM": 0.5859375
+    },
+    {
+     "round": 3,
+     "calls": 31,
+     "easy": 0.875,
+     "level": 3,
+     "practised": 0.8034682080924855,
+     "never": 0.546875,
+     "never, hard five": 0.575,
+     "never, no LLM": 0.5390625
+    },
+    {
+     "round": 6,
+     "calls": 35,
+     "easy": 0.8928571428571429,
+     "level": 3,
+     "practised": 0.8728323699421965,
+     "never": 0.5625,
+     "never, hard five": 0.625,
+     "never, no LLM": 0.5546875
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 1,
+     "easy": 0.9821428571428571,
+     "level": 1,
+     "practised": 0.6184971098265896,
+     "never": 0.3203125,
+     "never, hard five": 0.375,
+     "never, no LLM": 0.3125
+    },
+    {
+     "round": 2,
+     "calls": 5,
+     "easy": 0.875,
+     "level": 2,
+     "practised": 0.7052023121387283,
+     "never": 0.5,
+     "never, hard five": 0.4,
+     "never, no LLM": 0.4921875
+    },
+    {
+     "round": 3,
+     "calls": 35,
+     "easy": 0.875,
+     "level": 3,
+     "practised": 0.7514450867052023,
+     "never": 0.5078125,
+     "never, hard five": 0.525,
+     "never, no LLM": 0.5
+    },
+    {
+     "round": 6,
+     "calls": 47,
+     "easy": 0.9285714285714286,
+     "level": 3,
+     "practised": 0.8786127167630058,
+     "never": 0.453125,
+     "never, hard five": 0.5,
+     "never, no LLM": 0.4453125
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 2,
+     "easy": 0.9107142857142857,
+     "level": 1,
+     "practised": 0.6184971098265896,
+     "never": 0.3671875,
+     "never, hard five": 0.475,
+     "never, no LLM": 0.3515625
+    },
+    {
+     "round": 2,
+     "calls": 9,
+     "easy": 0.7857142857142857,
+     "level": 2,
+     "practised": 0.7456647398843931,
+     "never": 0.5859375,
+     "never, hard five": 0.65,
+     "never, no LLM": 0.578125
+    },
+    {
+     "round": 3,
+     "calls": 21,
+     "easy": 0.875,
+     "level": 3,
+     "practised": 0.7803468208092486,
+     "never": 0.46875,
+     "never, hard five": 0.675,
+     "never, no LLM": 0.4609375
+    },
+    {
+     "round": 6,
+     "calls": 27,
+     "easy": 0.9107142857142857,
+     "level": 3,
+     "practised": 0.861271676300578,
+     "never": 0.4375,
+     "never, hard five": 0.675,
+     "never, no LLM": 0.4296875
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 2,
+     "easy": 0.9821428571428571,
+     "level": 1,
+     "practised": 0.6589595375722543,
+     "never": 0.34375,
+     "never, hard five": 0.475,
+     "never, no LLM": 0.328125
+    },
+    {
+     "round": 2,
+     "calls": 17,
+     "easy": 0.9821428571428571,
+     "level": 2,
+     "practised": 0.7745664739884393,
+     "never": 0.5546875,
+     "never, hard five": 0.7,
+     "never, no LLM": 0.546875
+    },
+    {
+     "round": 3,
+     "calls": 27,
+     "easy": 0.8928571428571429,
+     "level": 3,
+     "practised": 0.8323699421965318,
+     "never": 0.3984375,
+     "never, hard five": 0.6,
+     "never, no LLM": 0.390625
+    },
+    {
+     "round": 6,
+     "calls": 29,
+     "easy": 0.9285714285714286,
+     "level": 3,
+     "practised": 0.861271676300578,
+     "never": 0.4296875,
+     "never, hard five": 0.55,
+     "never, no LLM": 0.421875
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 2,
+     "easy": 0.875,
+     "level": 1,
+     "practised": 0.6416184971098265,
+     "never": 0.5078125,
+     "never, hard five": 0.425,
+     "never, no LLM": 0.5
+    },
+    {
+     "round": 2,
+     "calls": 13,
+     "easy": 0.875,
+     "level": 2,
+     "practised": 0.7225433526011561,
+     "never": 0.4921875,
+     "never, hard five": 0.75,
+     "never, no LLM": 0.484375
+    },
+    {
+     "round": 3,
+     "calls": 23,
+     "easy": 0.875,
+     "level": 3,
+     "practised": 0.8208092485549133,
+     "never": 0.546875,
+     "never, hard five": 0.7,
+     "never, no LLM": 0.53125
+    },
+    {
+     "round": 6,
+     "calls": 31,
+     "easy": 0.875,
+     "level": 3,
+     "practised": 0.7976878612716763,
+     "never": 0.4609375,
+     "never, hard five": 0.725,
+     "never, no LLM": 0.453125
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 0,
+     "easy": 0.9821428571428571,
+     "level": 1,
+     "practised": 0.6763005780346821,
+     "never": 0.5,
+     "never, hard five": 0.4,
+     "never, no LLM": 0.4921875
+    },
+    {
+     "round": 2,
+     "calls": 3,
+     "easy": 0.9642857142857143,
+     "level": 2,
+     "practised": 0.8554913294797688,
+     "never": 0.53125,
+     "never, hard five": 0.65,
+     "never, no LLM": 0.5
+    },
+    {
+     "round": 3,
+     "calls": 4,
+     "easy": 0.8571428571428571,
+     "level": 3,
+     "practised": 0.9075144508670521,
+     "never": 0.5625,
+     "never, hard five": 0.625,
+     "never, no LLM": 0.5546875
+    },
+    {
+     "round": 6,
+     "calls": 6,
+     "easy": 0.9642857142857143,
+     "level": 3,
+     "practised": 0.9479768786127167,
+     "never": 0.59375,
+     "never, hard five": 0.575,
+     "never, no LLM": 0.5859375
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 5,
+     "easy": 0.875,
+     "level": 1,
+     "practised": 0.653179190751445,
+     "never": 0.4765625,
+     "never, hard five": 0.525,
+     "never, no LLM": 0.4765625
+    },
+    {
+     "round": 2,
+     "calls": 11,
+     "easy": 0.875,
+     "level": 2,
+     "practised": 0.7976878612716763,
+     "never": 0.5546875,
+     "never, hard five": 0.45,
+     "never, no LLM": 0.546875
+    },
+    {
+     "round": 3,
+     "calls": 21,
+     "easy": 0.875,
+     "level": 3,
+     "practised": 0.8323699421965318,
+     "never": 0.59375,
+     "never, hard five": 0.625,
+     "never, no LLM": 0.5859375
+    },
+    {
+     "round": 6,
+     "calls": 35,
+     "easy": 0.875,
+     "level": 3,
+     "practised": 0.8439306358381503,
+     "never": 0.6015625,
+     "never, hard five": 0.575,
+     "never, no LLM": 0.59375
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 10,
+     "easy": 0.9821428571428571,
+     "level": 1,
+     "practised": 0.7225433526011561,
+     "never": 0.40625,
+     "never, hard five": 0.35,
+     "never, no LLM": 0.3984375
+    },
+    {
+     "round": 2,
+     "calls": 13,
+     "easy": 0.9821428571428571,
+     "level": 2,
+     "practised": 0.7572254335260116,
+     "never": 0.5546875,
+     "never, hard five": 0.325,
+     "never, no LLM": 0.546875
+    },
+    {
+     "round": 3,
+     "calls": 23,
+     "easy": 0.875,
+     "level": 3,
+     "practised": 0.8323699421965318,
+     "never": 0.6015625,
+     "never, hard five": 0.6,
+     "never, no LLM": 0.59375
+    },
+    {
+     "round": 6,
+     "calls": 35,
+     "easy": 0.9107142857142857,
+     "level": 3,
+     "practised": 0.8728323699421965,
+     "never": 0.53125,
+     "never, hard five": 0.675,
+     "never, no LLM": 0.5234375
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 1,
+     "easy": 0.9642857142857143,
+     "level": 1,
+     "practised": 0.7283236994219653,
+     "never": 0.4765625,
+     "never, hard five": 0.375,
+     "never, no LLM": 0.4765625
+    },
+    {
+     "round": 2,
+     "calls": 21,
+     "easy": 0.875,
+     "level": 2,
+     "practised": 0.7341040462427746,
+     "never": 0.5390625,
+     "never, hard five": 0.575,
+     "never, no LLM": 0.5234375
+    },
+    {
+     "round": 3,
+     "calls": 58,
+     "easy": 0.9821428571428571,
+     "level": 3,
+     "practised": 0.7572254335260116,
+     "never": 0.5,
+     "never, hard five": 0.75,
+     "never, no LLM": 0.4921875
+    },
+    {
+     "round": 6,
+     "calls": 70,
+     "easy": 0.875,
+     "level": 3,
+     "practised": 0.8786127167630058,
+     "never": 0.546875,
+     "never, hard five": 0.625,
+     "never, no LLM": 0.5390625
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 1,
+     "easy": 0.9821428571428571,
+     "level": 1,
+     "practised": 0.6820809248554913,
+     "never": 0.375,
+     "never, hard five": 0.35,
+     "never, no LLM": 0.375
+    },
+    {
+     "round": 2,
+     "calls": 7,
+     "easy": 0.875,
+     "level": 2,
+     "practised": 0.7630057803468208,
+     "never": 0.546875,
+     "never, hard five": 0.575,
+     "never, no LLM": 0.546875
+    },
+    {
+     "round": 3,
+     "calls": 17,
+     "easy": 0.9107142857142857,
+     "level": 3,
+     "practised": 0.884393063583815,
+     "never": 0.578125,
+     "never, hard five": 0.675,
+     "never, no LLM": 0.578125
+    },
+    {
+     "round": 6,
+     "calls": 22,
+     "easy": 0.9107142857142857,
+     "level": 3,
+     "practised": 0.8959537572254336,
+     "never": 0.5234375,
+     "never, hard five": 0.625,
+     "never, no LLM": 0.515625
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 6,
+     "easy": 0.8035714285714286,
+     "level": 1,
+     "practised": 0.5953757225433526,
+     "never": 0.359375,
+     "never, hard five": 0.55,
+     "never, no LLM": 0.3359375
+    },
+    {
+     "round": 2,
+     "calls": 15,
+     "easy": 0.875,
+     "level": 2,
+     "practised": 0.8092485549132948,
+     "never": 0.59375,
+     "never, hard five": 0.475,
+     "never, no LLM": 0.5859375
+    },
+    {
+     "round": 3,
+     "calls": 15,
+     "easy": 0.9821428571428571,
+     "level": 3,
+     "practised": 0.8439306358381503,
+     "never": 0.6015625,
+     "never, hard five": 0.575,
+     "never, no LLM": 0.59375
+    },
+    {
+     "round": 6,
+     "calls": 18,
+     "easy": 0.8214285714285714,
+     "level": 3,
+     "practised": 0.8439306358381503,
+     "never": 0.546875,
+     "never, hard five": 0.55,
+     "never, no LLM": 0.5390625
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 2,
+     "easy": 0.9821428571428571,
+     "level": 1,
+     "practised": 0.6242774566473989,
+     "never": 0.3984375,
+     "never, hard five": 0.45,
+     "never, no LLM": 0.390625
+    },
+    {
+     "round": 2,
+     "calls": 7,
+     "easy": 0.9821428571428571,
+     "level": 2,
+     "practised": 0.7052023121387283,
+     "never": 0.421875,
+     "never, hard five": 0.6,
+     "never, no LLM": 0.4140625
+    },
+    {
+     "round": 3,
+     "calls": 9,
+     "easy": 0.9642857142857143,
+     "level": 3,
+     "practised": 0.8208092485549133,
+     "never": 0.515625,
+     "never, hard five": 0.625,
+     "never, no LLM": 0.5078125
+    },
+    {
+     "round": 6,
+     "calls": 12,
+     "easy": 0.9821428571428571,
+     "level": 3,
+     "practised": 0.8728323699421965,
+     "never": 0.484375,
+     "never, hard five": 0.575,
+     "never, no LLM": 0.4765625
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 5,
+     "easy": 0.8928571428571429,
+     "level": 1,
+     "practised": 0.5606936416184971,
+     "never": 0.3046875,
+     "never, hard five": 0.5,
+     "never, no LLM": 0.2890625
+    },
+    {
+     "round": 2,
+     "calls": 22,
+     "easy": 0.875,
+     "level": 2,
+     "practised": 0.7572254335260116,
+     "never": 0.5078125,
+     "never, hard five": 0.525,
+     "never, no LLM": 0.4921875
+    },
+    {
+     "round": 3,
+     "calls": 27,
+     "easy": 0.9821428571428571,
+     "level": 3,
+     "practised": 0.8554913294797688,
+     "never": 0.4921875,
+     "never, hard five": 0.55,
+     "never, no LLM": 0.484375
+    },
+    {
+     "round": 6,
+     "calls": 28,
+     "easy": 0.9642857142857143,
+     "level": 3,
+     "practised": 0.861271676300578,
+     "never": 0.5703125,
+     "never, hard five": 0.6,
+     "never, no LLM": 0.5625
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 0,
+     "easy": 0.9821428571428571,
+     "level": 1,
+     "practised": 0.6473988439306358,
+     "never": 0.4453125,
+     "never, hard five": 0.325,
+     "never, no LLM": 0.4453125
+    },
+    {
+     "round": 2,
+     "calls": 6,
+     "easy": 0.9821428571428571,
+     "level": 2,
+     "practised": 0.7514450867052023,
+     "never": 0.65625,
+     "never, hard five": 0.525,
+     "never, no LLM": 0.6484375
+    },
+    {
+     "round": 3,
+     "calls": 31,
+     "easy": 0.9821428571428571,
+     "level": 3,
+     "practised": 0.8497109826589595,
+     "never": 0.5625,
+     "never, hard five": 0.6,
+     "never, no LLM": 0.5546875
+    },
+    {
+     "round": 6,
+     "calls": 38,
+     "easy": 0.9821428571428571,
+     "level": 3,
+     "practised": 0.9364161849710982,
+     "never": 0.5625,
+     "never, hard five": 0.55,
+     "never, no LLM": 0.5546875
+    }
+   ]
+  ]
+ },
+ {
+  "starter": "all",
+  "order": "levels",
+  "review": 0.2,
+  "maps": [
+   [
+    {
+     "round": 1,
+     "calls": 7,
+     "easy": 0.9821428571428571,
+     "level": 1,
+     "practised": 0.5895953757225434,
+     "never": 0.40625,
+     "never, hard five": 0.325,
+     "never, no LLM": 0.3984375
+    },
+    {
+     "round": 2,
+     "calls": 13,
+     "easy": 0.7678571428571429,
+     "level": 2,
+     "practised": 0.7283236994219653,
+     "never": 0.6328125,
+     "never, hard five": 0.525,
+     "never, no LLM": 0.625
+    },
+    {
+     "round": 3,
+     "calls": 41,
+     "easy": 0.875,
+     "level": 3,
+     "practised": 0.7687861271676301,
+     "never": 0.5703125,
+     "never, hard five": 0.6,
+     "never, no LLM": 0.5625
+    },
+    {
+     "round": 6,
+     "calls": 48,
+     "easy": 0.875,
+     "level": 3,
+     "practised": 0.861271676300578,
+     "never": 0.484375,
+     "never, hard five": 0.625,
+     "never, no LLM": 0.46875
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 1,
+     "easy": 0.9285714285714286,
+     "level": 1,
+     "practised": 0.5953757225433526,
+     "never": 0.296875,
+     "never, hard five": 0.25,
+     "never, no LLM": 0.2890625
+    },
+    {
+     "round": 2,
+     "calls": 6,
+     "easy": 0.9821428571428571,
+     "level": 2,
+     "practised": 0.8092485549132948,
+     "never": 0.515625,
+     "never, hard five": 0.55,
+     "never, no LLM": 0.5078125
+    },
+    {
+     "round": 3,
+     "calls": 8,
+     "easy": 0.9285714285714286,
+     "level": 3,
+     "practised": 0.7976878612716763,
+     "never": 0.5546875,
+     "never, hard five": 0.625,
+     "never, no LLM": 0.546875
+    },
+    {
+     "round": 6,
+     "calls": 15,
+     "easy": 0.8928571428571429,
+     "level": 3,
+     "practised": 0.8208092485549133,
+     "never": 0.546875,
+     "never, hard five": 0.6,
+     "never, no LLM": 0.5390625
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 2,
+     "easy": 0.8928571428571429,
+     "level": 1,
+     "practised": 0.6647398843930635,
+     "never": 0.390625,
+     "never, hard five": 0.45,
+     "never, no LLM": 0.390625
+    },
+    {
+     "round": 2,
+     "calls": 6,
+     "easy": 0.8928571428571429,
+     "level": 2,
+     "practised": 0.8092485549132948,
+     "never": 0.4609375,
+     "never, hard five": 0.425,
+     "never, no LLM": 0.4375
+    },
+    {
+     "round": 3,
+     "calls": 18,
+     "easy": 0.8928571428571429,
+     "level": 3,
+     "practised": 0.8208092485549133,
+     "never": 0.625,
+     "never, hard five": 0.625,
+     "never, no LLM": 0.609375
+    },
+    {
+     "round": 6,
+     "calls": 21,
+     "easy": 0.8928571428571429,
+     "level": 3,
+     "practised": 0.930635838150289,
+     "never": 0.578125,
+     "never, hard five": 0.65,
+     "never, no LLM": 0.5703125
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 0,
+     "easy": 0.9464285714285714,
+     "level": 1,
+     "practised": 0.6011560693641619,
+     "never": 0.34375,
+     "never, hard five": 0.275,
+     "never, no LLM": 0.3359375
+    },
+    {
+     "round": 2,
+     "calls": 6,
+     "easy": 0.9107142857142857,
+     "level": 2,
+     "practised": 0.7803468208092486,
+     "never": 0.484375,
+     "never, hard five": 0.35,
+     "never, no LLM": 0.4765625
+    },
+    {
+     "round": 3,
+     "calls": 32,
+     "easy": 0.8571428571428571,
+     "level": 2,
+     "practised": 0.7514450867052023,
+     "never": 0.53125,
+     "never, hard five": 0.4,
+     "never, no LLM": 0.5234375
+    },
+    {
+     "round": 6,
+     "calls": 37,
+     "easy": 0.9285714285714286,
+     "level": 3,
+     "practised": 0.8959537572254336,
+     "never": 0.5,
+     "never, hard five": 0.575,
+     "never, no LLM": 0.4921875
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 2,
+     "easy": 0.875,
+     "level": 1,
+     "practised": 0.5664739884393064,
+     "never": 0.359375,
+     "never, hard five": 0.4,
+     "never, no LLM": 0.359375
+    },
+    {
+     "round": 2,
+     "calls": 7,
+     "easy": 0.9464285714285714,
+     "level": 2,
+     "practised": 0.8034682080924855,
+     "never": 0.5859375,
+     "never, hard five": 0.575,
+     "never, no LLM": 0.5703125
+    },
+    {
+     "round": 3,
+     "calls": 18,
+     "easy": 0.9821428571428571,
+     "level": 3,
+     "practised": 0.8670520231213873,
+     "never": 0.59375,
+     "never, hard five": 0.625,
+     "never, no LLM": 0.5859375
+    },
+    {
+     "round": 6,
+     "calls": 26,
+     "easy": 0.9285714285714286,
+     "level": 3,
+     "practised": 0.9075144508670521,
+     "never": 0.6015625,
+     "never, hard five": 0.675,
+     "never, no LLM": 0.59375
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 3,
+     "easy": 0.8571428571428571,
+     "level": 1,
+     "practised": 0.6242774566473989,
+     "never": 0.375,
+     "never, hard five": 0.475,
+     "never, no LLM": 0.3671875
+    },
+    {
+     "round": 2,
+     "calls": 4,
+     "easy": 0.875,
+     "level": 2,
+     "practised": 0.7167630057803468,
+     "never": 0.5,
+     "never, hard five": 0.575,
+     "never, no LLM": 0.4921875
+    },
+    {
+     "round": 3,
+     "calls": 38,
+     "easy": 0.9464285714285714,
+     "level": 3,
+     "practised": 0.7572254335260116,
+     "never": 0.5,
+     "never, hard five": 0.6,
+     "never, no LLM": 0.4921875
+    },
+    {
+     "round": 6,
+     "calls": 51,
+     "easy": 0.8928571428571429,
+     "level": 3,
+     "practised": 0.8439306358381503,
+     "never": 0.4765625,
+     "never, hard five": 0.575,
+     "never, no LLM": 0.46875
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 2,
+     "easy": 0.6785714285714286,
+     "level": 1,
+     "practised": 0.5028901734104047,
+     "never": 0.3671875,
+     "never, hard five": 0.475,
+     "never, no LLM": 0.3515625
+    },
+    {
+     "round": 2,
+     "calls": 8,
+     "easy": 0.9464285714285714,
+     "level": 2,
+     "practised": 0.7052023121387283,
+     "never": 0.46875,
+     "never, hard five": 0.575,
+     "never, no LLM": 0.4453125
+    },
+    {
+     "round": 3,
+     "calls": 44,
+     "easy": 0.9642857142857143,
+     "level": 3,
+     "practised": 0.7398843930635838,
+     "never": 0.53125,
+     "never, hard five": 0.625,
+     "never, no LLM": 0.515625
+    },
+    {
+     "round": 6,
+     "calls": 53,
+     "easy": 0.875,
+     "level": 3,
+     "practised": 0.8323699421965318,
+     "never": 0.5234375,
+     "never, hard five": 0.575,
+     "never, no LLM": 0.515625
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 2,
+     "easy": 0.9821428571428571,
+     "level": 1,
+     "practised": 0.7052023121387283,
+     "never": 0.484375,
+     "never, hard five": 0.45,
+     "never, no LLM": 0.46875
+    },
+    {
+     "round": 2,
+     "calls": 7,
+     "easy": 0.9107142857142857,
+     "level": 2,
+     "practised": 0.8034682080924855,
+     "never": 0.4765625,
+     "never, hard five": 0.6,
+     "never, no LLM": 0.46875
+    },
+    {
+     "round": 3,
+     "calls": 9,
+     "easy": 0.9642857142857143,
+     "level": 3,
+     "practised": 0.838150289017341,
+     "never": 0.5078125,
+     "never, hard five": 0.675,
+     "never, no LLM": 0.5
+    },
+    {
+     "round": 6,
+     "calls": 27,
+     "easy": 0.9285714285714286,
+     "level": 3,
+     "practised": 0.8786127167630058,
+     "never": 0.546875,
+     "never, hard five": 0.65,
+     "never, no LLM": 0.5390625
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 4,
+     "easy": 0.8928571428571429,
+     "level": 1,
+     "practised": 0.6763005780346821,
+     "never": 0.46875,
+     "never, hard five": 0.525,
+     "never, no LLM": 0.46875
+    },
+    {
+     "round": 2,
+     "calls": 8,
+     "easy": 0.875,
+     "level": 2,
+     "practised": 0.7514450867052023,
+     "never": 0.5625,
+     "never, hard five": 0.625,
+     "never, no LLM": 0.5625
+    },
+    {
+     "round": 3,
+     "calls": 35,
+     "easy": 0.875,
+     "level": 3,
+     "practised": 0.7167630057803468,
+     "never": 0.4921875,
+     "never, hard five": 0.7,
+     "never, no LLM": 0.484375
+    },
+    {
+     "round": 6,
+     "calls": 41,
+     "easy": 0.875,
+     "level": 3,
+     "practised": 0.930635838150289,
+     "never": 0.609375,
+     "never, hard five": 0.625,
+     "never, no LLM": 0.6015625
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 11,
+     "easy": 0.9821428571428571,
+     "level": 1,
+     "practised": 0.6878612716763006,
+     "never": 0.4140625,
+     "never, hard five": 0.35,
+     "never, no LLM": 0.3984375
+    },
+    {
+     "round": 2,
+     "calls": 13,
+     "easy": 0.9464285714285714,
+     "level": 2,
+     "practised": 0.8208092485549133,
+     "never": 0.578125,
+     "never, hard five": 0.575,
+     "never, no LLM": 0.5703125
+    },
+    {
+     "round": 3,
+     "calls": 18,
+     "easy": 0.9107142857142857,
+     "level": 3,
+     "practised": 0.8670520231213873,
+     "never": 0.578125,
+     "never, hard five": 0.575,
+     "never, no LLM": 0.5703125
+    },
+    {
+     "round": 6,
+     "calls": 19,
+     "easy": 0.9285714285714286,
+     "level": 3,
+     "practised": 0.9132947976878613,
+     "never": 0.5703125,
+     "never, hard five": 0.6,
+     "never, no LLM": 0.5625
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 1,
+     "easy": 0.9821428571428571,
+     "level": 1,
+     "practised": 0.6647398843930635,
+     "never": 0.375,
+     "never, hard five": 0.3,
+     "never, no LLM": 0.3671875
+    },
+    {
+     "round": 2,
+     "calls": 10,
+     "easy": 0.875,
+     "level": 2,
+     "practised": 0.6763005780346821,
+     "never": 0.4140625,
+     "never, hard five": 0.4,
+     "never, no LLM": 0.3984375
+    },
+    {
+     "round": 3,
+     "calls": 36,
+     "easy": 0.875,
+     "level": 3,
+     "practised": 0.8092485549132948,
+     "never": 0.4921875,
+     "never, hard five": 0.475,
+     "never, no LLM": 0.4765625
+    },
+    {
+     "round": 6,
+     "calls": 39,
+     "easy": 0.875,
+     "level": 3,
+     "practised": 0.861271676300578,
+     "never": 0.4921875,
+     "never, hard five": 0.5,
+     "never, no LLM": 0.484375
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 1,
+     "easy": 0.9821428571428571,
+     "level": 1,
+     "practised": 0.6589595375722543,
+     "never": 0.3984375,
+     "never, hard five": 0.375,
+     "never, no LLM": 0.390625
+    },
+    {
+     "round": 2,
+     "calls": 6,
+     "easy": 0.8928571428571429,
+     "level": 2,
+     "practised": 0.7861271676300579,
+     "never": 0.5234375,
+     "never, hard five": 0.575,
+     "never, no LLM": 0.5234375
+    },
+    {
+     "round": 3,
+     "calls": 10,
+     "easy": 0.9107142857142857,
+     "level": 3,
+     "practised": 0.8265895953757225,
+     "never": 0.578125,
+     "never, hard five": 0.6,
+     "never, no LLM": 0.5625
+    },
+    {
+     "round": 6,
+     "calls": 20,
+     "easy": 0.9821428571428571,
+     "level": 3,
+     "practised": 0.8728323699421965,
+     "never": 0.625,
+     "never, hard five": 0.575,
+     "never, no LLM": 0.6171875
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 6,
+     "easy": 0.875,
+     "level": 1,
+     "practised": 0.6127167630057804,
+     "never": 0.3984375,
+     "never, hard five": 0.4,
+     "never, no LLM": 0.3984375
+    },
+    {
+     "round": 2,
+     "calls": 15,
+     "easy": 0.8214285714285714,
+     "level": 2,
+     "practised": 0.7398843930635838,
+     "never": 0.5703125,
+     "never, hard five": 0.725,
+     "never, no LLM": 0.5390625
+    },
+    {
+     "round": 3,
+     "calls": 27,
+     "easy": 0.8035714285714286,
+     "level": 3,
+     "practised": 0.7861271676300579,
+     "never": 0.53125,
+     "never, hard five": 0.725,
+     "never, no LLM": 0.5234375
+    },
+    {
+     "round": 6,
+     "calls": 33,
+     "easy": 0.875,
+     "level": 3,
+     "practised": 0.8497109826589595,
+     "never": 0.484375,
+     "never, hard five": 0.625,
+     "never, no LLM": 0.4765625
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 1,
+     "easy": 0.9821428571428571,
+     "level": 1,
+     "practised": 0.6878612716763006,
+     "never": 0.40625,
+     "never, hard five": 0.325,
+     "never, no LLM": 0.390625
+    },
+    {
+     "round": 2,
+     "calls": 13,
+     "easy": 0.9821428571428571,
+     "level": 2,
+     "practised": 0.7572254335260116,
+     "never": 0.5546875,
+     "never, hard five": 0.775,
+     "never, no LLM": 0.546875
+    },
+    {
+     "round": 3,
+     "calls": 40,
+     "easy": 0.9821428571428571,
+     "level": 3,
+     "practised": 0.8323699421965318,
+     "never": 0.5859375,
+     "never, hard five": 0.725,
+     "never, no LLM": 0.5703125
+    },
+    {
+     "round": 6,
+     "calls": 44,
+     "easy": 0.875,
+     "level": 3,
+     "practised": 0.8554913294797688,
+     "never": 0.484375,
+     "never, hard five": 0.625,
+     "never, no LLM": 0.4765625
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 3,
+     "easy": 0.875,
+     "level": 1,
+     "practised": 0.5491329479768786,
+     "never": 0.3125,
+     "never, hard five": 0.35,
+     "never, no LLM": 0.3046875
+    },
+    {
+     "round": 2,
+     "calls": 13,
+     "easy": 0.875,
+     "level": 2,
+     "practised": 0.7109826589595376,
+     "never": 0.484375,
+     "never, hard five": 0.525,
+     "never, no LLM": 0.453125
+    },
+    {
+     "round": 3,
+     "calls": 50,
+     "easy": 0.875,
+     "level": 2,
+     "practised": 0.6878612716763006,
+     "never": 0.5546875,
+     "never, hard five": 0.425,
+     "never, no LLM": 0.53125
+    },
+    {
+     "round": 6,
+     "calls": 60,
+     "easy": 0.875,
+     "level": 3,
+     "practised": 0.7976878612716763,
+     "never": 0.5703125,
+     "never, hard five": 0.575,
+     "never, no LLM": 0.5625
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 0,
+     "easy": 0.9821428571428571,
+     "level": 1,
+     "practised": 0.6763005780346821,
+     "never": 0.4921875,
+     "never, hard five": 0.325,
+     "never, no LLM": 0.484375
+    },
+    {
+     "round": 2,
+     "calls": 1,
+     "easy": 0.9107142857142857,
+     "level": 2,
+     "practised": 0.815028901734104,
+     "never": 0.53125,
+     "never, hard five": 0.475,
+     "never, no LLM": 0.5234375
+    },
+    {
+     "round": 3,
+     "calls": 22,
+     "easy": 0.9821428571428571,
+     "level": 3,
+     "practised": 0.791907514450867,
+     "never": 0.5546875,
+     "never, hard five": 0.525,
+     "never, no LLM": 0.546875
+    },
+    {
+     "round": 6,
+     "calls": 29,
+     "easy": 0.9821428571428571,
+     "level": 3,
+     "practised": 0.8786127167630058,
+     "never": 0.46875,
+     "never, hard five": 0.525,
+     "never, no LLM": 0.4609375
+    }
+   ]
+  ]
+ },
+ {
+  "starter": "all",
+  "order": "levels",
+  "review": 0.35,
+  "maps": [
+   [
+    {
+     "round": 1,
+     "calls": 8,
+     "easy": 0.8571428571428571,
+     "level": 1,
+     "practised": 0.6069364161849711,
+     "never": 0.4453125,
+     "never, hard five": 0.475,
+     "never, no LLM": 0.4453125
+    },
+    {
+     "round": 2,
+     "calls": 11,
+     "easy": 0.875,
+     "level": 2,
+     "practised": 0.7341040462427746,
+     "never": 0.5,
+     "never, hard five": 0.6,
+     "never, no LLM": 0.46875
+    },
+    {
+     "round": 3,
+     "calls": 26,
+     "easy": 0.9821428571428571,
+     "level": 2,
+     "practised": 0.7456647398843931,
+     "never": 0.4921875,
+     "never, hard five": 0.55,
+     "never, no LLM": 0.484375
+    },
+    {
+     "round": 6,
+     "calls": 42,
+     "easy": 0.8571428571428571,
+     "level": 3,
+     "practised": 0.9075144508670521,
+     "never": 0.5078125,
+     "never, hard five": 0.625,
+     "never, no LLM": 0.5
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 0,
+     "easy": 0.9821428571428571,
+     "level": 1,
+     "practised": 0.630057803468208,
+     "never": 0.3359375,
+     "never, hard five": 0.45,
+     "never, no LLM": 0.328125
+    },
+    {
+     "round": 2,
+     "calls": 6,
+     "easy": 0.9821428571428571,
+     "level": 1,
+     "practised": 0.7283236994219653,
+     "never": 0.375,
+     "never, hard five": 0.525,
+     "never, no LLM": 0.3671875
+    },
+    {
+     "round": 3,
+     "calls": 11,
+     "easy": 0.8928571428571429,
+     "level": 2,
+     "practised": 0.7630057803468208,
+     "never": 0.5234375,
+     "never, hard five": 0.55,
+     "never, no LLM": 0.5078125
+    },
+    {
+     "round": 6,
+     "calls": 29,
+     "easy": 0.9107142857142857,
+     "level": 3,
+     "practised": 0.8092485549132948,
+     "never": 0.515625,
+     "never, hard five": 0.65,
+     "never, no LLM": 0.5
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 2,
+     "easy": 0.5178571428571429,
+     "level": 1,
+     "practised": 0.5317919075144508,
+     "never": 0.453125,
+     "never, hard five": 0.475,
+     "never, no LLM": 0.4453125
+    },
+    {
+     "round": 2,
+     "calls": 6,
+     "easy": 0.8392857142857143,
+     "level": 1,
+     "practised": 0.7630057803468208,
+     "never": 0.4296875,
+     "never, hard five": 0.625,
+     "never, no LLM": 0.3984375
+    },
+    {
+     "round": 3,
+     "calls": 9,
+     "easy": 0.9464285714285714,
+     "level": 3,
+     "practised": 0.815028901734104,
+     "never": 0.546875,
+     "never, hard five": 0.675,
+     "never, no LLM": 0.515625
+    },
+    {
+     "round": 6,
+     "calls": 26,
+     "easy": 0.8928571428571429,
+     "level": 3,
+     "practised": 0.7572254335260116,
+     "never": 0.53125,
+     "never, hard five": 0.575,
+     "never, no LLM": 0.5234375
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 0,
+     "easy": 0.9642857142857143,
+     "level": 1,
+     "practised": 0.630057803468208,
+     "never": 0.3359375,
+     "never, hard five": 0.325,
+     "never, no LLM": 0.3359375
+    },
+    {
+     "round": 2,
+     "calls": 0,
+     "easy": 0.9821428571428571,
+     "level": 1,
+     "practised": 0.7630057803468208,
+     "never": 0.4765625,
+     "never, hard five": 0.4,
+     "never, no LLM": 0.46875
+    },
+    {
+     "round": 3,
+     "calls": 16,
+     "easy": 0.9285714285714286,
+     "level": 2,
+     "practised": 0.8439306358381503,
+     "never": 0.578125,
+     "never, hard five": 0.525,
+     "never, no LLM": 0.5703125
+    },
+    {
+     "round": 6,
+     "calls": 28,
+     "easy": 0.9285714285714286,
+     "level": 3,
+     "practised": 0.8323699421965318,
+     "never": 0.609375,
+     "never, hard five": 0.625,
+     "never, no LLM": 0.6015625
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 1,
+     "easy": 0.9285714285714286,
+     "level": 1,
+     "practised": 0.5433526011560693,
+     "never": 0.2890625,
+     "never, hard five": 0.375,
+     "never, no LLM": 0.2890625
+    },
+    {
+     "round": 2,
+     "calls": 1,
+     "easy": 0.9821428571428571,
+     "level": 2,
+     "practised": 0.7803468208092486,
+     "never": 0.453125,
+     "never, hard five": 0.3,
+     "never, no LLM": 0.4453125
+    },
+    {
+     "round": 3,
+     "calls": 14,
+     "easy": 0.9642857142857143,
+     "level": 2,
+     "practised": 0.8034682080924855,
+     "never": 0.4609375,
+     "never, hard five": 0.5,
+     "never, no LLM": 0.453125
+    },
+    {
+     "round": 6,
+     "calls": 23,
+     "easy": 0.9285714285714286,
+     "level": 3,
+     "practised": 0.815028901734104,
+     "never": 0.5234375,
+     "never, hard five": 0.575,
+     "never, no LLM": 0.515625
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 2,
+     "easy": 0.9821428571428571,
+     "level": 1,
+     "practised": 0.5664739884393064,
+     "never": 0.3125,
+     "never, hard five": 0.25,
+     "never, no LLM": 0.3046875
+    },
+    {
+     "round": 2,
+     "calls": 6,
+     "easy": 0.9821428571428571,
+     "level": 2,
+     "practised": 0.7976878612716763,
+     "never": 0.4375,
+     "never, hard five": 0.525,
+     "never, no LLM": 0.4296875
+    },
+    {
+     "round": 3,
+     "calls": 23,
+     "easy": 0.9821428571428571,
+     "level": 2,
+     "practised": 0.7861271676300579,
+     "never": 0.5,
+     "never, hard five": 0.65,
+     "never, no LLM": 0.4921875
+    },
+    {
+     "round": 6,
+     "calls": 32,
+     "easy": 0.9285714285714286,
+     "level": 3,
+     "practised": 0.8439306358381503,
+     "never": 0.453125,
+     "never, hard five": 0.625,
+     "never, no LLM": 0.4453125
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 1,
+     "easy": 0.9821428571428571,
+     "level": 1,
+     "practised": 0.6242774566473989,
+     "never": 0.3671875,
+     "never, hard five": 0.375,
+     "never, no LLM": 0.359375
+    },
+    {
+     "round": 2,
+     "calls": 4,
+     "easy": 0.9821428571428571,
+     "level": 2,
+     "practised": 0.7976878612716763,
+     "never": 0.515625,
+     "never, hard five": 0.525,
+     "never, no LLM": 0.5078125
+    },
+    {
+     "round": 3,
+     "calls": 25,
+     "easy": 0.875,
+     "level": 2,
+     "practised": 0.791907514450867,
+     "never": 0.609375,
+     "never, hard five": 0.6,
+     "never, no LLM": 0.6015625
+    },
+    {
+     "round": 6,
+     "calls": 35,
+     "easy": 0.875,
+     "level": 3,
+     "practised": 0.8323699421965318,
+     "never": 0.5546875,
+     "never, hard five": 0.6,
+     "never, no LLM": 0.546875
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 3,
+     "easy": 0.9821428571428571,
+     "level": 1,
+     "practised": 0.6242774566473989,
+     "never": 0.3984375,
+     "never, hard five": 0.425,
+     "never, no LLM": 0.3828125
+    },
+    {
+     "round": 2,
+     "calls": 5,
+     "easy": 0.9821428571428571,
+     "level": 1,
+     "practised": 0.791907514450867,
+     "never": 0.4921875,
+     "never, hard five": 0.525,
+     "never, no LLM": 0.484375
+    },
+    {
+     "round": 3,
+     "calls": 25,
+     "easy": 0.9285714285714286,
+     "level": 2,
+     "practised": 0.7976878612716763,
+     "never": 0.4453125,
+     "never, hard five": 0.525,
+     "never, no LLM": 0.4296875
+    },
+    {
+     "round": 6,
+     "calls": 31,
+     "easy": 0.9107142857142857,
+     "level": 3,
+     "practised": 0.8728323699421965,
+     "never": 0.46875,
+     "never, hard five": 0.6,
+     "never, no LLM": 0.4609375
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 3,
+     "easy": 0.9642857142857143,
+     "level": 1,
+     "practised": 0.6763005780346821,
+     "never": 0.4765625,
+     "never, hard five": 0.55,
+     "never, no LLM": 0.4765625
+    },
+    {
+     "round": 2,
+     "calls": 3,
+     "easy": 0.875,
+     "level": 2,
+     "practised": 0.791907514450867,
+     "never": 0.5,
+     "never, hard five": 0.65,
+     "never, no LLM": 0.5
+    },
+    {
+     "round": 3,
+     "calls": 8,
+     "easy": 0.9821428571428571,
+     "level": 3,
+     "practised": 0.8786127167630058,
+     "never": 0.6015625,
+     "never, hard five": 0.675,
+     "never, no LLM": 0.59375
+    },
+    {
+     "round": 6,
+     "calls": 16,
+     "easy": 0.9107142857142857,
+     "level": 3,
+     "practised": 0.8439306358381503,
+     "never": 0.5546875,
+     "never, hard five": 0.65,
+     "never, no LLM": 0.546875
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 10,
+     "easy": 0.9821428571428571,
+     "level": 1,
+     "practised": 0.6358381502890174,
+     "never": 0.4140625,
+     "never, hard five": 0.425,
+     "never, no LLM": 0.390625
+    },
+    {
+     "round": 2,
+     "calls": 16,
+     "easy": 0.9285714285714286,
+     "level": 2,
+     "practised": 0.8439306358381503,
+     "never": 0.5546875,
+     "never, hard five": 0.6,
+     "never, no LLM": 0.546875
+    },
+    {
+     "round": 3,
+     "calls": 25,
+     "easy": 0.9285714285714286,
+     "level": 3,
+     "practised": 0.791907514450867,
+     "never": 0.5,
+     "never, hard five": 0.55,
+     "never, no LLM": 0.4921875
+    },
+    {
+     "round": 6,
+     "calls": 36,
+     "easy": 0.9285714285714286,
+     "level": 3,
+     "practised": 0.8670520231213873,
+     "never": 0.5703125,
+     "never, hard five": 0.575,
+     "never, no LLM": 0.5625
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 1,
+     "easy": 0.9642857142857143,
+     "level": 1,
+     "practised": 0.6416184971098265,
+     "never": 0.3828125,
+     "never, hard five": 0.35,
+     "never, no LLM": 0.3828125
+    },
+    {
+     "round": 2,
+     "calls": 4,
+     "easy": 0.875,
+     "level": 1,
+     "practised": 0.6936416184971098,
+     "never": 0.4296875,
+     "never, hard five": 0.4,
+     "never, no LLM": 0.3984375
+    },
+    {
+     "round": 3,
+     "calls": 19,
+     "easy": 0.875,
+     "level": 2,
+     "practised": 0.7572254335260116,
+     "never": 0.4609375,
+     "never, hard five": 0.6,
+     "never, no LLM": 0.421875
+    },
+    {
+     "round": 6,
+     "calls": 26,
+     "easy": 0.875,
+     "level": 3,
+     "practised": 0.838150289017341,
+     "never": 0.4921875,
+     "never, hard five": 0.625,
+     "never, no LLM": 0.4765625
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 1,
+     "easy": 0.9821428571428571,
+     "level": 1,
+     "practised": 0.6416184971098265,
+     "never": 0.34375,
+     "never, hard five": 0.375,
+     "never, no LLM": 0.34375
+    },
+    {
+     "round": 2,
+     "calls": 4,
+     "easy": 0.9107142857142857,
+     "level": 2,
+     "practised": 0.8092485549132948,
+     "never": 0.5625,
+     "never, hard five": 0.55,
+     "never, no LLM": 0.5546875
+    },
+    {
+     "round": 3,
+     "calls": 10,
+     "easy": 0.9107142857142857,
+     "level": 3,
+     "practised": 0.815028901734104,
+     "never": 0.53125,
+     "never, hard five": 0.525,
+     "never, no LLM": 0.5234375
+    },
+    {
+     "round": 6,
+     "calls": 17,
+     "easy": 0.9107142857142857,
+     "level": 3,
+     "practised": 0.8786127167630058,
+     "never": 0.5390625,
+     "never, hard five": 0.6,
+     "never, no LLM": 0.53125
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 5,
+     "easy": 0.8214285714285714,
+     "level": 1,
+     "practised": 0.5433526011560693,
+     "never": 0.3203125,
+     "never, hard five": 0.525,
+     "never, no LLM": 0.3046875
+    },
+    {
+     "round": 2,
+     "calls": 18,
+     "easy": 0.9642857142857143,
+     "level": 1,
+     "practised": 0.7283236994219653,
+     "never": 0.359375,
+     "never, hard five": 0.425,
+     "never, no LLM": 0.328125
+    },
+    {
+     "round": 3,
+     "calls": 24,
+     "easy": 0.9642857142857143,
+     "level": 2,
+     "practised": 0.7398843930635838,
+     "never": 0.4375,
+     "never, hard five": 0.475,
+     "never, no LLM": 0.421875
+    },
+    {
+     "round": 6,
+     "calls": 62,
+     "easy": 0.875,
+     "level": 3,
+     "practised": 0.838150289017341,
+     "never": 0.5,
+     "never, hard five": 0.625,
+     "never, no LLM": 0.4921875
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 1,
+     "easy": 0.9821428571428571,
+     "level": 1,
+     "practised": 0.5664739884393064,
+     "never": 0.3515625,
+     "never, hard five": 0.425,
+     "never, no LLM": 0.3515625
+    },
+    {
+     "round": 2,
+     "calls": 3,
+     "easy": 0.875,
+     "level": 2,
+     "practised": 0.7572254335260116,
+     "never": 0.4921875,
+     "never, hard five": 0.55,
+     "never, no LLM": 0.484375
+    },
+    {
+     "round": 3,
+     "calls": 7,
+     "easy": 0.9821428571428571,
+     "level": 3,
+     "practised": 0.8786127167630058,
+     "never": 0.5703125,
+     "never, hard five": 0.625,
+     "never, no LLM": 0.5625
+    },
+    {
+     "round": 6,
+     "calls": 15,
+     "easy": 0.9107142857142857,
+     "level": 3,
+     "practised": 0.9132947976878613,
+     "never": 0.609375,
+     "never, hard five": 0.675,
+     "never, no LLM": 0.6015625
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 3,
+     "easy": 0.8392857142857143,
+     "level": 1,
+     "practised": 0.6184971098265896,
+     "never": 0.4375,
+     "never, hard five": 0.45,
+     "never, no LLM": 0.4296875
+    },
+    {
+     "round": 2,
+     "calls": 7,
+     "easy": 0.875,
+     "level": 2,
+     "practised": 0.7398843930635838,
+     "never": 0.453125,
+     "never, hard five": 0.575,
+     "never, no LLM": 0.4375
+    },
+    {
+     "round": 3,
+     "calls": 32,
+     "easy": 0.875,
+     "level": 2,
+     "practised": 0.8323699421965318,
+     "never": 0.5859375,
+     "never, hard five": 0.7,
+     "never, no LLM": 0.578125
+    },
+    {
+     "round": 6,
+     "calls": 41,
+     "easy": 0.9285714285714286,
+     "level": 3,
+     "practised": 0.9075144508670521,
+     "never": 0.5,
+     "never, hard five": 0.625,
+     "never, no LLM": 0.4921875
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 0,
+     "easy": 0.9821428571428571,
+     "level": 1,
+     "practised": 0.6589595375722543,
+     "never": 0.3984375,
+     "never, hard five": 0.35,
+     "never, no LLM": 0.390625
+    },
+    {
+     "round": 2,
+     "calls": 4,
+     "easy": 0.9821428571428571,
+     "level": 2,
+     "practised": 0.7745664739884393,
+     "never": 0.4453125,
+     "never, hard five": 0.525,
+     "never, no LLM": 0.4296875
+    },
+    {
+     "round": 3,
+     "calls": 12,
+     "easy": 0.9821428571428571,
+     "level": 3,
+     "practised": 0.8554913294797688,
+     "never": 0.6171875,
+     "never, hard five": 0.6,
+     "never, no LLM": 0.609375
+    },
+    {
+     "round": 6,
+     "calls": 31,
+     "easy": 0.9821428571428571,
+     "level": 3,
+     "practised": 0.8786127167630058,
+     "never": 0.59375,
+     "never, hard five": 0.7,
+     "never, no LLM": 0.5859375
+    }
+   ]
+  ]
+ },
+ {
+  "starter": "all",
+  "order": "levels",
+  "review": 0.5,
+  "maps": [
+   [
+    {
+     "round": 1,
+     "calls": 7,
+     "easy": 0.9821428571428571,
+     "level": 1,
+     "practised": 0.5722543352601156,
+     "never": 0.28125,
+     "never, hard five": 0.425,
+     "never, no LLM": 0.28125
+    },
+    {
+     "round": 2,
+     "calls": 8,
+     "easy": 0.9821428571428571,
+     "level": 1,
+     "practised": 0.7341040462427746,
+     "never": 0.46875,
+     "never, hard five": 0.55,
+     "never, no LLM": 0.453125
+    },
+    {
+     "round": 3,
+     "calls": 15,
+     "easy": 0.9821428571428571,
+     "level": 2,
+     "practised": 0.815028901734104,
+     "never": 0.609375,
+     "never, hard five": 0.6,
+     "never, no LLM": 0.578125
+    },
+    {
+     "round": 6,
+     "calls": 23,
+     "easy": 0.9107142857142857,
+     "level": 3,
+     "practised": 0.884393063583815,
+     "never": 0.4375,
+     "never, hard five": 0.575,
+     "never, no LLM": 0.4296875
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 1,
+     "easy": 0.9821428571428571,
+     "level": 1,
+     "practised": 0.630057803468208,
+     "never": 0.359375,
+     "never, hard five": 0.3,
+     "never, no LLM": 0.359375
+    },
+    {
+     "round": 2,
+     "calls": 4,
+     "easy": 0.9821428571428571,
+     "level": 1,
+     "practised": 0.7109826589595376,
+     "never": 0.4765625,
+     "never, hard five": 0.525,
+     "never, no LLM": 0.453125
+    },
+    {
+     "round": 3,
+     "calls": 10,
+     "easy": 0.9285714285714286,
+     "level": 2,
+     "practised": 0.815028901734104,
+     "never": 0.6328125,
+     "never, hard five": 0.75,
+     "never, no LLM": 0.5859375
+    },
+    {
+     "round": 6,
+     "calls": 33,
+     "easy": 0.9107142857142857,
+     "level": 3,
+     "practised": 0.8265895953757225,
+     "never": 0.6328125,
+     "never, hard five": 0.55,
+     "never, no LLM": 0.625
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 1,
+     "easy": 0.9821428571428571,
+     "level": 1,
+     "practised": 0.6242774566473989,
+     "never": 0.28125,
+     "never, hard five": 0.325,
+     "never, no LLM": 0.2734375
+    },
+    {
+     "round": 2,
+     "calls": 1,
+     "easy": 0.9821428571428571,
+     "level": 1,
+     "practised": 0.7398843930635838,
+     "never": 0.4140625,
+     "never, hard five": 0.475,
+     "never, no LLM": 0.4140625
+    },
+    {
+     "round": 3,
+     "calls": 4,
+     "easy": 0.9821428571428571,
+     "level": 2,
+     "practised": 0.8670520231213873,
+     "never": 0.515625,
+     "never, hard five": 0.675,
+     "never, no LLM": 0.5078125
+    },
+    {
+     "round": 6,
+     "calls": 14,
+     "easy": 0.8928571428571429,
+     "level": 3,
+     "practised": 0.8786127167630058,
+     "never": 0.5390625,
+     "never, hard five": 0.625,
+     "never, no LLM": 0.53125
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 0,
+     "easy": 0.9464285714285714,
+     "level": 1,
+     "practised": 0.5838150289017341,
+     "never": 0.28125,
+     "never, hard five": 0.35,
+     "never, no LLM": 0.2734375
+    },
+    {
+     "round": 2,
+     "calls": 1,
+     "easy": 0.9464285714285714,
+     "level": 1,
+     "practised": 0.6878612716763006,
+     "never": 0.3828125,
+     "never, hard five": 0.475,
+     "never, no LLM": 0.3515625
+    },
+    {
+     "round": 3,
+     "calls": 6,
+     "easy": 0.875,
+     "level": 2,
+     "practised": 0.7514450867052023,
+     "never": 0.515625,
+     "never, hard five": 0.65,
+     "never, no LLM": 0.5078125
+    },
+    {
+     "round": 6,
+     "calls": 37,
+     "easy": 0.8928571428571429,
+     "level": 3,
+     "practised": 0.884393063583815,
+     "never": 0.4375,
+     "never, hard five": 0.675,
+     "never, no LLM": 0.4296875
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 1,
+     "easy": 0.9821428571428571,
+     "level": 1,
+     "practised": 0.5317919075144508,
+     "never": 0.2890625,
+     "never, hard five": 0.325,
+     "never, no LLM": 0.28125
+    },
+    {
+     "round": 2,
+     "calls": 3,
+     "easy": 0.9821428571428571,
+     "level": 1,
+     "practised": 0.6473988439306358,
+     "never": 0.375,
+     "never, hard five": 0.525,
+     "never, no LLM": 0.3671875
+    },
+    {
+     "round": 3,
+     "calls": 4,
+     "easy": 0.9821428571428571,
+     "level": 2,
+     "practised": 0.8554913294797688,
+     "never": 0.546875,
+     "never, hard five": 0.475,
+     "never, no LLM": 0.5390625
+    },
+    {
+     "round": 6,
+     "calls": 28,
+     "easy": 0.9642857142857143,
+     "level": 3,
+     "practised": 0.884393063583815,
+     "never": 0.546875,
+     "never, hard five": 0.625,
+     "never, no LLM": 0.5390625
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 1,
+     "easy": 0.9821428571428571,
+     "level": 1,
+     "practised": 0.6011560693641619,
+     "never": 0.3359375,
+     "never, hard five": 0.45,
+     "never, no LLM": 0.328125
+    },
+    {
+     "round": 2,
+     "calls": 4,
+     "easy": 0.9821428571428571,
+     "level": 1,
+     "practised": 0.7167630057803468,
+     "never": 0.4765625,
+     "never, hard five": 0.425,
+     "never, no LLM": 0.46875
+    },
+    {
+     "round": 3,
+     "calls": 10,
+     "easy": 0.9821428571428571,
+     "level": 2,
+     "practised": 0.7514450867052023,
+     "never": 0.4921875,
+     "never, hard five": 0.55,
+     "never, no LLM": 0.484375
+    },
+    {
+     "round": 6,
+     "calls": 36,
+     "easy": 0.9821428571428571,
+     "level": 3,
+     "practised": 0.861271676300578,
+     "never": 0.484375,
+     "never, hard five": 0.625,
+     "never, no LLM": 0.4765625
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 1,
+     "easy": 0.9821428571428571,
+     "level": 1,
+     "practised": 0.630057803468208,
+     "never": 0.3046875,
+     "never, hard five": 0.175,
+     "never, no LLM": 0.3046875
+    },
+    {
+     "round": 2,
+     "calls": 1,
+     "easy": 0.9821428571428571,
+     "level": 1,
+     "practised": 0.7514450867052023,
+     "never": 0.453125,
+     "never, hard five": 0.3,
+     "never, no LLM": 0.4453125
+    },
+    {
+     "round": 3,
+     "calls": 14,
+     "easy": 0.9464285714285714,
+     "level": 2,
+     "practised": 0.7861271676300579,
+     "never": 0.5625,
+     "never, hard five": 0.6,
+     "never, no LLM": 0.5546875
+    },
+    {
+     "round": 6,
+     "calls": 33,
+     "easy": 0.875,
+     "level": 3,
+     "practised": 0.8670520231213873,
+     "never": 0.5703125,
+     "never, hard five": 0.65,
+     "never, no LLM": 0.5625
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 3,
+     "easy": 0.9821428571428571,
+     "level": 1,
+     "practised": 0.6069364161849711,
+     "never": 0.2890625,
+     "never, hard five": 0.275,
+     "never, no LLM": 0.28125
+    },
+    {
+     "round": 2,
+     "calls": 3,
+     "easy": 0.9821428571428571,
+     "level": 1,
+     "practised": 0.7514450867052023,
+     "never": 0.53125,
+     "never, hard five": 0.5,
+     "never, no LLM": 0.5078125
+    },
+    {
+     "round": 3,
+     "calls": 8,
+     "easy": 0.9642857142857143,
+     "level": 2,
+     "practised": 0.815028901734104,
+     "never": 0.5625,
+     "never, hard five": 0.55,
+     "never, no LLM": 0.5546875
+    },
+    {
+     "round": 6,
+     "calls": 18,
+     "easy": 0.9107142857142857,
+     "level": 3,
+     "practised": 0.8034682080924855,
+     "never": 0.5625,
+     "never, hard five": 0.55,
+     "never, no LLM": 0.546875
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 4,
+     "easy": 0.9821428571428571,
+     "level": 1,
+     "practised": 0.6184971098265896,
+     "never": 0.3125,
+     "never, hard five": 0.325,
+     "never, no LLM": 0.3125
+    },
+    {
+     "round": 2,
+     "calls": 8,
+     "easy": 0.9821428571428571,
+     "level": 1,
+     "practised": 0.7803468208092486,
+     "never": 0.3671875,
+     "never, hard five": 0.525,
+     "never, no LLM": 0.3671875
+    },
+    {
+     "round": 3,
+     "calls": 28,
+     "easy": 0.9642857142857143,
+     "level": 2,
+     "practised": 0.7976878612716763,
+     "never": 0.4296875,
+     "never, hard five": 0.475,
+     "never, no LLM": 0.421875
+    },
+    {
+     "round": 6,
+     "calls": 47,
+     "easy": 0.9107142857142857,
+     "level": 3,
+     "practised": 0.9017341040462428,
+     "never": 0.5,
+     "never, hard five": 0.625,
+     "never, no LLM": 0.4921875
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 10,
+     "easy": 0.9821428571428571,
+     "level": 1,
+     "practised": 0.653179190751445,
+     "never": 0.390625,
+     "never, hard five": 0.4,
+     "never, no LLM": 0.390625
+    },
+    {
+     "round": 2,
+     "calls": 13,
+     "easy": 0.9285714285714286,
+     "level": 1,
+     "practised": 0.7630057803468208,
+     "never": 0.4375,
+     "never, hard five": 0.55,
+     "never, no LLM": 0.4375
+    },
+    {
+     "round": 3,
+     "calls": 18,
+     "easy": 0.9464285714285714,
+     "level": 2,
+     "practised": 0.8265895953757225,
+     "never": 0.5546875,
+     "never, hard five": 0.65,
+     "never, no LLM": 0.546875
+    },
+    {
+     "round": 6,
+     "calls": 22,
+     "easy": 0.9821428571428571,
+     "level": 3,
+     "practised": 0.9248554913294798,
+     "never": 0.609375,
+     "never, hard five": 0.575,
+     "never, no LLM": 0.6015625
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 1,
+     "easy": 0.9821428571428571,
+     "level": 1,
+     "practised": 0.5780346820809249,
+     "never": 0.3203125,
+     "never, hard five": 0.25,
+     "never, no LLM": 0.3125
+    },
+    {
+     "round": 2,
+     "calls": 2,
+     "easy": 0.9642857142857143,
+     "level": 1,
+     "practised": 0.7167630057803468,
+     "never": 0.4375,
+     "never, hard five": 0.375,
+     "never, no LLM": 0.4296875
+    },
+    {
+     "round": 3,
+     "calls": 8,
+     "easy": 0.9642857142857143,
+     "level": 2,
+     "practised": 0.838150289017341,
+     "never": 0.46875,
+     "never, hard five": 0.475,
+     "never, no LLM": 0.4609375
+    },
+    {
+     "round": 6,
+     "calls": 19,
+     "easy": 0.9642857142857143,
+     "level": 3,
+     "practised": 0.9421965317919075,
+     "never": 0.5859375,
+     "never, hard five": 0.625,
+     "never, no LLM": 0.578125
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 0,
+     "easy": 0.9642857142857143,
+     "level": 1,
+     "practised": 0.6184971098265896,
+     "never": 0.328125,
+     "never, hard five": 0.275,
+     "never, no LLM": 0.3203125
+    },
+    {
+     "round": 2,
+     "calls": 2,
+     "easy": 0.9285714285714286,
+     "level": 1,
+     "practised": 0.7456647398843931,
+     "never": 0.4375,
+     "never, hard five": 0.475,
+     "never, no LLM": 0.421875
+    },
+    {
+     "round": 3,
+     "calls": 12,
+     "easy": 0.875,
+     "level": 2,
+     "practised": 0.7630057803468208,
+     "never": 0.5,
+     "never, hard five": 0.575,
+     "never, no LLM": 0.484375
+    },
+    {
+     "round": 6,
+     "calls": 56,
+     "easy": 0.8928571428571429,
+     "level": 3,
+     "practised": 0.8554913294797688,
+     "never": 0.4765625,
+     "never, hard five": 0.525,
+     "never, no LLM": 0.46875
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 5,
+     "easy": 0.9642857142857143,
+     "level": 1,
+     "practised": 0.5953757225433526,
+     "never": 0.2734375,
+     "never, hard five": 0.375,
+     "never, no LLM": 0.2734375
+    },
+    {
+     "round": 2,
+     "calls": 6,
+     "easy": 0.9821428571428571,
+     "level": 1,
+     "practised": 0.6647398843930635,
+     "never": 0.34375,
+     "never, hard five": 0.55,
+     "never, no LLM": 0.34375
+    },
+    {
+     "round": 3,
+     "calls": 10,
+     "easy": 0.9821428571428571,
+     "level": 1,
+     "practised": 0.7225433526011561,
+     "never": 0.390625,
+     "never, hard five": 0.525,
+     "never, no LLM": 0.3828125
+    },
+    {
+     "round": 6,
+     "calls": 23,
+     "easy": 0.9821428571428571,
+     "level": 3,
+     "practised": 0.8901734104046243,
+     "never": 0.578125,
+     "never, hard five": 0.55,
+     "never, no LLM": 0.5703125
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 0,
+     "easy": 0.9821428571428571,
+     "level": 1,
+     "practised": 0.5606936416184971,
+     "never": 0.3046875,
+     "never, hard five": 0.2,
+     "never, no LLM": 0.2734375
+    },
+    {
+     "round": 2,
+     "calls": 3,
+     "easy": 0.9821428571428571,
+     "level": 1,
+     "practised": 0.7052023121387283,
+     "never": 0.34375,
+     "never, hard five": 0.4,
+     "never, no LLM": 0.3359375
+    },
+    {
+     "round": 3,
+     "calls": 7,
+     "easy": 0.9821428571428571,
+     "level": 2,
+     "practised": 0.815028901734104,
+     "never": 0.5546875,
+     "never, hard five": 0.5,
+     "never, no LLM": 0.546875
+    },
+    {
+     "round": 6,
+     "calls": 18,
+     "easy": 0.9642857142857143,
+     "level": 3,
+     "practised": 0.8901734104046243,
+     "never": 0.515625,
+     "never, hard five": 0.55,
+     "never, no LLM": 0.5078125
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 3,
+     "easy": 0.875,
+     "level": 1,
+     "practised": 0.5433526011560693,
+     "never": 0.3046875,
+     "never, hard five": 0.35,
+     "never, no LLM": 0.3046875
+    },
+    {
+     "round": 2,
+     "calls": 3,
+     "easy": 0.9821428571428571,
+     "level": 1,
+     "practised": 0.6763005780346821,
+     "never": 0.375,
+     "never, hard five": 0.5,
+     "never, no LLM": 0.359375
+    },
+    {
+     "round": 3,
+     "calls": 17,
+     "easy": 0.9821428571428571,
+     "level": 2,
+     "practised": 0.7861271676300579,
+     "never": 0.515625,
+     "never, hard five": 0.625,
+     "never, no LLM": 0.484375
+    },
+    {
+     "round": 6,
+     "calls": 41,
+     "easy": 0.9285714285714286,
+     "level": 3,
+     "practised": 0.9017341040462428,
+     "never": 0.6015625,
+     "never, hard five": 0.625,
+     "never, no LLM": 0.59375
+    }
+   ],
+   [
+    {
+     "round": 1,
+     "calls": 0,
+     "easy": 0.9821428571428571,
+     "level": 1,
+     "practised": 0.5953757225433526,
+     "never": 0.375,
+     "never, hard five": 0.325,
+     "never, no LLM": 0.375
+    },
+    {
+     "round": 2,
+     "calls": 0,
+     "easy": 0.9821428571428571,
+     "level": 1,
+     "practised": 0.7514450867052023,
+     "never": 0.5,
+     "never, hard five": 0.35,
+     "never, no LLM": 0.5
+    },
+    {
+     "round": 3,
+     "calls": 1,
+     "easy": 0.9821428571428571,
+     "level": 2,
+     "practised": 0.8554913294797688,
+     "never": 0.5078125,
+     "never, hard five": 0.575,
+     "never, no LLM": 0.5
+    },
+    {
+     "round": 6,
+     "calls": 3,
+     "easy": 0.9821428571428571,
+     "level": 3,
+     "practised": 0.9075144508670521,
+     "never": 0.59375,
+     "never, hard five": 0.575,
+     "never, no LLM": 0.5859375
+    }
+   ]
+  ]
+ }
+]

@@ -1,0 +1,48 @@
+{
+ "examples": 2830,
+ "patterns": 432,
+ "table": {
+  "practised": {
+   "rows": 2859,
+   "right": 2859,
+   "wrong": 0,
+   "none": 0
+  },
+  "new stories": {
+   "rows": 959,
+   "right": 932,
+   "wrong": 11,
+   "none": 16
+  },
+  "new wording": {
+   "rows": 1071,
+   "right": 984,
+   "wrong": 1,
+   "none": 86
+  },
+  "mixes": {
+   "rows": 296,
+   "right": 268,
+   "wrong": 0,
+   "none": 28
+  },
+  "short fresh": {
+   "rows": 146,
+   "right": 142,
+   "wrong": 0,
+   "none": 4
+  },
+  "reworded chase": {
+   "rows": 288,
+   "right": 200,
+   "wrong": 16,
+   "none": 72
+  },
+  "bAbI": {
+   "rows": 140,
+   "right": 70,
+   "wrong": 0,
+   "none": 70
+  }
+ }
+}

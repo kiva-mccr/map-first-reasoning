@@ -1,0 +1,2 @@
+const L=require('./lab.js');const f={};for(let s=1;s<=20;s++){const m=L.newMap(s);for(const [k,ps] of Object.entries({never:L.PUZZLES.filter(p=>['nest','drop','least'].includes(p.family)&&(!p.held||p.held==='story')),forgot:L.PRACTICE.filter(p=>['chaser','giver','cause','next'].includes(p.family)),story:L.HELD('story')})){(f[k]??=[]).push(L.average(L.probe(m,ps,{}).map(t=>+L.isRight(t))))}}
+for(const k in f)console.log('untrained map',k,L.average(f[k]).toFixed(3));

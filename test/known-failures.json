@@ -1,0 +1,4 @@
+{
+  "unseen": "A target for later work. The map learns question words one by one, so it gets little help with new wording (40%) or puzzles that mix kinds (21%).",
+  "grown": "Since 2.3 the map learns from running out of steps, so taught maps already waste fewer steps (4.9 a puzzle, down from 5.4). Joining steps now saves only 2%, and the mark asks for 5%."
+}

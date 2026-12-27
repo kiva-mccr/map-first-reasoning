@@ -1,0 +1,9 @@
+const MEM = (() => {
+/*{{src/memory.js}}*/
+/*{{src/helper.js}}*/
+return { stems, near, unified, onTopic, lessonsOf, MADE_UP, memoryOf, newMemory, teach, recall, trusted, canAsk, askModel, helpSteps, examplesFrom, inWords, pack, unpack, low, within, seenLines, put };
+})();
+const COACH = (() => {
+/*{{src/coach.js}}*/
+return { fixPull, coachSteps, openCoach, okFix, say, keepsFailing };
+})();

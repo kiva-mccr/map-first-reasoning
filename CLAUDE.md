@@ -1,0 +1,9 @@
+- `src/` is the source. Never edit `dist/` or a page in `releases/`.
+- Every mechanism gets its own switch, and saved data records which were on.
+- With the switches of 1.7 or 2.1 the engine must still match them exactly (`node test/same.mjs`), so give a new rule a switch that is off in those presets.
+- While working, run only the tests that bear on the change: `npm test -- <names>`, or one file in `test/` or `views/check-*.cjs` by itself (the browser checks need `npm ci` and `npm run build` first).
+- Before a merge, run `npm run checks` on the final code, brought up to date with main. It takes about ten minutes and runs everything, also new files that are named like the others. For a pull request that touches only `experiments/`, `docs/` or `.md` files, `npm run checks -- tests` is enough.
+- Keep a pull request a draft until that passes, then mark it ready: GitHub checks it only from then on. If GitHub's checks can't start (blocked or down), the full pass is enough to merge, and the pull request says so. A check that fails on GitHub still stops the merge.
+- If a test's outcome changes on purpose, update `test/known-failures.json` and `docs/test-results.md` in the same pull request. Never change a test's mark to make it pass.
+- Puzzles marked `held` must never teach a map. Change the files in `packs/` through `packs/make-harder.mjs` and `packs/make-thinking.mjs`, not by hand.
+- Leave saved maps, run data and stored model answers out of the repository.
