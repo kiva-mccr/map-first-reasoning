@@ -67,13 +67,14 @@ function writeDown(run, at, t, more) {
   if (run.map.memory?.lessons) m.taught = run.map.memory.lessons;          // which lessons in thinking the map was given, and when
   if (SET.kin === 'on' && run.map.memory?.links) m.joined = [...MEM.unified(run.map.memory).pairs];          // the words it has found to be one concept
   if (SET.idle === 'aside' && run.map.memory) { const all = [...run.map.memory.patterns.values()]; m.aside = [all.filter(p => p.aside).length, all.length]; }          // lessons set aside, of how many
+  if (SET.dream === 'on' && run.map.dreams) m.dreams = { made: run.map.dreams.made, right: run.map.dreams.right };          // the puzzles it made up, which are in no score
   m.steps += t.hops.length; m.asked += more?.asked ?? 0; m.remembered += more?.remembered ?? 0; m.seconds += more?.seconds ?? 0; if (more && 'calls' in more) (m.calls ??= { first: 0, test: 0, fresh: 0 })[at.part] += more.calls;
   if (more?.round !== undefined) { m.rounds ??= []; m.rounds[more.round] = (m.rounds[more.round] ?? 0) + more.calls; }
 }
 const logPuzzle = (job, i, at, more) => shelf.put('log', { ...entry(th, more), ...job.sides[i].settings, reading: readsNow(), ...(helping() && { story: storyNow() }), steps: undefined, allowed: SET.steps, set: job.puzzles, job: job.id, side: job.sides[i].name, part: at.part, path: entry(th).steps }, [job.id, i, at.map, at.part, at.at]);
 async function modelPuzzle(job, i, run, at, ask) {
   const { on, p, learning } = setUp(job, i, run, at), how = helping() ? { help: true, helper: job.model, coach: HOW.coach, learning, show: true, watch: live.step } : { model: job.model, back: HOW.back && learning, show: true, learning, watch: live.step };
-  map = on; open(p); await readStory();
+  map = on; if (learning) { const row = await dreamFirst(ask, false); if (row) await shelf.put('log', { ...row, job: job.id, side: job.sides[i].name }, [job.id, i, at.map, 'dream', at.at]); } open(p); await readStory();
   while (!th.done) await timed(ask, () => take(hopSteps(map, th, how), ask, false));
   const first = th; seenHop = null; lit = null; th = await timed(ask, () => take(settleSteps(map, first, how), ask, false)); if (!learning) { th.exam = true; th.learned = { right: isRight(th), changes: {} }; }
   const more = { seconds: +first.spent.toFixed(1), asked: first.asked, remembered: first.remembered, ...(helping() && { calls: callsIn(th), asks: th.asks, ...(th.coached && { coachCalls: th.coached }), ...(at.part === 'first' && { round: Math.floor(at.at / SETS[job.puzzles][1].length) }) }) }; writeDown(run, at, th, more); await logPuzzle(job, i, at, more);

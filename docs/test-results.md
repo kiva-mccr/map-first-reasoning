@@ -2,6 +2,19 @@
 
 One entry per version, newest first. The tests use fixed random numbers, so running them again on the same version gives the same results. The changes that came with a version stand below it. Entries above the newest version are waiting for the next one.
 
+## Version 2.15, 27 December 2026
+
+The page for the two changes below. No rule of thinking or learning changed with the switches as they start: `node test/same.mjs` passes all 14, and `npm test` gives the same outcomes as 2.14. The browser checks used a stand-in for the model.
+
+- **Lessons that never helped, on the page.** The switch is for Lifeline and off to start. In plans and saved data it is `idle`, with `keep` or `aside`. With it on, a line counts the lessons set aside, the thread says when the map thinks again with all of them, and a queue's results give the count for each map (`aside`). That second thought now also happens when a puzzle is run step by step or in the queue, not only when whole puzzles are run in a script. `node test/lifeline.mjs` and `views/check-lifeline.cjs` check it.
+- **A short queue section.** Until a comparison is in the queue, it keeps no room for scores and curves. `views/check-queue.cjs` checks it.
+
+## Made-up practice puzzles, 27 December 2026
+
+- **Puzzles the map makes up.** The switch is for Lifeline and off to start. In plans and saved data it is `dream`. With it on, after every third practice puzzle the map thinks through one it made by joining two it got right, so about one thought in four is on a made-up puzzle. A line above the thread says so. It starts once the map has got 20 different puzzles right, asks no model, never uses a held-back puzzle, and counts in no score or graph. Saved data lists the made-up puzzles apart from the others (`type: "dream"`), and a queue's results count them (`dreams`).
+- With 8 maps a side and a stand-in for the model, on mixes of two kinds of puzzle that the maps never practised: 37% right without it and 100% with it after 2 rounds, 24 and 92% after 4, 6 and 96% after 10. The map makes up those very mixes itself, so **with the switch on, that score no longer shows how a map copes with something new**. Practised puzzles changed by 2 points at most, new stories by 4 and new wordings by 6, mostly down; with 8 maps a side, changes that small may be chance. No real model was tried.
+- `node test/made-up.mjs` and `views/check-made-up.cjs` check it. The trials before it: [experiments/self-improving/dream.md](../experiments/self-improving/dream.md).
+
 ## Lessons that never help step aside, 27 December 2026
 
 - A switch for Lifeline, `SET.idle`, off to start. With 'aside', our own lessons that never led to a right answer step aside, and come back when the map finds no answer without them.
