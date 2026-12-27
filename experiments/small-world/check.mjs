@@ -1,7 +1,7 @@
 // The world tells the truth, and nothing kept out gets into practice. node check.mjs
 import assert from 'node:assert/strict';
 import { check, load } from '../self-improving/dream.mjs';
-import { pathway } from './senses.mjs';
+import { about, closely, pathway } from './senses.mjs';
 import { KEPT_OUT, KINDS, scene, wonder } from './world.mjs';
 
 const E = load(); let n = 0; const rnd = () => E.chance(5, 99, n++), read = {};
@@ -27,4 +27,7 @@ E.solve(map, Object.defineProperty({ ...blind }, 'answer', { get() { throw new E
 const hearing = { name: 'hearing', notice: h => h.is === 'noise' ? { said: `The ${h.what} rings.`, kind: 'happening', sure: .6 } : null };
 const p = pathway([hearing], (line, lines) => lines.length < 1); p.take({ is: 'noise', what: 'phone' }); p.take({ is: 'walk' }); p.take({ is: 'noise', what: 'bell' });
 assert.deepEqual(p.story(), [['The phone rings.', 'question', { sense: 'hearing', sure: .6 }]]); assert.equal(p.missed.length, 1);
+/* The closer gate holds back what somebody does with another thing, but not where they go. */
+const told = ['Ana picked up the ring.', 'Ana picked up the lamp.', 'Ana went to the barn.', 'Ben went to the hall.'].map(s => [s, 'question']);
+assert.deepEqual(about(told, 'Where is the ring?'), [true, true, true, false]); assert.deepEqual(closely(told, 'Where is the ring?'), [true, false, true, false]);
 console.log('The world is true:', JSON.stringify(read));
