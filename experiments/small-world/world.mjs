@@ -1,6 +1,6 @@
 // A small world: rooms, small places that stand in a room, things, and people who walk, carry, put down and give.
 // The world keeps its own state. The map only gets what the senses noticed, and look() tells the truth after it has answered.
-import { news, pathway } from './senses.mjs';
+import { news, pathway, through } from './senses.mjs';
 const PEOPLE = 'Ana Ben Cal Dora Eli Fay Gus Hana Ivo June Kai Lena'.split(' '), THINGS = 'ring coin lamp ball map key book shell ticket flute'.split(' ');
 const ROOMS = 'cellar attic kitchen garage garden library hall barn'.split(' '), SMALL = 'tent shed crate basket'.split(' '), CUPS = 'red blue green white'.split(' ');
 export const KINDS = ['carried', 'left', 'inside', 'has', 'first', 'cup', 'given', 'carried inside', 'left inside'];
@@ -15,18 +15,18 @@ export const sight = { name: 'sight', notice: h => ({
   empty: () => ({ said: `${The(h.what)} is not in ${the(h.where)}.`, kind: 'state' })
 })[h.is]?.() ?? null };
 
-/* One scene. rnd() gives 0 to 1. nested: people may walk into a small place, which stands in a room. */
-export function scene(rnd, { nested = false, senses = [sight], gate = news } = {}) {
+/* One scene. rnd() gives 0 to 1. busy: how many times as much happens, with two more people and two more things. nested: people may walk into a small place, which stands in a room. */
+export function scene(rnd, { nested = false, busy = 1, senses = [sight], gate = news } = {}) {
   const pick = l => l[Math.floor(rnd() * l.length)], some = (l, n) => { const a = [...l]; return Array.from({ length: n }, () => a.splice(Math.floor(rnd() * a.length), 1)[0]); };
-  const rooms = some(ROOMS, 4), small = some(SMALL, 2), people = some(PEOPLE, 2 + Math.floor(rnd() * 2)), things = some(THINGS, 6), path = pathway(senses, gate);
-  const loose = things.slice(0, 2), [boxed, hidden] = things.slice(2), at = {}, inside = {}, holder = {}, past = {}, tell = h => path.take(h);
+  const rooms = some(ROOMS, 4), small = some(SMALL, 2), people = some(PEOPLE, 2 + Math.floor(rnd() * 2) + (busy > 1 ? 2 : 0)), things = some(THINGS, busy > 1 ? 8 : 6), path = pathway(senses, gate);
+  const loose = things.slice(0, -4), [boxed, hidden] = things.slice(-4), at = {}, inside = {}, holder = {}, past = {}, tell = h => path.take(h);
   const start = 'where it began'; for (const x of [...people, ...loose]) at[x] = start;                    // everyone starts together, in a place nobody names
   const standing = [], still = rnd(), later = [];
   if (nested || still < .5) { for (const s of small.slice(0, nested ? 2 : 1)) { inside[s] = pick(rooms); standing.push({ is: 'stands', what: s, where: inside[s] }); }
     if (!nested || rnd() < .4) { inside[boxed] = small[0]; standing.push({ is: 'stands', what: boxed, where: small[0] }); } }
   else if (still < .75) { const of = some(CUPS, 2).map(c => c + ' cup'); inside[hidden] = of[0]; standing.push({ is: 'either', what: hidden, of: rnd() < .5 ? of : [of[1], of[0]] }); later.push({ is: 'empty', what: hidden, where: of[1] }); }
   for (const h of rnd() < .5 ? standing : standing.reverse()) if (nested ? h : rnd() < .5) tell(h); else later.push(h);
-  const goals = 3 + Math.floor(rnd() * 4);
+  const goals = busy * (3 + Math.floor(rnd() * 4));
   for (let i = 0; i < goals; i++) {
     const acts = people.flatMap(who => {
       const here = loose.filter(t => !holder[t] && at[t] === at[who]), mine = loose.filter(t => holder[t] === who), near = people.filter(p => p !== who && at[p] === at[who]);
@@ -53,7 +53,7 @@ export function scene(rnd, { nested = false, senses = [sight], gate = news } = {
 
 /* One thing to think about, as the engine wants it, or null when the scene has no question of a wanted kind. The answer is filled in by look()
    here, and the engine reads it only once the thought has ended. */
-export function wonder(s, want, rnd, id) {
+export function wonder(s, want, rnd, id, gate = null) {
   const l = s.ask.filter(q => want(q.kind)); if (!l.length) return null; const q = l[Math.floor(rnd() * l.length)];
-  return { id, family: 'world', kind: q.kind, held: false, story: s.path.story(), ask: q.say, get answer() { return s.look(q); }, table: [] };
+  return { id, family: 'world', kind: q.kind, held: false, story: gate ? through(gate, s.path.story(), q.say) : s.path.story(), ask: q.say, get answer() { return s.look(q); }, table: [] };
 }
