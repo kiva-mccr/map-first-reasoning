@@ -2,6 +2,14 @@
 
 One entry per version, newest first. The tests use fixed random numbers, so running them again on the same version gives the same results. The changes that came with a version stand below it. Entries above the newest version are waiting for the next one.
 
+## Version 2.15.2, 27 December 2026
+
+No rule of thinking or learning changed.
+
+- **Long queues.** A queue of about 14 hours stopped with "Failed to initialize the grammar matcher". The library that runs the model kept every sentence rule it had prepared, and nearly every request has a rule of its own. That took about 0.17 MB a request, measured in a real browser with the vocabulary of Qwen3, so the 2 GB it can use fills after about 12,000 requests. That queue had made about 11,300. The build now has the library let go of each rule after use: over 1,200 different requests it stayed at 17 MB, against 219 MB before, and preparing a rule took 61 ms instead of 57.
+- If that part of the library ever stops again, the page says to reload before pressing Start, because nothing else brings it back.
+- `views/check-memory.cjs` prepares 600 different rules and fails if the memory grows. The page's own memory stayed between 17 and 23 MB over 2,800 puzzles of a queue with a stand-in for the model. A queue of many hours with a real model has not been run on this version yet.
+
 ## Version 2.15.1, 27 December 2026
 
 No rule of thinking or learning changed. For graphics cards that can't count with half the usual digits (`shader-f16`), such as NVIDIA's GTX 10 series.

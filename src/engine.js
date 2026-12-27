@@ -1,6 +1,6 @@
 const PACK = /*{{packs/harder-puzzles-1.json}}*/;
 /* ===== Firmware: the kinds, the templates and the settings. Changes need sign-off. ===== */
-const VERSION = '2.15.1', READS = [1, 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 1.7, 2, 2.1, 2.2, 2.3, 2.4, 2.5, 2.6, 2.7, 2.8, 2.9, '2.10', '2.11', '2.12', '2.13', '2.14', '2.15', '2.15.1'];  // older maps load too; whatever they did not store starts fresh. From 2.10 on a version is text, because as a number 2.10 is 2.1
+const VERSION = '2.15.2', READS = [1, 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 1.7, 2, 2.1, 2.2, 2.3, 2.4, 2.5, 2.6, 2.7, 2.8, 2.9, '2.10', '2.11', '2.12', '2.13', '2.14', '2.15', '2.15.1', '2.15.2'];  // older maps load too; whatever they did not store starts fresh. From 2.10 on a version is text, because as a number 2.10 is 2.1
 const KINDS = ['question', 'event', 'fact', 'goal', 'note', 'choice', 'answer'];
 const SET = { rate: .1, maxChange: .35, decay: .01, low: .02, high: .98, startLow: .2, startHigh: .5, noiseFloor: .1, maxHops: 12, mistakeWeight: 1 / 3, earlyBlame: .25, runOut: 'light', outBlame: .25, hormone: 'off', reach: .1, reachHalf: 200, reachMost: 12, reachNew: 5, feelGood: .1, feelBad: .1, feelTries: 10, curious: 0, hopeKeep: .98, fixedNoise: .5,
   trouble: .25, shaky: .3,                                                                             // repeated runs
