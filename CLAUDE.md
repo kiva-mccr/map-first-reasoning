@@ -7,3 +7,4 @@
 - If a test's outcome changes on purpose, update `test/known-failures.json` and `docs/test-results.md` in the same pull request. Never change a test's mark to make it pass.
 - Puzzles marked `held` must never teach a map. Change the files in `packs/` through `packs/make-harder.mjs` and `packs/make-thinking.mjs`, not by hand.
 - Leave saved maps, run data and stored model answers out of the repository.
+- This repository is public. Keep personal details, such as whose computer a run was on, times of day and private messages, out of files, commits and pull requests.
