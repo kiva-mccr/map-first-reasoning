@@ -21,3 +21,7 @@ On a laptop run, two maps that gave the same answer to a new puzzle were right 7
 Looked at, but can't change a verdict: each kind apart, how many maps get at least 75% on both of two opposite questions, the thinking puzzles, practised puzzles, and requests to the model.
 
 A side that helps is then tried with the real Qwen3 1.7B.
+
+# After the first scores
+
+Neither idea passed. One comparison side did gain: one map with extra practice where it was wrong, +3.5 ±3.1. It was one of nine comparisons, so it may be luck. It is checked once more against one plain map, on 48 new map numbers and three new sets of puzzles (6711 to 6713). It counts only if the margin stays above zero there.

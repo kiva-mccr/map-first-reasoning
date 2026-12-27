@@ -1,5 +1,5 @@
 // Extra practice where two maps differ, and flipped questions back to back. Rules in differ.md, written before the first score.
-// node differ.mjs <maps> <rounds of thinking in all> <first map> [share the stand-in gets wrong]
+// node differ.mjs <maps> <rounds of thinking in all> <first map> [share the stand-in gets wrong] ["side/side", scored on the second sets of puzzles]
 import { isMainThread } from 'node:worker_threads';
 import { writeFileSync } from 'node:fs';
 import { read } from '../../parts.mjs';
@@ -17,7 +17,7 @@ export const SIDES = {
   'two maps, extra where wrong': { maps: 2, extra: 'wrong' },
   'two maps, extra where they differ, flipped': { maps: 2, extra: 'differ', flip: true }
 };
-export const FLIPS = [['gifts', 'giver'], ['most', 'least']], PACKS = [6701, 6702, 6703];
+export const FLIPS = [['gifts', 'giver'], ['most', 'least']], PACKS = [6701, 6702, 6703], AGAIN = [6711, 6712, 6713];
 export const SET = { fill: 'memory', starter: 'all', askWhen: 'stuck', notes: 'on', askMore: 'on', patterns: 'on', lessons: 'on', unused: 'on' };
 export const load = () => { const E = new Function(read('src/engine.js') + '\nreturn { SET, MEM, T, PRACTICE, THINKING, newMap, solve, solveSteps, later, learn, isRight, shuffled, chance, hash, lower };')(); Object.assign(E.SET, SET); return E; };
 export const listOf = E => [...E.PRACTICE, ...E.THINKING.puzzles];
@@ -41,15 +41,15 @@ export async function practise(E, side, { seed, thoughts, list, think }) {
   }
   return { maps, calls, did };
 }
-export async function result(E, maps, think) {
-  const old = PACKS.flatMap(fresh), rows = await score(E, maps, old, think), out = { old: sums(rows), ...Object.fromEntries(['story', 'wording', 'mix'].map(k => [k, sums(rows, k)])) };
+export async function result(E, maps, think, packs = PACKS) {
+  const old = packs.flatMap(p => fresh(p)), rows = await score(E, maps, old, think), out = { old: sums(rows), ...Object.fromEntries(['story', 'wording', 'mix'].map(k => [k, sums(rows, k)])) };
   out.thinking = sums(await score(E, maps, E.THINKING.held, think)); out.practised = sums(await score(E, maps, E.PRACTICE, think));
   out.kinds = Object.fromEntries([...new Set(old.map(p => p.family))].map(f => [f, sums(rows.filter((_, i) => old[i].family === f))]));
   out.both = FLIPS.map(([a, b]) => mean(maps.map((_, i) => +(out.kinds[a].each[i] >= .75 && out.kinds[b].each[i] >= .75)))); return out;
 }
-export default async function run({ side, seed, rounds, wrong }) {
+export default async function run({ side, seed, rounds, wrong, packs }) {
   const E = load(), teacher = standIn(E, wrong), list = listOf(E), think = (m, p, learning) => E.solve(m, p, { help: true, back: true, teacher, learning }), alone = (m, p) => E.solve(m, p, { learning: false });
-  const { maps, calls, did } = await practise(E, SIDES[side], { seed, thoughts: rounds * list.length, list, think }); return { side, seed, calls, did, ...await result(E, maps, alone) };
+  const { maps, calls, did } = await practise(E, SIDES[side], { seed, thoughts: rounds * list.length, list, think }); return { side, seed, calls, did, ...await result(E, maps, alone, packs) };
 }
 const pc = x => (100 * x).toFixed(1), pick = { together: o => o.pair, 'each map': o => mean(o.each) };
 export function table(of) {
@@ -62,7 +62,7 @@ export function table(of) {
   console.log(); for (const [a, b] of [['two maps, extra where they differ', 'two maps, apart'], ['two maps, extra where wrong', 'two maps, apart'], ['two maps, extra where they differ', 'two maps, extra where wrong'], ['one map, flipped', 'one map'], ['two maps, extra where they differ, flipped', 'two maps, extra where they differ'], ['one map, extra where wrong', 'one map'], ['two maps, apart', 'one map'], ['two maps, extra where they differ', 'one map'], ['two maps, extra where they differ, flipped', 'one map']]) if (of[a] && of[b]) console.log(`${a} - ${b}: together ${gap(a, b, 'old', 'together')}, each map ${gap(a, b, 'old', 'each map')}; thinking ${gap(a, b, 'thinking', 'together')}`);
 }
 if (isMainThread && process.argv[1].endsWith('differ.mjs')) {
-  const [, , maps, rounds, first, wrong = '.3'] = process.argv, names = Object.keys(SIDES), t0 = Date.now(), res = await pool(import.meta.url, names.flatMap(side => Array.from({ length: +maps }, (_, i) => ({ side, seed: +first + i, rounds: +rounds, wrong: +wrong }))));
+  const [, , maps, rounds, first, wrong = '.3', only] = process.argv, names = only ? only.split('/') : Object.keys(SIDES), t0 = Date.now(), res = await pool(import.meta.url, names.flatMap(side => Array.from({ length: +maps }, (_, i) => ({ side, seed: +first + i, rounds: +rounds, wrong: +wrong, packs: only ? AGAIN : PACKS }))));
   const of = Object.fromEntries(names.map((n, i) => [n, res.slice(i * maps, (i + 1) * maps)])); table(of); console.log(((Date.now() - t0) / 1000).toFixed(0) + ' s');
   writeFileSync(new URL(`results/differ-${first}.json`, import.meta.url), JSON.stringify(of, (k, v) => typeof v === 'number' ? +v.toFixed(4) : v));
 }
