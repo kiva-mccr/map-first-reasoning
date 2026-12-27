@@ -1,9 +1,9 @@
 // Automatic backups of the queue, in a real browser: node views/check-backup.cjs dist/thought-map.html [folder for screenshots]
 // The folder is a real one, in the browser's private storage, because no script can answer Chrome's own folder window.
-const { launch, standIn } = require('./browser.cjs'), assert = require('node:assert/strict'), fs = require('node:fs'), page = fs.readFileSync(process.argv[2]), shots = process.argv[3];
+const { everyday, standIn } = require('./browser.cjs'), assert = require('node:assert/strict'), fs = require('node:fs'), page = fs.readFileSync(process.argv[2]), shots = process.argv[3];
 const PLAN = { plan: 'thought-map', replace: true, jobs: [{ ask: 'Do fewer steps help?', model: 'Qwen3-0.6B', maps: 1, passes: 1, sides: [{ name: '5 steps', set: { steps: 'few' } }, { name: '9 steps', set: { steps: 'first' } }] }] };
 (async () => {
-  const b = await launch({ gpu: true }), c = await b.newContext({ viewport: { width: 1366, height: 900 } }); await c.route('http://127.0.0.1/**', r => r.fulfill({ contentType: 'text/html', body: page }));
+  const c = await everyday({ gpu: true }, { viewport: { width: 1366, height: 900 } }); await c.route('http://127.0.0.1/**', r => r.fulfill({ contentType: 'text/html', body: page }));
   await c.addInitScript(() => { window.showDirectoryPicker = async () => { if (window.__cancel) throw new DOMException('no', 'AbortError'); return (await navigator.storage.getDirectory()).getDirectoryHandle('maps', { create: true }); }; });
   const open = async () => { const p = await c.newPage(); p.setDefaultTimeout(60000); p.bad = []; p.on('pageerror', e => p.bad.push(e.message)); await p.goto('http://127.0.0.1/'); await p.waitForFunction(() => window.__state && document.querySelectorAll('#qlist li').length && !document.getElementById('backline').hidden); await p.evaluate(standIn); return p; };
   const line = p => p.textContent('#backsay'), files = p => p.evaluate(async () => { const d = await (await navigator.storage.getDirectory()).getDirectoryHandle('maps', { create: true }), out = []; for await (const [name, f] of d) out.push([name, await (await f.getFile()).text()]); return out.sort((a, z) => a[0] < z[0] ? -1 : 1); });
@@ -29,5 +29,5 @@ const PLAN = { plan: 'thought-map', replace: true, jobs: [{ ask: 'Do fewer steps
   const [copy] = await Promise.all([q.waitForEvent('download', { timeout: 200000 }), run(q)]); assert.match(copy.suggestedFilename(), /^map-backup-.*\.jsonl$/); await q.waitForFunction(() => /^Chrome has closed the backup folder to this page\. Backups go to Downloads until you allow it again\.$/.test(document.getElementById('backsay').textContent));
   if (shots) await q.locator('#queue').screenshot({ path: `${shots}/backup-lost.png` });
   await q.evaluate(() => { FileSystemDirectoryHandle.prototype.getFileHandle = window.__create; }); await q.click('#backok'); await q.waitForFunction(() => /^Backed up just now/.test(document.getElementById('backsay').textContent)); assert.ok(await q.isHidden('#backok')); assert.deepEqual([p.bad, q.bad], [[], []]);
-  console.log('PASS automatic backups: the same as a saved file, three at most, and a folder that is taken away'); await b.close();
+  console.log('PASS automatic backups: the same as a saved file, three at most, and a folder that is taken away'); await c.close();
 })().catch(e => { console.log('FAIL', e.message); process.exit(1); });
