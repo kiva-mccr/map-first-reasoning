@@ -5,8 +5,13 @@ const { chromium } = require('playwright'), { resolve } = require('node:path'), 
 const url = pathToFileURL(resolve(process.argv[2])).href;
 
 /* threeD lets it draw the 3D map and gpu lets it load a model, both without a graphics chip. */
-const launch = ({ threeD, gpu } = {}) => chromium.launch({ args: [
-  ...threeD ? ['--use-gl=swiftshader', '--enable-unsafe-swiftshader'] : [], ...gpu ? ['--enable-unsafe-webgpu', '--use-webgpu-adapter=swiftshader'] : [], ...threeD || gpu ? ['--ignore-gpu-blocklist'] : []] });
+const args = ({ threeD, gpu } = {}) => [
+  ...threeD ? ['--use-gl=swiftshader', '--enable-unsafe-swiftshader'] : [], ...gpu ? ['--enable-unsafe-webgpu', '--use-webgpu-adapter=swiftshader'] : [], ...threeD || gpu ? ['--ignore-gpu-blocklist'] : []];
+const launch = what => chromium.launch({ args: args(what) });
+
+/* An everyday window with a profile on disk. The others are private windows, where Playwright's small headless browser crashes when a page reads a
+   folder back from its storage. */
+const everyday = (what, more) => chromium.launchPersistentContext('', { args: args(what), ...more });
 
 /* Call this before the page is opened. Then window.__graph is the 3D map, and window.__frames counts how often it was drawn. */
 const watch3D = p => p.addInitScript(() => {
@@ -27,4 +32,4 @@ function standIn() {
     return q.stream ? (async function* () { yield { choices: [{ delta: { content: text } }] }; })() : { choices: [{ message: { content: text } }], usage: {} };
   } } } });
 }
-module.exports = { url, launch, watch3D, standIn };
+module.exports = { url, launch, everyday, watch3D, standIn };

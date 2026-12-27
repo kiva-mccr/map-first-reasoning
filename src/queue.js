@@ -94,10 +94,10 @@ async function runCompare(job) {
       if (table) {
         const did = []; let more = 0; do { const at = nextIn(live1[i], job, size); await tablePuzzle(job, i, live1[i], at); did.push([i, partOf(at, size)]); i = nextSide(live1, job, size, job.spent); } while (i >= 0 && (performance.now() - t0 < TURN || performance.now() - drawn > PACE && shownSide !== side && ++more < job.sides.length));      // the page follows one side for a while, so it does not flicker between them
         if (performance.now() - drawn > PACE) { draw(); drawQueue(); drawn = performance.now(); if (drawn - turned > 6000) { side = (side + 1) % job.sides.length; turned = drawn; } } await nextTurn(); const took = (performance.now() - t0) / 1000; job.spent += took; for (const [side, part] of did) timeIt(job, side, part, took / did.length);
-        if (performance.now() - savedLast > 3000) await store1();
+        if (performance.now() - savedLast > 3000) { await store1(); await backUp(); }
       } else {
         const at = nextIn(live1[i], job, size); await modelPuzzle(job, i, live1[i], at, ask); const took = (performance.now() - t0) / 1000; job.spent += took; timeIt(job, i, partOf(at, size), took); await keepRun(job, i, live1[i]); await saveJobs();
-        drawQueue();
+        drawQueue(); await backUp();
       }
     }
     job.over = true;
@@ -140,10 +140,10 @@ async function runQueue() {
 }
 $('qgo').onclick = async () => {
   if (inQueue()) { halt(); $('qgo').textContent = 'Pausing'; return; }
-  if (running || loading || !waiting()) return;
+  if (running || loading || !waiting()) return; if (backs.folder) await openFolder();
   let free = null; try { const got = await new Promise((ok, no) => { navigator.locks.request('thought-map-queue', { ifAvailable: true }, l => { ok(!!l); return l && new Promise(r => { free = r; }); }).catch(no); }); if (!got) { queueNote = 'The queue is already running in another tab.'; drawQueue(); return; } } catch { /* no locks here, so go on without */ }
   stepAside(); $('model').value = 'none';                                 // runQueue picks the model for each job
-  try { await during('queue', runQueue); } finally { free?.(); await saveJobs(); drawQueue(); }
+  try { await during('queue', runQueue); } finally { free?.(); await saveJobs(); drawQueue(); await backUp(true); }
 };
 function queueButton() { $('qgo').disabled = !inQueue() && (!!running || loading || !waiting()); $('qgo').textContent = inQueue() ? 'Pause' : jobs.some(j => j.spent) && waiting() ? 'Carry on' : 'Start'; $('ownmap').style.visibility = guest && !inQueue() ? '' : 'hidden'; }
 
@@ -205,12 +205,13 @@ $('qcopy').onclick = async () => {
   try { await navigator.clipboard.writeText(text); queueNote = 'Copied. Paste it into your chat with Claude.'; } catch { $('qplan').value = text; $('qplan').select(); queueNote = 'The browser blocked copying. Copy the text in the box yourself.'; }
   drawQueue();
 };
-async function queueRows() {
-  const about = { type: 'about', page: VERSION, saved: new Date().toISOString(), browser: navigator.userAgent }, log = await shelf.all('log') ?? [];
+/* What a saved queue holds: head, then the log, then the maps. */
+function queueParts() {
   const plain = map => JSON.parse(saveMap({ ...map, templates: TEMPLATES }));          // as in a map's own file, so it can be loaded again with its memory
-  const maps = jobs.filter(j => j.kind === 'compare').flatMap(j => j.sides.map((s, i) => ({ type: 'map', job: j.id, side: s.name, map: seenRuns(j)[i].map })).filter(x => x.map).map(x => ({ ...x, map: plain(x.map) })));
-  return [about, ...forClaude().map(j => ({ type: 'job', ...j })), ...jobs.filter(j => j.rows).map(j => ({ type: 'speed', job: j.id, rows: j.rows })), ...log, ...maps];
+  return { head: () => [{ type: 'about', page: VERSION, saved: new Date().toISOString(), browser: navigator.userAgent }, ...forClaude().map(j => ({ type: 'job', ...j })), ...jobs.filter(j => j.rows).map(j => ({ type: 'speed', job: j.id, rows: j.rows }))],
+    *maps() { for (const j of jobs) if (j.kind === 'compare') for (const [i, s] of j.sides.entries()) { const { map } = seenRuns(j)[i]; if (map) yield { type: 'map', job: j.id, side: s.name, map: plain(map) }; } } };
 }
+async function queueRows() { const { head, maps } = queueParts(); return [...head(), ...await shelf.all('log') ?? [], ...maps()]; }
 $('qsave').onclick = async () => { await saveRows('thought-map-queue', await queueRows()); queueNote = $('filenote').textContent; drawQueue(); };
 $('queue').ontoggle = () => { if ($('queue').open) drawQueue(); };
 async function openQueue() {
