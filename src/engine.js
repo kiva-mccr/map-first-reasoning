@@ -5,7 +5,7 @@ const KINDS = ['question', 'event', 'fact', 'goal', 'note', 'choice', 'answer'];
 const SET = { rate: .1, maxChange: .35, decay: .01, low: .02, high: .98, startLow: .2, startHigh: .5, noiseFloor: .1, maxHops: 12, mistakeWeight: 1 / 3, earlyBlame: .25, runOut: 'light', outBlame: .25, hormone: 'off', reach: .1, reachHalf: 200, reachMost: 12, reachNew: 5, feelGood: .1, feelBad: .1, feelTries: 10, curious: 0, hopeKeep: .98, fixedNoise: .5,
   trouble: .25, shaky: .3,                                                                             // repeated runs
   growEvery: 100, keepCases: 500, minUses: 6, minWin: .65, margin: .02, tries: 3, longest: 4, room: 14, quiet: 700, fade: 'none', names: 'ignore', steps: 'all', fadeRivals: .1, luck: .25, splitErrors: .3, splitMargin: .06, fill: 'given', starter: 'easy', lessons: 'off', unused: 'off', patterns: 'off', askWhen: 'wrong too', notes: 'off', askMore: 'off', pushAfter: 4, pushMost: 6, noteFails: 3, noteKeep: 1000, maxAsks: 8, dropAfter: 20, dropRatio: 4,
-  coach: 'learned', coachEvery: 50, coachLooks: 200, coachCost: .03, coachTrial: 10, coachTools: 'order', coachWhen: 'always', coachAsks: 6, kin: 'off' };   // growing patterns
+  coach: 'learned', coachEvery: 50, coachLooks: 200, coachCost: .03, coachTrial: 10, coachTools: 'order', coachWhen: 'always', coachAsks: 6, kin: 'off', idle: 'keep', idleAfter: 6 };   // growing patterns
 
 /* needs: every entry must be in the thread; an entry that is a list means "any one of these".
    blanks: name -> [type, kinds of line it may be filled from]. "copy" takes a few words, "whole" takes a whole line,
@@ -727,8 +727,9 @@ function* settleSteps(map, th, how = {}) {           // called when a thread is 
   return th;
 }
 function* solveSteps(map, p, how = {}) {
-  const th = startThread(p); how.watch?.({ is: 'start', thread: th });
+  let th = startThread(p); const aside = MEM.anyAside(map); how.watch?.({ is: 'start', thread: th });
   while (!th.done) yield* hopSteps(map, th, how);
+  if (aside && th.answer === null) { th = Object.assign(startThread(p), { wide: true, calls: th.calls }); how.watch?.({ is: 'start', thread: th }); while (!th.done) yield* hopSteps(map, th, how); }
   return yield* settleSteps(map, th, how);
 }
 /* practice: for each puzzle, its recent share of right first tries, how often it was tried, and when it was last tried. */

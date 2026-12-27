@@ -5,7 +5,7 @@
 const MADE_UP = new Set(['goal', 'split', 'need', 'check', LAST_CHECK.id]);              // their blanks are invented, so there is nothing to look up or to teach
 /* A step is only worth a question if the memory has no pattern at all that fits these lines. If one fits, the step is known and there
    is simply nothing new to say. The answer is the exception: it is asked for when the newest thing worked out has an unknown shape. */
-const known = (mem, th, t, pool, ask) => [...at(mem).patterns.values()].some(p => p.t === t && (!th.sure || trusted(p)) && fitsLines(p, pool, ask).length > 0);
+const known = (mem, th, t, pool, ask) => [...at(mem).patterns.values()].some(p => p.t === t && (!th.sure || trusted(p)) && inUse(p, th) && fitsLines(p, pool, ask).length > 0);
 const knows = (mem, t, th) => {
   const lines = seenLines(th.lines), ask = shapeOf(th.puzzle);
   if (t.id === 'event') { const next = linesFor(t, 'X', th.lines)[0]; return !next || known(mem, th, 'event', [lines[next.n - 1]], ask); }        // the next happening is what counts
@@ -35,16 +35,25 @@ function lessonsOf(th) {
     const by = Object.fromEntries(l.fillers.map(f => [f.blank, f.words])), from = sourcesOf(l.template, by, lines.slice(0, l.n - 1)); if (from) out.push({ at: l.n, t: l.template, by, from, ask, names, puzzle: th.puzzle.id }); }
   return out;
 }
+/* With SET.idle 'aside', lessons written by us that never led to a right answer step aside, once the map had time to try them: SET.idleAfter
+   thoughts for each puzzle it practised. They are not thrown away. A thought that finds no answer without them starts again with all of them
+   (th.wide), and one that then helps is back in use. A lesson from the model isn't touched, it has a trial of its own. */
+const inUse = (p, th) => !p.aside || th?.wide || SET.idle !== 'aside';                     // with the switch off again, all are in use
+function stepAside(map, mem) {
+  mem.turns = (mem.turns ?? 0) + 1; const due = SET.idleAfter * Object.keys(map.practice).length; if (mem.turns < due || mem.turns % 25) return;
+  let n = 0; for (const p of mem.patterns.values()) if (!p.aside && !p.trial && !p.x.puzzle && !p.helped?.size && mem.turns - (p.from ?? 0) >= due) { p.aside = true; n++; } if (n) caches.delete(mem);
+}
+const anyAside = map => SET.idle === 'aside' && SET.fill === 'memory' && [...memoryOf(map).patterns.values()].some(p => p.aside);
 /* After a thought: patterns that were used get their mark, and those on trial that mostly fail are dropped. */
 function mark(mem, th, right) {
   const rested = restedOn(th); let dropped = 0;
   for (const h of th.hops) { const l = th.lines[h.line - 1], p = l.by && mem.patterns.get(l.by); if (!p || !rested.has(l.n)) continue;
-    p.helped ??= new Set(); p.failed ??= new Set(); if (right) { if (th.puzzle.id !== p.x.puzzle) p.helped.add(th.puzzle.id); p.failed.delete(th.puzzle.id); } else p.failed.add(th.puzzle.id);
+    p.helped ??= new Set(); p.failed ??= new Set(); if (right) { if (th.puzzle.id !== p.x.puzzle) p.helped.add(th.puzzle.id); p.failed.delete(th.puzzle.id); } else p.failed.add(th.puzzle.id); if (p.aside && p.helped.size) { delete p.aside; caches.delete(mem); }
     if (p.trial && p.failed.size >= SET.dropAfter && p.failed.size > SET.dropRatio * p.helped.size) { mem.patterns.delete(l.by); dropped++; } }
   if (dropped) caches.delete(mem); if (SET.kin === 'on' && right && onTopic(th)) thoughtLinks(mem, th); return dropped;
 }
 /* A story line that no remembered shape can take in: the plainest sign of being out of its depth. */
-const unread = (mem, p) => seenLines(startThread(p).lines).filter(l => l.kind !== 'ask' && ![...mem.patterns.values()].some(q => trusted(q) && q.t !== 'answer' && !MADE_UP.has(q.t) && ready(q).some((re, i) => (q.kinds[i] === l.kind) && re.test(l.text)))).length;
+const unread = (mem, p) => seenLines(startThread(p).lines).filter(l => l.kind !== 'ask' && ![...mem.patterns.values()].some(q => trusted(q) && inUse(q) && q.t !== 'answer' && !MADE_UP.has(q.t) && ready(q).some((re, i) => (q.kinds[i] === l.kind) && re.test(l.text)))).length;
 const MORE = {
   follows: [[['Otto is stronger than Greta.', 'Hugo is stronger than Otto.', 'Who is the weakest?'], 'From [hugo is stronger than otto] and [otto is stronger than greta], it follows that [hugo is stronger than greta]'], [['The violin is in the trunk.', 'The rope is in the cart.', 'The trunk is in the chapel.', 'Where is the violin?'], 'From [the violin is in the trunk] and [the trunk is in the chapel], it follows that [the violin is in the chapel]']],
   carries: [[['The event is: Greta picked up the rope.', 'The event is: Hugo went to the harbour.', 'The event is: Greta went to the mill.'], '[Greta] has [the rope] and went to [the mill]']],
@@ -145,9 +154,9 @@ function* helpSteps(map, first, how) {
   const { learning = true } = how, mem = memoryOf(map), ok = isRight(first), keeps = learning && !first.puzzle.held;
   const doubt = first.answer === null ? 'it ran out of steps' : unread(mem, first.puzzle) ? 'part of the story is new to it' : null, push = SET.askMore === 'on' && keeps && !ok && stubborn(map, mem, first.puzzle), why = push ? 'it keeps getting this one wrong' : doubt ?? (learning && !ok && SET.askWhen === 'wrong too' ? 'its answer was wrong' : null); let th = first;
   if (push) (mem.pushed ??= {})[first.puzzle.id] = (mem.pushed[first.puzzle.id] ?? 0) + 1; else if (ok && keeps && mem.pushed) delete mem.pushed[first.puzzle.id];
-  if (learning) { first.learned = ok || !doubt ? learn(map, first, how) : { right: false, changes: {} }; if (keeps) mark(mem, first, ok); }
+  if (learning) { first.learned = ok || !doubt ? learn(map, first, how) : { right: false, changes: {} }; if (keeps) { mark(mem, first, ok); if (SET.idle === 'aside') stepAside(map, mem); } }
   if (why) {
-    const second = Object.assign(startThread(first.puzzle), { tried: 1, calls: first.calls, pushed: push }); how.watch?.({ is: 'again', why, thread: second });
+    const second = Object.assign(startThread(first.puzzle), { tried: 1, calls: first.calls, pushed: push, wide: first.wide }); how.watch?.({ is: 'again', why, thread: second });
     while (!second.done) yield* hopSteps(map, second, how);
     if (learning) {
       const right = isRight(second); second.learned = learn(map, second, how);
