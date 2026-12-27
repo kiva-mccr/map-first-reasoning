@@ -11,16 +11,18 @@ const LINE = 'Made up by the map, from two puzzles it solved.';
   await p.click('#loadmodel'); await p.waitForFunction(() => window.__state().ready); await p.evaluate(() => { document.getElementById('switches').open = true; }); await p.selectOption('#dream', 'on'); assert.deepEqual([(await set()).dream, (await set()).setup], ['on', 'own mix']);
 
   /* A run: the line's place is kept, so nothing moves, and it says so for made-up puzzles only. */
-  await p.evaluate(line => { const at = () => ['#hmodel', '#web', '#chart', '.reel', '#runtests'].map(id => Math.round(document.querySelector(id).getBoundingClientRect().top + scrollY)).join(); window.__at = new Set(); window.__made = 0; window.__told = {};
-    const look = () => { const says = document.getElementById('madeup').textContent === line; window.__at.add(at()); if (says) window.__made++; window.__told[[...document.querySelectorAll('#thread .given p')].map(e => e.textContent).join(' ')] = says; requestAnimationFrame(look); }; look(); }, LINE);
-  await p.click('#keep'); await p.waitForFunction(() => window.__made > 0 && window.__state().map.dreams?.made > 5); await p.click('#keep'); await idle();
+  await p.evaluate(line => { const at = () => ['#hmodel', '#web', '#chart', '.reel', '#runtests'].map(id => Math.round(document.querySelector(id).getBoundingClientRect().top + scrollY)).join(); window.__at = new Set(); window.__told = {};
+    let last = null; const look = () => { const says = document.getElementById('madeup').textContent === line; window.__at.add(at()); const text = [...document.querySelectorAll('#thread .given p')].map(e => e.textContent).join(' '); if (text !== last?.[0]) { if (last) window.__told[last[0]] = last[1]; last = [text, says]; } else if (says !== last[1]) last[1] = 'it changed'; requestAnimationFrame(look); }; look(); }, LINE);
+  await p.click('#keep'); await p.waitForFunction(() => Object.values(window.__told).filter(says => says === true).length > 1 && Object.keys(window.__told).length > 6);
+  const told = Object.entries(await p.evaluate(() => window.__told)); await p.click('#keep');          // taken before it stops, and without the puzzle in view, because one stopped halfway is not logged
+  await idle();
   assert.equal(await p.evaluate(() => window.__at.size), 1, 'nothing jumps: ' + await p.evaluate(() => [...window.__at].join(' | ')));
 
   /* One at a time, until a made-up one stays on the page for a while. */
   await p.evaluate(() => { document.getElementById('switches').open = false; }); const file = await rows('#data'), made = file.filter(r => r.type === 'dream'), s = await p.evaluate(() => { const { map, scores } = window.__state(); return { seen: map.puzzlesSeen, made: map.dreams.made, scores: scores.length }; });
   assert.equal(made.length, s.made, 'the saved data lists them'); assert.ok(made.every(r => r.story.length > 1 && r.from.length === 2 && r.wanted)); const real = file.filter(r => r.type === 'puzzle').length; assert.ok(s.seen - real === 0 || s.seen - real === 1, `apart from the puzzles that count: ${real} of ${s.seen}`)          // one stopped halfway is seen but not logged
  ; assert.ok(file.filter(r => r.type === 'puzzle').every(r => r.dream === 'on'), 'which say the switch was on');
-  const told = Object.entries(await p.evaluate(() => window.__told)), isMade = text => made.some(r => [...r.story, r.ask].every(x => text.includes(x))); assert.ok(told.length > 3); for (const [text, says] of told) assert.equal(says, isMade(text), 'the line is there for a made-up puzzle and only then: ' + text);
+  const isMade = text => made.some(r => [...r.story, r.ask].every(x => text.includes(x))); for (const [text, says] of told) assert.equal(says, isMade(text), 'the line is there for a made-up puzzle and only then: ' + text);
   if (shots) { await p.exposeFunction('__shoot', () => p.screenshot({ path: `${shots}/dream.png` })); await p.evaluate(line => { new MutationObserver(() => { if (document.getElementById('madeup').textContent === line && !window.__shot) { window.__shot = true; window.__shoot(); } }).observe(document.getElementById('madeup'), { childList: true }); }, LINE); for (let i = 0; i < 8 && !await p.evaluate(() => window.__shot); i++) { await p.click('#one'); await idle(); } }
 
   /* It is all there after a reload, and gone in another setup. */
