@@ -8,6 +8,13 @@ One entry per version, newest first. The tests use fixed random numbers, so runn
 - With the real Qwen3 1.7B, 4 maps: new puzzles of practised kinds 60 to 72%, kinds never practised 14.8 to 12.5% (about one puzzle of 32 fewer). More in [experiments/self-improving](../experiments/self-improving/pair.md).
 - With the switch off nothing changes: `node test/same.mjs` passes, and `npm test` gives the same outcomes. `node test/lifeline.mjs` checks the switch.
 
+## Version 2.14, 27 December 2026
+
+No rule of thinking or learning changed: `node test/same.mjs` passes all 14, and `npm test` gives the same outcomes as 2.13. The browser checks used a stand-in for the model.
+
+- **The best side stands out.** While a queue runs, the best score for each kind of puzzle sits in a coloured box. Scores within one puzzle of the best share it, because a kind has only about 9 to 14 puzzles, and when that is every side there is none. `node test/queue.mjs` and `views/check-queue.cjs` check it.
+- **The new name.** The page is now called Map-First Reasoning. Saved maps, queue files, plans and the browser's storage keep their old names inside, so everything saved before still loads.
+
 ## Version 2.13, 27 December 2026
 
 The page for the changes below. No rule of thinking or learning changed with the switches as they start: `node test/same.mjs` passes all 14, and `npm test` gives the same outcomes as 2.12. All browser checks used a stand-in for the model, and drawing was in software.

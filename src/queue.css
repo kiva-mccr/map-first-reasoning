@@ -18,3 +18,4 @@
 @media(max-width:480px){#qgo{width:120px}#qleft{font-size:18px;height:2.5em}#qdone{height:4.5em}#qnums small{grid-column:1/-1;font-size:13px}#qnums{height:164px;gap:8px 14px}#qnow{height:4.5em}#qwhere{height:130px}#qstages{height:108px;grid-template-columns:minmax(0,1fr);gap:4px}#qstages li{display:flex;justify-content:space-between;gap:12px;border-top-width:1px;padding-top:4px}#qstages small{text-align:right}#qnums b{font-size:20px}#qnums span{grid-column:1/-1}}
 
 #cost .sidename{display:inline-flex;align-items:center;gap:8px;margin-right:24px;color:var(--ink)}#cost .sideline{width:18px;height:3px;border-radius:2px}#minis .val{white-space:nowrap}#minis .val span,#callsnow span{display:inline-block;min-width:40px}
+#minis .val span{text-align:center}#minis .val .won{font-weight:700;border-radius:6px;background:color-mix(in srgb,currentColor 22%,transparent)}
