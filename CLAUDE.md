@@ -8,3 +8,4 @@
 - Puzzles marked `held` must never teach a map. Change the files in `packs/` through `packs/make-harder.mjs` and `packs/make-thinking.mjs`, not by hand.
 - Leave saved maps, run data and stored model answers out of the repository.
 - This repository is public. Keep personal details, such as whose computer a run was on, times of day and private messages, out of files, commits and pull requests.
+- In text people read, do not write "AI". Say LLM, or what the thing is.
