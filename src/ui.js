@@ -673,7 +673,7 @@ $('runtests').onclick = () => during('runtests', runTests);
 
 /* ---------- results as text, to paste to Claude ---------- */
 function report() {
-  const out = [`Thought-map version ${VERSION} results, ${new Date().toLocaleString('en')}`, `Browser: ${navigator.userAgent}`, `Model: ${nameOf(using())}`, 'Switches: ' + JSON.stringify(settingsNow()), '', 'Tests'];
+  const out = [`Map-First Reasoning version ${VERSION} results, ${new Date().toLocaleString('en')}`, `Browser: ${navigator.userAgent}`, `Model: ${nameOf(using())}`, 'Switches: ' + JSON.stringify(settingsNow()), '', 'Tests'];
   TESTS.forEach(t => { const r = results[t.id]; out.push(r ? `${r.pass === null ? 'RECORDED' : r.pass ? 'PASS' : 'FAIL'} ${t.name}: ${r.says}${(r.bars || []).map(([n, v]) => ` ${n} ${pct(v)}.`).join('')}` : `NOT RUN ${t.name}`); });
   out.push('', `My map: map ${map.seed}, ${map.puzzlesSeen} puzzles seen, raised with ${JSON.stringify(map.raisedWith)}`);
   if (scores.length) {

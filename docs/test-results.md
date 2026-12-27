@@ -2,6 +2,13 @@
 
 One entry per version, newest first. The tests use fixed random numbers, so running them again on the same version gives the same results. The changes that came with a version stand below it. Entries above the newest version are waiting for the next one.
 
+## Version 2.14, 27 December 2026
+
+No rule of thinking or learning changed: `node test/same.mjs` passes all 14, and `npm test` gives the same outcomes as 2.13. The browser checks used a stand-in for the model.
+
+- **The best side stands out.** While a queue runs, the best score for each kind of puzzle sits in a coloured box. Scores within one puzzle of the best share it, because a kind has only about 9 to 14 puzzles, and when that is every side there is none. `node test/queue.mjs` and `views/check-queue.cjs` check it.
+- **The new name.** The page is now called Map-First Reasoning. Saved maps, queue files, plans and the browser's storage keep their old names inside, so everything saved before still loads.
+
 ## Version 2.13, 27 December 2026
 
 The page for the changes below. No rule of thinking or learning changed with the switches as they start: `node test/same.mjs` passes all 14, and `npm test` gives the same outcomes as 2.12. All browser checks used a stand-in for the model, and drawing was in software.
