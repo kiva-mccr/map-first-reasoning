@@ -2,6 +2,15 @@
 
 One entry per version, newest first. The tests use fixed random numbers, so running them again on the same version gives the same results. The changes that came with a version stand below it. Entries above the newest version are waiting for the next one.
 
+## Version 2.16, 27 December 2026
+
+No rule of thinking or learning changed.
+
+- **Automatic backups of the queue.** Once a folder is picked in the queue section, the page writes what "Save everything" saves into it: after each finished map, every 30 minutes in between, and when the queue ends or is paused. Backups after a finished map are at least 5 minutes apart. The newest 3 stay, and the page deletes only backups it wrote itself. A backup is written in parts, so a long log is never in memory all at once.
+- If Chrome closes the folder to the page, the queue goes on, the page says so, and a copy goes to Downloads, at most every two hours. Start and Allow ask for the folder again.
+- It works in the page saved to a computer, not inside a preview, where Chrome allows no folder window. A backup can't be opened to carry on a queue.
+- `node views/check-backup.cjs dist/thought-map.html` checks it with a folder in the browser's private storage, because no script can answer Chrome's folder window. Not tried yet: the page opened from disk with a folder picked by hand, and whether Chrome keeps the folder open over a whole night.
+
 ## Version 2.15.2, 27 December 2026
 
 No rule of thinking or learning changed.

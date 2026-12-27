@@ -760,6 +760,7 @@ const views = ThoughtViews.join({ plain: true, paced: () => !using(), redraw: ()
 
 /*{{src/queue.js}}*/
 /*{{src/queue-graph.js}}*/
+/*{{src/backup.js}}*/
 /*{{src/reset.js}}*/
 window.__state = () => ({ queue: forClaude(), guest: !!guest, map, th, scores, running, model: using(), ready: ready(), settings: settingsNow() });
 try { await store.open(); navigator.storage?.persist?.().catch(() => {}); } catch { say('This browser will not keep data between visits. Save the map and the data before you close the page.'); }
@@ -775,7 +776,7 @@ try {
   }
 } catch { /* an unreadable map is left alone and a fresh one is used */ }
 copiesRead = true;
-modelNote(); await openQueue(); buttons(); draw(); look().catch(e => trouble(String(e?.message ?? e)));
+modelNote(); await openQueue(); await openBacks(); buttons(); draw(); look().catch(e => trouble(String(e?.message ?? e)));
 const watchSize = new ResizeObserver(() => { drawMap(); drawScores(); drawQueue(); }); watchSize.observe($('web'));
 document.fonts?.ready.then(drawMap);
 })();
