@@ -41,4 +41,7 @@ const mended = E.loadMap(J(odd)); assert.ok(!mended.solved[HELD[0].id] && !Objec
 /* What it is for: mixes of two kinds that no practice puzzle has. */
 const mixes = fresh(6623).filter(p => ['mixCarry', 'mixLiar'].includes(p.family)), score = m => { const c = E.loadMap(E.saveMap(m)); return mixes.filter(p => E.isRight(E.solve(c, p, { learning: false }))).length / mixes.length; }, mean = l => l.reduce((a, b) => a + b) / l.length;
 const without = mean([off.map, raise(12, 'off', 3).map, raise(13, 'off', 3).map].map(score)), withThem = mean([on.map, raise(12, 'on', 3).map, raise(13, 'on', 3).map].map(score)); assert.ok(withThem > without + .2, `mixes ${without} without, ${withThem} with`);
+
+/* Together with lessons that step aside: a made-up puzzle may call them back too, and it still counts nowhere. */
+E.SET.idle = 'aside'; const both = raise(11, 'on', 8); assert.ok(both.dreams.length > 200 && E.MEM.anyAside(both.map)); assert.ok(both.dreams.some(d => d.wide)); assert.ok(score(both.map) > without + .2);
 console.log(`PASS made-up puzzles: ${on.dreams.length} made up, ${wrong} wrong, ${unsure} unread; mixes ${Math.round(without * 100)}% without them, ${Math.round(withThem * 100)}% with`);

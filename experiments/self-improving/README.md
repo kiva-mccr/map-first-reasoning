@@ -171,4 +171,4 @@ Joining two puzzles the map got right into a new one: rules, results and limits 
 
 ## Big start and small start together
 
-Two maps that swap what they know when stuck do no better than one big-start map with the same practice. Setting aside our own lessons that never led to a right answer does help. Rules, written first, and results: `pair.md`.
+Two maps that swap what they know when stuck do no better than one big-start map with the same practice. Setting aside our own lessons that never led to a right answer does help, and is a switch in the engine (`SET.idle`, off to start). Rules, written first, and results: `pair.md`.

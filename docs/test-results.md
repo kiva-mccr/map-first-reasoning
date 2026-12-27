@@ -7,6 +7,13 @@ One entry per version, newest first. The tests use fixed random numbers, so runn
 - **Puzzles the map makes up.** The switch is for Lifeline and off to start. In plans and saved data it is `dream`. With it on, after every third practice puzzle the map thinks through one it made by joining two it got right, so about one thought in four is on a made-up puzzle. A line above the thread says so. It starts once the map has got 20 different puzzles right, asks no model, never uses a held-back puzzle, and counts in no score or graph. Saved data lists the made-up puzzles apart from the others (`type: "dream"`), and a queue's results count them (`dreams`).
 - With 8 maps a side and a stand-in for the model, on mixes of two kinds of puzzle that the maps never practised: 37% right without it and 100% with it after 2 rounds, 24 and 92% after 4, 6 and 96% after 10. The map makes up those very mixes itself, so **with the switch on, that score no longer shows how a map copes with something new**. Practised puzzles changed by 2 points at most, new stories by 4 and new wordings by 6, mostly down; with 8 maps a side, changes that small may be chance. No real model was tried.
 - `node test/made-up.mjs` and `views/check-made-up.cjs` check it. The trials before it: [experiments/self-improving/dream.md](../experiments/self-improving/dream.md).
+
+## Lessons that never help step aside, 27 December 2026
+
+- A switch for Lifeline, `SET.idle`, off to start and not on the page yet. With 'aside', our own lessons that never led to a right answer step aside, and come back when the map finds no answer without them.
+- With the real Qwen3 1.7B, 4 maps: new puzzles of practised kinds 60 to 72%, kinds never practised 14.8 to 12.5% (about one puzzle of 32 fewer). More in [experiments/self-improving](../experiments/self-improving/pair.md).
+- With the switch off nothing changes: `node test/same.mjs` passes, and `npm test` gives the same outcomes. `node test/lifeline.mjs` checks the switch.
+
 ## Version 2.14, 27 December 2026
 
 No rule of thinking or learning changed: `node test/same.mjs` passes all 14, and `npm test` gives the same outcomes as 2.13. The browser checks used a stand-in for the model.

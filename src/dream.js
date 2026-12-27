@@ -47,7 +47,8 @@ const isDue = map => SET.dream === 'on' && SET.fill === 'memory' && map.puzzlesS
 /* Thinks through one made-up puzzle if it is time for one, and learns from it. Returns the thought, or null. */
 function* dreamSteps(map, { watch, show } = {}) {
   const p = isDue(map) ? madeUp(map) : null; if (!p) return null;
-  const th = startThread(p), how = { watch, show }; watch?.({ is: 'start', thread: th }); while (!th.done) yield* hopSteps(map, th, how);
+  const how = { watch, show }, aside = MEM.anyAside(map); let th = startThread(p); watch?.({ is: 'start', thread: th }); while (!th.done) yield* hopSteps(map, th, how);
+  if (aside && th.answer === null) { th = Object.assign(startThread(p), { wide: true }); watch?.({ is: 'start', thread: th }); while (!th.done) yield* hopSteps(map, th, how); }          // with the lessons that stepped aside, as for any puzzle
   th.learned = learn(map, th, how); th.asks = []; const d = map.dreams ??= { made: 0, right: 0, at: 0 }; d.made++; d.right += isRight(th) ? 1 : 0; d.at = map.puzzlesSeen; return th;
 }
 /* Reading a saved map: whatever does not fit is left out. */
