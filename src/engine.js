@@ -730,8 +730,9 @@ function* settleSteps(map, th, how = {}) {           // called when a thread is 
   return th;
 }
 function* solveSteps(map, p, how = {}) {
-  const th = startThread(p); how.watch?.({ is: 'start', thread: th });
+  let th = startThread(p); const aside = MEM.anyAside(map); how.watch?.({ is: 'start', thread: th });
   while (!th.done) yield* hopSteps(map, th, how);
+  if (aside && th.answer === null) { th = Object.assign(startThread(p), { wide: true, calls: th.calls }); how.watch?.({ is: 'start', thread: th }); while (!th.done) yield* hopSteps(map, th, how); }
   return yield* settleSteps(map, th, how);
 }
 /* practice: for each puzzle, its recent share of right first tries, how often it was tried, and when it was last tried. */
