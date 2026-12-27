@@ -1,6 +1,6 @@
 const PACK = /*{{packs/harder-puzzles-1.json}}*/;
 /* ===== Firmware: the kinds, the templates and the settings. Changes need sign-off. ===== */
-const VERSION = '2.14', READS = [1, 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 1.7, 2, 2.1, 2.2, 2.3, 2.4, 2.5, 2.6, 2.7, 2.8, 2.9, '2.10', '2.11', '2.12', '2.13', '2.14'];  // older maps load too; whatever they did not store starts fresh. From 2.10 on a version is text, because as a number 2.10 is 2.1
+const VERSION = '2.15', READS = [1, 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 1.7, 2, 2.1, 2.2, 2.3, 2.4, 2.5, 2.6, 2.7, 2.8, 2.9, '2.10', '2.11', '2.12', '2.13', '2.14', '2.15'];  // older maps load too; whatever they did not store starts fresh. From 2.10 on a version is text, because as a number 2.10 is 2.1
 const KINDS = ['question', 'event', 'fact', 'goal', 'note', 'choice', 'answer'];
 const SET = { rate: .1, maxChange: .35, decay: .01, low: .02, high: .98, startLow: .2, startHigh: .5, noiseFloor: .1, maxHops: 12, mistakeWeight: 1 / 3, earlyBlame: .25, runOut: 'light', outBlame: .25, hormone: 'off', reach: .1, reachHalf: 200, reachMost: 12, reachNew: 5, feelGood: .1, feelBad: .1, feelTries: 10, curious: 0, hopeKeep: .98, fixedNoise: .5,
   trouble: .25, shaky: .3,                                                                             // repeated runs
@@ -710,7 +710,10 @@ function learn(map, th, how = {}) {
    how.back: go back once to the blurriest hop when told the answer is wrong. how.retry: start over once instead, for comparison.
    Both attempts teach the map. how.grow: the map may grow patterns of its own. */
 function* settleSteps(map, th, how = {}) {           // called when a thread is done; returns the thread that counts
-  const { learning = true } = how, first = th;
+  const { learning = true } = how;
+  /* No answer without the lessons set aside, so it thinks again with all of them, however the thread was run. */
+  if (th.answer === null && !th.wide && MEM.anyAside(map)) { th = Object.assign(startThread(th.puzzle), { wide: true, calls: th.calls }); how.watch?.({ is: 'start', thread: th }); while (!th.done) yield* hopSteps(map, th, how); }
+  const first = th;
   if (how.help) {
     th = yield* MEM.helpSteps(map, th, how); if (learning) noteTry(map, th.first ?? th, how.helper);
     if (learning) DREAM.solved(map, th); map.puzzlesSeen++; if (learning && how.coach) yield* COACH.coachSteps(map, th, how);
@@ -727,9 +730,8 @@ function* settleSteps(map, th, how = {}) {           // called when a thread is 
   return th;
 }
 function* solveSteps(map, p, how = {}) {
-  let th = startThread(p); const aside = MEM.anyAside(map); how.watch?.({ is: 'start', thread: th });
+  const th = startThread(p); how.watch?.({ is: 'start', thread: th });
   while (!th.done) yield* hopSteps(map, th, how);
-  if (aside && th.answer === null) { th = Object.assign(startThread(p), { wide: true, calls: th.calls }); how.watch?.({ is: 'start', thread: th }); while (!th.done) yield* hopSteps(map, th, how); }
   return yield* settleSteps(map, th, how);
 }
 /* practice: for each puzzle, its recent share of right first tries, how often it was tried, and when it was last tried. */

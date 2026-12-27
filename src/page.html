@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Map-First Reasoning v2.14</title>
+<title>Map-First Reasoning v2.15</title>
 <meta name="claude:search" content="Map-First Reasoning: an interactive page where a map learns to reason one step at a time. Pick a puzzle, press Step or Keep running, and watch the map of steps in 2D or 3D, the thread of sentences, and a learning graph. Works with no language model, or with a tiny one in the browser.">
 <meta name="description" content="Reasoning you can watch: a map that learns from experience picks each step, a small language model (LLM) or a puzzle table fills in the blanks, and every step is written to a thread.">
 <style>
@@ -90,9 +90,9 @@ ul,ol{list-style:none;margin:0;padding:0}
 <body>
 <main>
 <header>
-  <h1>Map-First Reasoning <span>version 2.14</span></h1>
+  <h1>Map-First Reasoning <span>version 2.15</span></h1>
   <p>Watch a map learn to reason, one step at a time. The map picks one sentence with blanks at a time, the blanks are filled in, and the sentence joins the thread. Steps that led to a right answer get stronger in the map.</p>
-  <p class="soft">New in 2.14: the page has its new name, and the queue highlights the best side for each kind of puzzle. New in 2.13: with 3D on, the map and the thread share one window, hormones are flakes that float through the map, and pressing a line of the thread shows its logic. A switch for Lifeline, off to start, lets the map work out that two words, such as wolf and wolves, are one concept. While a queue runs with a model, the 3D map draws less than before.</p>
+  <p class="soft">New in 2.15: two switches for Lifeline, both off to start. The map can set aside lessons that never helped until it is stuck, and it can practise on puzzles it makes up itself. The queue section stays small until a comparison is in it. New in 2.14: the queue highlights the best side for each kind of puzzle.</p>
 </header>
 <details id="queue" open>
   <summary>Let it run by itself</summary>
@@ -145,6 +145,7 @@ ul,ol{list-style:none;margin:0;padding:0}
     <div><label class="soft" for="thinking">Lessons in thinking (Lifeline only)</label><select id="thinking"><option value="off">Off</option><option value="on">The memory learns them once</option></select></div>
     <div><label class="soft" for="settled">Step “Nothing left in the story changes this” (Solo and Lifeline)</label><select id="settled"><option value="off">Off</option><option value="on">The map may use it</option></select></div>
     <div><label class="soft" for="kin">Concepts unify themselves (Lifeline only)</label><select id="kin"><option value="off">Off, “wolf” and “wolves” are two things</option><option value="on">On, the map finds which words are one concept</option></select></div>
+    <div><label class="soft" for="idle">Lessons that never helped (Lifeline only)</label><select id="idle"><option value="keep">Keep them all in use</option><option value="aside">Set aside until the map is stuck</option></select></div>
     <div><label class="soft" for="dream">Makes up its own puzzles (Lifeline only)</label><select id="dream"><option value="off">Off</option><option value="on">On, about one in four</option></select></div>
     <div><label class="soft" for="practice">Order</label><select id="practice"><option value="turn">Random, each once a round</option><option value="worst">Worst puzzles first</option><option value="capped">Worst first, with rests</option><option value="lessons">Easy to hard, random within a level</option></select></div>
     <div><label class="soft" for="steps">Steps the map may use</label><select id="steps"><option value="few">5 of the first 9</option><option value="first">The first 9</option><option value="all">All 24</option></select></div>
@@ -172,7 +173,7 @@ ul,ol{list-style:none;margin:0;padding:0}
 <section id="graph" aria-label="Right answers over time">
   <p id="scorenote"></p>
   <p id="cost" class="soft"></p>
-  <p id="concepts" class="soft" hidden></p>
+  <p id="concepts" class="soft" hidden></p><p id="asideline" class="soft" hidden></p>
   <div class="plots"><svg id="chart" role="img" aria-label="Line graph of right answers in each run of all puzzles"></svg><div id="callsbox" hidden><p class="soft">Calls to the language model per puzzle: <strong id="callsnow"></strong></p><svg id="calls" role="img" aria-label="Line graph of calls to the language model per puzzle"></svg></div><div id="minis"></div></div>
 </section>
 <section id="coachbox" aria-labelledby="hcoach" hidden>

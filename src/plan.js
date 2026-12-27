@@ -35,7 +35,7 @@ function readPlan(text, rules) {
     const all = { ...rules.fill(model, j.base ?? 'here') ?? no(`there are no switches saved as “${j.base}”.`), ...settings(j.shared, 'it') };
     const sides = j.sides.map((s, k) => ({ name: words(s?.name, `the name of side ${k + 1}`), settings: { ...all, ...settings(s.set, `side ${k + 1}`) } }));
     for (const { name, settings: s } of sides) if (s.lessons === 'on' && (s.fills !== 'stuck' || s.notes !== 'on' || s.coach === 'off')) no(`“${name}” turns on lessons, which need the coach on, notes on, and a model that only helps when stuck.`);
-    for (const { name, settings: s } of sides) if (model !== 'none' && s.fills !== 'stuck' && (s.thinking === 'on' || s.settled === 'on' || s.kin === 'on' || s.dream === 'on')) no(`“${name}” turns on a switch for the map’s own thinking, which does nothing when the model fills every blank.`);
+    for (const { name, settings: s } of sides) if (model !== 'none' && s.fills !== 'stuck' && (s.thinking === 'on' || s.settled === 'on' || s.kin === 'on' || s.idle === 'aside' || s.dream === 'on')) no(`“${name}” turns on a switch for the map’s own thinking, which does nothing when the model fills every blank.`);
     if (new Set(sides.map(s => s.name)).size < sides.length || new Set(sides.map(s => JSON.stringify(s.settings))).size < sides.length) no('two of its sides are the same.');
     return { kind, ask, model, puzzles, maps: whole(j.maps, 3, MOST.maps, 'maps'), passes: whole(j.passes, 3, MOST.passes, 'passes'), hours: j.hours ?? null, sides };
   });
