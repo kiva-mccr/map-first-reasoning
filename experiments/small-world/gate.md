@@ -43,3 +43,5 @@ The scripts were tried on one map a side with other scored puzzles (6621). Its s
 **Limits.** The gate's rule was written by hand and knows the question. The scenes are our own, with plain sentences. A scene is whole before the thought starts.
 
 **Worth trying next:** hold back what those people do with other things, and answer only once everything let in has been read. Both are small.
+
+**Tried since:** [closer.md](closer.md). The first helps, the second does harm.
