@@ -68,6 +68,18 @@ if (process.argv[1].endsWith('lifeline.mjs')) {
   assert.equal(whys.slice(0, E.SET.pushAfter).filter(w => w === 'it keeps getting this one wrong').length, 0); assert.equal(pushed, E.SET.pushMost); assert.deepEqual(E.loadMap(E.saveMap(sad)).memory.pushed, sad.memory.pushed);
   const quiet = J(sad.memory.pushed); E.solve(sad, hard[0], { help: true, teacher: wrongly, learning: false }); assert.equal(J(sad.memory.pushed), quiet); Object.assign(E.SET, { notes: 'off', askWhen: 'wrong too', askMore: 'off' });
 
+  /* With SET.idle 'aside' our own lessons that never led to a right answer step aside after a while, not before, and nothing is thrown away. A
+     thought that finds no answer without them gets them back, and what then helps stays in use. Kept as they are, no lesson steps aside. */
+  Object.assign(E.SET, { starter: 'all', idle: 'aside', askWhen: 'stuck' }); const tidy = E.newMap(8), few = E.OLD.slice(0, 12), ownHelp = { help: true, teacher: () => null }, asideOf = m => [...m.memory.patterns.values()].filter(p => p.aside);
+  for (let i = 0; i < E.SET.idleAfter - 1; i++) E.runPass(tidy, few, ownHelp); assert.equal(asideOf(tidy).length, 0, 'too early'); const size = tidy.memory.patterns.size; for (let i = 0; i < 6; i++) E.runPass(tidy, few, ownHelp);
+  const idle = asideOf(tidy); assert.ok(idle.length > 100 && tidy.memory.patterns.size === size && idle.every(p => !p.trial && !p.x.puzzle && !p.helped?.size));
+  const loaded = E.loadMap(E.saveMap(tidy)); assert.equal(asideOf(loaded).length, idle.length); assert.equal(loaded.memory.turns, tidy.memory.turns);
+  const strange = E.HARDER.filter(p => !few.some(q => q.family === p.family)), tested = strange.map(p => E.solve(loaded, p, { learning: false })); assert.ok(tested.some(t => t.wide && t.answer !== null), 'they come back'); assert.equal(asideOf(loaded).length, idle.length, 'a test changes nothing');
+  const whole = E.loadMap(E.saveMap(tidy)), off = E.loadMap(E.saveMap(tidy)); for (const p of asideOf(whole)) delete p.aside; E.SET.idle = 'keep';
+  for (const p of strange) assert.equal(E.solve(off, p, { learning: false }).answer, E.solve(whole, p, { learning: false }).answer, 'switched off again, every lesson is in use'); E.SET.idle = 'aside';
+  E.runPass(tidy, strange, ownHelp); assert.ok(asideOf(tidy).length < idle.length, 'what helps is in use again');
+  Object.assign(E.SET, { starter: 'easy', idle: 'keep', askWhen: 'wrong too' });
+
   /* With the worked examples of every practice puzzle there is almost nothing left to ask, and none of them is held back. */
   E.SET.starter = 'all'; E.SET.askWhen = 'stuck'; const wise = E.newMap(5), first1 = E.runPass(wise, E.PRACTICE, { help: true, teacher: standIn(E, .3) }); assert.ok(calls(first1) < .1, `${calls(first1)} questions a puzzle`); assert.ok(first1.every(t => t.again !== 'its answer was wrong'));
   Object.assign(E.SET, { starter: 'easy', askWhen: 'wrong too' });

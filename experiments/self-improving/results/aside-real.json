@@ -1,0 +1,130 @@
+[
+ {
+  "idle": "keep",
+  "seed": 4100,
+  "out": [
+   "cause",
+   "least",
+   "giver",
+   "gifts"
+  ],
+  "calls": 219,
+  "patterns": 437,
+  "aside": 0,
+  "practised": 0.9124087591240876,
+  "kinds it practised": 0.5833333333333334,
+  "kinds it never practised": 0.125
+ },
+ {
+  "idle": "aside",
+  "seed": 4100,
+  "out": [
+   "cause",
+   "least",
+   "giver",
+   "gifts"
+  ],
+  "calls": 156,
+  "patterns": 436,
+  "aside": 372,
+  "practised": 0.9051094890510949,
+  "kinds it practised": 0.7222222222222222,
+  "kinds it never practised": 0.125
+ },
+ {
+  "idle": "keep",
+  "seed": 4101,
+  "out": [
+   "least",
+   "count",
+   "nest",
+   "carry"
+  ],
+  "calls": 120,
+  "patterns": 432,
+  "aside": 0,
+  "practised": 0.9708029197080292,
+  "kinds it practised": 0.6111111111111112,
+  "kinds it never practised": 0.21875
+ },
+ {
+  "idle": "aside",
+  "seed": 4101,
+  "out": [
+   "least",
+   "count",
+   "nest",
+   "carry"
+  ],
+  "calls": 90,
+  "patterns": 432,
+  "aside": 365,
+  "practised": 0.9781021897810219,
+  "kinds it practised": 0.7083333333333334,
+  "kinds it never practised": 0.1875
+ },
+ {
+  "idle": "keep",
+  "seed": 4102,
+  "out": [
+   "most",
+   "drop",
+   "count",
+   "gifts"
+  ],
+  "calls": 47,
+  "patterns": 434,
+  "aside": 0,
+  "practised": 0.927007299270073,
+  "kinds it practised": 0.5555555555555556,
+  "kinds it never practised": 0.09375
+ },
+ {
+  "idle": "aside",
+  "seed": 4102,
+  "out": [
+   "most",
+   "drop",
+   "count",
+   "gifts"
+  ],
+  "calls": 28,
+  "patterns": 433,
+  "aside": 366,
+  "practised": 0.9416058394160584,
+  "kinds it practised": 0.6805555555555556,
+  "kinds it never practised": 0.0625
+ },
+ {
+  "idle": "keep",
+  "seed": 4103,
+  "out": [
+   "carry",
+   "least",
+   "gifts",
+   "next"
+  ],
+  "calls": 139,
+  "patterns": 435,
+  "aside": 0,
+  "practised": 0.927007299270073,
+  "kinds it practised": 0.6666666666666666,
+  "kinds it never practised": 0.15625
+ },
+ {
+  "idle": "aside",
+  "seed": 4103,
+  "out": [
+   "carry",
+   "least",
+   "gifts",
+   "next"
+  ],
+  "calls": 121,
+  "patterns": 435,
+  "aside": 359,
+  "practised": 0.9635036496350365,
+  "kinds it practised": 0.75,
+  "kinds it never practised": 0.125
+ }
+]

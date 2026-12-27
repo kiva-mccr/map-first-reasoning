@@ -158,6 +158,7 @@ function draw(mem, x) {
     if (!wider || wider.gaps.length <= p.gaps.length) break; p = wider;
   }
   if (!mem.patterns.has(p.key)) mem.patterns.set(p.key, x.trial ? { ...p, trial: true, helped: new Set(), failed: new Set() } : p);
+  if (SET.idle === 'aside') { const q = mem.patterns.get(p.key); delete q.aside; if (mem.turns) q.from = mem.turns; }
   return mem.patterns.get(p.key);
 }
 /* Returns the pattern each example led to, or null where it taught nothing new. */
@@ -199,10 +200,10 @@ function answerLine(th, lines) {
 }
 function recall(mem, t, th) {
   at(mem);
-  const id = t.base ?? t.id, lines = seenLines(th.lines), key = (th.sure ? '' : '+') + th.puzzle.id + '|' + id + '|' + lines.map((l, i) => (th.lines[i].template ?? '') + ':' + l.text).join('|');
+  const id = t.base ?? t.id, lines = seenLines(th.lines), key = (th.sure ? '' : '+') + (th.wide || SET.idle !== 'aside' ? '*' : '') + th.puzzle.id + '|' + id + '|' + lines.map((l, i) => (th.lines[i].template ?? '') + ':' + l.text).join('|');
   const found = keep(caches, mem, () => new Map()); if (found.has(key)) { const c = found.get(key); return c && { ...c, fillers: c.fillers.map(f => ({ ...f })) }; }
   aboutLines(th); const worked = id === 'answer' ? answerLine(th, lines) : null, have = new Set(th.lines.map(l => lower(l.sentence))), known = new Set(lines.filter(l => l.kind === 'fact').map(l => l.text)), used = th.lines.filter(l => l.template === id), about = topicOf(th.puzzle), ask = shapeOf(th.puzzle); let best = null;
-  for (const p of mem.patterns.values()) if (p.t === id && (!th.sure || trusted(p))) for (const { by, took } of fitsLines(p, lines, ask)) {
+  for (const p of mem.patterns.values()) if (p.t === id && (!th.sure || trusted(p)) && inUse(p, th)) for (const { by, took } of fitsLines(p, lines, ask)) {
     const sentence = put(T[id].text, by).replace(/^./, c => c.toUpperCase()); if (have.has(lower(sentence))) continue;
     if (worked && took[0] !== worked) continue;
     if (T[id].makes === 'fact' && known.has(saysNew(id, by))) continue;                                       // it would only repeat what is known
@@ -224,7 +225,7 @@ function inWords(p) {
 }
 /* Saving and loading. Whatever does not fit together is left out rather than trusted. */
 const packX = x => ({ ...x, names: [...x.names] });
-const pack = mem => ({ taught: mem.taught, ...(mem.lessons ? { lessons: { ...mem.lessons } } : {}), ...(mem.notes ? { notes: [...mem.notes.entries()] } : {}), ...(mem.pushed ? { pushed: mem.pushed } : {}), ...(mem.useless ? { useless: [...mem.useless.entries()] } : {}), ...(mem.links ? { links: [...mem.links].map(([k, who]) => [k, [...who]]) } : {}), examples: [...mem.examples.values()].map(e => ({ x: packX(e.x), says: [...e.says] })), patterns: [...mem.patterns.values()].map(p => ({ ...p, x: packX(p.x), ...(p.helped ? { helped: [...p.helped], failed: [...p.failed] } : {}) })) });
+const pack = mem => ({ taught: mem.taught, ...(mem.turns ? { turns: mem.turns } : {}), ...(mem.lessons ? { lessons: { ...mem.lessons } } : {}), ...(mem.notes ? { notes: [...mem.notes.entries()] } : {}), ...(mem.pushed ? { pushed: mem.pushed } : {}), ...(mem.useless ? { useless: [...mem.useless.entries()] } : {}), ...(mem.links ? { links: [...mem.links].map(([k, who]) => [k, [...who]]) } : {}), examples: [...mem.examples.values()].map(e => ({ x: packX(e.x), says: [...e.says] })), patterns: [...mem.patterns.values()].map(p => ({ ...p, x: packX(p.x), ...(p.helped ? { helped: [...p.helped], failed: [...p.failed] } : {}) })) });
 function unpack(m) {
   const mem = blank(), text = s => typeof s === 'string' && s.length < 900, texts = (l, most = 40) => Array.isArray(l) && l.length <= most && l.every(text), gaps = [`(?:the|a|an) ${WORD}(?: ${WORD})?`, WORD, '[^|,]+?', `${PLAIN}(?: ${PLAIN})+?`];
   const line = l => l && Number.isInteger(l.n) && text(l.kind) && text(l.text), blanks = (t, o, ok) => o && typeof o === 'object' && Object.entries(o).every(([b, w]) => T[t].blanks[b] && ok(w));
@@ -236,6 +237,7 @@ function unpack(m) {
   if (Array.isArray(m?.notes)) mem.notes = new Map(m.notes.filter(e => Array.isArray(e) && text(e[0]) && e[1] && Object.hasOwn(T, e[1].t) && blanks(e[1].t, e[1].by, text) && texts(e[1].from) && e[1].from.length > 0 && text(e[1].puzzle) && e[1].failed >= 0 && e[1].at >= 0));
   if (m?.pushed && typeof m.pushed === 'object') mem.pushed = Object.fromEntries(Object.entries(m.pushed).filter(([k, n]) => text(k) && n > 0));
   if (Array.isArray(m?.useless)) mem.useless = new Map(m.useless.filter(e => Array.isArray(e) && text(e[0]) && e[1] >= 0));
+  if (m?.turns > 0) mem.turns = Math.floor(m.turns);
   if (Array.isArray(m?.links)) mem.links = new Map(m.links.filter(e => Array.isArray(e) && text(e[0]) && e[0].split('|').length === 2 && texts(e[1], 1e5)).map(([k, who]) => [k, new Set(who)]));
   const given = m?.lessons === true ? Object.fromEntries(FIRST_LESSONS.map(k => [k, null])) : m?.lessons;
   if (given && typeof given === 'object' && !Array.isArray(given)) mem.lessons = Object.fromEntries(Object.entries(given).filter(([k, at]) => Object.hasOwn(THINKING.families, k) && (at === null || at >= 0)));

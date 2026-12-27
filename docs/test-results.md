@@ -2,6 +2,12 @@
 
 One entry per version, newest first. The tests use fixed random numbers, so running them again on the same version gives the same results. The changes that came with a version stand below it. Entries above the newest version are waiting for the next one.
 
+## Lessons that never help step aside, 27 December 2026
+
+- A switch for Lifeline, `SET.idle`, off to start and not on the page yet. With 'aside', our own lessons that never led to a right answer step aside, and come back when the map finds no answer without them.
+- With the real Qwen3 1.7B, 4 maps: new puzzles of practised kinds 60 to 72%, kinds never practised 14.8 to 12.5% (about one puzzle of 32 fewer). More in [experiments/self-improving](../experiments/self-improving/pair.md).
+- With the switch off nothing changes: `node test/same.mjs` passes, and `npm test` gives the same outcomes. `node test/lifeline.mjs` checks the switch.
+
 ## Version 2.13, 27 December 2026
 
 The page for the changes below. No rule of thinking or learning changed with the switches as they start: `node test/same.mjs` passes all 14, and `npm test` gives the same outcomes as 2.12. All browser checks used a stand-in for the model, and drawing was in software.
