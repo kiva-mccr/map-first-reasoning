@@ -31635,6 +31635,7 @@ $('backpick').onclick = async () => {
   backs = { folder, mine: [], at: 0 }; sentAt = 0; from = Date.now(); backNote = ''; await keepBacks(); drawBacks(); if (jobs.some(j => j.spent)) await backUp(true);
 };
 async function openBacks() { try { backs = await shelf.get('state', 'backups') ?? backs; finishedThen = mapsDone(); if (backs.folder && await backs.folder.queryPermission?.({ mode: 'readwrite' }) !== 'granted') backNote = 'Chrome asks for your OK again, when you press Start or Allow.'; } catch (e) { console.error(e); } drawBacks(); }
+drawBacks();          // at once, so the line takes its room before the saved folder is read and nothing below it moves
 setInterval(() => { if (backs.at) drawBacks(); }, 60e3);
 
 /* ---------- start completely fresh ----------
