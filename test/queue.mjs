@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { read } from '../parts.mjs';
 
-const Q = new Function(read('src/plan.js') + '\nreturn { readPlan, sizeOf, nextIn, nextSide, compare, verdictOf, curve, linesOf, testOf, stagesOf, timeIt, partOf, costIn, steady, rangeSay, secondsLeft, doneIn, callsSay };')();
+const Q = new Function(read('src/plan.js') + '\nreturn { readPlan, sizeOf, nextIn, nextSide, compare, verdictOf, curve, linesOf, testOf, stagesOf, timeIt, partOf, costIn, steady, rangeSay, secondsLeft, doneIn, callsSay, winners };')();
 const rules = {
   models: ['Qwen3-0.6B'], sets: ['all', 'short', 'worded'], modelSets: ['worded'], tableOnly: ['slips'], modelOnly: ['reading'],
   menus: { steps: ['few', 'first', 'all'], fade: ['none', 'all'], luck: ['0.25', '1'], slips: ['none', 'mixed'], reading: ['once', 'again'], practice: ['turn', 'worst'], fills: ['every', 'stuck'], notes: ['on', 'off'], coach: ['off', 'learned'], lessons: ['off', 'on'], settled: ['off', 'on'] },
@@ -84,4 +84,7 @@ assert.deepEqual([graph({ maps: [] }), graph({ maps: [{ first: '11' }] })], [[],
 /* Calls a puzzle, round by round. The second map has only half of its second round behind it. */
 const asked = (...maps) => Q.callsSay({ maps: maps.map(([n, rounds]) => ({ first: '1'.repeat(n), rounds })) }, 4);
 assert.deepEqual([asked(), asked([2, [3]]), asked([8, [6, 1]], [6, [10, 2]])], ['Model calls a puzzle: –', 'Model calls a puzzle: 1.5', 'Model calls a puzzle: 2.0 at first, now 0.5']);
+/* The best side of a kind, on 9 puzzles: a clear lead, a shared one, a lead of one puzzle, and all alike. */
+const won = (...right) => Q.winners(right.map(r => r / 9), 9);
+assert.deepEqual([won(6, 5, 8), won(7, 7, 3), won(8, 7, 2), won(8, 7), won(0, 0, 0)], [[2], [0, 1], [0, 1], [], []]);
 console.log('PASS the queue: plans, turns, time left and results');

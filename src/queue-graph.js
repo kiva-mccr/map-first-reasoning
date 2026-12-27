@@ -13,6 +13,8 @@ function pointsOf(run) {
   }
   return out;
 }
+/* How many different puzzles of each kind a side has tried so far. */
+const triedOf = run => { const n = {}; for (const id of new Set((run.now?.ids ?? []).slice(0, run.maps.at(-1)?.first.length ?? 0))) n[PUZZLE[id].family] = (n[PUZZLE[id].family] ?? 0) + 1; return n; };
 const helps = s => s.settings.fills === 'stuck', kindsOf = job => new Set(SETS[job.puzzles][1].map(p => p.family));
 function drawQueueScores() {
   const job = shownJob?.kind === 'compare' ? shownJob : jobs.findLast(j => j.kind === 'compare' && j.spent > 0), runs1 = job ? seenRuns(job) : [], lines = runs1.map(pointsOf), size = job && sizesOf(job), end = Math.max(2, size?.practice ?? 2);
@@ -35,9 +37,12 @@ function drawQueueScores() {
   }
   const kinds = job ? kindsOf(job) : new Set(), most = Math.max(0, ...compares.map(j => kindsOf(j).size)), columns = getComputedStyle($('minis')).gridTemplateColumns.split(' ').length;
   $('minis').style.setProperty('--values', `${Math.max(1, lines.length) * 44}px`); $('minis').style.minHeight = `${Math.ceil(most / columns) * 32 - 4}px`;
+  const tried = runs1.map(triedOf);
   for (const f in small) {
     small[f].row.hidden = !kinds.has(f); if (small[f].row.hidden) continue;
     const m = small[f].svg, w = m.clientWidth, h = m.clientHeight; m.textContent = ''; m.setAttribute('viewBox', `0 0 ${w} ${h}`);
     svgEl('line', { x1: 0, x2: w, y1: h - 1, y2: h - 1, class: 'grid' }, m); draw1(f, m, n => 3 + (n - 1) / (end - 1) * (w - 6), v => h - 4 - v * (h - 8)); each(small[f].v, f, pct);
+    const ends = lines.map(l => l.at(-1)), best = ends.every(e => e && f in e) ? winners(ends.map(e => e[f]), Math.min(...tried.map(t => t[f]))) : [];
+    [...small[f].v.children].forEach((e, i) => e.classList.toggle('won', best.includes(i)));
   }
 }
