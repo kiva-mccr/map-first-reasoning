@@ -41,3 +41,5 @@ The scripts were tried on one map a side with other scored puzzles (6621). Its s
 **Limits.** As in gate.md. The new gate leans on small words such as "to" and "in", so it needs plain sentences like these.
 
 **Worth trying next:** let the engine name a happening again when it happens again, behind a switch of its own. No gate can fix that one. Sentences that arrive while the map thinks were not tried, since this was not a yes.
+
+**Tried since:** [again.md](again.md). Not a clear gain, but it helps where something happens twice.
