@@ -1,6 +1,7 @@
 // The world tells the truth, and nothing kept out gets into practice. node check.mjs
 import assert from 'node:assert/strict';
 import { check, load } from '../self-improving/dream.mjs';
+import { load as loadAgain } from './again.mjs';
 import { about, closely, pathway } from './senses.mjs';
 import { KEPT_OUT, KINDS, scene, wonder } from './world.mjs';
 
@@ -30,4 +31,8 @@ assert.deepEqual(p.story(), [['The phone rings.', 'question', { sense: 'hearing'
 /* The closer gate holds back what somebody does with another thing, but not where they go. */
 const told = ['Ana picked up the ring.', 'Ana picked up the lamp.', 'Ana went to the barn.', 'Ben went to the hall.'].map(s => [s, 'question']);
 assert.deepEqual(about(told, 'Where is the ring?'), [true, true, true, false]); assert.deepEqual(closely(told, 'Where is the ring?'), [true, false, true, false]);
+/* With SET.again a map can name a second visit to the same place. Without it, never. */
+const visits = on => { const A = loadAgain(on), m = A.newMap(1), story = ['Ben picked up the flute.', 'Ben went to the cellar.', 'Ben went to the barn.', 'Ben went to the cellar.'].map(s => [s, 'question']); let most = 0;
+  for (let i = 0; i < 100; i++) { m.puzzlesSeen = i; const th = A.solve(m, { id: 'visits', family: 'world', kind: 'carried', held: false, story, ask: 'Where is the flute?', answer: 'the cellar', table: [] }, { learning: false }); most = Math.max(most, th.lines.filter(l => l.template === 'event').length); } return most; };
+assert.equal(visits(false), 3); assert.equal(visits(true), 4);
 console.log('The world is true:', JSON.stringify(read));
