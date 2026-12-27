@@ -8,6 +8,8 @@ function conceptsOf(pairs) {
   }
   return groups.map(g => [...g].sort((a, b) => a.length - b.length || (a < b ? -1 : 1)));
 }
+/* Lessons that never helped and wait on the side (helper.js, SET.idle). */
+function asideSay(lessons) { const n = lessons.filter(p => p.aside).length, say = x => x.toLocaleString('en'); return n ? `${say(n)} of ${say(lessons.length)} lessons set aside.` : 'No lessons set aside yet.'; }
 function conceptsSay(pairs, most = 6) {
   const all = conceptsOf(pairs), more = all.length - most, say = g => g.length > 2 ? `${g.slice(0, -1).join(', ')} and ${g.at(-1)}` : g.join(' and '); if (!all.length) return 'No words joined into one concept yet.';
   return `Joined into one concept: ${all.slice(0, most).map(say).join('; ')}${more > 0 ? `; and ${more} more` : ''}.`;

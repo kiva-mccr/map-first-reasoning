@@ -66,6 +66,7 @@ function writeDown(run, at, t, more) {
   const m = run.maps.at(-1), bit = x => isRight(x) ? '1' : '0'; m[at.part] += bit(t.first ?? t); if (at.part === 'first') { m.end += bit(t); run.now?.ids.push(t.puzzle.id); run.now?.calls.push(more?.calls ?? null); }
   if (run.map.memory?.lessons) m.taught = run.map.memory.lessons;          // which lessons in thinking the map was given, and when
   if (SET.kin === 'on' && run.map.memory?.links) m.joined = [...MEM.unified(run.map.memory).pairs];          // the words it has found to be one concept
+  if (SET.idle === 'aside' && run.map.memory) { const all = [...run.map.memory.patterns.values()]; m.aside = [all.filter(p => p.aside).length, all.length]; }          // lessons set aside, of how many
   m.steps += t.hops.length; m.asked += more?.asked ?? 0; m.remembered += more?.remembered ?? 0; m.seconds += more?.seconds ?? 0; if (more && 'calls' in more) (m.calls ??= { first: 0, test: 0, fresh: 0 })[at.part] += more.calls;
   if (more?.round !== undefined) { m.rounds ??= []; m.rounds[more.round] = (m.rounds[more.round] ?? 0) + more.calls; }
 }
