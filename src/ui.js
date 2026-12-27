@@ -197,7 +197,7 @@ function goQuiet() {
 }
 const counts = () => th.puzzle && practising.includes(th.puzzle);
 const seenBy = m => m.practised ?? m.puzzlesSeen;        // a map that the queue is testing has a count of its own for luck
-const entry = (t, more) => ({ type: 'puzzle', at: new Date().toISOString(), map: map.seed, seen: seenBy(map), ...settingsNow(), allowed: SET.steps, id: t.puzzle.id, family: t.puzzle.family, right: isRight(t.first ?? t), rightInTheEnd: isRight(t), answer: t.answer, wanted: t.puzzle.answer, ...(t.puzzle.said && { readAs: Object.entries(t.puzzle.said).map(([i, said]) => [said, t.puzzle.story[i][0]]) }), ...more, steps: t.hops.map(h => { const l = t.lines[h.line - 1]; return { step: h.link.split('>')[1], sentence: l.sentence, copied: l.fillers.map(f => f.line), used: restedOn(t).has(h.line), choices: h.options.map(o => [o.id, +o.strength.toFixed(3), +o.score.toFixed(3)]) }; }) });
+const entry = (t, more) => ({ type: 'puzzle', at: new Date().toISOString(), map: map.seed, seen: seenBy(map), ...settingsNow(), ...(using() && { form: engine?.form }), allowed: SET.steps, id: t.puzzle.id, family: t.puzzle.family, right: isRight(t.first ?? t), rightInTheEnd: isRight(t), answer: t.answer, wanted: t.puzzle.answer, ...(t.puzzle.said && { readAs: Object.entries(t.puzzle.said).map(([i, said]) => [said, t.puzzle.story[i][0]]) }), ...more, steps: t.hops.map(h => { const l = t.lines[h.line - 1]; return { step: h.link.split('>')[1], sentence: l.sentence, copied: l.fillers.map(f => f.line), used: restedOn(t).has(h.line), choices: h.options.map(o => [o.id, +o.strength.toFixed(3), +o.score.toFixed(3)]) }; }) });
 /* Times only the thinking, and counts requests for this puzzle alone. */
 async function timed(ask, work) { const t0 = performance.now(), was = th, a = ask?.asked, k = ask?.known; try { return await work(); } finally { was.spent += (performance.now() - t0) / 1000; if (ask) { was.asked += ask.asked - a; was.remembered += ask.known - k; } } }
 /* Learn from a finished thought, going back once if that is on, keep it for the graph, and write it to this browser's log. */
@@ -631,7 +631,7 @@ async function saveFile(filename, data, type) {
 $('save').onclick = () => saveFile(`thought-map-${map.seed}-after-${seenBy(map)}.json`, saveMap({ ...map, puzzlesSeen: seenBy(map), practised: undefined, doing: undefined }), 'application/json');
 /* One line of JSON per puzzle, round or test, with the map as the last line. */
 async function ownRows(own = map) {
-  const log = await store.all('log') ?? [], about = { type: 'about', page: VERSION, saved: new Date().toISOString(), browser: navigator.userAgent, now: settingsNow(), entries: log.length };
+  const log = await store.all('log') ?? [], about = { type: 'about', page: VERSION, saved: new Date().toISOString(), browser: navigator.userAgent, now: settingsNow(), ...(using() && { form: engine?.form }), entries: log.length };
   return [about, ...log, { type: 'map', map: JSON.parse(saveMap(own)) }];
 }
 const saveRows = (name, rows) => saveFile(`${name}-${new Date().toISOString().slice(0, 16).replace(/[:T]/g, '-')}.jsonl`, rows.map(x => JSON.stringify(x)).join('\n') + '\n', 'application/x-ndjson');
@@ -695,7 +695,7 @@ $('runtests').onclick = () => during('runtests', runTests);
 
 /* ---------- results as text, to paste to Claude ---------- */
 function report() {
-  const out = [`Map-First Reasoning version ${VERSION} results, ${new Date().toLocaleString('en')}`, `Browser: ${navigator.userAgent}`, `Model: ${nameOf(using())}`, 'Switches: ' + JSON.stringify(settingsNow()), '', 'Tests'];
+  const out = [`Map-First Reasoning version ${VERSION} results, ${new Date().toLocaleString('en')}`, `Browser: ${navigator.userAgent}`, `Model: ${nameOf(using())}${using() && engine ? `, ${engine.form}` : ''}`, 'Switches: ' + JSON.stringify(settingsNow()), '', 'Tests'];
   TESTS.forEach(t => { const r = results[t.id]; out.push(r ? `${r.pass === null ? 'RECORDED' : r.pass ? 'PASS' : 'FAIL'} ${t.name}: ${r.says}${(r.bars || []).map(([n, v]) => ` ${n} ${pct(v)}.`).join('')}` : `NOT RUN ${t.name}`); });
   out.push('', `My map: map ${map.seed}, ${map.puzzlesSeen} puzzles seen, raised with ${JSON.stringify(map.raisedWith)}`);
   if (scores.length) {
@@ -722,11 +722,16 @@ const trouble = t => { $('trouble').hidden = !t; $('trouble').textContent = t; }
 let small16 = false, canLoad = null;                // null until a model is first asked for
 /* Chrome can lose the graphics chip after hours of work, and gives it back once all of Chrome restarts. */
 const chipAdvice = () => FRAMED || !HOME ? 'Open the saved file in Chrome.' : !/Chrome\//.test(navigator.userAgent) ? 'Open this file in Chrome.' : 'Restart Chrome: type chrome://restart in the address bar, which opens your tabs again. Then try once more.';
+const never = () => FRAMED || !HOME ? '' : ` If it never worked on this computer, update Chrome and the graphics driver${/Linux/.test(navigator.userAgent) ? ', and turn on “Unsafe WebGPU Support” at chrome://flags' : ''}.`;
+const form = () => small16 ? 'f16' : 'f32', needs = id => `about ${NEEDS[id][form()]} GB of the graphics card’s memory`;
+/* What to do when a model did not load. A card that is too small says so in many ways, but nearly always with one of these words. */
+const loadAdvice = (id, why) => !/memory|buffer|alloc|device|lost|GPU/i.test(why) ? 'Check the connection, and that nothing blocks huggingface.co or raw.githubusercontent.com.'
+  : `The graphics card may be out of memory: this model needs ${needs(id)}. Close other tabs and programs that use the card, then try again.${id === MODELS[0][0] ? '' : ` If that fails, choose Qwen3 0.6B, which needs ${needs(MODELS[0][0])}.`}`;
 async function look() {
   if ($('model').value === 'none' || canLoad !== null) return; canLoad = false;
   if (FRAMED || !HOME) trouble('This page is open inside a preview, which blocks the model download. Save the file, then open the saved file in Chrome.');
   const gpu = await navigator.gpu?.requestAdapter({ powerPreference: 'high-performance' });
-  if (!gpu) { trouble(`This browser offers no graphics chip the model can use. ${chipAdvice()}`); return; }
+  if (!gpu) { trouble(`This browser offers no graphics chip the model can use. ${chipAdvice()}${never()}`); return; }
   small16 = gpu.features.has('shader-f16'); canLoad = true; buttons();
 }
 $('loadmodel').onclick = () => loadModel($('model').value);
@@ -735,9 +740,9 @@ async function loadModel(base) {
   loading = true; buttons(); trouble(''); $('loadbar').hidden = false;
   try {
     if (engine) { const old = engine; engine = null; modelId = null; buttons(); await old.unload(); }
-    engine = await window.makeEngine(`${base}-q4f${small16 ? '16' : '32'}_1-MLC`, p => { $('loadfill').style.width = Math.round(p.progress * 100) + '%'; $('modelnote').textContent = p.text; });
-    modelId = base; try { engine.keeps = keepExamples([...engine.loadedModelIdToPipeline.values()][0]); } catch (e) { console.warn(e); } modelNote();
-  } catch (e) { engine = null; modelId = null; trouble(`The model did not load. ${e?.message ?? e}. Check the connection, and that nothing blocks huggingface.co or raw.githubusercontent.com.`); $('modelnote').textContent = ''; }
+    engine = await window.makeEngine(`${base}-q4${form()}_1-MLC`, p => { $('loadfill').style.width = Math.round(p.progress * 100) + '%'; $('modelnote').textContent = p.text; });
+    engine.form = form(); modelId = base; try { engine.keeps = keepExamples([...engine.loadedModelIdToPipeline.values()][0]); } catch (e) { console.warn(e); } modelNote();
+  } catch (e) { engine = null; modelId = null; const why = String(e?.message ?? e).replace(/\.$/, ''); trouble(`The model did not load. ${why}. ${loadAdvice(base, why)}`); $('modelnote').textContent = ''; }
   $('loadbar').hidden = true; loading = false; buttons(); draw(); return ready();
 }
 
