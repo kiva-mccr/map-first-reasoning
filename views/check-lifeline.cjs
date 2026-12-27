@@ -60,5 +60,12 @@ const { launch, standIn, url } = require('./browser.cjs');
   await p.evaluate(() => { window.__shown = new Set(); new MutationObserver(() => { if (window.__state().guest && window.__state().queue.at(-1).sides[1].maps[0]?.first.length > 1) window.__shown.add(document.getElementById('concepts').hidden); }).observe(document.getElementById('scorenote'), { childList: true, subtree: true, characterData: true }); });
   await p.click('#qgo'); await p.waitForFunction(() => window.__state().queue.at(-1).state === 'done'); await idle(); assert.deepEqual(await p.evaluate(() => [...window.__shown]), [false], 'the line does not come and go');
   const both = await p.evaluate(() => window.__state().queue.at(-1).sides.map(s => s.maps[0].joined)); assert.ok(both[0] === undefined && Array.isArray(both[1])); if (shots) await p.locator('#graph').screenshot({ path: `${shots}/concepts.png` });
+
+  /* Lessons that never helped: off to start, the line counts those set aside, and the thread says so when it thinks again with all of them. */
+  const aside = () => p.evaluate(() => { const e = document.getElementById('asideline'); return e.hidden ? null : e.textContent; }); await p.click('input[value="Lifeline"]'); assert.deepEqual([(await p.evaluate(() => window.__state().settings.idle)), await aside()], ['keep', null]);
+  await p.selectOption('#idle', 'aside'); assert.equal(await aside(), 'No lessons set aside yet.'); const rest = structuredClone(maps[0]), lessons = rest.memory.patterns; for (const l of lessons) l.aside = true; await p.setInputFiles('input[type=file]', { name: 'map.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(rest)) });
+  await p.waitForFunction(() => /^\d/.test(document.getElementById('asideline').textContent)); const many = n => n.toLocaleString('en'); assert.equal(await aside(), `${many(lessons.length)} of ${many(lessons.length)} lessons set aside.`);
+  await p.click('#one'); await idle(); assert.ok(await p.evaluate(() => window.__state().th.wide), 'it thought again with all lessons'); assert.match(await p.textContent('#thread'), /found no answer without the lessons set aside\. So it thinks again with all of them/); if (shots) await p.screenshot({ path: `${shots}/aside.png`, fullPage: true });
+  await p.click('input[value="Solo"]'); assert.equal(await aside(), null);
   assert.deepEqual(bad, []); await b.close(); console.log('PASS Lifeline');
 })().catch(e => { console.error(e); process.exit(1); });

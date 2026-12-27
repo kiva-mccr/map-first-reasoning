@@ -66,6 +66,7 @@ function writeDown(run, at, t, more) {
   const m = run.maps.at(-1), bit = x => isRight(x) ? '1' : '0'; m[at.part] += bit(t.first ?? t); if (at.part === 'first') { m.end += bit(t); run.now?.ids.push(t.puzzle.id); run.now?.calls.push(more?.calls ?? null); }
   if (run.map.memory?.lessons) m.taught = run.map.memory.lessons;          // which lessons in thinking the map was given, and when
   if (SET.kin === 'on' && run.map.memory?.links) m.joined = [...MEM.unified(run.map.memory).pairs];          // the words it has found to be one concept
+  if (SET.idle === 'aside' && run.map.memory) { const all = [...run.map.memory.patterns.values()]; m.aside = [all.filter(p => p.aside).length, all.length]; }          // lessons set aside, of how many
   if (SET.dream === 'on' && run.map.dreams) m.dreams = { made: run.map.dreams.made, right: run.map.dreams.right };          // the puzzles it made up, which are in no score
   m.steps += t.hops.length; m.asked += more?.asked ?? 0; m.remembered += more?.remembered ?? 0; m.seconds += more?.seconds ?? 0; if (more && 'calls' in more) (m.calls ??= { first: 0, test: 0, fresh: 0 })[at.part] += more.calls;
   if (more?.round !== undefined) { m.rounds ??= []; m.rounds[more.round] = (m.rounds[more.round] ?? 0) + more.calls; }
@@ -164,7 +165,7 @@ function drawQueue() {
     li.append(make('span', 'qmark', j.over ? '✓' : j === now && inQueue() ? '●' : ''), b, make('span', 'soft', j.over ? clock(j.spent) : clock(tidy(leftIn(j).left))));
     const x = make('button', 'small', 'Remove'); x.setAttribute('aria-label', `Remove “${j.ask}”`); x.disabled = j === now && inQueue(); x.hidden = j.over || begun; x.onclick = () => { jobs = jobs.filter(o => o !== j); saveJobs(); drawQueue(); }; li.append(x); $('qlist').append(li);
   }
-  $('qask').textContent = job?.ask ?? 'Paste a plan to begin'; $('qnums').textContent = ''; const compares = job?.kind === 'compare'; if (!compares) $('qmap').textContent = $('qstages').textContent = ''; $('qchart').style.visibility = compares ? '' : 'hidden';
+  $('qask').textContent = job?.ask ?? 'Paste a plan to begin'; $('qnums').textContent = ''; const compares = job?.kind === 'compare'; if (!compares) $('qmap').textContent = $('qstages').textContent = ''; $('qchart').style.visibility = compares ? '' : 'hidden'; $('queue').classList.toggle('brief', !jobs.some(j => j.kind === 'compare'));      // room for the numbers and curves only once a comparison is in the queue
   if (!job) { $('qnow').textContent = ''; return; }
   if (!compares) { const did = job.rows?.length ?? 0; $('qnow').textContent = job.says ?? (did ? `${did} of ${4 * SPEED.length} requests timed. The last took ${(job.rows.at(-1).ms / 1000).toFixed(1)} seconds.` : 'Times 30 real requests, then tries a faster way and checks that it always gives the same answers.'); return; }
   const got = seenRuns(job), size = sizesOf(job), c = compare(got, size), tested = c.maps > 0;

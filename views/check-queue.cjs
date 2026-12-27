@@ -66,6 +66,10 @@ const PLAN = { plan: 'thought-map', replace: true, jobs: [
   s = await state(q); assert.deepEqual(bits(s), bits(plain), 'pausing, reloading and a broken model change no result'); assert.ok(s.queue[1].troubles?.length, 'the break is written down'); assert.deepEqual(q.bad, []);
   console.log('PASS pausing, reloading, a broken model, and my own map');
 
+  /* No room is kept for numbers and curves until a comparison is in the queue, and it goes again when that is removed. */
+  { const e = await open(); await load(e); const tall = () => e.evaluate(() => Math.round(document.getElementById('queue').offsetHeight)), before = await tall(), gap = () => e.evaluate(() => document.getElementById('qplan').getBoundingClientRect().top - document.querySelector('#qlist li:last-child').getBoundingClientRect().bottom);
+    assert.ok(before < 450 && await gap() < 20, `a queue without a comparison is short: ${before}`); await add(e, PLAN); assert.ok(await tall() > before + 150, 'a comparison gets its room');
+    while (await e.locator('#qlist button.small:visible').count()) await e.locator('#qlist button.small:visible').first().click(); assert.ok(await tall() <= before, 'and gives it back'); assert.deepEqual(e.bad, []); }
   const m = await open({ width: 390, height: 844 }); await load(m); assert.ok(await m.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'too wide for a phone'); if (shots) await m.locator('#queue').screenshot({ path: `${shots}/phone.png` });
   /* the speed check: the stand-in has no pipeline, so the faster way fails and stays off */
   await m.click('#qgo'); await m.waitForFunction(() => window.__state().queue[0].state === 'done'); s = await state(m); assert.equal(s.queue[0].result.use, false); assert.match(s.queue[0].says, /does not work here/); await idle(m); assert.deepEqual(m.bad, []);
