@@ -5,7 +5,7 @@ const KINDS = ['question', 'event', 'fact', 'goal', 'note', 'choice', 'answer'];
 const SET = { rate: .1, maxChange: .35, decay: .01, low: .02, high: .98, startLow: .2, startHigh: .5, noiseFloor: .1, maxHops: 12, mistakeWeight: 1 / 3, earlyBlame: .25, runOut: 'light', outBlame: .25, hormone: 'off', reach: .1, reachHalf: 200, reachMost: 12, reachNew: 5, feelGood: .1, feelBad: .1, feelTries: 10, curious: 0, hopeKeep: .98, fixedNoise: .5,
   trouble: .25, shaky: .3,                                                                             // repeated runs
   growEvery: 100, keepCases: 500, minUses: 6, minWin: .65, margin: .02, tries: 3, longest: 4, room: 14, quiet: 700, fade: 'none', names: 'ignore', steps: 'all', fadeRivals: .1, luck: .25, splitErrors: .3, splitMargin: .06, fill: 'given', starter: 'easy', lessons: 'off', unused: 'off', patterns: 'off', askWhen: 'wrong too', notes: 'off', askMore: 'off', pushAfter: 4, pushMost: 6, noteFails: 3, noteKeep: 1000, maxAsks: 8, dropAfter: 20, dropRatio: 4,
-  coach: 'learned', coachEvery: 50, coachLooks: 200, coachCost: .03, coachTrial: 10, coachTools: 'order', coachWhen: 'always', coachAsks: 6, kin: 'off' };   // growing patterns
+  coach: 'learned', coachEvery: 50, coachLooks: 200, coachCost: .03, coachTrial: 10, coachTools: 'order', coachWhen: 'always', coachAsks: 6, kin: 'off', dream: 'off', dreamEvery: 3, dreamFrom: 20 };   // growing patterns
 
 /* needs: every entry must be in the thread; an entry that is a list means "any one of these".
    blanks: name -> [type, kinds of line it may be filled from]. "copy" takes a few words, "whole" takes a whole line,
@@ -713,7 +713,7 @@ function* settleSteps(map, th, how = {}) {           // called when a thread is 
   const { learning = true } = how, first = th;
   if (how.help) {
     th = yield* MEM.helpSteps(map, th, how); if (learning) noteTry(map, th.first ?? th, how.helper);
-    map.puzzlesSeen++; if (learning && how.coach) yield* COACH.coachSteps(map, th, how);
+    if (learning) DREAM.solved(map, th); map.puzzlesSeen++; if (learning && how.coach) yield* COACH.coachSteps(map, th, how);
     return th;
   }
   if (learning) th.learned = learn(map, th, how);
@@ -721,7 +721,7 @@ function* settleSteps(map, th, how = {}) {           // called when a thread is 
     let next = how.back ? yield* backSteps(map, th, how) : Object.assign(startThread(th.puzzle), { tried: 1, calls: th.calls });
     if (next) { while (!next.done) yield* hopSteps(map, next, how); next.first = first; if (learning) next.learned = learn(map, next, how); th = next; }
   }
-  if (learning) noteTry(map, first, how.model);
+  if (learning) { noteTry(map, first, how.model); DREAM.solved(map, th); }
   map.puzzlesSeen++; if (learning && how.coach) yield* COACH.coachSteps(map, th, how);
   if (learning && how.grow && !how.model && SET.fill !== 'memory') { remember(map, th); if (map.puzzlesSeen % SET.growEvery === 0) grow(map, how); }
   return th;
@@ -932,7 +932,7 @@ function loadMap(text) {
   }
   if (Array.isArray(m.fixes)) fresh.fixes = m.fixes.filter(f => COACH.okFix(f) && has(f.step)).map(({ step, when, of, change }) => ({ step, when, of, change }));
   if (m.coach && typeof m.coach === 'object') fresh.coach = COACH.openCoach(m.coach);
-  const lesson = openLesson(m.lesson); if (lesson) fresh.lesson = lesson;
+  DREAM.openDreams(m, fresh); const lesson = openLesson(m.lesson); if (lesson) fresh.lesson = lesson;
   if (m.memory && typeof m.memory === 'object') fresh.memory = MEM.unpack(m.memory);
   return fresh;
 }

@@ -7,3 +7,7 @@ const COACH = (() => {
 /*{{src/coach.js}}*/
 return { fixPull, coachSteps, openCoach, okFix, say, keepsFailing };
 })();
+const DREAM = (() => {
+/*{{src/dream.js}}*/
+return { solved, madeUp, dreamSteps, openDreams };
+})();

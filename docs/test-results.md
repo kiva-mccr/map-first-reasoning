@@ -2,6 +2,12 @@
 
 One entry per version, newest first. The tests use fixed random numbers, so running them again on the same version gives the same results. The changes that came with a version stand below it. Entries above the newest version are waiting for the next one.
 
+## Made-up practice puzzles, 27 December 2026
+
+- **Puzzles the map makes up.** The switch is for Lifeline and off to start. In plans and saved data it is `dream`. With it on, after every third practice puzzle the map thinks through one it made by joining two it got right, so about one thought in four is on a made-up puzzle. A line above the thread says so. It starts once the map has got 20 different puzzles right, asks no model, never uses a held-back puzzle, and counts in no score or graph. Saved data lists the made-up puzzles apart from the others (`type: "dream"`), and a queue's results count them (`dreams`).
+- With 8 maps a side and a stand-in for the model, on mixes of two kinds of puzzle that the maps never practised: 37% right without it and 100% with it after 2 rounds, 24 and 92% after 4, 6 and 96% after 10. The map makes up those very mixes itself, so **with the switch on, that score no longer shows how a map copes with something new**. Practised puzzles changed by 2 points at most, new stories by 4 and new wordings by 6, all within what separates one map from another. No real model was tried.
+- `node test/made-up.mjs` and `views/check-made-up.cjs` check it. The trials before it: [experiments/self-improving/dream.md](../experiments/self-improving/dream.md).
+
 ## Version 2.13, 27 December 2026
 
 The page for the changes below. No rule of thinking or learning changed with the switches as they start: `node test/same.mjs` passes all 14, and `npm test` gives the same outcomes as 2.12. All browser checks used a stand-in for the model, and drawing was in software.

@@ -15,21 +15,21 @@ const SWITCH = {                                     // each menu: how to read i
   coach: [() => HOW.coach ? SET.coach : 'off', v => { HOW.coach = v !== 'off'; if (HOW.coach) SET.coach = v; coachRules(); }], lessons: [() => HOW.lessons ? 'on' : 'off', v => { HOW.lessons = v === 'on'; coachRules(); }],
   fills: [() => HOW.fills, v => { HOW.fills = v; fromMemory(); }], story: [() => HOW.story, v => { HOW.story = v; }],
   starter: [() => SET.starter, v => { SET.starter = v; }], askwhen: [() => SET.askWhen, v => { SET.askWhen = v; }], notes: [() => SET.notes, v => { SET.notes = v; coachRules(); }], askmore: [() => SET.askMore, v => { SET.askMore = v; }],
-  thinking: [() => SET.lessons, v => { SET.lessons = v; }], settled: [() => SET.unused, v => { SET.unused = v; }], kin: [() => SET.kin, v => { SET.kin = v; }], patterns: [() => SET.patterns, v => { SET.patterns = v; }],
+  thinking: [() => SET.lessons, v => { SET.lessons = v; }], settled: [() => SET.unused, v => { SET.unused = v; }], kin: [() => SET.kin, v => { SET.kin = v; }], dream: [() => SET.dream, v => { SET.dream = v; }], patterns: [() => SET.patterns, v => { SET.patterns = v; }],
   set: [() => setName, v => { setName = v; practising = SETS[v][1]; }], practice: [() => order, v => { order = v; }],
   steps: [() => SET.steps, v => { SET.steps = v; }], names: [() => SET.names, v => { SET.names = v; }], blame: [() => String(SET.earlyBlame), v => { SET.earlyBlame = Number(v); }],
   fade: [() => SET.fade, v => { SET.fade = v; }], luck: [() => String(SET.luck), v => { SET.luck = Number(v); }], back: [() => HOW.back ? 'yes' : 'no', v => { HOW.back = v === 'yes'; }],
   reading: [() => reading, v => { reading = v; }], runout: [() => SET.runOut, v => { SET.runOut = v; }], hormone: [() => SET.hormone, v => { SET.hormone = v; }], curious: [() => String(SET.curious), v => { SET.curious = Number(v); }], slips: [() => HOW.slips, v => { HOW.slips = v; }], repeat: [() => HOW.repeat, v => { HOW.repeat = v; }], growth: [() => HOW.grow?.join(',') ?? '', v => { HOW.grow = v ? v.split(',') : null; }]
 };
 const TABLE_ONLY = ['slips', 'repeat', 'growth'];     // a model makes its own mistakes, repeats itself word for word, and is too slow to try out new patterns
-const STUCK_ONLY = ['starter', 'askwhen', 'notes', 'askmore', 'story', 'thinking', 'kin', 'lessons'];    // about the map's own memory, which only Lifeline uses
+const STUCK_ONLY = ['starter', 'askwhen', 'notes', 'askmore', 'story', 'thinking', 'kin', 'dream', 'lessons'];    // about the map's own memory, which only Lifeline uses
 const MODEL_ONLY = ['fills', 'reading', ...STUCK_ONLY], unused = id => (using() ? TABLE_ONLY : MODEL_ONLY).includes(id) || STUCK_ONLY.includes(id) && !helping() || ['coach', 'settled'].includes(id) && !!filler() || id === 'lessons' && !canAskLessons();        // the puzzle table reads nothing, and the coach only knows maps that think alone
 /* These three start differently with a model that fills every blank. Each side keeps its own choice. */
 const SIDES = { table: { steps: 'all', practice: 'turn', set: 'all' }, model: { steps: 'first', practice: 'turn', set: 'short' }, stuck: { steps: 'all', practice: 'turn', set: 'all' } };
 const PRESETS = {
-  here: { fills: 'every', story: 'exact', starter: 'all', askwhen: 'stuck', notes: 'on', askmore: 'on', coach: 'off', lessons: 'off', thinking: 'off', settled: 'off', kin: 'off', patterns: 'on', steps: null, practice: null, set: null, names: 'ignore', blame: '0.25', fade: 'none', luck: '0.25', back: 'yes', reading: 'once', runout: 'light', hormone: 'off', curious: '0', slips: 'mixed', repeat: 'check', growth: '' },
-  1.7: { fills: 'every', story: 'exact', starter: 'easy', askwhen: 'wrong too', notes: 'off', askmore: 'off', coach: 'off', lessons: 'off', thinking: 'off', settled: 'off', kin: 'off', patterns: 'off', steps: 'all', practice: 'turn', set: 'all', names: 'keep', blame: '0.25', fade: 'none', luck: '0.25', back: 'yes', reading: 'again', runout: 'none', hormone: 'off', curious: '0', slips: 'mixed', repeat: 'check', growth: 'merge,fade' },
-  2.1: { fills: 'every', story: 'exact', starter: 'easy', askwhen: 'wrong too', notes: 'off', askmore: 'off', coach: 'off', lessons: 'off', thinking: 'off', settled: 'off', kin: 'off', patterns: 'off', steps: 'first', practice: 'worst', set: 'short', names: 'ignore', blame: '1', fade: 'all', luck: '1', back: 'no', reading: 'again', runout: 'none', hormone: 'off', curious: '0', slips: 'none', repeat: 'once', growth: '' }
+  here: { fills: 'every', story: 'exact', starter: 'all', askwhen: 'stuck', notes: 'on', askmore: 'on', coach: 'off', lessons: 'off', thinking: 'off', settled: 'off', kin: 'off', dream: 'off', patterns: 'on', steps: null, practice: null, set: null, names: 'ignore', blame: '0.25', fade: 'none', luck: '0.25', back: 'yes', reading: 'once', runout: 'light', hormone: 'off', curious: '0', slips: 'mixed', repeat: 'check', growth: '' },
+  1.7: { fills: 'every', story: 'exact', starter: 'easy', askwhen: 'wrong too', notes: 'off', askmore: 'off', coach: 'off', lessons: 'off', thinking: 'off', settled: 'off', kin: 'off', dream: 'off', patterns: 'off', steps: 'all', practice: 'turn', set: 'all', names: 'keep', blame: '0.25', fade: 'none', luck: '0.25', back: 'yes', reading: 'again', runout: 'none', hormone: 'off', curious: '0', slips: 'mixed', repeat: 'check', growth: 'merge,fade' },
+  2.1: { fills: 'every', story: 'exact', starter: 'easy', askwhen: 'wrong too', notes: 'off', askmore: 'off', coach: 'off', lessons: 'off', thinking: 'off', settled: 'off', kin: 'off', dream: 'off', patterns: 'off', steps: 'first', practice: 'worst', set: 'short', names: 'ignore', blame: '1', fade: 'all', luck: '1', back: 'no', reading: 'again', runout: 'none', hormone: 'off', curious: '0', slips: 'none', repeat: 'once', growth: '' }
 };
 const START = { table: { ...SIDES.table }, model: { ...SIDES.model }, stuck: { ...SIDES.stuck } };
 let reading = 'once', setName = 'all', order = 'turn', practising = PRACTICE;
@@ -111,6 +111,8 @@ const live = (() => {
     },
     /* Told by the model: the words so far. */
     text(t) { if (on && now?.id) { now.text = t; paint(); } },
+    /* How long, in ms, the thought in view is still kept there. */
+    kept: () => on ? Math.max(0, heldTill - performance.now()) : 0,
     /* A finished thought stays in view for a moment while the next one is already being worked on. */
     finished() { now = null; if (!on || performance.now() < heldTill) return; clearTimeout(timer); timer = null; drawnAt = performance.now(); draw(); heldTill = drawnAt + KEEP; },
     /* The choice being made now, in the shape shown() gives, or null. */
@@ -250,8 +252,18 @@ async function readStory() {
   try { const read = await MEANING.read(th.puzzle, judge, wordings); if (!alive()) throw new Stopped(); if (th === was) open(read); }
   catch (e) { if (e instanceof Stopped) throw e; noChecker = true; checker = null; trouble(`Reading by meaning does not work now, so stories are read word for word. ${e?.message ?? e}. Reload the page to try again.`); }
 }
+/* With the switch on, the map now and then thinks through a puzzle it made up before the next one (dream.js). It is no part of the graph or the
+   count of puzzles. Stopped halfway, it is dropped and nothing was learned from it. It asks no model, so it is over in a blink, while the thought
+   before it is still in view. So every 20 seconds one waits its turn to be seen, but not in a queue, where time is measured. */
+let dreamSeen = -Infinity;
+async function dreamFirst(ask, show = true) {
+  if (!helping()) return null;
+  const t = await take(DREAM.dreamSteps(map, { show: true, watch: live.step }), ask, show); if (!t) return null;
+  if (!guest && performance.now() - dreamSeen > 20000) { await new Promise(r => setTimeout(r, live.kept())); dreamSeen = performance.now(); }
+  th = t; seenHop = null; lit = null; live.finished(); return { type: 'dream', at: new Date().toISOString(), map: map.seed, seen: seenBy(map), from: t.puzzle.from, story: t.puzzle.story.map(l => l[0]), ask: t.puzzle.ask, right: isRight(t), answer: t.answer, wanted: t.puzzle.answer, steps: t.hops.map(h => h.link.split('>')[1]) };
+}
 async function runOne(ask, show = true) {
-  if (th.done) nextPuzzle();
+  if (th.done) { try { const row = await dreamFirst(ask, show); if (row) await store.put('log', row); } finally { nextPuzzle(); } }
   await readStory();
   while (!th.done) await timed(ask, () => take(hopSteps(map, th, { ...howNow(), show: true, watch: live.step }), ask, show));
   seenHop = null; lit = null; await finish(ask, show); live.finished();
@@ -519,8 +531,13 @@ $('chart').addEventListener('pointermove', e => {
 $('chart').addEventListener('pointerleave', () => { hover = null; drawScores(); });
 
 function drawName() { const by = Object.entries(map.raisedWith).sort((a, b) => b[1] - a[1]).map(([m, n]) => `${n.toLocaleString('en')} with ${nameOf(m)}`); $('mapname').textContent = `${guest ? 'The queue’s map' : 'Map'} ${map.seed}, ${seenBy(map).toLocaleString('en')} ${seenBy(map) === 1 ? 'puzzle' : 'puzzles'} seen` + (map.doing ? `. Now ${map.doing}` : by.length ? ` (${by.join(', ')})` : ''); }
+/* The line that says the map made a puzzle up. Its place is kept for as long as the switch is on, so nothing jumps. */
+const madeLine = make('p', 'soft'); madeLine.id = 'madeup'; $('asked').after(madeLine);
+function drawMade() {
+  madeLine.hidden = !(guest ? shownJob?.sides?.some(s => s.settings.dream === 'on') : helping() && SET.dream === 'on'); madeLine.textContent = th.puzzle.from ? 'Made up by the map, from two puzzles it solved.' : '\u00a0';
+}
 function draw() {
-  drawThread(); drawMap(); drawPicked(); drawScores(); drawConcepts(); drawCoach();
+  drawThread(); drawMade(); drawMap(); drawPicked(); drawScores(); drawConcepts(); drawCoach();
   drawName(); views.draw();
   $('step').textContent = th.done ? 'Next puzzle' : 'Step';
 }
