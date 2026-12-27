@@ -13,9 +13,10 @@ const { launch, url } = require('./browser.cjs');
 
   /* Solo with the step, on everything and the thinking puzzles. */
   await p.selectOption('#settled', 'on'); assert.equal((await settings()).setup, 'own mix'); assert.equal(await node.count(), 1, 'the step is on the map');
-  await p.selectOption('#set', 'both'); assert.match(await p.textContent('#set option:checked'), /, \d+ puzzles$/); await p.selectOption('#slips', 'none');
+  await p.selectOption('#set', 'both'); const size = +/, (\d+) puzzles$/.exec(await p.textContent('#set option:checked'))[1]; await p.selectOption('#slips', 'none');
   const tops = () => p.evaluate(() => ['web', 'chart', 'minis'].map(id => Math.round(document.getElementById(id).getBoundingClientRect().top + scrollY))), was = await tops();
-  await p.click('#keep'); await p.waitForFunction(() => window.__state().map.puzzlesSeen > 700, null, { timeout: 90000 }); await p.click('#keep'); await idle();
+  await p.click('#keep'); await p.waitForFunction(n => window.__state().map.puzzlesSeen > n, 3 * size, { timeout: 90000 });          // three full rounds, which the saved data must list
+  await p.click('#keep'); await idle();
   assert.deepEqual(await tops(), was, 'nothing moves while it practises');
   assert.ok(await p.evaluate(() => Object.values(window.__state().map.links).some(l => l.to === 'settled' && l.uses > 5)), 'the map uses the step');
   assert.ok(await p.evaluate(() => [...document.querySelectorAll('#minis .mini:not([hidden])')].some(x => x.textContent.includes('Put it to the test'))), 'the thinking kinds have their own small graphs');
