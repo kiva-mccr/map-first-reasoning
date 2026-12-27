@@ -131,7 +131,7 @@ async function runQueue() {
       try { await modelFor(job.model); if (job.kept && !engine.keeps) { if (job.spent) await startOver(job); job.kept = false; } await (job.kind === 'speed' ? runSpeed : runCompare)(job); fails = 0; job.ended = new Date().toISOString(); }
       catch (e) {
         if (e instanceof Stopped) throw e; (job.troubles ??= []).push({ at: new Date().toISOString(), why: String(e?.message ?? e) }); console.error(e); engine = null; modelId = null;
-        if (job.spent > before) fails = 0; if (job.model === 'none' || ++fails >= 3) { queueNote = `The queue stopped: ${e?.message ?? e}. Nothing finished is lost. Press Start to go on.`; await saveJobs(); return; }        // a graphics chip that drops out is tried again
+        if (job.spent > before) fails = 0; if (job.model === 'none' || ++fails >= 3) { queueNote = `The queue stopped: ${String(e?.message ?? e).replace(/\.$/, '')}. Nothing finished is lost. ${/Aborted\(/.test(e?.message) ? 'Reload the page, then press' : 'Press'} Start to go on.`; await saveJobs(); return; }        // a graphics chip that drops out is tried again
       }
       await saveJobs(); drawQueue();
     }
