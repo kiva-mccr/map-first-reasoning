@@ -172,3 +172,7 @@ Joining two puzzles the map got right into a new one: rules, results and limits 
 ## Big start and small start together
 
 Two maps that swap what they know when stuck do no better than one big-start map with the same practice. Setting aside our own lessons that never led to a right answer does help, and is a switch in the engine (`SET.idle`, off to start). Rules, written first, and results: `pair.md`.
+
+## Extra practice where two maps differ
+
+Neither extra practice where two maps differ nor flipped questions back to back helped. One map that practises its wrong puzzles once more after each round gains a little, 62.1 to 64.5% never practised over 48 maps with a stand-in LLM: [differ.md](differ.md) (`differ.mjs`).
