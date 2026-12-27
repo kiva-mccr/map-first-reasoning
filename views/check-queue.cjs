@@ -22,10 +22,11 @@ const PLAN = { plan: 'thought-map', replace: true, jobs: [
   assert.deepEqual(moved.map(x => x.split(' ')[0]), moved.length ? below : [], 'nothing jumps while the queue runs');
   assert.deepEqual(plain.queue[0].sides.map(s => s.maps.map(m => [m.first.length, m.test.length, m.fresh.length])), Array(3).fill(Array(3).fill([plain.queue[0].sides[0].maps[0].test.length * 2, plain.queue[0].sides[0].maps[0].test.length, 128])));
   assert.deepEqual(plain.queue[1].sides.map(s => s.maps.map(m => [m.first.length, m.test.length, m.fresh.length])), [[[48, 48, 24]], [[48, 48, 24]]]); assert.match(await p.textContent('#qleft'), /All done/); assert.deepEqual(p.bad, []);
+  assert.deepEqual(plain.queue.map(j => j.form), [undefined, 'f32'], 'the results say which form of the model ran');
   assert.ok(plain.queue[1].sides[0].settings.steps === 'few' && plain.queue[1].sides[0].settings.luck === '0.25', 'the switches are in the results');
   if (shots) await p.screenshot({ path: `${shots}/done.png`, fullPage: true });
   const [d] = await Promise.all([p.waitForEvent('download'), p.click('#qsave')]), rows = fs.readFileSync(await d.path(), 'utf8').trim().split('\n').map(l => JSON.parse(l));
-  assert.equal(rows.filter(r => r.type === 'puzzle').length, 240, 'one line for each puzzle of the model job'); assert.equal(rows.filter(r => r.type === 'map').length, 5); assert.ok(rows.find(r => r.type === 'puzzle').path.length);
+  assert.equal(rows.filter(r => r.type === 'puzzle').length, 240, 'one line for each puzzle of the model job'); assert.equal(rows.filter(r => r.type === 'map').length, 5); assert.ok(rows.find(r => r.type === 'puzzle').path.length); assert.ok(rows.filter(r => r.type === 'puzzle').every(r => r.form === 'f32'), 'and so does each puzzle');
   console.log('PASS a whole queue, results and saved file');
 
   /* the learning graph shows the queue's maps while they are on show, with calls and only the kinds they practise, and then my own again */
@@ -50,7 +51,15 @@ const PLAN = { plan: 'thought-map', replace: true, jobs: [
   console.log('PASS the learning graph of the queue');
 
   /* Chrome with no graphics chip to give: the page is already the saved file, so it suggests a restart of Chrome, by hand and in the queue. */
-  const n = await open(); await n.addInitScript(() => { Object.defineProperty(navigator, 'gpu', { value: { requestAdapter: async () => null } }); }); await load(n); await n.selectOption('#model', 'Qwen3-0.6B'); await n.waitForFunction(() => /no graphics chip.*Restart Chrome/.test(document.body.textContent)); await n.selectOption('#model', 'none');
+  /* Each card gets the form of the model it can run, and the answers of one form are never used for the other. A card that is too small is told what to do. */
+  const f = await open(); await f.addInitScript(() => { window.__half = true; Object.defineProperty(navigator, 'gpu', { value: { requestAdapter: async () => ({ features: new Set(window.__half ? ['shader-f16'] : []) }) } }); }); await load(f);
+  await add(f, { ...PLAN, jobs: [PLAN.jobs[1]] }); await f.click('#qgo'); await finish(f); const asked = await f.evaluate(() => window.__asked); assert.equal((await state(f)).queue.at(-1).form, 'f16');
+  await f.reload(); await f.evaluate(standIn); await f.evaluate(() => { window.__half = false; const make = window.makeEngine; window.__built = []; window.makeEngine = async (id, ...x) => { window.__built.push(id); return make(id, ...x); }; }); await f.waitForFunction(() => window.__state && document.querySelectorAll('#qlist li').length);
+  await add(f, { ...PLAN, jobs: [PLAN.jobs[1]] }); await f.click('#qgo'); await finish(f); assert.equal((await state(f)).queue.at(-1).form, 'f32'); assert.deepEqual(await f.evaluate(() => window.__built), ['Qwen3-0.6B-q4f32_1-MLC']); assert.equal(await f.evaluate(() => window.__asked), asked, 'the other form asks everything again');
+  await f.evaluate(() => { window.makeEngine = async () => { throw new Error('Device was lost: out of memory.'); }; }); await f.focus('#model'); await f.selectOption('#model', 'Qwen3-1.7B'); await f.click('#loadmodel');
+  await f.waitForFunction(() => /out of memory\. The graphics card may be out of memory: this model needs about 2\.6 GB.*choose Qwen3 0\.6B, which needs about 1\.9 GB/.test(document.getElementById('trouble').textContent)); assert.deepEqual(f.bad, []); console.log('PASS the form of the model that fits the card');
+
+  const n = await open(); await n.addInitScript(() => { Object.defineProperty(navigator, 'gpu', { value: { requestAdapter: async () => null } }); }); await load(n); await n.selectOption('#model', 'Qwen3-0.6B'); await n.waitForFunction(() => /no graphics chip.*Restart Chrome.*never worked on this computer, update Chrome and the graphics driver, and turn on/.test(document.body.textContent)); await n.selectOption('#model', 'none');
   await add(n, { ...PLAN, jobs: [PLAN.jobs[1]] }); await n.click('#qgo'); await n.waitForFunction(() => /^The queue stopped: this browser offers no graphics chip for the model\. Restart Chrome: .*Press Start to go on\.$/.test(document.getElementById('qnote').textContent)); assert.ok(!/saved file/.test(await n.textContent('#qnote')));
   assert.deepEqual(await n.evaluate(() => ['qnote', 'qstages'].filter(id => { const e = document.getElementById(id); return e.scrollHeight > e.clientHeight + 1; })), [], 'the advice and the stages fit'); if (shots) await n.locator('#queue').screenshot({ path: `${shots}/chip.png` }); assert.deepEqual(n.bad, []);
   console.log('PASS advice when Chrome has no graphics chip');

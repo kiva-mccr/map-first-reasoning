@@ -49,7 +49,7 @@ const works = id => keeps[id] !== false, mayRemember = () => inQueue() && waitin
 const early = job => job.kind === 'compare' && job.model !== 'none' && job.spent > 0 && (job.kept ? !works(job.model) : !!keeps[job.model]) && !seenRuns(job).some(r => r.maps.some(m => doneIn(m) === sizesOf(job).map));
 /* A job saved by an older page knows nothing of newer switches. They get their usual setting, never the one chosen by hand. */
 const fillIn = job => { for (const s of job.sides ?? []) s.settings = { ...planRules.fill(job.model, 'here'), ...s.settings }; };
-async function startOver(job) { for (const i of job.sides?.keys() ?? []) { delete runs[keyOf(job, i)]; await shelf.run('runs', 'readwrite', s => s.delete(keyOf(job, i))); } job.spent = 0; delete job.times; }
+async function startOver(job) { for (const i of job.sides?.keys() ?? []) { delete runs[keyOf(job, i)]; await shelf.run('runs', 'readwrite', s => s.delete(keyOf(job, i))); } job.spent = 0; delete job.times; delete job.form; }
 async function dropModel() { try { await engine?.unload(); } catch { /* it may be gone already */ } engine = null; modelId = null; }
 
 /* One puzzle for one side. Practice teaches the map. The test and the new puzzles do not, and each has its own fixed luck: luck follows
@@ -128,7 +128,7 @@ async function runQueue() {
       if (early(job)) await startOver(job);
       if (!job.spent) fillIn(job);
       const before = job.spent; if (job.kind === 'compare' && job.model !== 'none' && !job.spent) job.kept = works(job.model); drawQueue();
-      try { await modelFor(job.model); if (job.kept && !engine.keeps) { if (job.spent) await startOver(job); job.kept = false; } await (job.kind === 'speed' ? runSpeed : runCompare)(job); fails = 0; job.ended = new Date().toISOString(); }
+      try { await modelFor(job.model); const now = job.model === 'none' ? undefined : engine.form; if (job.spent && job.form !== now) await startOver(job); job.form = now; if (job.kept && !engine.keeps) { if (job.spent) await startOver(job); job.kept = false; } await (job.kind === 'speed' ? runSpeed : runCompare)(job); fails = 0; job.ended = new Date().toISOString(); }
       catch (e) {
         if (e instanceof Stopped) throw e; (job.troubles ??= []).push({ at: new Date().toISOString(), why: String(e?.message ?? e) }); console.error(e); engine = null; modelId = null;
         if (job.spent > before) fails = 0; if (job.model === 'none' || ++fails >= 3) { queueNote = `The queue stopped: ${e?.message ?? e}. Nothing finished is lost. Press Start to go on.`; await saveJobs(); return; }        // a graphics chip that drops out is tried again
@@ -198,7 +198,7 @@ $('qadd').onclick = async () => {
   catch (e) { queueNote = e.message; }
   drawQueue();
 };
-const forClaude = () => jobs.map(j => ({ id: j.id, ask: j.ask, kind: j.kind, model: j.model, page: j.page, state: j.over ? 'done' : j.spent ? 'part done' : 'waiting', minutes: +(j.spent / 60).toFixed(1), rememberedExamples: j.kept && j.sides.some(s => s.settings.reading !== 'again'), troubles: j.troubles,
+const forClaude = () => jobs.map(j => ({ id: j.id, ask: j.ask, kind: j.kind, model: j.model, form: j.form, page: j.page, state: j.over ? 'done' : j.spent ? 'part done' : 'waiting', minutes: +(j.spent / 60).toFixed(1), rememberedExamples: j.kept && j.sides.some(s => s.settings.reading !== 'again'), troubles: j.troubles,
   ...(j.kind === 'speed' ? { result: j.result, says: j.says } : { puzzles: j.puzzles, maps: j.maps, passes: j.passes, hours: j.hours, verdict: j.spent ? saysOf(j) : undefined, sides: j.sides.map((s, i) => ({ name: s.name, settings: s.settings, maps: seenRuns(j)[i].maps.map(m => ({ ...m, seconds: Math.round(m.seconds) })) })) }) }));
 $('qcopy').onclick = async () => {
   const text = `Map-First Reasoning queue results, version ${VERSION}, ${new Date().toLocaleString('en')}\n${navigator.userAgent}\n1 is right and 0 is wrong, one letter a puzzle.\n${JSON.stringify(forClaude())}`;

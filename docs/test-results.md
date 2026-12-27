@@ -2,6 +2,14 @@
 
 One entry per version, newest first. The tests use fixed random numbers, so running them again on the same version gives the same results. The changes that came with a version stand below it. Entries above the newest version are waiting for the next one.
 
+## Version 2.15.1, 27 December 2026
+
+No rule of thinking or learning changed. For graphics cards that can't count with half the usual digits (`shader-f16`), such as NVIDIA's GTX 10 series.
+
+- **The form of the model.** The page already gave such cards the larger f32 form of each model. Now saved data and queue results say which form ran (`form`), and answers from one form are never used for the other, because the two can word an answer differently. A comparison never mixes them: if the form changes, a job that isn't finished starts over.
+- **When a card can't run it.** If the card seems out of memory, the page says how much the model needs and suggests a smaller one. If the browser offers no graphics chip, it also suggests updating Chrome and the driver, and on Linux the switch at chrome://flags.
+- `node views/check-queue.cjs dist/thought-map.html` checks it with a stand-in for the model. The real f32 form of Qwen3 0.6B downloads and loads in the page on a software graphics chip. How well it answers there, and how fast it is on a GTX 10 card, is not measured yet.
+
 ## Version 2.15, 27 December 2026
 
 The page for the two changes below. No rule of thinking or learning changed with the switches as they start: `node test/same.mjs` passes all 14, and `npm test` gives the same outcomes as 2.14. The browser checks used a stand-in for the model.

@@ -2,6 +2,10 @@
    The model is frozen and always takes its likeliest word, so the same request gives the same sentence.
    Each request is therefore asked once per model and remembered in this browser. */
 const MODELS = [['Qwen3-0.6B', 'Qwen3 0.6B, about 340 MB'], ['Qwen3-1.7B', 'Qwen3 1.7B, about 980 MB'], ['Llama-3.2-1B-Instruct', 'Llama 3.2 1B, about 700 MB'], ['Qwen3.5-2B', 'Qwen3.5 2B, about 1,060 MB, slower']];
+/* Each model comes in two forms. f16 is smaller and faster, but needs a graphics card that can count with half the usual digits. Older
+   cards, such as NVIDIA's GTX 10 series, get f32. The two can word an answer differently, so what one wrote is never used for the
+   other. NEEDS is the memory each form takes on the card, in GB, as the library lists it. */
+const NEEDS = { 'Qwen3-0.6B': { f16: 1.4, f32: 1.9 }, 'Qwen3-1.7B': { f16: 2, f32: 2.6 }, 'Llama-3.2-1B-Instruct': { f16: .9, f32: 1.1 }, 'Qwen3.5-2B': { f16: 2.2, f32: 2.6 } };
 const makeStore = (name, make) => { const store = {
   db: null,
   open() { return new Promise((ok, no) => { const q = indexedDB.open(name, 1); q.onupgradeneeded = () => make(q.result); q.onsuccess = () => { store.db = q.result; ok(); }; q.onerror = () => no(q.error); }); },
@@ -23,7 +27,7 @@ function asModel(engine, id, alive = () => true, hear = null, remember = () => f
   const model = async (messages, rule, max = 80) => {
     if (!alive()) throw new Stopped();
     const once = remember(); if (engine.keeps) engine.keeps.on = once;
-    const key = id + (once ? '|two parts|' : '|') + fingerprint(JSON.stringify([messages, rule ?? '', max])), known = await store.get('fills', key);
+    const key = id + (engine.form === 'f32' ? '|f32' : '') + (once ? '|two parts|' : '|') + fingerprint(JSON.stringify([messages, rule ?? '', max])), known = await store.get('fills', key);
     if (known !== undefined) { model.known++; return known; }
     const t = performance.now(), clean = s => s.replace(/^<think>\s*(<\/think>\s*|$)/, ''), reply = await engine.chat.completions.create({ messages, ...(hear ? { stream: true } : {}), temperature: 0, max_tokens: max, ...(rule ? { response_format: { type: 'grammar', grammar: rule } } : {}), ...(id.startsWith('Qwen') ? { extra_body: { enable_thinking: false } } : {}) });
     let said = ''; if (hear) for await (const part of reply) { said += part.choices[0]?.delta?.content ?? ''; hear(clean(said)); } else said = reply.choices[0].message.content ?? '';
