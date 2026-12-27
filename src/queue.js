@@ -163,7 +163,7 @@ function drawQueue() {
     li.append(make('span', 'qmark', j.over ? '✓' : j === now && inQueue() ? '●' : ''), b, make('span', 'soft', j.over ? clock(j.spent) : clock(tidy(leftIn(j).left))));
     const x = make('button', 'small', 'Remove'); x.setAttribute('aria-label', `Remove “${j.ask}”`); x.disabled = j === now && inQueue(); x.hidden = j.over || begun; x.onclick = () => { jobs = jobs.filter(o => o !== j); saveJobs(); drawQueue(); }; li.append(x); $('qlist').append(li);
   }
-  $('qask').textContent = job?.ask ?? 'Paste a plan to begin'; $('qnums').textContent = ''; const compares = job?.kind === 'compare'; if (!compares) $('qmap').textContent = $('qstages').textContent = ''; $('qchart').style.visibility = compares ? '' : 'hidden';
+  $('qask').textContent = job?.ask ?? 'Paste a plan to begin'; $('qnums').textContent = ''; const compares = job?.kind === 'compare'; if (!compares) $('qmap').textContent = $('qstages').textContent = ''; $('qchart').style.visibility = compares ? '' : 'hidden'; $('queue').classList.toggle('brief', !jobs.some(j => j.kind === 'compare'));      // room for the numbers and curves only once a comparison is in the queue
   if (!job) { $('qnow').textContent = ''; return; }
   if (!compares) { const did = job.rows?.length ?? 0; $('qnow').textContent = job.says ?? (did ? `${did} of ${4 * SPEED.length} requests timed. The last took ${(job.rows.at(-1).ms / 1000).toFixed(1)} seconds.` : 'Times 30 real requests, then tries a faster way and checks that it always gives the same answers.'); return; }
   const got = seenRuns(job), size = sizesOf(job), c = compare(got, size), tested = c.maps > 0;
