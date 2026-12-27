@@ -12,7 +12,7 @@ $('wipeyes').onclick = async () => {
   let failed = false;
   await Promise.all([...names].map(name => new Promise(done => {
     const q = indexedDB.deleteDatabase(name); q.onsuccess = done; q.onerror = () => { failed = true; done(); };
-    q.onblocked = () => { $('wipenote').textContent = 'Another Thought-map page is open. Close it, and this finishes by itself.'; };
+    q.onblocked = () => { $('wipenote').textContent = 'Another Map-First Reasoning page is open. Close it, and this finishes by itself.'; };
   })));
   try { for (const k of Object.keys(localStorage)) if (k.startsWith('thought-views-')) localStorage.removeItem(k); } catch { /* nothing was kept there */ }
   if (failed) { $('wipenote').textContent = 'The browser did not let everything go. Reload the page and try again.'; return; }

@@ -200,7 +200,7 @@ $('qadd').onclick = async () => {
 const forClaude = () => jobs.map(j => ({ id: j.id, ask: j.ask, kind: j.kind, model: j.model, page: j.page, state: j.over ? 'done' : j.spent ? 'part done' : 'waiting', minutes: +(j.spent / 60).toFixed(1), rememberedExamples: j.kept && j.sides.some(s => s.settings.reading !== 'again'), troubles: j.troubles,
   ...(j.kind === 'speed' ? { result: j.result, says: j.says } : { puzzles: j.puzzles, maps: j.maps, passes: j.passes, hours: j.hours, verdict: j.spent ? saysOf(j) : undefined, sides: j.sides.map((s, i) => ({ name: s.name, settings: s.settings, maps: seenRuns(j)[i].maps.map(m => ({ ...m, seconds: Math.round(m.seconds) })) })) }) }));
 $('qcopy').onclick = async () => {
-  const text = `Thought-map queue results, version ${VERSION}, ${new Date().toLocaleString('en')}\n${navigator.userAgent}\n1 is right and 0 is wrong, one letter a puzzle.\n${JSON.stringify(forClaude())}`;
+  const text = `Map-First Reasoning queue results, version ${VERSION}, ${new Date().toLocaleString('en')}\n${navigator.userAgent}\n1 is right and 0 is wrong, one letter a puzzle.\n${JSON.stringify(forClaude())}`;
   try { await navigator.clipboard.writeText(text); queueNote = 'Copied. Paste it into your chat with Claude.'; } catch { $('qplan').value = text; $('qplan').select(); queueNote = 'The browser blocked copying. Copy the text in the box yourself.'; }
   drawQueue();
 };

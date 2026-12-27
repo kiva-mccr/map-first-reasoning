@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Thought-map v2.13</title>
-<meta name="claude:search" content="Thought-map: an interactive page where a small AI thinks one step at a time. Pick a puzzle, press Step or Keep running, and watch the map of steps in 2D or 3D, the thread of sentences, and a learning graph. Works with no language model, or with a tiny one in the browser.">
-<meta name="description" content="An AI you can watch think: a map picks each step, a tiny language model or a puzzle table fills in the blanks, and every step is written to a thread.">
+<title>Map-First Reasoning v2.14</title>
+<meta name="claude:search" content="Map-First Reasoning: an interactive page where a map learns to reason one step at a time. Pick a puzzle, press Step or Keep running, and watch the map of steps in 2D or 3D, the thread of sentences, and a learning graph. Works with no language model, or with a tiny one in the browser.">
+<meta name="description" content="Reasoning you can watch: a map that learns from experience picks each step, a small language model (LLM) or a puzzle table fills in the blanks, and every step is written to a thread.">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#e9edf2,#0f151c);--card:light-dark(#fff,#18212b);--ink:light-dark(#15202b,#e7ecf2);--soft:light-dark(#4f5b6b,#a3afbd);--line:light-dark(#c6cfda,#33404f);
 --hot:light-dark(#b9500a,#f08a3c);--hotbg:light-dark(#fbe6d6,#3d2818);--haze:light-dark(#1f6f94,#5db4d8);--hazebg:light-dark(#dcedf5,#17303d);--good:light-dark(#27704a,#5fc08a);--bad:light-dark(#b3372f,#ef7a70);--blame:light-dark(#7446b8,#b18cf0);--comfort:light-dark(#2b8a3e,#69c97e);--alarm:light-dark(#c92a2a,#ff7b72)}
@@ -90,9 +90,9 @@ ul,ol{list-style:none;margin:0;padding:0}
 <body>
 <main>
 <header>
-  <h1>Thought-map <span>version 2.13</span></h1>
-  <p>Watch a small AI think. The map picks one sentence with blanks at a time, the blanks are filled in, and the sentence joins the thread. Steps that led to a right answer get stronger in the map.</p>
-  <p class="soft">New in 2.13: with 3D on, the map and the thread share one window, hormones are flakes that float through the map, and pressing a line of the thread shows its logic. A switch for Lifeline, off to start, lets the map work out that two words, such as wolf and wolves, are one concept. While a queue runs with a model, the 3D map draws less than before.</p>
+  <h1>Map-First Reasoning <span>version 2.14</span></h1>
+  <p>Watch a map learn to reason, one step at a time. The map picks one sentence with blanks at a time, the blanks are filled in, and the sentence joins the thread. Steps that led to a right answer get stronger in the map.</p>
+  <p class="soft">New in 2.14: the page has its new name, and the queue highlights the best side for each kind of puzzle. New in 2.13: with 3D on, the map and the thread share one window, hormones are flakes that float through the map, and pressing a line of the thread shows its logic. A switch for Lifeline, off to start, lets the map work out that two words, such as wolf and wolves, are one concept. While a queue runs with a model, the 3D map draws less than before.</p>
 </header>
 <details id="queue" open>
   <summary>Let it run by itself</summary>

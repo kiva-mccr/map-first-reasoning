@@ -7,6 +7,12 @@ One entry per version, newest first. The tests use fixed random numbers, so runn
 - **Puzzles the map makes up.** The switch is for Lifeline and off to start. In plans and saved data it is `dream`. With it on, after every third practice puzzle the map thinks through one it made by joining two it got right, so about one thought in four is on a made-up puzzle. A line above the thread says so. It starts once the map has got 20 different puzzles right, asks no model, never uses a held-back puzzle, and counts in no score or graph. Saved data lists the made-up puzzles apart from the others (`type: "dream"`), and a queue's results count them (`dreams`).
 - With 8 maps a side and a stand-in for the model, on mixes of two kinds of puzzle that the maps never practised: 37% right without it and 100% with it after 2 rounds, 24 and 92% after 4, 6 and 96% after 10. The map makes up those very mixes itself, so **with the switch on, that score no longer shows how a map copes with something new**. Practised puzzles changed by 2 points at most, new stories by 4 and new wordings by 6, mostly down; with 8 maps a side, changes that small may be chance. No real model was tried.
 - `node test/made-up.mjs` and `views/check-made-up.cjs` check it. The trials before it: [experiments/self-improving/dream.md](../experiments/self-improving/dream.md).
+## Version 2.14, 27 December 2026
+
+No rule of thinking or learning changed: `node test/same.mjs` passes all 14, and `npm test` gives the same outcomes as 2.13. The browser checks used a stand-in for the model.
+
+- **The best side stands out.** While a queue runs, the best score for each kind of puzzle sits in a coloured box. Scores within one puzzle of the best share it, because a kind has only about 9 to 14 puzzles, and when that is every side there is none. `node test/queue.mjs` and `views/check-queue.cjs` check it.
+- **The new name.** The page is now called Map-First Reasoning. Saved maps, queue files, plans and the browser's storage keep their old names inside, so everything saved before still loads.
 
 ## Version 2.13, 27 December 2026
 

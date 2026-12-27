@@ -147,6 +147,11 @@ function compare(runs, size) {
   const same = runs.every(r => r.maps.slice(0, maps).every((m, k) => ['first', 'test', 'fresh'].every(p => m[p] === runs[0].maps[k][p])));
   return { maps, same, sides: sides.map(({ test, fresh }) => ({ test, fresh })), best: a.i, next: b.i, ...top, behind: last && !top.clear && between(a, last).clear ? last.i : null, both: !!last && between(b, last).clear };
 }
+/* Which sides to highlight for one kind of puzzle: the best, and all within one puzzle of it. None when that is every side. */
+function winners(shares, puzzles) {
+  const most = Math.max(...shares), won = shares.flatMap((s, i) => (most - s) * puzzles < 1.5 ? [i] : []);
+  return won.length < shares.length ? won : [];
+}
 function verdictOf(job, c, over) {
   if (!c.maps) return over ? 'It stopped before a map was finished.' : 'The first result comes when the first maps have taken their test.';
   const best = job.sides[c.best].name, n = Math.round(c.gap * 100), points = `${n} ${n === 1 ? 'point' : 'points'}`, maps = `${c.maps} ${c.maps === 1 ? 'map' : 'maps'}`;
