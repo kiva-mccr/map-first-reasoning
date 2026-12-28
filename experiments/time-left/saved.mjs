@@ -12,7 +12,7 @@ export async function queueFrom(file) {
   }
   return jobs.filter(j => rows.has(j.id)).map(j => {
     /* The last job may have been stopped halfway. Then only its whole maps count. */
-    const all = j.sides[0].maps[0], n = all.test.length, whole = Math.min(...j.sides.map(s => s.maps.filter(m => m.fresh.length === all.fresh.length).length)), job = { id: j.id, ask: j.ask, model: j.model, puzzles: j.puzzles, passes: all.first.length / n, maps: whole, hours: null, sides: j.sides.map(s => ({ name: s.name, settings: s.settings })) }, size = Q.sizeOf(job, n, all.fresh.length);
+    const all = j.sides[0].maps[0], n = all.test.length, whole = Math.min(...j.sides.map(s => s.maps.filter(m => m.fresh.length === all.fresh.length).length)), job = { id: j.id, ask: j.ask, model: j.model, puzzles: j.puzzles, passes: all.first.length / n, maps: j.state === 'done' ? j.maps ?? whole : whole, hours: j.hours ?? null, sides: j.sides.map(s => ({ name: s.name, settings: s.settings })) }, size = Q.sizeOf(job, n, all.fresh.length);
     let last = null; const events = rows.get(j.id).sort((a, b) => a.at - b.at).filter(r => r.map <= whole).map(r => { const took = last === null ? r.seconds : Math.max(r.seconds, (r.at - last) / 1000); last = r.at; return { i: job.sides.findIndex(s => s.name === r.side), took, seconds: r.asked ? r.seconds : 0, asked: r.asked }; });
     return { job, size, events };
   });
