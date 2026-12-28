@@ -130,6 +130,15 @@ function writeDown(run, at, t, more) {
   } // lessons set aside, of how many
   // the puzzles it made up, which are in no score
   if (SET.dream === 'on' && run.map.dreams) m.dreams = { made: run.map.dreams.made, right: run.map.dreams.right };
+  /* How sure its answers were, next to how many were right: for each fifth, [answers, right, chances added up]. */
+  const said = (t.first ?? t).odds?.chance;
+  if (said !== undefined) {
+    const five = ((m.sure ??= {})[at.part] ??= Array.from({ length: 5 }, () => [0, 0, 0]));
+    const f = five[Math.min(4, Math.floor(said * 5))];
+    f[0]++;
+    f[1] += +isRight(t.first ?? t);
+    f[2] = +(f[2] + said).toFixed(3);
+  }
   m.steps += t.hops.length;
   m.asked += more?.asked ?? 0;
   m.remembered += more?.remembered ?? 0;

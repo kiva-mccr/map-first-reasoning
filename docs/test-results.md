@@ -2,6 +2,16 @@
 
 One entry per version, newest first. The tests use fixed random numbers, so running them again on the same version gives the same results. The changes that came with a version stand below it. Entries above the newest version are waiting for the next one.
 
+## Version 2.17, 28 December 2026
+
+Two new switches, for Lifeline only and off to start. With both off nothing in how a map thinks or learns has changed. The trial behind them, with its limits, is `experiments/made-up/`. It ran on 172 puzzles the maps never practised.
+
+- **Only fills in what the story says** (`whole`). A blank takes only a whole name, thing, number or clause from the story or an earlier line. With a real Qwen3 1.7B, 11 maps: false thoughts fell from 9.6 to 6.0%, right answers rose by 1.3 points (±0.9). It holds a map back that has no lessons in thinking (2.9 points down).
+- **Says how sure it is** (`howsure`). A line under the answer, and the reasons when it is pressed. Below 50% it says that it is not sure and that the answer is only its best guess. The number was off by about 6 points in the trial, and by 10 for a kind of puzzle the weights never saw. It picks no step and teaches the map nothing (`test/sure.mjs`). The best guess still counts in the scores.
+- Results of a queue hold, for each fifth of how sure it was, how many answers there were and how many were right (`sure`).
+- The engine gives the same thoughts as the trial's own with the story-only rule on: 716 of 716.
+- The page also has the new time left described below. It has only been tried with a stand-in for the model, not with a real one.
+
 ## Version 2.16 with a new time left, 28 December 2026
 
 The page is `releases/map-first-reasoning-v2.16-time.html`. The version number stays 2.16, so that a job begun in 2.16 goes on in it. Results from the two pages both say 2.16, and they may be put together, because nothing in how a map thinks or learns has changed.

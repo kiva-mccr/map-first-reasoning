@@ -190,6 +190,7 @@ const entry = (t, more) => ({
   rightInTheEnd: isRight(t),
   answer: t.answer,
   wanted: t.puzzle.answer,
+  ...((t.first ?? t).odds && { sure: (t.first ?? t).odds }),
   ...(t.puzzle.said && { readAs: Object.entries(t.puzzle.said).map(([i, said]) => [said, t.puzzle.story[i][0]]) }),
   ...more,
   steps: t.hops.map(h => {

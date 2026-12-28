@@ -86,6 +86,7 @@ function recall(mem, t, th) {
   const lines = seenLines(th.lines);
   const key =
     (th.sure ? '' : '+') +
+    (SET.whole === 'on' ? 'w' : '') +
     (th.wide || SET.idle !== 'aside' ? '*' : '') +
     th.puzzle.id +
     '|' +
@@ -109,7 +110,7 @@ function recall(mem, t, th) {
     if (p.t === id && (!th.sure || trusted(p)) && inUse(p, th))
       for (const { by, took } of fitsLines(p, lines, ask)) {
         const sentence = fillSentence(T[id].text, by);
-        if (have.has(lower(sentence))) continue;
+        if (have.has(lower(sentence)) || held(mem, id, by, th)) continue;
         if (worked && took[0] !== worked) continue;
         if (T[id].makes === 'fact' && known.has(saysNew(id, by))) continue; // it would only repeat what is known
         if (took[SPENT[id]] && used.some(l => l.from.includes(took[SPENT[id]].n))) continue;
