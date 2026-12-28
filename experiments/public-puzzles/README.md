@@ -12,3 +12,34 @@ Asked for by Kiva on 28 December 2026: test on puzzles nobody here wrote, and ag
 - **Cost:** words written by the LLM (tokens) and requests.
 - The LLM may have met these sets in its training. Both are old and widely copied. That can flatter the LLM, alone and inside Lifeline.
 - The adapter was tried on the validation part of bAbI only.
+
+## Small run, 28 December 2026
+
+115 test puzzles, five of each kind. Qwen3 1.7B as a 4-bit file (Q4_K_M) on a processor, not in the browser. Two maps a row, on the engine of 2.16. The maps share the LLM's saved replies.
+
+| | All 115 | The 67 whose answer stands in the story | Written by the LLM |
+| --- | --- | --- | --- |
+| LLM alone, step by step | 63 (55%) | 33 (49%) | 74 tokens a puzzle |
+| LLM alone, answer only | 52 (45%) | 30 (45%) | 3 tokens a puzzle |
+| Lifeline, story lines all marked as facts | 20 and 19 (17%) | 19 and 18 (28%) | 2.8 requests a puzzle |
+| Lifeline, happenings marked as such | 13 and 10 (10%) | 13 and 10 (17%) | 4.3 requests a puzzle |
+| Lifeline, happenings marked, also practised on 80 bAbI puzzles for 3 rounds | 8 and 9 (7%) | 8 and 9 (13%) | 3.7 requests a puzzle |
+| The map with no LLM, happenings marked, 4 maps, tested on the same 115 | 2 of 460 | 2 of 268 | none |
+
+- **The LLM alone is far ahead** of the map that uses it. With no LLM the map answers next to nothing here.
+- **How the lines are marked matters.** A step that states the answer needs a fact, and a story of happenings alone has none. Marking was first picked with no LLM on the validation part, where happenings did better. Marking all lines as facts was tried on the test puzzles after the other result was known, so take that row as a hint, not as proof.
+- **The map can't say 48 of the answers:** yes or no, a number, two directions, or a choice from a list. It got one of those right, by luck or not.
+- **It fills steps with things that are not so.** On "Sandra went back to the hallway. Where is ...?" it wrote "Sandra has the event and went to the hallway, so the event is in the hallway". No step says to look for the line about the person who was asked for.
+- **Practice on public puzzles did not help here.** Right on the 80 practised ones, rounds 1 to 3: 13, 9, 12 and 16, 14, 10. This was only tried with happenings marked, the worse way, so it is not settled.
+- Five puzzles a kind say nothing about a single kind. Of all 115, the margin is about 9 points each way for the LLM.
+- Qwen3's own long thinking was not run. One reply took more than 900 tokens and 49 seconds here.
+
+## Running it
+
+Outside the repository: `npm i node-llama-cpp`, a GGUF file of Qwen3 1.7B, and a data folder with `babi/test.jsonl` and `babi/valid.jsonl` (each line has passage, question, answer and task, as in the Hugging Face set Muennighoff/babi) and `bbh/` with three JSON files from the BIG-Bench-Hard repository.
+
+```
+export LLAMA=<...>/node-llama-cpp/dist/index.js GGUF=<model file> ANSWERS=<file for replies>
+node alone.mjs <data> 5 test steps out.json
+node map.mjs <data> 2 101 5 test $PWD facts on 2 out.json
+```
