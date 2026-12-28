@@ -85,8 +85,8 @@ function join({
         const id = l.split('>')[1];
         parts[id] = Math.max(parts[id] ?? 0, hurt.now[l]);
       }
-      /* What each step holds of each hormone now, where 1 is one thought's full share. In 2D it shows as rings around
-         the step (most is as much as a step can hold), in 3D as the soup. */
+      /* What each step holds of each hormone now, where 1 is one thought's full share. It shows as rings around the
+         step. In 2D, most is as much as a step can hold. */
       for (const kind in hurt?.left ?? {}) {
         held[kind] = {};
         for (const { id } of awake()) held[kind][id] = hurt.left[kind](id);

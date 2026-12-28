@@ -108,7 +108,14 @@ The page for the changes below. No rule of thinking or learning changed with the
 - `node test/camera.mjs` and `node views/check-window.cjs dist/thought-map.html` check it. How much drawing the wire and Follow cost next to a language model on a real graphics chip is not measured yet. The map still rests once they are done.
 - While a queue runs, Follow, the wire and the soup's spreading rest, and with a language model the map draws only a few times a second. With a stand-in model and 20 seconds of a queue in view: 3.1 pictures a second with help only when stuck and 3.7 when it fills every blank, against 8.1 and 14.2 in 2.12.
 
+## Hormones as lines only, 28 December 2026
+
+- The flakes in the 3D map are gone. The lines of equal strength stay, in 2D and 3D. In 3D they used to follow the flakes, and now they are worked out straight from the steps that hold the hormone, so they no longer depend on where flakes happened to float.
+- It changes only the drawing. `node views/check-rings.cjs dist/thought-map.html` replaces `check-soup.cjs` and checks the lines, the size of names, that nothing is drawn once all stands still, and that the map is drawn at most once for each picture on screen.
+
 ## Hormones as a soup of flakes, 27 December 2026
+
+Replaced on 28 December, see above.
 
 - In 3D, small flakes shaped like Voronoi cells float through the map, one colour for each hormone, and rings go around the densest spots. They replace the clouds. There are none without the hormone, their number follows the logarithm of how much there is, and they spread out from the step that gained the most. Half float anywhere, half gather at the steps that hold it.
 - In 2D, lines of equal strength go around the steps that hold the most. They replace the glow. Both views now also show comfort, when the map has it apart from blame.
