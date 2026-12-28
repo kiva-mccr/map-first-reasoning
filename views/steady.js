@@ -16,7 +16,7 @@
   reel.setAttribute('role', 'region');
   reel.setAttribute('aria-labelledby', 'hthread');
   asked.id = 'asked';
-  reel.before(asked);
+  ($('board') ?? reel).before(asked);
   reel.prepend($('verdict'));
   if ($('graph')) document.querySelector('.views').after($('graph'));
   /* The newest line is at the top. Someone who has scrolled down keeps reading the same lines while new ones arrive

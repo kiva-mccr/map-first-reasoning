@@ -76,6 +76,7 @@ const SWITCH = {
   dream: setting('dream'),
   whole: setting('whole'),
   howsure: setting('howSure'),
+  useboard: setting('board'),
   sums: setting('sums'),
   patterns: setting('patterns'),
   set: [
@@ -135,6 +136,7 @@ const STUCK_ONLY = [
   'dream',
   'whole',
   'howsure',
+  'useboard',
   'lessons'
 ];
 const MODEL_ONLY = ['fills', 'reading', ...STUCK_ONLY];
@@ -167,6 +169,7 @@ const PRESETS = {
     dream: 'off',
     whole: 'off',
     howsure: 'off',
+    useboard: 'off',
     sums: 'exact',
     patterns: 'on',
     steps: null,
@@ -201,6 +204,7 @@ const PRESETS = {
     dream: 'off',
     whole: 'off',
     howsure: 'off',
+    useboard: 'off',
     sums: 'written',
     patterns: 'off',
     steps: 'all',
@@ -235,6 +239,7 @@ const PRESETS = {
     dream: 'off',
     whole: 'off',
     howsure: 'off',
+    useboard: 'off',
     sums: 'written',
     patterns: 'off',
     steps: 'first',

@@ -63,7 +63,12 @@ function place(th, t, filled, about) {
   const { answer, ...rest } = filled;
   const line = { n: th.lines.length + 1, template: t.id, kind: t.makes, ...rest };
   th.lines.push(line);
-  th.hops.push({ link: th.last + '>' + t.id, line: line.n, ...about });
+  th.hops.push({
+    link: th.last + '>' + t.id,
+    line: line.n,
+    ...(th.signs && { signs: th.signs, held: th.held }),
+    ...about
+  });
   th.last = t.id;
   if (t.makes === 'answer') {
     th.done = true;

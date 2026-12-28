@@ -231,6 +231,7 @@ function drawMap() {
   const again = now.chosen ? (th.hops[now.upto].repeats ?? []) : [];
   $('mapnote').textContent +=
     heldText(now.opts) +
+    heldByBoard((now.chosen ? th.hops[now.upto] : th).held) +
     (again.length
       ? ` Dropped because it did not fit or said nothing new: ${again.map(i => `“${T[i].name}”`).join(', ')}.`
       : '');
@@ -282,6 +283,12 @@ function drawPicked() {
       ul.append(li);
     });
     box.append(make('p', '', 'Question words that call for it most:'), ul);
+  }
+  const worse = t ? worseUnder(picked) : [];
+  if (worse.length) {
+    const ul = make('ul', 'signs');
+    worse.forEach(x => ul.append(make('li', '', `When ${x.sign}`)));
+    box.append(make('p', '', 'The board holds it back, because it did worse:'), ul);
   }
   if (ASLEEP.includes(picked)) {
     box.append(make('p', '', 'Asleep until version 4, when there are past cases to compare.'));

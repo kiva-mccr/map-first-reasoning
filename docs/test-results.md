@@ -2,6 +2,18 @@
 
 One entry per version, newest first. The tests use fixed random numbers, so running them again on the same version gives the same results. The changes that came with a version stand below it. Entries above the newest version are waiting for the next one.
 
+## Version 2.19, 28 December 2026
+
+**One shared board of facts** (`useboard`), for Lifeline only and off to start. With it off nothing in how a map thinks or learns has changed. The trial behind it, with its limits, is `experiments/board/`.
+
+- With it on, what a blank copies must be a whole part of a fact in the thread, letter for letter. The steps that put a new sentence together, such as “it follows that”, are not checked like this. A thought that says how things are now may not rest on something that was over by then. When the map picks a step it looks at a few plain signs, such as "the story goes on from what it could answer", and holds back a step that was right less often under them. The map keeps how each step did under each sign (`signs` in a saved map), and older maps open as before.
+- The board is one line under the question. It shows the newest fact and what the map could answer now. A press opens all facts, and a fact leads to the line it came from.
+- In the trial, with a real Qwen3 1.7B and 6 maps, right answers on 172 puzzles never practised rose from 65 to 74%. All of that came from 3 of the 27 kinds of puzzle. The question who is the tallest got worse, from 77 to 52%, though that varies a lot between maps, and there was no answer a little more often (0.7 to 3.0%).
+- The engine gives the same thoughts as the trial's own: 716 of 716 with the thinking lessons and 518 of 518 without, with sums written as they were then.
+- With exact sums, a stand-in for the LLM that gets 3 in 10 replies wrong and 6 new maps, on 172 puzzles that nothing was tuned on: 71 to 80% with the thinking lessons, 53 to 73% without. It asks the LLM a little more often: 0.10 to 0.14 times a puzzle, and 0.73 to 0.85.
+- The board reads set wordings only, such as "gave", "picked up", "put down", "went to" and "is in". A story in other words leaves it empty, and a step may find nothing it can copy. When something happens in words it can't read, the page takes away the facts about whoever is named.
+- New checks: `test/board.mjs` and `views/check-board.cjs`. A real LLM has not been tried in the browser with this.
+
 ## Version 2.18, 28 December 2026
 
 **Every total is worked out by the page** (`sums`), in every setup. The LLM, the memory or the puzzle table only say which numbers go in. On to start, and off with the switches of 1.7 and 2.1, which still match those versions exactly.

@@ -692,6 +692,92 @@ ol {
   font-size: 14px;
   color: var(--soft);
 }
+/* What is true now, under the question. */
+#board {
+  flex: none;
+  margin-bottom: 8px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg);
+}
+#boardtop {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 16px;
+  gap: 2px 8px;
+  width: 100%;
+  padding: 10px 12px;
+  border: 0;
+  background: none;
+  text-align: start;
+  font-size: 15px;
+}
+#boardnew {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#boardsays {
+  grid-column: 1/-1;
+  height: 3em; /* two lines, so that the box keeps its size */
+  overflow: hidden;
+  color: var(--soft);
+  font-size: 14px;
+}
+#boardsays.more {
+  color: var(--hot);
+}
+#boardsays.end {
+  color: var(--haze);
+}
+.chev {
+  justify-self: center;
+  width: 8px;
+  height: 8px;
+  margin-top: 5px;
+  border: solid var(--soft);
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
+}
+[aria-expanded='true'] > .chev {
+  margin-top: 9px;
+  transform: rotate(225deg);
+}
+#boardfacts {
+  height: 124px;
+  margin: 0;
+  padding: 0 6px 8px;
+  overflow: hidden auto;
+  scrollbar-width: thin;
+  list-style: none;
+}
+#boardfacts li.soft {
+  padding: 3px 6px;
+  font-size: 14px;
+}
+#boardfacts button {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  min-height: 0;
+  padding: 3px 6px;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  text-align: start;
+  font-size: 15px;
+}
+#boardfacts small {
+  color: var(--soft);
+  font-size: 14px;
+  white-space: nowrap;
+}
+#boardfacts .fresh {
+  background: var(--hotbg);
+}
+#boardfacts [aria-pressed='true'] {
+  background: var(--hazebg);
+}
 /* How sure an answer is. */
 .sure {
   margin-top: 2px;

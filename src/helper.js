@@ -475,7 +475,8 @@ function* askModel(mem, t, th, how) {
     if (keeps && ask.requests && !th.sure && !th.puzzle.held) (mem.useless ??= new Map()).set(exact, th.at);
     return null;
   };
-  if (note.use) {
+  const usable = note.use && !offBoard(t.id, note.use.by, sourcesOf(t.id, note.use.by, seenLines(th.lines)) ?? [], th);
+  if (usable) {
     const r = give(asReply(t, th, note.use.by));
     how.watch?.({ is: 'noted', step: t.id, wrote: r.sentence });
     return r;
@@ -488,7 +489,8 @@ function* askModel(mem, t, th, how) {
   if (!fillers) return useless();
   const r = fillers === said.fillers ? said : { fillers, sentence: wording(t, fillers) };
   const by = Object.fromEntries(r.fillers.map(f => [f.blank, f.words]));
-  if (held(mem, t.id, by, th)) return useless();
+  if (held(mem, t.id, by, th) || offBoard(t.id, by, sourcesOf(t.id, by, seenLines(th.lines)) ?? [], th))
+    return useless();
   const says = noteKey(t.id, by);
   const old =
     note.avoid.some(n => noteKey(t.id, n.by) === says) ||

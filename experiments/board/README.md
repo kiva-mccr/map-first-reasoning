@@ -1,6 +1,6 @@
 # Trial: exact facts passed between thoughts
 
-Lab only, nothing here is in the page or in `src/`. The question: does the map answer better if its thoughts pass on exact facts, on one board that every thought can see, instead of only sentences?
+This was a lab trial. Cards, board and signs together became the switch `useboard` in version 2.19 (`src/memory/board.js`). One identity for each thing did not. The question: does the map answer better if its thoughts pass on exact facts, on one board that every thought can see, instead of only sentences?
 
 ## Rules, written before the scored runs
 

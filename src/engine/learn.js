@@ -110,6 +110,10 @@ function learn(map, th, how = {}) {
       : 0;
     map.words[key] = inBounds(s + push - (rivals.has(key) ? SET.fadeRivals : everywhere) * s);
   }
+  if (SET.board === 'on') {
+    const hops = th.hops.filter(h => rested.has(h.line));
+    noteSigns(map, hops, right, id => part(id, true));
+  }
   map.routes[route] = rate + ROUTE_PACE * ((right ? 1 : 0) - rate);
   if (hormone) feel(map, th, right, share, apart);
   if (SET.patterns === 'on') noteTaken(map, th);
