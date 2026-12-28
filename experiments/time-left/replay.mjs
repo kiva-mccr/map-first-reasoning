@@ -1,6 +1,6 @@
 // Replays saved queues puzzle by puzzle and measures how far the page's time left was from what was really left.
 // node experiments/time-left/replay.mjs file.jsonl ...   Each file is judged with only what the files before it could teach.
-// Files that follow each other ran in one browser, so later jobs find earlier answers saved. Write reset between two files if everything was cleared there.
+// Files that follow each other ran in one browser, so later jobs find earlier answers saved. Write reset between two files if everything was cleared there, or the next file is from another computer.
 import { Q, queueFrom, step } from './saved.mjs';
 import { table } from './make-past.mjs';
 
@@ -24,7 +24,7 @@ function replay(queue, taught, faster, check) {
 let kept = []; const before = [], rowsNow = () => table(before).flatMap(({ set, how, later, parts }) => Object.entries(parts).map(([part, [asked, of]]) => ({ set, how, part: isNaN(part) ? part : +part, map: later ? 1 : 0, asked, of })));
 for (const f of process.argv.slice(2)) {
   if (f === 'reset') { kept = []; continue; }
-  const queue = await queueFrom(f); console.log(f.split('/').at(-1)); const taught = [...kept, ...rowsNow()];
+  const queue = await queueFrom(f); if (!kept.length) queue[0].cleared = true; console.log(f.split('/').at(-1)); const taught = [...kept, ...rowsNow()];
   for (const [name, faster, check] of [['as it was', 1, false], ['3.3 times faster', 3.3, false], ['3.3 times faster, after a speed check', 3.3, true]]) console.log(`  ${name}: ${replay(queue, taught, faster, check)}`);
   before.push(...queue); table(before); kept = [...kept, ...queue.flatMap(q => Q.rowsOf(q.job))];
 }

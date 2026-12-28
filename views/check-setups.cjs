@@ -10,7 +10,10 @@ const { launch, url } = require('./browser.cjs');
   const bad = [];
   p.on('pageerror', e => bad.push(e.message));
   await p.goto(url);
-  await p.waitForFunction(() => window.__state && document.querySelector('#setups input:checked'));
+  // until the queue is read, the page is taller
+  await p.waitForFunction(
+    () => window.__state && document.querySelector('#setups input:checked') && document.querySelector('#qlist li')
+  );
   const now = () =>
     p.evaluate(() => {
       const s = window.__state();
