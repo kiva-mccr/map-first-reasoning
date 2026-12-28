@@ -1,0 +1,2 @@
+{"model":"Qwen3-1.7B","first":11,"maps":3,"n":45,"LLM names it, told the answer":11.1,"LLM names it, not told":2.2,"luck names it, told the answer":2.2,"luck names it, not told":2.2,"any one step, written truly":20}
+{"model":"Qwen3-4B","first":11,"maps":3,"n":45,"LLM names it, told the answer":6.7,"LLM names it, not told":4.4,"luck names it, told the answer":4.4,"luck names it, not told":2.2,"any one step, written truly":20}
