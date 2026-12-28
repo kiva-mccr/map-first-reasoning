@@ -97,6 +97,7 @@
     {
       ...START.table,
       patterns: PRESETS.here.patterns,
+      sums: PRESETS.here.sums,
       ...Object.fromEntries(STUCK_ONLY.map(id => [id, PRESETS.here[id]]))
     },
     false
@@ -110,7 +111,7 @@
       // up to 2.2 worst first was only the default, and it got stuck
       if (kept.switches && !kept.switches.runout) SIDES.model.practice = 'turn';
       turn(kept.switches ?? {}, false);
-      const added = ['reading', 'patterns'].filter(id => kept.switches && !kept.switches[id]);
+      const added = ['reading', 'patterns', 'sums'].filter(id => kept.switches && !kept.switches[id]);
       if (added.length) {
         const old = ['1.7', '2.1'].find(k =>
           Object.entries(PRESETS[k]).every(([id, v]) => added.includes(id) || unused(id) || v === SWITCH[id][0]())

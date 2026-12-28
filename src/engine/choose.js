@@ -28,7 +28,9 @@ function call(map, t, th, attempt, slips, known) {
     return { ...f, words, line: src ? src.n : null, stray: !src };
   });
   const sentence = wording(t, fillers);
-  return sentence === good.sentence ? good : { ...good, fillers, sentence, swaps: [...good.swaps, way], slipped: true };
+  if (sentence === good.sentence) return good;
+  const line = exactLine(t, { ...good, fillers, sentence, swaps: [...good.swaps, way], slipped: true });
+  return !line || line.sentence === good.sentence ? good : line;
 }
 /* A merged pattern writes several steps as one sentence. Every part can slip, so merging gets no accuracy for free
    here. */

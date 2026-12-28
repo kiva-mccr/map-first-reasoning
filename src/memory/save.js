@@ -33,7 +33,7 @@ function unpack(m) {
     x.from.every(line) &&
     text(x.ask) &&
     texts(x.names);
-  const openX = x => ({ ...x, names: new Set(x.names) });
+  const openX = x => ({ ...x, from: x.from.map(l => asLine(l.n, l.kind, l.text)), names: new Set(x.names) });
   const okP = p =>
     p &&
     Object.hasOwn(T, p.t) &&

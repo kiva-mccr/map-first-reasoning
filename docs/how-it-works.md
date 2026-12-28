@@ -16,7 +16,7 @@ For whoever changes the code next, a person or an LLM. The rules for a change ar
 
 1. `startThread` (`engine/thread.js`) writes the story and the question as the first lines.
 2. `options` (`engine/choose.js`) lists the steps that are possible now and how strongly the map pulls to each. A bit of luck is added, and the strongest wins.
-3. The blanks of that step are filled: from the puzzle table (Solo), by the LLM (Duo), or from the map's memory, with the LLM only when it is stuck (Lifeline).
+3. The blanks of that step are filled: from the puzzle table (Solo), by the LLM (Duo), or from the map's memory, with the LLM only when it is stuck (Lifeline). A total is always worked out by code (`numbers.js`).
 4. `hop.js` adds the line to the thread. Steps 2 to 4 repeat until a step gives an answer or `SET.maxHops` is reached.
 5. `learn` (`engine/learn.js`) moves the strength of every link and word that was used, by how surprising the result was.
 6. Now and then the map grows patterns (`grow.js`), practises on a puzzle it made up (`dream.js`), or is looked at by the coach (`coach.js`).
@@ -29,6 +29,7 @@ For whoever changes the code next, a person or an LLM. The rules for a change ar
 | --- | --- |
 | A number or rule of the map | `src/engine/settings.js` |
 | The steps, their sentences and blanks | `src/engine/steps.js` |
+| How numbers are read and sums worked out | `src/engine/numbers.js` |
 | How a step is chosen | `src/engine/choose.js`, `strength.js`, `feelings.js` |
 | What an answer teaches | `src/engine/learn.js` |
 | Growing patterns | `src/engine/grow.js` |

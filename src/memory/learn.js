@@ -15,6 +15,8 @@ const newMemory = () => {
    once. mem.lessons says which kinds it was given, and how many puzzles the map had seen by then. */
 const memoryOf = map => {
   const mem = (map.memory ??= newMemory());
+  if (SET.sums !== 'exact') delete mem.exact;
+  else if (!mem.exact) redoSums(mem);
   if (SET.lessons === 'on') giveLessons(map, mem);
   return mem;
 };
@@ -104,7 +106,9 @@ function draw(mem, x) {
   return mem.patterns.get(p.key);
 }
 /* Returns the pattern each example led to, or null where it taught nothing new. */
-function teach(mem, xs) {
+function teach(mem, given) {
+  const all = given.map(exactExample);
+  const xs = all.filter(Boolean);
   const drawn = new Map();
   const before = SET.kin === 'on' ? unified(mem).key : '';
   for (const x of xs) {
@@ -131,5 +135,38 @@ function teach(mem, xs) {
     drawn.set(x, draw(mem, x));
   }
   caches.delete(mem);
-  return xs.map(x => drawn.get(x) ?? null);
+  return all.map(x => drawn.get(x) ?? null);
+}
+/* An example with its total worked out, or null if its numbers can't be right. */
+const exactExample = x => {
+  const by = exactly(x.t, x.by);
+  return by === x.by ? x : by && { ...x, by };
+};
+/* A memory that learned while totals were still written: its examples get exact ones, and the patterns drawn from a
+   wrong one, or that took a total for a word, are drawn again. They keep the trust they earned. */
+function redoSums(mem) {
+  mem.exact = true;
+  const moved = new Set();
+  for (const [k, e] of mem.examples) {
+    const { t } = e.x;
+    if (!SUMS[t] && t !== 'follows') continue;
+    const says = [...e.says].map(s => exactly(t, Object.fromEntries(JSON.parse(s)))).filter(Boolean);
+    const x = exactExample(e.x);
+    if (x === e.x && says.length === e.says.size && says.every(by => e.says.has(byKey(by)))) continue;
+    if (says.length) mem.examples.set(k, { x: x ?? { ...e.x, by: says[0] }, says: new Set(says.map(byKey)) });
+    else mem.examples.delete(k);
+  }
+  for (const [k, p] of mem.patterns) {
+    const x = exactExample(p.x);
+    if (x === p.x && (!SUMS[p.t] || p.out.total?.sum === Number(SUMS[p.t][2]))) continue;
+    mem.patterns.delete(k);
+    if (x) moved.add({ ...p, x });
+  }
+  for (const p of moved) {
+    const q = draw(mem, p.x);
+    if (!q) continue;
+    if (!p.trial) delete q.trial;
+    else if (q.trial) p.helped.forEach(id => q.helped.add(id));
+  }
+  caches.delete(mem);
 }
