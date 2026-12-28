@@ -8,7 +8,7 @@ The page is `releases/map-first-reasoning-v2.16-time.html`. The version number s
 
 - Before, jobs that wait kept the pace of one laptop, and each part of a job had a usual time. Now the page guesses the requests still to come, from similar past jobs, and multiplies them by the seconds a request takes on this computer. Work whose answers are saved counts as nearly free, and the time spent saving counts too.
 - The page shows one time and the time it is likely done by, in place of a range.
-- Replayed on three saved queues, each judged with only what the earlier ones could teach (`experiments/time-left/replay.mjs`). The numbers are in `experiments/time-left/README.md`. The method was chosen on these same queues, and the faster computer was simulated, so a run on another computer is still the real test.
+- Replayed on three saved queues, each judged with only what the earlier ones could teach (`experiments/time-left/replay.mjs`). The numbers are in `experiments/time-left/README.md`. The method was chosen on these same queues, and the faster computer was simulated, so a run on another computer was the real test. It came the same day, from another computer: off by a factor of 1.24, where the old way was off by 1.84.
 - A job begun in the released 2.16 page went on in this one, opened from disk in the same browser, with every puzzle kept.
 
 ## Version 2.16, 27 December 2026

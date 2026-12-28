@@ -4,7 +4,7 @@ const assert = require('node:assert/strict');
 const { launch, url } = require('./browser.cjs');
 (async () => {
   const shots = process.argv[3], browser = await launch(), p = await (await browser.newContext({ viewport: { width: 1240, height: 900 } })).newPage(), bad = [];
-  p.on('pageerror', e => bad.push(e.message)); await p.goto(url); await p.waitForFunction(() => window.__state && document.querySelector('#setups input:checked'));
+  p.on('pageerror', e => bad.push(e.message)); await p.goto(url); await p.waitForFunction(() => window.__state && document.querySelector('#setups input:checked') && document.querySelector('#qlist li'));          // until the queue is read, the page is taller
   const now = () => p.evaluate(() => { const s = window.__state(); return { setup: s.settings.setup, hormone: s.settings.hormone, model: s.settings.model, steps: s.settings.steps, seen: s.map.puzzlesSeen, last: s.map.settings.at(-1)?.setup, on: document.querySelector('#setups input:checked')?.value ?? null, note: document.getElementById('setupnote').textContent }; });
   const row = name => p.locator('#setups tbody tr').filter({ has: p.locator(`input[value="${name}"]`) }).locator('td').first(), idle = () => p.waitForFunction(() => !window.__state().running);
   const height = () => p.evaluate(() => document.getElementById('hmodel').getBoundingClientRect().top + scrollY);
