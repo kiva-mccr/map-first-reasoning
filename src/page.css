@@ -692,6 +692,18 @@ ol {
   font-size: 14px;
   color: var(--soft);
 }
+/* How sure an answer is. */
+.sure {
+  margin-top: 2px;
+  font-size: 14px;
+  color: var(--haze);
+}
+.sure.not {
+  color: var(--hot);
+}
+.sure.why {
+  color: var(--soft);
+}
 .tries {
   font-size: 14px;
   color: var(--haze);

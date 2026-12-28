@@ -1,4 +1,6 @@
 const ROUTE_PACE = 0.3; // how fast the share right of a whole route follows its latest result
+/* The steps a thought took, as one name for that way of thinking. */
+const wayOf = th => th.hops.map(h => th.lines[h.line - 1].template).join('>');
 const lifted = new WeakMap(); // for each map, how many patterns had been born when all its strengths were last within bounds
 /* A wrong answer blames the step that stated it in full, and each step before it by SET.earlyBlame (0 to 1). Set it to
    1 for the rule of versions 1 to 1.4. Right answers credit every step in full.
@@ -14,7 +16,7 @@ function learn(map, th, how = {}) {
   const apart = (how.hormone ?? SET.hormone) === 'apart';
   const placed = hormone && !apart && !right && (ranOut || th.answer !== null);
   const rested = ranOut || placed ? new Set(th.hops.map(h => h.line)) : restedOn(th);
-  const route = th.hops.map(h => th.lines[h.line - 1].template).join('>');
+  const route = wayOf(th);
   const rate = map.routes[route] ?? 0.5;
   const surprise = 1 + Math.abs((right ? 1 : 0) - rate);
   const fade = how.fade ?? SET.fade;

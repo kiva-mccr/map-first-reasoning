@@ -74,6 +74,8 @@ const SWITCH = {
   kin: setting('kin'),
   idle: setting('idle'),
   dream: setting('dream'),
+  whole: setting('whole'),
+  howsure: setting('howSure'),
   patterns: setting('patterns'),
   set: [
     () => setName,
@@ -120,7 +122,20 @@ const SWITCH = {
 // a model makes its own mistakes, repeats itself word for word, and is too slow to try out new patterns
 const TABLE_ONLY = ['slips', 'repeat', 'growth'];
 // about the map's own memory, which only Lifeline uses
-const STUCK_ONLY = ['starter', 'askwhen', 'notes', 'askmore', 'story', 'thinking', 'kin', 'idle', 'dream', 'lessons'];
+const STUCK_ONLY = [
+  'starter',
+  'askwhen',
+  'notes',
+  'askmore',
+  'story',
+  'thinking',
+  'kin',
+  'idle',
+  'dream',
+  'whole',
+  'howsure',
+  'lessons'
+];
 const MODEL_ONLY = ['fills', 'reading', ...STUCK_ONLY];
 // the puzzle table reads nothing, and the coach only knows maps that think alone
 const unused = id =>
@@ -149,6 +164,8 @@ const PRESETS = {
     kin: 'off',
     idle: 'keep',
     dream: 'off',
+    whole: 'off',
+    howsure: 'off',
     patterns: 'on',
     steps: null,
     practice: null,
@@ -180,6 +197,8 @@ const PRESETS = {
     kin: 'off',
     idle: 'keep',
     dream: 'off',
+    whole: 'off',
+    howsure: 'off',
     patterns: 'off',
     steps: 'all',
     practice: 'turn',
@@ -211,6 +230,8 @@ const PRESETS = {
     kin: 'off',
     idle: 'keep',
     dream: 'off',
+    whole: 'off',
+    howsure: 'off',
     patterns: 'off',
     steps: 'first',
     practice: 'worst',
