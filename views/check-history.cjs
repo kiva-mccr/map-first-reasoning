@@ -38,6 +38,8 @@ const { launch, url } = require('./browser.cjs');
     p.waitForFunction(start => document.getElementById('scorenote').textContent.startsWith(start), start);
   assert.equal((await see()).note, 'No puzzles yet. 173 to try.');
   await run(1500);
+  // a run that stops right at the end of a round may have just made its best map, with no older one to go back to
+  while ((await see()).seen % 173 === 0) await run(1);
   const first = await see();
   assert.equal(first.marks, 0);
 
