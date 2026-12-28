@@ -12,6 +12,7 @@ One entry per version, newest first. The tests use fixed random numbers, so runn
 - With a stand-in for the LLM that gets 3 in 10 replies wrong, 6 maps, held-back puzzles: 53, 55, 46, 59, 54 and 51% right, against 53, 54, 46, 59, 54 and 51% before. So nothing was lost elsewhere. The page's own sums stay below ten, where the LLM hardly ever adds up wrong.
 - The LLM can still copy the wrong number from the story, or give a number other than the total as the answer.
 - New checks: `test/sums.mjs` and `views/check-sums.cjs`. A real LLM has not been tried in the browser with this.
+- The page also has “Hormones as lines only” described below, which only changes the drawing.
 
 ## Version 2.17, 28 December 2026
 
