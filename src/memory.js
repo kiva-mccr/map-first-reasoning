@@ -187,6 +187,8 @@ const areKin = (a, b) => {
 /*{{src/memory/patterns.js}}*/
 /*{{src/memory/learn.js}}*/
 /*{{src/memory/whole.js}}*/
+/*{{src/memory/board.js}}*/
 /*{{src/memory/recall.js}}*/
+/*{{src/memory/board-shown.js}}*/
 /*{{src/memory/sure.js}}*/
 /*{{src/memory/save.js}}*/

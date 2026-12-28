@@ -145,6 +145,7 @@ const asLine = (n, kind, text) => {
   const big = bigIn(text);
   return { n, kind, text, ...(big.length && { big }) };
 };
+const whenOf = l => l.when || l.n; // with the board, a line happened when the story says so
 /* All ways the pattern fits these lines. */
 function fitsLines(p, lines, ask) {
   if (p.ask && p.ask !== ask) return [];
@@ -153,7 +154,7 @@ function fitsLines(p, lines, ask) {
   const go = (i, env, took) => {
     if (i === res.length) {
       if (p.kin?.some(([a, b]) => !areKin(env['v' + a] ?? '', env['v' + b] ?? ''))) return;
-      if (p.rises === null || p.rises === took[0].n < took[1].n) out.push({ env, took });
+      if (p.rises === null || p.rises === whenOf(took[0]) < whenOf(took[1])) out.push({ env, took });
       return;
     }
     for (const l of lines)

@@ -133,7 +133,8 @@ const SLIGHT = [
   'kin',
   'idle',
   'dream',
-  'whole'
+  'whole',
+  'useboard'
 ];
 const likeness = (a, b) =>
   [

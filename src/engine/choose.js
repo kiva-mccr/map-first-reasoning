@@ -79,6 +79,27 @@ const noteTried = (map, th) => count((map.tried ??= {}), th);
 /* The same count, kept while SET.patterns is 'on'. Only the 3D picture reads it, to find the patterns in how a map
    thinks. No rule does. */
 const noteTaken = (map, th) => count((map.taken ??= { ...map.tried }), th);
+/* The signs on the board (memory/board.js). map.signs holds how often a step was right and used under each sign, and
+   under any. A step does as usual, 1, until it was right less often under one of the signs that stand now than it is
+   as a rule: then the worst of them holds it back. */
+const ANY = 'any';
+const SIGN_DOUBT = 4; // uses it takes for a sign to count about half
+const underSign = (map, sign, id) => {
+  const usual = winShare(...(map.signs?.[ANY + '>' + id] ?? [0, 0]));
+  const [wins, uses] = map.signs?.[sign + '>' + id] ?? [0, 0];
+  return (wins + SIGN_DOUBT * usual) / (uses + SIGN_DOUBT) / usual;
+};
+const signPull = (map, signs, id) => (signs ? Math.min(1, ...signs.map(s => underSign(map, s, id))) ** 2 : 1);
+/* part: the share of the blame for a step, which is 1 after a right answer. */
+function noteSigns(map, hops, right, part) {
+  const seen = new Set();
+  for (const h of hops) if (h.signs) for (const s of [ANY, ...h.signs]) seen.add(s + '>' + h.link.split('>')[1]);
+  for (const key of seen) {
+    const r = ((map.signs ??= {})[key] ??= [0, 0]);
+    r[1] += part(key);
+    if (right) r[0]++;
+  }
+}
 function options(
   map,
   th,
@@ -104,6 +125,8 @@ function options(
   const feels = hormone === 'apart' && triesOf(map, th.puzzle) < SET.feelTries;
   th.at = map.puzzlesSeen;
   th.sure = !learning; // in a test, lessons still on trial are left out
+  th.signs =
+    SET.board === 'on' && SET.fill === 'memory' && !model ? MEM.signsOf(th, call(map, T.answer, th, 0, 'none')) : null;
   for (const t of [
     ...awake(map, model || SET.fill === 'memory'),
     ...(SET.unused === 'on' && !model ? [LAST_CHECK] : [])
@@ -121,7 +144,7 @@ function options(
     out.push({
       id,
       strength:
-        ((COACH.fixPull(map, th, id) * (pull === null ? habit : (habit + pull) / 2)) /
+        ((COACH.fixPull(map, th, id) * (pull === null ? habit : (habit + pull) / 2) * signPull(map, th.signs, id)) /
           (1 + missed * SET.mistakeWeight) /
           (1 + (reach && reach * lingering(map, id)))) *
           (feels ? feeling(map, id) : 1) +

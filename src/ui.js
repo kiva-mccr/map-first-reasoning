@@ -51,9 +51,11 @@
   /*{{src/ui/live.js}}*/
   /*{{src/ui/run.js}}*/
   /*{{src/ui/thread.js}}*/
+  /*{{src/ui/board.js}}*/
   /*{{src/ui/map.js}}*/
   /*{{src/ui/graph.js}}*/
   function draw() {
+    drawBoard();
     drawThread();
     drawMade();
     drawMap();

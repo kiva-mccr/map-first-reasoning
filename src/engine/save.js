@@ -83,6 +83,11 @@ function loadMap(text) {
     if (/^[a-z]+$/.test(w) && id !== 'start' && has(id) && Array.isArray(r) && r[0] >= 0 && r[1] >= r[0])
       fresh.wordRecord[k] = [Number(r[0]), Number(r[1])];
   }
+  for (const [k, r] of Object.entries(m.signs || {})) {
+    const [sign, id] = k.split('>');
+    if (/^[a-z, ]{3,80}$/.test(sign) && id !== 'start' && has(id) && Array.isArray(r) && r[0] >= 0 && r[1] >= r[0])
+      (fresh.signs ??= {})[k] = [Number(r[0]), Number(r[1])];
+  }
   for (const [k, n] of Object.entries(m.mistakes || {})) {
     const [ask, link] = k.split('|');
     if (/^[a-z ]+$/.test(ask) && fresh.links[link] && n > 0) fresh.mistakes[k] = Number(n);

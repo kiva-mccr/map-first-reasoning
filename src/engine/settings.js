@@ -1,10 +1,10 @@
 /* ===== Firmware: the kinds, the templates and the settings. Changes need sign-off. ===== */
-const VERSION = '2.18';
+const VERSION = '2.19';
 // older maps load too; whatever they did not store starts fresh. From 2.10 on a version is text, because as a number
 // 2.10 is 2.1
 const READS = [
   ...[1, 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 1.7, 2, 2.1, 2.2, 2.3, 2.4, 2.5, 2.6, 2.7, 2.8, 2.9],
-  ...'2.10 2.11 2.12 2.13 2.14 2.15 2.15.1 2.15.2 2.16 2.17 2.18'.split(' ')
+  ...'2.10 2.11 2.12 2.13 2.14 2.15 2.15.1 2.15.2 2.16 2.17 2.18 2.19'.split(' ')
 ];
 const KINDS = ['question', 'event', 'fact', 'goal', 'note', 'choice', 'answer'];
 /* A new setting starts as the rule that was there before, and the page's own choice stands in the presets of
@@ -92,7 +92,9 @@ const SET = {
   whole: 'off', // whether a blank may only hold whole things from the story or an earlier line
   howSure: 'off', // whether an answer says how sure it is
   /* Since 2.18 */
-  sums: 'written' // who works out a total: 'written' by whoever fills the blanks, or 'exact' by the page (numbers.js)
+  sums: 'written', // who works out a total: 'written' by whoever fills the blanks, or 'exact' by the page (numbers.js)
+  /* Since 2.19 */
+  board: 'off' // whether facts are kept on one board, and the map looks at it to pick a step (memory/board.js)
 };
 /* A puzzle whose recent share right is below this counts as one the map can hardly ever do. */
 const HOPELESS = 0.15;

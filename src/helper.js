@@ -488,7 +488,8 @@ function* askModel(mem, t, th, how) {
   if (!fillers) return useless();
   const r = fillers === said.fillers ? said : { fillers, sentence: wording(t, fillers) };
   const by = Object.fromEntries(r.fillers.map(f => [f.blank, f.words]));
-  if (held(mem, t.id, by, th)) return useless();
+  if (held(mem, t.id, by, th) || offBoard(t.id, by, sourcesOf(t.id, by, seenLines(th.lines)) ?? [], th))
+    return useless();
   const says = noteKey(t.id, by);
   const old =
     note.avoid.some(n => noteKey(t.id, n.by) === says) ||

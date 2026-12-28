@@ -96,7 +96,8 @@ function readPlan(text, rules) {
           s.idle === 'aside' ||
           s.dream === 'on' ||
           s.whole === 'on' ||
-          s.howsure === 'on')
+          s.howsure === 'on' ||
+          s.useboard === 'on')
       )
         no(
           `“${name}” turns on a switch for the map’s own thinking, which does nothing when the model fills every blank.`

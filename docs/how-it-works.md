@@ -15,7 +15,7 @@ For whoever changes the code next, a person or an LLM. The rules for a change ar
 ## What happens to one puzzle
 
 1. `startThread` (`engine/thread.js`) writes the story and the question as the first lines.
-2. `options` (`engine/choose.js`) lists the steps that are possible now and how strongly the map pulls to each. A bit of luck is added, and the strongest wins.
+2. `options` (`engine/choose.js`) lists the steps that are possible now and how strongly the map pulls to each. With the board on (`SET.board`), a step that did worse under the signs that stand now is held back. A bit of luck is added, and the strongest wins.
 3. The blanks of that step are filled: from the puzzle table (Solo), by the LLM (Duo), or from the map's memory, with the LLM only when it is stuck (Lifeline). A total is always worked out by code (`numbers.js`).
 4. `hop.js` adds the line to the thread. Steps 2 to 4 repeat until a step gives an answer or `SET.maxHops` is reached.
 5. `learn` (`engine/learn.js`) moves the strength of every link and word that was used, by how surprising the result was.
@@ -32,6 +32,7 @@ For whoever changes the code next, a person or an LLM. The rules for a change ar
 | How numbers are read and sums worked out | `src/engine/numbers.js` |
 | How a step is chosen | `src/engine/choose.js`, `strength.js`, `feelings.js` |
 | What an answer teaches | `src/engine/learn.js` |
+| The board of facts, and the signs read off it | `src/memory/board.js`; what the page shows of it, `src/memory/board-shown.js` and `src/ui/board.js` |
 | Growing patterns | `src/engine/grow.js` |
 | What the LLM is told and how its reply is read | `src/engine/requests.js` |
 | When the LLM is asked, notes, lessons | `src/helper.js` |
@@ -66,7 +67,7 @@ For whoever changes the code next, a person or an LLM. The rules for a change ar
 
 ## Fixed on purpose
 
-Some lists name steps or words one by one: `stem` in `engine/requests.js`, `CLAIM` in `memory.js`, the wordings in `plain.js`, and lists of steps such as `CROWD`, `CLAUSE`, `SPENT` and `ONWARD`. They say what those particular steps mean. Making them general would change what the maps learn, so that is an experiment with a switch, not a clean-up.
+Some lists name steps or words one by one: `stem` in `engine/requests.js`, `CLAIM` in `memory.js`, the wordings in `plain.js`, and lists of steps such as `CROWD`, `CLAUSE`, `SPENT` and `ONWARD`. The wordings the board can read, `CARDS` and `CHANGES` in `memory/board.js`, are such lists too. They say what those particular steps mean. Making them general would change what the maps learn, so that is an experiment with a switch, not a clean-up.
 
 ## Where the time goes
 

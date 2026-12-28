@@ -87,6 +87,7 @@ function recall(mem, t, th) {
   const key =
     (th.sure ? '' : '+') +
     (SET.whole === 'on' ? 'w' : '') +
+    (SET.board === 'on' ? 'b' : '') +
     (th.wide || SET.idle !== 'aside' ? '*' : '') +
     th.puzzle.id +
     '|' +
@@ -105,13 +106,14 @@ function recall(mem, t, th) {
   const used = th.lines.filter(l => l.template === id);
   const about = topicOf(th.puzzle);
   const ask = shapeOf(th.puzzle);
+  const readable = SET.board === 'on' && id !== 'event' ? inOtherWords(th, lines) : lines;
   let best = null;
   for (const p of mem.patterns.values())
     if (p.t === id && (!th.sure || trusted(p)) && inUse(p, th))
-      for (const { by, took } of fitsLines(p, lines, ask)) {
+      for (const { by, took } of fitsLines(p, readable, ask)) {
         const sentence = fillSentence(T[id].text, by);
-        if (have.has(lower(sentence)) || held(mem, id, by, th)) continue;
-        if (worked && took[0] !== worked) continue;
+        if (have.has(lower(sentence)) || held(mem, id, by, th) || offBoard(id, by, took, th)) continue;
+        if (worked && took[0].n !== worked.n) continue;
         if (T[id].makes === 'fact' && known.has(saysNew(id, by))) continue; // it would only repeat what is known
         if (took[SPENT[id]] && used.some(l => l.from.includes(took[SPENT[id]].n))) continue;
         if (ONWARD.has(id) && used.length && Math.max(...took.map(l => l.n)) <= Math.max(...used.map(l => l.reach)))
