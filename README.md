@@ -2,7 +2,7 @@
 
 An LLM-enabled system you can watch think. It takes one small step at a time by filling in sentences with blanks. A map that learns from experience picks the next step, and every step is written into a thread you can read. It is a research prototype, called Thought-Map until version 2.13.
 
-**To try it**, download the newest page from [releases](releases) and open it in Chrome. Version 2.16 works with or without a language model: “No model” is a choice in its Model menu. A real model is downloaded the first time, and needs the page saved to your computer. Versions 1 to 1.7 have no model, 2 and 2.1 always need one.
+**To try it**, download the newest page from [releases](releases) and open it in Chrome. Version 2.16 (the file ending in `-time` is the newest) works with or without a language model: “No model” is a choice in its Model menu. A real model is downloaded the first time, and needs the page saved to your computer. Versions 1 to 1.7 have no model, 2 and 2.1 always need one.
 
 ## What is where
 
