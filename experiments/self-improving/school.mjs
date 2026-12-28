@@ -2,13 +2,13 @@
 // node school.mjs pretend <maps> <rounds> [share wrong], or node school.mjs <folder with llm.mjs> <first seed> <maps> <rounds>
 // A lesson is any sentence the model wrote on the way through two practice puzzles of each kind of question. Nobody tells it what is right.
 // "agreed" keeps only the shapes that came out of both puzzles. All lessons are on trial, as ever.
-import { read } from '../../parts.mjs';
+import { engineText } from '../engine-2.16.mjs';
 import { writeFileSync } from 'node:fs';
 import { standIn } from '../../test/lifeline.mjs';
 import { fresh } from './fresh.mjs';
 import { HARD } from './order.mjs';
 import { mean, margin } from './pool.mjs';
-const src = read('src/engine.js').replace(' memoryOf, newMemory,', ' sourcesOf, shapeOf, namesIn, fitsLines, memoryOf, newMemory,');
+const src = engineText().replace(' memoryOf, newMemory,', ' sourcesOf, shapeOf, namesIn, fitsLines, memoryOf, newMemory,');
 const load = () => new Function(src + '\nreturn { SET, MEM, T, TO, PRACTICE, newMap, solve, solveSteps, later, isRight, shuffled, chance, hash, lower, startThread, place, hasSource, needsMet, fits };')();
 const SIDES = (process.env.SIDES ?? 'small start;school;school, agreed;school, agreed, trusted;school of 4, agreed, trusted;our examples').split(';');
 

@@ -2,7 +2,7 @@
 // node again.mjs <maps> <rounds> [first map's seed] [seed of the scored puzzles]
 import { isMainThread } from 'node:worker_threads';
 import { mkdirSync, writeFileSync } from 'node:fs';
-import { read } from '../../parts.mjs';
+import { engineText } from '../engine-2.16.mjs';
 import { fresh } from '../self-improving/fresh.mjs';
 import { margin, mean, pool } from '../self-improving/pool.mjs';
 import { ASKED, BUSY, play } from './gate.mjs';
@@ -14,7 +14,7 @@ export const SIDES = {
 /* The engine's own text with one more switch, SET.again. Off, nothing differs.
    A happening is named once for every time the story tells it. A fact is said again only if a happening named since then leads to it and something
    else was worked out in between: the ring is in the cellar, then in the barn, then in the cellar again. */
-export function withAgain(src = read('src/engine.js')) {
+export function withAgain(src = engineText()) {
   const edits = [
     ['if (have.has(lower(sentence))) continue;', "const anew = SET.again && (id === 'event' || sinceThen(id, by, took)); if (!anew && have.has(lower(sentence))) continue;"],
     ["if (T[id].makes === 'fact' && known.has(saysNew(id, by))) continue;", "if (!anew && T[id].makes === 'fact' && known.has(saysNew(id, by))) continue;"],

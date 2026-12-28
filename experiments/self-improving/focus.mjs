@@ -1,8 +1,8 @@
 // Lessons about what one saved map keeps failing. node focus.mjs <folder with llm.mjs, or pretend> <saved map> <ids or kinds, comma separated> [tries a puzzle] [share the stand-in gets wrong]
 import { readFileSync } from 'node:fs';
-import { read } from '../../parts.mjs';
+import { engineText } from '../engine-2.16.mjs';
 import { standIn } from '../../test/lifeline.mjs';
-const load = () => new Function(read('src/engine.js').replace('return { fixPull,', 'return { lesson, newCoach, fixPull,') + '\nreturn { SET, MEM, COACH, T, PRACTICE, PUZZLE, solve, later, isRight, chance, hash, lower, loadMap };')();
+const load = () => new Function(engineText().replace('return { fixPull,', 'return { lesson, newCoach, fixPull,') + '\nreturn { SET, MEM, COACH, T, PRACTICE, PUZZLE, solve, later, isRight, chance, hash, lower, loadMap };')();
 const [, , folder, file, which, tries = '8', wrong = '.3'] = process.argv, E = load(), map = E.loadMap(readFileSync(file, 'utf8')), real = folder !== 'pretend', model = real ? await (await import(folder + '/llm.mjs')).llm(+(process.env.THREADS ?? 4), 'focus') : null; Object.assign(E.SET, { fill: 'memory', notes: 'on' });
 const ids = which.split(',').flatMap(x => E.PUZZLE[x] ? [x] : E.PRACTICE.filter(p => p.family === x).slice(0, 3).map(p => p.id)), c = E.COACH.newCoach(); let solved = 0, all = 0, luck = 0;
 for (const id of ids) {

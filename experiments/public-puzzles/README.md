@@ -28,7 +28,7 @@ Asked for by Kiva on 28 December 2026: test on puzzles nobody here wrote, and ag
 
 - **The LLM alone is far ahead** of the map that uses it. With no LLM the map answers next to nothing here.
 - **How the lines are marked matters.** A step that states the answer needs a fact, and a story of happenings alone has none. Marking was first picked with no LLM on the validation part, where happenings did better. Marking all lines as facts was tried on the test puzzles after the other result was known, so take that row as a hint, not as proof.
-- **The map can't say 48 of the answers:** yes or no, a number, two directions, or a choice from a list. It got one of those right, by luck or not.
+- **The map can't say 48 of the answers:** yes or no, a number, two directions, or a choice from a list. With all lines marked as facts it got one of them right.
 - **It fills steps with things that are not so.** On "Sandra went back to the hallway. Where is ...?" it wrote "Sandra has the event and went to the hallway, so the event is in the hallway". No step says to look for the line about the person who was asked for.
 - **Practice on public puzzles did not help here.** Right on the 80 practised ones, rounds 1 to 3: 13, 9, 12 and 16, 14, 10. This was only tried with happenings marked, the worse way, so it is not settled.
 - Five puzzles a kind say nothing about a single kind. Of all 115, the margin is about 9 points each way for the LLM.

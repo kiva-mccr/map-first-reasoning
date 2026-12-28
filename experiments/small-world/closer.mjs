@@ -3,7 +3,7 @@
 // node closer.mjs <maps> <rounds> [first map's seed] [seed of the scored puzzles]
 import { isMainThread } from 'node:worker_threads';
 import { mkdirSync, writeFileSync } from 'node:fs';
-import { read } from '../../parts.mjs';
+import { engineText } from '../engine-2.16.mjs';
 import { fresh } from '../self-improving/fresh.mjs';
 import { margin, mean, pool } from '../self-improving/pool.mjs';
 import { ASKED, BUSY, play } from './gate.mjs';
@@ -14,7 +14,7 @@ export const SIDES = {
 };
 /* The engine with one more switch, SET.readFirst: the answer is not offered while a happening can still be named. Off, nothing differs. */
 export function load() {
-  const src = read('src/engine.js'), end = '  return rank(out, noise, luck);\n', more = src.replace(end, "  if (SET.readFirst && out.some(o => o.id === 'event')) return rank(out.filter(o => o.id !== 'answer'), noise, luck);\n" + end);
+  const src = engineText(), end = '  return rank(out, noise, luck);\n', more = src.replace(end, "  if (SET.readFirst && out.some(o => o.id === 'event')) return rank(out.filter(o => o.id !== 'answer'), noise, luck);\n" + end);
   if (more === src) throw new Error('the engine no longer ranks its options this way');
   const E = new Function(more + '\nreturn { SET, MEM, T, PRACTICE, newMap, solve, isRight, shuffled, chance };')(); Object.assign(E.SET, { fill: 'memory', starter: 'all' }); return E;
 }
