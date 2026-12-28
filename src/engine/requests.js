@@ -101,6 +101,7 @@ const newestMade = (lines, kinds) => lines.filter(l => l.template && kinds.inclu
 function linesFor(t, blank, lines) {
   const kinds = t.blanks[blank].slice(1);
   const used = new Set();
+  if (sumOf(t)) return lines.filter(l => isKind(l, kinds) && numbersIn(wholeLine(l)).length);
   if (ADDED.has(t.id)) return lines.filter(l => isKind(l, kinds)); // the newer steps, not yet tried with a real model
   if (t.id === 'answer') {
     const made = newestMade(lines, ['fact']);
@@ -177,16 +178,27 @@ const answers = (from, question) => {
   const q = keyWords(question);
   const ok = all.filter(w => {
     const k = [...keyWords(w)];
-    return k.length && !k.some(x => q.has(x));
+    return (k.length || (SET.sums === 'exact' && isNumber(w))) && !k.some(x => q.has(x));
   });
   return ok.length ? ok : all;
 };
+/* The numbers a sum may take from these lines. From an earlier sum that is only its total. */
+const numbersOn = lines => [
+  ...new Set(
+    lines.flatMap(l => {
+      const all = numbersIn(wholeLine(l)).map(x => x.words);
+      return SUMS[l.base ?? l.template] ? all.slice(-1) : all;
+    })
+  )
+];
 const choices = (t, blank, lines) =>
   t.blanks[blank][0] === 'whole'
     ? [...new Set(linesFor(t, blank, lines).map(wholeLine))]
-    : t.id === 'answer'
-      ? answers(linesFor(t, blank, lines), lines.find(l => l.asks).sentence)
-      : phrases(linesFor(t, blank, lines));
+    : sumOf(t)
+      ? numbersOn(linesFor(t, blank, lines))
+      : t.id === 'answer'
+        ? answers(linesFor(t, blank, lines), lines.find(l => l.asks).sentence)
+        : phrases(linesFor(t, blank, lines));
 function parts(text) {
   const seen = new Set();
   return text
@@ -200,15 +212,19 @@ function parts(text) {
       return { blank: m[1], again };
     });
 }
-/* The model writes up to the last new blank and keeps the square brackets. The page adds the rest. */
+/* The model writes up to the last new blank and keeps the square brackets. The page adds the rest, and an exact total. */
 function asked(t) {
   const ps = parts(t.text);
   let last = 0;
   ps.forEach((p, i) => {
-    if (p.blank && !p.again) last = i;
+    if (p.blank && !p.again && !(p.blank === 'total' && sumOf(t))) last = i;
   });
   return ps.slice(0, last + 1);
 }
+/* A joined fact may hold digits only where the thread does, so that other requests stay as they were. */
+const hasDigits = lines => SET.sums === 'exact' && lines.some(l => /\d/.test(l.sentence));
+/* An example ends where the model has to stop. */
+const upTo = (t, said) => (sumOf(t) ? shortened(t, said) : said);
 function grammar(t, lines) {
   const ps = asked(t);
   const rules = [];
@@ -237,7 +253,7 @@ function grammar(t, lines) {
           .map(([a, b]) => quote(`[${wholeLine(a)}] and [${wholeLine(b)}]`))
           .join(' | '),
       'open ::= word (" " word){0,7}',
-      "word ::= [a-zA-Z] [a-zA-Z'-]*"
+      hasDigits(lines) ? `word ::= [a-zA-Z] [a-zA-Z'-]* | [0-9]+ ("," [0-9]+)*` : "word ::= [a-zA-Z] [a-zA-Z'-]*"
     ].join('\n');
   ps.filter(p => p.blank && !p.again && t.blanks[p.blank][0] !== 'open').forEach((p, i) => {
     name[p.blank] = 'copy' + 'abc'[i];
@@ -262,7 +278,7 @@ const promptFor = (t, lines) => [
     content:
       'You fill in the blanks of one sentence, using the numbered lines you are given. Keep the square brackets around the words you fill in, and keep every other word of the sentence exactly as it is. Reply with the sentence only.'
   },
-  ...SHOWN[t.id].flatMap(([l, wrote]) => [askFor(t, l), { role: 'assistant', content: wrote }]),
+  ...SHOWN[t.id].flatMap(([l, wrote]) => [askFor(t, l), { role: 'assistant', content: upTo(t, wrote) }]),
   askFor(
     t,
     lines.map(l => l.sentence)
@@ -287,9 +303,12 @@ function* fill(t, th) {
     if (t.blanks[blank][0] === 'open') return { blank, words, line: null };
     const from = linesFor(t, blank, th.lines)
       .filter(l =>
-        (t.blanks[blank][0] === 'whole' ? [wholeLine(l)] : phrases([l], t.id === 'answer')).includes(
-          words.toLowerCase()
-        )
+        (t.blanks[blank][0] === 'whole'
+          ? [wholeLine(l)]
+          : sumOf(t)
+            ? numbersOn([l])
+            : phrases([l], t.id === 'answer')
+        ).includes(words.toLowerCase())
       )
       .pop();
     return { blank, words, line: from ? from.n : undefined };
@@ -307,6 +326,10 @@ function* fill(t, th) {
   }
   if (fillers.some(f => f.line === undefined) || (t.id === 'follows' && fillers[0].line === fillers[1].line))
     return null;
-  const by = Object.fromEntries([...fillers].reverse().map(f => [f.blank, f.words]));
-  return { fillers: fillers.filter((f, i) => names.indexOf(f.blank) === i), sentence: fillSentence(t.text, by) };
+  const exact = exactFillers(
+    t.id,
+    fillers.filter((f, i) => names.indexOf(f.blank) === i)
+  );
+  if (!exact) return null;
+  return { fillers: exact, sentence: wording(t, exact) };
 }

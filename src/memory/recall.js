@@ -7,13 +7,13 @@ const namesIn = p =>
 const seenLines = lines =>
   lines.map(
     l =>
-      (l.seen ??= {
-        n: l.n,
-        kind: l.template ? l.kind : l.asks ? 'ask' : l.kind === 'question' ? 'told' : l.kind,
-        text: l.template
+      (l.seen ??= asLine(
+        l.n,
+        l.template ? l.kind : l.asks ? 'ask' : l.kind === 'question' ? 'told' : l.kind,
+        l.template
           ? saysNew(l.base ?? l.template, Object.fromEntries(l.fillers.map(f => [f.blank, f.words])))
           : low(l.sentence)
-      })
+      ))
   );
 /* Every row of a puzzle's table as a worked example. */
 function examplesFrom(p) {
@@ -39,7 +39,7 @@ function examplesFrom(p) {
       ];
       if (!labels.every(s => made[s])) return true;
       const by = Object.fromEntries(Object.entries(blanks).map(([b, w]) => [b, w[0]]));
-      made[label] = { n: ++n, kind: T[t].makes, text: saysNew(t, by) };
+      made[label] = asLine(++n, T[t].makes, saysNew(t, by));
       if (t === 'event' && made[labels[0]].kind === 'fact') return false; // a fact is not a happening
       out.push({ t, label, by, from: labels.map(s => made[s]), ask, names, true: about?.true !== false });
       return false;

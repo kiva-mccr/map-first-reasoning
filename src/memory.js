@@ -31,7 +31,7 @@ const low = s =>
   s
     .toLowerCase()
     .replace(/[.?!]+$/, '')
-    .replace(/,/g, ' ,')
+    .replace(/,(?!\d{3}(?!\d))/g, ' ,') // the comma in 1,200 stays
     .replace(/\s+/g, ' ')
     .trim();
 const saysNew = (id, by) => low(fillIn(CLAIM[id] ?? T[id].text, by));
@@ -66,6 +66,7 @@ const WORD = "(?!(?:the|a|an|if|every) )[a-z0-9'-]+";
 // a gap holds a small word like "is" only if the example's did
 const PLAIN = `(?!(?:${[...SPLITS].filter(w => w !== ',').join('|')})\\b)[a-z0-9'-]+`;
 const gapOf = v => {
+  if (SET.sums === 'exact' && isNumber(v)) return WORD; // see fitsLines for numbers of several words
   const w = v.split(' ');
   return ARTICLE.has(w[0]) && w.length < 4
     ? `(?:the|a|an) ${WORD}(?: ${WORD})?`

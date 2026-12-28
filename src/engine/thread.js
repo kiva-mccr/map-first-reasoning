@@ -92,6 +92,7 @@ function lookUp(t, th) {
     }
   }
   if (!best) return null;
+  const meant = best.fillers.find(f => f.blank === 'total')?.words;
   if (t.lock && !best.fillers.some(f => f.blank === t.lock[0] && f.words === t.lock[1])) return null;
   /* A slip in an earlier line is carried on: what is copied from that line is copied as it now reads. */
   const swaps = [];
@@ -108,7 +109,8 @@ function lookUp(t, th) {
     best.fillers.forEach(f => {
       if (f.line === null) f.words = swapped(f.words, swaps);
     });
-  return { ...best, base, swaps, sentence: wording(t, best.fillers) };
+  const line = { ...best, base, swaps, sentence: wording(t, best.fillers) };
+  return sumOf(t) ? exactLine(t, { ...line, meant }) : line;
 }
 const wording = (t, fillers) => fillSentence(t.text, Object.fromEntries(fillers.map(f => [f.blank, f.words])));
 /* Every "a" in the words becomes "b", and every "b" becomes "a". */

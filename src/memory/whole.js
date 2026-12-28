@@ -9,7 +9,7 @@ const JOINED = new Set(['new fact', 'what is left']); // blanks whose clause is 
 const sortOf = (w, names) => {
   const words = w.split(' ');
   if (names.has(w)) return 'a name';
-  if (NUMBERS.includes(w)) return 'a number';
+  if (NUMBERS.includes(w) || (SET.sums === 'exact' && isNumber(w))) return 'a number';
   if (/^(?:the|a|an) /.test(w) && words.length < 4 && !words.some(x => SPLITS.has(x))) return 'a thing';
   return words.length > 1 ? 'a clause' : 'a word';
 };

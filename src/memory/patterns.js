@@ -53,7 +53,12 @@ function patternOf(x, fixed, more = []) {
   const src = texts.map(s => mark(s, loose, v => order.get(v)));
   const out = {};
   const used = [...order.keys()].map(gapOf);
+  const sum = sumOf({ id: x.t });
   for (const [b, w] of outs) {
+    if (sum && b === 'total') {
+      out[b] = { sum: Number(sum[2]), of: sum.slice(0, 2) };
+      continue;
+    }
     out[b] = mark(w, loose, v => order.get(v));
     const n = NUMBERS.indexOf(w);
     if (n >= 0 && !texts.some(s => within(w, s))) {
@@ -107,28 +112,39 @@ function patternOf(x, fixed, more = []) {
   };
 }
 const compiled = new WeakMap();
-const ready = p =>
-  keep(compiled, p, () =>
-    p.src.map(s => {
-      const names = [];
-      const re = new RegExp(
-        '^' +
-          s
-            .split(/(\{\d+\})/)
-            .map(q => {
-              const m = /^\{(\d+)\}$/.exec(q);
-              if (!m) return escapeRe(q);
-              const g = 'v' + m[1];
-              if (names.includes(g)) return `\\k<${g}>`;
-              names.push(g);
-              return `(?<${g}>${p.gaps[m[1]]})`;
-            })
-            .join('') +
-          '$'
-      );
-      return re;
-    })
-  );
+const ready = p => keep(compiled, p, () => readers(p));
+const readers = (p, big = []) =>
+  p.src.map(s => {
+    const names = [];
+    const re = new RegExp(
+      '^' +
+        s
+          .split(/(\{\d+\})/)
+          .map(q => {
+            const m = /^\{(\d+)\}$/.exec(q);
+            if (!m) return escapeRe(q);
+            const g = 'v' + m[1];
+            if (names.includes(g)) return `\\k<${g}>`;
+            names.push(g);
+            const gap = p.gaps[m[1]];
+            return `(?<${g}>${gap === WORD ? [...big.map(escapeRe), gap].join('|') : gap})`;
+          })
+          .join('') +
+        '$'
+    );
+    return re;
+  });
+/* Numbers of several words, such as "two hundred", or with a comma. A gap for one word takes them whole. */
+const bigIn = text =>
+  SET.sums === 'exact'
+    ? numbersIn(text)
+        .map(x => x.words)
+        .filter(w => /[ ,]/.test(w))
+    : [];
+const asLine = (n, kind, text) => {
+  const big = bigIn(text);
+  return { n, kind, text, ...(big.length && { big }) };
+};
 /* All ways the pattern fits these lines. */
 function fitsLines(p, lines, ask) {
   if (p.ask && p.ask !== ask) return [];
@@ -142,7 +158,7 @@ function fitsLines(p, lines, ask) {
     }
     for (const l of lines)
       if (l.kind === p.kinds[i] && !took.includes(l)) {
-        const m = res[i].exec(l.text);
+        const m = (l.big ? readers(p, l.big)[i] : res[i]).exec(l.text);
         if (!m) continue;
         const g = m.groups ?? {};
         if (Object.keys(g).some(k => env[k] !== undefined && env[k] !== g[k])) continue;
@@ -150,12 +166,16 @@ function fitsLines(p, lines, ask) {
       }
   };
   go(0, {}, []);
-  return out.map(({ env, took }) => {
+  const hits = out.map(({ env, took }) => {
     const by = {};
     for (const b in p.out)
       if (typeof p.out[b] === 'string') by[b] = p.out[b].replace(/\{(\d+)\}/g, (_, i) => env['v' + i]);
     for (const b in p.out)
-      if (p.out[b].sum) {
+      if (p.out[b].sum && SET.sums === 'exact') {
+        const sums = exactly(p.t, by);
+        if (!sums) return null;
+        by[b] = sums.total;
+      } else if (p.out[b].sum) {
         const [x, y] = p.out[b].of.map(c =>
           by[c]
             .split(' ')
@@ -166,4 +186,5 @@ function fitsLines(p, lines, ask) {
       }
     return { by, took };
   });
+  return hits.filter(Boolean); // a sum that can't be done is no fit
 }

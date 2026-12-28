@@ -97,7 +97,12 @@ function drawThread() {
             const f = l.fillers.find(x => x.blank === m[1] && (x.part ?? 0) === k);
             const key = l.n + ':' + l.fillers.indexOf(f) + ':' + p.childNodes.length;
             const w = make('button', f.line === null ? 'fill open' : 'fill', f.words);
-            w.title = f.line === null ? 'Supplied, not copied' : 'Copied from line ' + f.line;
+            const worked = f.blank === 'total' && !!sumOf({ id: l.base ?? l.template });
+            w.title = worked
+              ? 'Worked out by the page'
+              : f.line === null
+                ? 'Supplied, not copied'
+                : 'Copied from line ' + f.line;
             w.setAttribute('aria-pressed', !!lit && lit.key === key);
             w.onclick = () => {
               lit =
@@ -106,8 +111,9 @@ function drawThread() {
                   : {
                       key,
                       line: f.line,
-                      text:
-                        f.line === null
+                      text: worked
+                        ? `“${f.words}” was worked out by the page, so the sum is exact.`
+                        : f.line === null
                           ? `“${f.words}” was supplied by the model or the puzzle table. It was not copied from the thread.`
                           : f.line === l.n
                             ? `“${f.words}” comes from earlier in the same line.`
