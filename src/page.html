@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Map-First Reasoning v2.17</title>
+<title>Map-First Reasoning v2.18</title>
 <meta name="claude:search" content="Map-First Reasoning: an interactive page where a map learns to reason one step at a time. Pick a puzzle, press Step or Keep running, and watch the map of steps in 2D or 3D, the thread of sentences, and a learning graph. Works with no language model, or with a tiny one in the browser.">
 <meta name="description" content="Reasoning you can watch: a map that learns from experience picks each step, a small language model (LLM) or a puzzle table fills in the blanks, and every step is written to a thread.">
 <style>
@@ -13,9 +13,9 @@
 <body>
 <main>
 <header>
-  <h1>Map-First Reasoning <span>version 2.17</span></h1>
+  <h1>Map-First Reasoning <span>version 2.18</span></h1>
   <p>Watch a map learn to reason, one step at a time. The map picks one sentence with blanks at a time, the blanks are filled in, and the sentence joins the thread. Steps that led to a right answer get stronger in the map.</p>
-  <p class="soft">New in 2.17: two switches for Lifeline, both off to start. The map can say how sure it is of an answer, with the reasons when you press it, and it can fill blanks only with what the story says. The queue can run a test on public puzzles against the LLM alone, and its time left follows this computer’s own speed. New in 2.16: the queue can back itself up to a folder you choose. New in 2.15.2: a very long queue no longer runs out of memory. New in 2.15: two switches for Lifeline, both off to start. The map can set aside lessons that never helped until it is stuck, and it can practise on puzzles it makes up itself. The queue section stays small until a comparison is in it. New in 2.14: the queue highlights the best side for each kind of puzzle.</p>
+  <p class="soft">New in 2.18: every sum is worked out by the page, so it is always exact, with whole numbers of any size, in digits or words. Hormones in the 3D map show as lines only, without particles. New in 2.17: two switches for Lifeline, both off to start. The map can say how sure it is of an answer, with the reasons when you press it, and it can fill blanks only with what the story says. The queue can run a test on public puzzles against the LLM alone, and its time left follows this computer’s own speed. New in 2.16: the queue can back itself up to a folder you choose. New in 2.15.2: a very long queue no longer runs out of memory. New in 2.15: two switches for Lifeline, both off to start. The map can set aside lessons that never helped until it is stuck, and it can practise on puzzles it makes up itself. The queue section stays small until a comparison is in it. New in 2.14: the queue highlights the best side for each kind of puzzle.</p>
 </header>
 <details id="queue" open>
   <summary>Let it run by itself</summary>
@@ -75,6 +75,7 @@
     <div><label class="soft" for="dream">Makes up its own puzzles (Lifeline only)</label><select id="dream"><option value="off">Off</option><option value="on">On, about one in four</option></select></div>
     <div><label class="soft" for="whole">Only fills in what the story says (Lifeline only)</label><select id="whole"><option value="off">Off</option><option value="on">On, works best with lessons in thinking</option></select></div>
     <div><label class="soft" for="howsure">Says how sure it is (Lifeline only)</label><select id="howsure"><option value="off">Off</option><option value="on">On, and learns nothing from it</option></select></div>
+    <div><label class="soft" for="sums">Totals in sums</label><select id="sums"><option value="exact">Worked out by the page, always exact</option><option value="written">Written by whoever fills the blanks</option></select></div>
     <div><label class="soft" for="practice">Order</label><select id="practice"><option value="turn">Random, each once a round</option><option value="worst">Worst puzzles first</option><option value="capped">Worst first, with rests</option><option value="lessons">Easy to hard, random within a level</option></select></div>
     <div><label class="soft" for="steps">Steps the map may use</label><select id="steps"><option value="few">5 of the first 9</option><option value="first">The first 9</option><option value="all">All 24</option></select></div>
     <div><label class="soft" for="names">Names in the question</label><select id="names"><option value="ignore">Left out when learning</option><option value="keep">Learned like other words</option></select></div>
@@ -169,7 +170,7 @@
 <script>
 /*{{views/iso.min.js}}*/
 /*{{views/patterns.js}}*/
-/*{{views/soup.js}}*/
+/*{{views/rings.js}}*/
 /*{{views/camera.js}}*/
 /*{{views/wire.js}}*/
 /*{{views/views.js}}*/

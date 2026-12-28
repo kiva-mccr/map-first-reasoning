@@ -46,6 +46,15 @@ function sourcesOf(t, by, lines) {
     .filter(([b]) => T[t].blanks[b] && T[t].blanks[b][0] !== 'open')
     .map(([, w]) => low(w));
   const pool = lines.filter(l => l.kind !== 'ask' && l.kind !== 'goal');
+  if (sumOf({ id: t })) {
+    // what there was comes from a fact and what was added from a happening, also when both are "two"
+    const took = SUMS[t]
+      .slice(0, 2)
+      .map(b =>
+        pool.findLast(l => T[t].blanks[b].includes(l.kind) && numbersIn(l.text).some(x => x.words === low(by[b])))
+      );
+    return took.every(Boolean) ? took : null;
+  }
   const hits = need.map(w => pool.filter(l => within(w, l.text)));
   if (hits.some(h => !h.length)) return null;
   const took = [];
@@ -260,7 +269,7 @@ const betterPrompt = (t, lines) => [
   promptFor(t, lines)[0],
   ...[...(MORE[t.id] ?? []), ...SHOWN[t.id]].flatMap(([l, wrote]) => [
     askFor(t, l),
-    { role: 'assistant', content: wrote }
+    { role: 'assistant', content: upTo(t, wrote) }
   ]),
   askFor(
     t,
@@ -284,7 +293,9 @@ function betterGrammar(t, lines, not = {}) {
   const words = ls =>
     [
       ...new Set(
-        ls.flatMap(l => wholeLine(l).match(/[a-z'-]+/g) ?? []).concat(['is', 'in', 'the', 'has', 'of', 'or', 'than'])
+        ls
+          .flatMap(l => wholeLine(l).match(hasDigits(lines) ? /[a-z'-]+|\d+(?:,\d+)*/g : /[a-z'-]+/g) ?? [])
+          .concat(['is', 'in', 'the', 'has', 'of', 'or', 'than'])
       )
     ]
       .map(quote)
@@ -326,6 +337,12 @@ function betterGrammar(t, lines, not = {}) {
     ...rules
   ].join('\n');
 }
+/* The newest line these words may have come from. */
+const lineWith = (t, b, words, th) =>
+  (sumOf(t)
+    ? b !== 'total' && linesFor(t, b, th.lines).findLast(l => numbersOn([l]).includes(low(words)))
+    : seenLines(th.lines).findLast(l => l.kind !== 'ask' && within(low(words), l.text))
+  )?.n ?? null;
 /* Asks, reads the blanks back, and asks once more if one thing was put in two blanks. */
 function* fillBetter(t, th, ask, avoid = []) {
   const names = [];
@@ -342,7 +359,9 @@ function* fillBetter(t, th, ask, avoid = []) {
   );
   const not = {};
   for (const n of avoid) {
-    const b = Object.keys(n.by).at(-1);
+    const b = Object.keys(n.by)
+      .filter(b => b !== 'total' || !sumOf(t))
+      .at(-1);
     (not[b] ??= []).push(n.by[b].toLowerCase());
   } // a new question may not get the old reply
   for (let go = 0; go < 2; go++) {
@@ -362,12 +381,7 @@ function* fillBetter(t, th, ask, avoid = []) {
       (not[first] ??= []).push(by[first].toLowerCase());
       continue;
     }
-    const lines = seenLines(th.lines);
-    const fillers = ns.map(b => ({
-      blank: b,
-      words: by[b],
-      line: (lines.filter(l => l.kind !== 'ask' && within(low(by[b]), l.text)).pop() ?? {}).n ?? null
-    }));
+    const fillers = ns.map(b => ({ blank: b, words: by[b], line: lineWith(t, b, by[b], th) }));
     return { fillers, sentence: fillSentence(t.text, by) };
   }
   return null;
@@ -395,7 +409,13 @@ function noted(mem, t, th) {
   const out = { use: null, avoid: [] };
   let news = -1;
   for (const n of notesOf(mem).values())
-    if (n.t === t.id && n.puzzle === th.puzzle.id && th.at - n.at < SET.noteKeep && n.from.every(f => have.has(f))) {
+    if (
+      n.t === t.id &&
+      n.puzzle === th.puzzle.id &&
+      th.at - n.at < SET.noteKeep &&
+      n.from.every(f => have.has(f)) &&
+      exactly(n.t, n.by)
+    ) {
       if (n.failed >= (th.pushed ? 1 : SET.noteFails)) {
         out.avoid.push(n);
         continue;
@@ -463,8 +483,10 @@ function* askModel(mem, t, th, how) {
   if (keeps && th.at - mem.useless?.get(exact) < SET.noteKeep) return useless();
   how.watch?.({ is: 'asking', step: t.id, why: ask.why });
   ask.requests = 1;
-  const r = how.teacher ? how.teacher(t, th, note.avoid) : yield* fillBetter(t, th, ask, note.avoid);
-  if (!r) return useless();
+  const said = how.teacher ? how.teacher(t, th, note.avoid) : yield* fillBetter(t, th, ask, note.avoid);
+  const fillers = said && exactFillers(t.id, said.fillers);
+  if (!fillers) return useless();
+  const r = fillers === said.fillers ? said : { fillers, sentence: wording(t, fillers) };
   const by = Object.fromEntries(r.fillers.map(f => [f.blank, f.words]));
   if (held(mem, t.id, by, th)) return useless();
   const says = noteKey(t.id, by);
@@ -486,14 +508,10 @@ const reply = (t, th, r) => {
   };
 };
 /* The words of a note, with the lines they stand in now. */
-const asReply = (t, th, by) => {
-  const lines = seenLines(th.lines);
+const asReply = (t, th, said) => {
+  const by = exactly(t.id, said);
   return reply(t, th, {
-    fillers: Object.keys(by).map(b => ({
-      blank: b,
-      words: by[b],
-      line: lines.filter(l => l.kind !== 'ask' && within(low(by[b]), l.text)).pop()?.n ?? null
-    })),
+    fillers: Object.keys(by).map(b => ({ blank: b, words: by[b], line: lineWith(t, b, by[b], th) })),
     sentence: fillSentence(t.text, by)
   });
 };

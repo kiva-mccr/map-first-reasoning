@@ -118,7 +118,7 @@ window.ThoughtViews = (() => {
       recolour() {
         c = colours(box);
         tones = {};
-        soup.recolour();
+        rings.recolour();
         coat++;
       },
       pause() {

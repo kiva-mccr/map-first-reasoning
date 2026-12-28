@@ -106,4 +106,4 @@ One thought in four about a scene, seen 50 thoughts later, 24 maps a side: never
 - A false outcome was always another thing from the story, and the map did not doubt it.
 - Two steps changed at once were not tried, nor thinking lessons, hormones or Coach.
 
-Run: `node trial.mjs practice 24 8 101 8101`, `node trial.mjs later 24 5 101 8101`, `node trial.mjs world 24 8 101 8101`. The real runs need a folder with `node-llama-cpp` and `gguf/<model>.gguf`.
+The numbers are from the engine of version 2.17. Run: `node trial.mjs practice 24 8 101 8101`, `node trial.mjs later 24 5 101 8101`, `node trial.mjs world 24 8 101 8101`. The real runs need a folder with `node-llama-cpp` and `gguf/<model>.gguf`.

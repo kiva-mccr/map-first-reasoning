@@ -2,6 +2,18 @@
 
 One entry per version, newest first. The tests use fixed random numbers, so running them again on the same version gives the same results. The changes that came with a version stand below it. Entries above the newest version are waiting for the next one.
 
+## Version 2.18, 28 December 2026
+
+**Every total is worked out by the page** (`sums`), in every setup. The LLM, the memory or the puzzle table only say which numbers go in. On to start, and off with the switches of 1.7 and 2.1, which still match those versions exactly.
+
+- Whole numbers of any size are read, as digits or as words, and the total is written the way the story writes numbers. A sum with no two plain numbers in it, or that ends below zero, is dropped. A joined fact can't bring in a number that neither of its two facts has.
+- The memory learns a sum as a sum. Before, one example with a wrong total ("four and two more makes seven") taught that every such total is seven. "Four take away two leaves two" could teach that what is left is what was lost. An older saved map has such lessons drawn again when it is opened.
+- With a real Qwen3 1.7B on a processor, on 12 sums made up for this, from "four and two" to "3456 and 789": exact, 12 of 12 right in Duo and in Lifeline. As before, 6 of 12 in Duo and 5 of 12 in Lifeline. These are single steps, not whole puzzles.
+- With a stand-in for the LLM that gets 3 in 10 replies wrong, 6 maps, held-back puzzles: 53, 55, 46, 59, 54 and 51% right, against 53, 54, 46, 59, 54 and 51% before. So nothing was lost elsewhere. The page's own sums stay below ten, where the LLM hardly ever adds up wrong.
+- The LLM can still copy the wrong number from the story, or give a number other than the total as the answer.
+- New checks: `test/sums.mjs` and `views/check-sums.cjs`. A real LLM has not been tried in the browser with this.
+- The page also has “Hormones as lines only” described below, which only changes the drawing.
+
 ## Version 2.17, 28 December 2026
 
 Two new switches, for Lifeline only and off to start. With both off nothing in how a map thinks or learns has changed. The trial behind them, with its limits, is `experiments/made-up/`. It ran on 172 puzzles the maps never practised.
@@ -97,7 +109,14 @@ The page for the changes below. No rule of thinking or learning changed with the
 - `node test/camera.mjs` and `node views/check-window.cjs dist/thought-map.html` check it. How much drawing the wire and Follow cost next to a language model on a real graphics chip is not measured yet. The map still rests once they are done.
 - While a queue runs, Follow, the wire and the soup's spreading rest, and with a language model the map draws only a few times a second. With a stand-in model and 20 seconds of a queue in view: 3.1 pictures a second with help only when stuck and 3.7 when it fills every blank, against 8.1 and 14.2 in 2.12.
 
+## Hormones as lines only, 28 December 2026
+
+- The flakes in the 3D map are gone. The lines of equal strength stay, in 2D and 3D. In 3D they used to follow the flakes, and now they are worked out straight from the steps that hold the hormone, so they no longer depend on where flakes happened to float.
+- It changes only the drawing. `node views/check-rings.cjs dist/thought-map.html` replaces `check-soup.cjs` and checks the lines, the size of names, that nothing is drawn once all stands still, and that the map is drawn at most once for each picture on screen.
+
 ## Hormones as a soup of flakes, 27 December 2026
+
+Replaced on 28 December, see above.
 
 - In 3D, small flakes shaped like Voronoi cells float through the map, one colour for each hormone, and rings go around the densest spots. They replace the clouds. There are none without the hormone, their number follows the logarithm of how much there is, and they spread out from the step that gained the most. Half float anywhere, half gather at the steps that hold it.
 - In 2D, lines of equal strength go around the steps that hold the most. They replace the glow. Both views now also show comfort, when the map has it apart from blame.
