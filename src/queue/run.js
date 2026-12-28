@@ -32,13 +32,13 @@ async function modelFor(id) {
    here, nothing on the page does it. A comparison goes on the way it began, because the two ways of reading word a few
    answers differently. One that has not finished a map yet starts over instead. */
 const works = id => keeps[id] !== false;
-const mayRemember = () => (inQueue() && waiting()?.kind === 'compare' ? waiting().kept : works(modelId));
+const mayRemember = () => (inQueue() && waiting() && waiting().kind !== 'speed' ? waiting().kept : works(modelId));
 const early = job =>
-  job.kind === 'compare' &&
+  job.kind !== 'speed' &&
   job.model !== 'none' &&
   job.spent > 0 &&
   (job.kept ? !works(job.model) : !!keeps[job.model]) &&
-  !seenRuns(job).some(r => r.maps.some(m => doneIn(m) === sizesOf(job).map));
+  !finishedIn(job);
 /* A job saved by an older page knows nothing of newer switches. They get their usual setting, never the one chosen by
    hand. */
 const fillIn = job => {
@@ -51,6 +51,7 @@ async function startOver(job) {
   }
   job.spent = 0;
   delete job.asks;
+  delete job.cells;
   delete job.pace;
   delete job.form;
 }
@@ -68,22 +69,23 @@ async function dropModel() {
    luck: luck follows puzzlesSeen, so that starts at 5,000 there, and practised keeps the true count for the page. */
 let shownSide = 0;
 let shownKey = ''; // the side whose map is on show
+const blankMap = seed => ({
+  seed,
+  first: '',
+  end: '',
+  test: '',
+  fresh: '',
+  steps: 0,
+  asked: 0,
+  remembered: 0,
+  seconds: 0
+});
 function setUp(job, i, run, at) {
   shownSide = i;
   shownKey = keyOf(job, i);
   for (const id of RULES) if (job.sides[i].settings[id] !== undefined) SWITCH[id][1](job.sides[i].settings[id]);
   if (at.part === 'first' && !at.at) {
-    run.maps.push({
-      seed: at.map + 1,
-      first: '',
-      end: '',
-      test: '',
-      fresh: '',
-      steps: 0,
-      asked: 0,
-      remembered: 0,
-      seconds: 0
-    });
+    run.maps.push(blankMap(at.map + 1));
     run.now = { ids: [], calls: [] };
     run.map = newMap(at.map + 1);
     run.map.settings = [
@@ -96,24 +98,27 @@ function setUp(job, i, run, at) {
       }
     ];
   }
-  const list = SETS[job.puzzles][1];
+  const isPublic = job.kind === 'public';
+  const list = schoolIn(job, i);
   if (at.part === 'first')
     return { on: run.map, p: nextPick(run.map, list, job.sides[i].settings.practice), learning: true };
-  const p = (at.part === 'test' ? list : newFor(job.puzzles))[at.at];
+  const tests = isPublic ? publicTests(job.each) : at.part === 'test' ? list : newFor(job.puzzles);
   return {
     on: {
       ...run.map,
       puzzlesSeen: TEST_FROM + at.at,
       practised: run.map.puzzlesSeen,
-      doing: `${at.part === 'test' ? 'test' : 'new'} puzzle ${at.at + 1} of ${sizesOf(job)[at.part]}`
+      doing: `${at.part === 'test' ? 'test' : 'new'} puzzle ${at.at + 1} of ${tests.length}`
     },
-    p,
+    p: tests[at.at],
     learning: false
   };
 }
+/* The public test has a judge of its own, the same one that scores the LLM alone. */
+const rightIn = t => (t.puzzle.family === 'public' && t.puzzle.held ? judge(t.puzzle, t.answer) : isRight(t));
 function writeDown(run, at, t, more) {
   const m = run.maps.at(-1);
-  const bit = x => (isRight(x) ? '1' : '0');
+  const bit = x => (rightIn(x) ? '1' : '0');
   m[at.part] += bit(t.first ?? t);
   if (at.part === 'first') {
     m.end += bit(t);
@@ -154,6 +159,8 @@ const logPuzzle = (job, i, at, more) =>
       job: job.id,
       side: job.sides[i].name,
       part: at.part,
+      right: rightIn(th.first ?? th),
+      rightInTheEnd: rightIn(th),
       path: entry(th).steps
     },
     [job.id, i, at.map, at.part, at.at]
@@ -178,7 +185,7 @@ async function modelPuzzle(job, i, run, at, ask) {
   th = await timed(ask, () => take(settleSteps(map, first, how), ask, false));
   if (!learning) {
     th.exam = true;
-    th.learned = { right: isRight(th), changes: {} };
+    th.learned = { right: rightIn(th), changes: {} };
   }
   const more = {
     seconds: +first.spent.toFixed(1),
@@ -188,7 +195,7 @@ async function modelPuzzle(job, i, run, at, ask) {
       calls: callsIn(th),
       asks: th.asks,
       ...(th.coached && { coachCalls: th.coached }),
-      ...(at.part === 'first' && { round: Math.floor(at.at / SETS[job.puzzles][1].length) })
+      ...(at.part === 'first' && { round: Math.floor(at.at / schoolIn(job, i).length) })
     })
   };
   writeDown(run, at, th, more);
@@ -394,7 +401,7 @@ async function runQueue() {
       if (early(job)) await startOver(job);
       if (!job.spent) fillIn(job);
       const before = job.spent;
-      if (job.kind === 'compare' && job.model !== 'none' && !job.spent) job.kept = works(job.model);
+      if (job.kind !== 'speed' && job.model !== 'none' && !job.spent) job.kept = works(job.model);
       drawQueue();
       try {
         await modelFor(job.model);
@@ -405,7 +412,7 @@ async function runQueue() {
           if (job.spent) await startOver(job);
           job.kept = false;
         }
-        await (job.kind === 'speed' ? runSpeed : runCompare)(job);
+        await { speed: runSpeed, public: runPublic, compare: runCompare }[job.kind](job);
         fails = 0;
         job.ended = new Date().toISOString();
       } catch (e) {

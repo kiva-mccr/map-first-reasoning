@@ -15,13 +15,7 @@ let finishedThen = 0;
 let sentAt = 0;
 let from = Date.now(); // from: when the page opened, or the folder was picked
 const keepBacks = () => shelf.put('state', backs, 'backups');
-const mapsDone = () =>
-  jobs
-    .filter(j => j.kind === 'compare')
-    .reduce(
-      (n, j) => n + seenRuns(j).reduce((k, r) => k + r.maps.filter(m => doneIn(m) >= sizesOf(j).map).length, 0),
-      0
-    );
+const mapsDone = () => jobs.reduce((n, j) => n + finishedIn(j), 0);
 /* The lines of a backup, some at a time, so that a long night's log is never in memory all at once. */
 async function* backupLines() {
   const { head, maps } = queueParts();

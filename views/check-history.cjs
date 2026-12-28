@@ -45,7 +45,8 @@ const { launch, url } = require('./browser.cjs');
   const text = id => p.evaluate(id => document.getElementById(id).textContent, id);
   await p.click('#best');
   await p.waitForFunction(seen => window.__state().map.puzzlesSeen < seen, first.seen);
-  assert.equal(await text('best'), 'Return to newer map');
+  // the map changes first, and the button once the copies are saved
+  await p.waitForFunction(() => document.getElementById('best').textContent === 'Return to newer map');
   await p.waitForTimeout(500);
   await p.reload();
   await up();

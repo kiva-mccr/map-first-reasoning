@@ -2,6 +2,15 @@
 
 One entry per version, newest first. The tests use fixed random numbers, so running them again on the same version gives the same results. The changes that came with a version stand below it. Entries above the newest version are waiting for the next one.
 
+## Version 2.16 with a public test, 28 December 2026
+
+The page is `releases/map-first-reasoning-v2.16-public.html`. The version number stays 2.16, so a job begun in 2.16 goes on in it. No rule of thinking or learning changed.
+
+- **A new kind of queue job, `public`.** The LLM alone (answering at once, and step by step) and maps with the same LLM take the same test of up to 460 puzzles from bAbI and BIG-Bench Hard, 20 of each of 23 kinds. One judge scores all of them. Half of the maps practise only this project's own puzzles, the other half also practise 200 public ones that are not in the test.
+- The rules for scoring are those of the small trial in `experiments/public-puzzles`. Its 115 puzzles are left out of the new test, because the way story lines are marked was chosen after seeing them.
+- The column "Answer in the story" counts only the 11 kinds whose answer always stands in the story. A map can say no other.
+- `node test/public.mjs` checks the puzzles, the judge, the order and the verdict. `node views/check-public.cjs dist/thought-map.html` runs a small test in a browser with a stand-in for the LLM, also with pauses and the page closed in between, which changed no result. The test has not been run with a real LLM in the page yet.
+
 ## Version 2.16 with a new time left, 28 December 2026
 
 The page is `releases/map-first-reasoning-v2.16-time.html`. The version number stays 2.16, so that a job begun in 2.16 goes on in it. Results from the two pages both say 2.16, and they may be put together, because nothing in how a map thinks or learns has changed.
