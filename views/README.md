@@ -29,7 +29,7 @@ The graphics chip is shared with the language model, so the map draws nothing un
 
 While the map alone solves puzzles as fast as it can, `runFast` in `src/ui/controls.js` thinks in turns of 8 ms and draws the page every 400 ms. During such a run new strengths move the steps at most once every 6 seconds, and only when they add up to a real change. The last move comes right when the run ends, so nothing shifts later. `node views/check-updates.cjs dist/thought-map.html` checks this.
 
-While a queue runs, Follow, the wire and the soup's spreading rest. If the queue uses a language model, the map also draws only a few times a second (`doze`) and steps move to new places at most every 24 seconds, because the model needs the same chip. `check-window.cjs` counts the pictures.
+While a queue runs, Follow and the wire rest. If the queue uses a language model, the map also draws only a few times a second (`doze`) and steps move to new places at most every 24 seconds, because the model needs the same chip. `check-window.cjs` counts the pictures.
 
 ## Smooth changes
 
@@ -37,7 +37,7 @@ Only the first drawing of a map is put in place at once. After that, steps glide
 
 ## Hormones and links on the map
 
-`state().hormones` names the hormones the map has now, such as `['blame']`. Each one needs a line in `HORMONES` in `views.js` and a colour of the same name in the page, and the key then explains it. In 2D, lines of equal strength go around the steps that hold the most (`isolines`, with d3-contour). In 3D, `soup.js` draws a soup of small flakes, shaped like Voronoi cells: none without the hormone, and more on a logarithmic scale the more there is of it. Half float anywhere and half gather at the steps that hold it, and rings go around the densest spots. `node views/check-soup.cjs dist/thought-map.html` checks the soup. The Lines slider under the 3D map sets how thick the lines are, starts in the middle, and is kept in this browser. Hidden lines are not drawn at all, but still hold their steps in place. `node views/check-map.cjs dist/thought-map.html` checks all of this.
+`state().hormones` names the hormones the map has now, such as `['blame']`. Each one needs a line in `HORMONES` in `views.js` and a colour of the same name in the page, and the key then explains it. In 2D, lines of equal strength go around the steps that hold the most (`isolines`, with d3-contour). In 3D, `rings.js` draws the same kind of lines around the steps that hold the most, on a logarithmic scale and measured against the strongest spot as seen from where the reader is. `node views/check-rings.cjs dist/thought-map.html` checks the 3D rings. The Lines slider under the 3D map sets how thick the lines are, starts in the middle, and is kept in this browser. Hidden lines are not drawn at all, but still hold their steps in place. `node views/check-map.cjs dist/thought-map.html` checks all of this.
 
 ## Libraries
 

@@ -206,7 +206,7 @@ function draw(s) {
   begin(first, swift);
   {
     const was = stirred;
-    soup.set(s.hormones, s.running);
+    rings.set(s.hormones);
     stir();
     if (stirred || was) changed = true;
   }
