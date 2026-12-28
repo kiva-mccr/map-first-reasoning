@@ -20,8 +20,34 @@ const SETS = {
   thinking: ['The thinking puzzles', THINKING.puzzles],
   both: ['Everything and the thinking puzzles', [...PRACTICE, ...THINKING.puzzles]]
 };
+/* Each menu: how to read it and how to set it. Most only show one setting, so these say which. */
+const setting = key => [
+  () => SET[key],
+  v => {
+    SET[key] = v;
+  }
+];
+const number = key => [
+  () => String(SET[key]),
+  v => {
+    SET[key] = Number(v);
+  }
+];
+const rule = key => [
+  () => HOW[key],
+  v => {
+    HOW[key] = v;
+  }
+];
+/* The same menu, with something to do after each change. */
+const then = ([get, set], after) => [
+  get,
+  v => {
+    set(v);
+    after();
+  }
+];
 const SWITCH = {
-  // each menu: how to read it and how to set it
   coach: [
     () => (HOW.coach ? SET.coach : 'off'),
     v => {
@@ -37,80 +63,18 @@ const SWITCH = {
       coachRules();
     }
   ],
-  fills: [
-    () => HOW.fills,
-    v => {
-      HOW.fills = v;
-      fromMemory();
-    }
-  ],
-  story: [
-    () => HOW.story,
-    v => {
-      HOW.story = v;
-    }
-  ],
-  starter: [
-    () => SET.starter,
-    v => {
-      SET.starter = v;
-    }
-  ],
-  askwhen: [
-    () => SET.askWhen,
-    v => {
-      SET.askWhen = v;
-    }
-  ],
-  notes: [
-    () => SET.notes,
-    v => {
-      SET.notes = v;
-      coachRules();
-    }
-  ],
-  askmore: [
-    () => SET.askMore,
-    v => {
-      SET.askMore = v;
-    }
-  ],
-  thinking: [
-    () => SET.lessons,
-    v => {
-      SET.lessons = v;
-    }
-  ],
-  settled: [
-    () => SET.unused,
-    v => {
-      SET.unused = v;
-    }
-  ],
-  kin: [
-    () => SET.kin,
-    v => {
-      SET.kin = v;
-    }
-  ],
-  idle: [
-    () => SET.idle,
-    v => {
-      SET.idle = v;
-    }
-  ],
-  dream: [
-    () => SET.dream,
-    v => {
-      SET.dream = v;
-    }
-  ],
-  patterns: [
-    () => SET.patterns,
-    v => {
-      SET.patterns = v;
-    }
-  ],
+  fills: then(rule('fills'), () => fromMemory()),
+  story: rule('story'),
+  starter: setting('starter'),
+  askwhen: setting('askWhen'),
+  notes: then(setting('notes'), () => coachRules()),
+  askmore: setting('askMore'),
+  thinking: setting('lessons'),
+  settled: setting('unused'),
+  kin: setting('kin'),
+  idle: setting('idle'),
+  dream: setting('dream'),
+  patterns: setting('patterns'),
   set: [
     () => setName,
     v => {
@@ -124,36 +88,11 @@ const SWITCH = {
       order = v;
     }
   ],
-  steps: [
-    () => SET.steps,
-    v => {
-      SET.steps = v;
-    }
-  ],
-  names: [
-    () => SET.names,
-    v => {
-      SET.names = v;
-    }
-  ],
-  blame: [
-    () => String(SET.earlyBlame),
-    v => {
-      SET.earlyBlame = Number(v);
-    }
-  ],
-  fade: [
-    () => SET.fade,
-    v => {
-      SET.fade = v;
-    }
-  ],
-  luck: [
-    () => String(SET.luck),
-    v => {
-      SET.luck = Number(v);
-    }
-  ],
+  steps: setting('steps'),
+  names: setting('names'),
+  blame: number('earlyBlame'),
+  fade: setting('fade'),
+  luck: number('luck'),
   back: [
     () => (HOW.back ? 'yes' : 'no'),
     v => {
@@ -166,36 +105,11 @@ const SWITCH = {
       reading = v;
     }
   ],
-  runout: [
-    () => SET.runOut,
-    v => {
-      SET.runOut = v;
-    }
-  ],
-  hormone: [
-    () => SET.hormone,
-    v => {
-      SET.hormone = v;
-    }
-  ],
-  curious: [
-    () => String(SET.curious),
-    v => {
-      SET.curious = Number(v);
-    }
-  ],
-  slips: [
-    () => HOW.slips,
-    v => {
-      HOW.slips = v;
-    }
-  ],
-  repeat: [
-    () => HOW.repeat,
-    v => {
-      HOW.repeat = v;
-    }
-  ],
+  runout: setting('runOut'),
+  hormone: setting('hormone'),
+  curious: number('curious'),
+  slips: rule('slips'),
+  repeat: rule('repeat'),
   growth: [
     () => HOW.grow?.join(',') ?? '',
     v => {

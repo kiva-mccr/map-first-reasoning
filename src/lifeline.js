@@ -24,7 +24,7 @@ const MEM = (() => {
     low,
     within,
     seenLines,
-    put
+    put: fillIn
   };
 })();
 const COACH = (() => {

@@ -120,7 +120,7 @@ coachPick.onchange = () => {
 };
 function pickSetup(s) {
   if (s.model !== !!using()) {
-    $('model').value = s.model ? (modelId ?? s.prefer ?? MODELS[0][0]) : 'none';
+    $('model').value = s.model ? (modelId ?? s.prefer ?? MODELS[0].id) : 'none';
     $('model').onchange();
   }
   const was = side();

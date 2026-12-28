@@ -1,5 +1,5 @@
 /* The learning graph across a change of puzzles, in a real browser: the earlier scores stay, a mark shows the change,
-   going straight back carries on, a reload keeps it all, and a loaded map says why its graph is empty.
+   going straight back carries on, a reload keeps it all, also the map left for the best one, and a loaded map says why its graph is empty.
    node views/check-history.cjs dist/thought-map.html [folder for screenshots] */
 const assert = require('node:assert/strict');
 const { launch, url } = require('./browser.cjs');
@@ -40,6 +40,20 @@ const { launch, url } = require('./browser.cjs');
   await run(1500);
   const first = await see();
   assert.equal(first.marks, 0);
+
+  /* Going back to the best map keeps the newer one, also across a reload. */
+  const text = id => p.evaluate(id => document.getElementById(id).textContent, id);
+  await p.click('#best');
+  await p.waitForFunction(seen => window.__state().map.puzzlesSeen < seen, first.seen);
+  assert.equal(await text('best'), 'Return to newer map');
+  await p.waitForTimeout(500);
+  await p.reload();
+  await up();
+  assert.equal(await text('filenote'), 'Your map from last time is back.');
+  assert.equal(await text('best'), 'Return to newer map', 'a reload keeps the newer map');
+  await p.click('#best');
+  await p.waitForFunction(seen => window.__state().map.puzzlesSeen === seen, first.seen);
+  assert.deepEqual((await see()).last, first.last);
 
   /* Looking at another choice and coming back loses nothing. */
   await p.selectOption('#set', 'short');

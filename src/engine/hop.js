@@ -33,7 +33,7 @@ function* hopSteps(map, th, how = {}) {
   if (filled) tally.set(filled.sentence, { n: 1, r: filled });
   else
     for (let i = 0; i < runs; i++) {
-      const r = call(map, t, th, i, how.slips) ?? opts[0].filled;
+      const r = call(map, t, th, i, how.slips, opts[0].filled) ?? opts[0].filled;
       const e = tally.get(r.sentence);
       th.calls++;
       if (e) e.n++;

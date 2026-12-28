@@ -62,6 +62,11 @@ function credit(map, seen, from, to, words, right) {
     map.words[key] = Math.min(SET.high, winShare(...r));
   }
 }
+/* What a change has to show. special: the puzzles that must have the same words in the same blank. gap: how much better
+   each half of a split must do in its own place. seen: how often a next step must have been taken to count. replayed:
+   how many puzzles are replayed that used the parents, and as many others. shorter: the steps a puzzle it must save if
+   it gets no more right. failing: a pattern right less often than this may go at once. */
+const GATE = { special: 5, gap: 0.5, seen: 5, replayed: 30, shorter: 0.1, failing: 0.4 };
 function proposals(map, moves) {
   const out = [];
   const C = map.cases.map(c => ({ ...c, puzzle: PUZZLE[c.p] }));
@@ -86,7 +91,7 @@ function proposals(map, moves) {
               }
       /* The same words in the same blank, right every time and in at least five puzzles: bake them in. */
       for (const e of Object.values(seen))
-        if (e.n >= SET.minUses && e.puzzles.size >= 5)
+        if (e.n >= SET.minUses && e.puzzles.size >= GATE.special)
           add({
             move: 'specialise',
             worth: e.n,
@@ -200,7 +205,7 @@ function proposals(map, moves) {
       };
       const top = m =>
         Object.entries(m)
-          .filter(([, e]) => e[1] >= 5)
+          .filter(([, e]) => e[1] >= GATE.seen)
           .sort((x, y) => winShare(...y[1]) - winShare(...x[1]))[0];
       let best = null;
       for (const w in words)
@@ -215,7 +220,7 @@ function proposals(map, moves) {
             winShare(...(no[a[0]] ?? [0, 2])) +
             winShare(...b[1]) -
             winShare(...(yes[b[0]] ?? [0, 2]));
-          if (gap > 0.5 && (!best || gap > best.gap)) best = { gap, w };
+          if (gap > GATE.gap && (!best || gap > best.gap)) best = { gap, w };
         }
       if (best)
         add({
@@ -284,27 +289,31 @@ function forget(map, id) {
   for (const s of ['words', 'wordRecord', 'mistakes'])
     for (const k of Object.keys(map[s])) if (lost.has(k.slice(k.lastIndexOf('>') + 1))) delete map[s][k];
 }
+const REPLAY_FROM = 100000; // luck follows puzzlesSeen, so replays count from here and always meet the same luck
 /* Replays saved puzzles without learning, with fixed luck. Half of them, where possible, are ones that used the
-   parents. */
-function replay(map, ids, how) {
+   parents. It stops and returns null as soon as the share right can no longer reach atLeast. */
+function replay(map, ids, how, atLeast = 0) {
   const m = copyMap(map);
+  const share = n => n / ids.length / 2;
+  let left = 2 * ids.length;
   let right = 0;
   let steps = 0;
   for (let k = 0; k < 2; k++)
-    ids.forEach((id, i) => {
-      m.puzzlesSeen = 100000 + 1000 * k + i;
+    for (const [i, id] of ids.entries()) {
+      if (share(right + left--) < atLeast) return null;
+      m.puzzlesSeen = REPLAY_FROM + 1000 * k + i;
       const th = solve(m, PUZZLE[id], { ...how, learning: false, back: false, retry: false });
       if (isRight(th)) right++;
       steps += th.hops.length;
-    });
-  return { right: right / ids.length / 2, steps: steps / ids.length / 2 };
+    }
+  return { right: share(right), steps: share(steps) };
 }
 function grow(map, how) {
   const moves = how.grow;
   const at = map.puzzlesSeen;
   const fade = moves.includes('fade');
   const note = (move, t, more) => map.log.push({ at, move, name: t.name, ...more });
-  const busy = t => at - t.last < SET.quiet && !(t.uses >= SET.minUses && t.wins / t.uses < 0.4);
+  const busy = t => at - t.last < SET.quiet && !(t.uses >= SET.minUses && t.wins / t.uses < GATE.failing);
   if (fade)
     for (const t of [...map.grown])
       if (
@@ -345,15 +354,15 @@ function grow(map, how) {
       const near = new Set(map.cases.filter(c => c.hops.some(h => p.parents.includes(h.id))).map(c => c.p));
       const mixed = list => shuffled(list, map.seed, at);
       const ids = [
-        ...mixed(all.filter(i => near.has(i))).slice(0, 30),
-        ...mixed(all.filter(i => !near.has(i))).slice(0, 30)
+        ...mixed(all.filter(i => near.has(i))).slice(0, GATE.replayed),
+        ...mixed(all.filter(i => !near.has(i))).slice(0, GATE.replayed)
       ];
       const was = replay(map, ids, how);
-      const now = replay(next, ids, how);
-      if (!(
-        now.right >= was.right + (p.move === 'split' ? (SET.splitMargin ?? SET.margin) : SET.margin) ||
-        (p.move !== 'split' && now.right >= was.right && now.steps <= was.steps - 0.1)
-      )) {
+      const now = replay(next, ids, how, was.right);
+      const better =
+        now && now.right >= was.right + (p.move === 'split' ? (SET.splitMargin ?? SET.margin) : SET.margin);
+      const shorter = now && p.move !== 'split' && now.right >= was.right && now.steps <= was.steps - GATE.shorter;
+      if (!better && !shorter) {
         map.refused = [...map.refused, p.sig].slice(-SET.tries * 3);
         continue;
       }

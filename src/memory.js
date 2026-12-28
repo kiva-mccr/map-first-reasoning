@@ -34,8 +34,7 @@ const low = s =>
     .replace(/,/g, ' ,')
     .replace(/\s+/g, ' ')
     .trim();
-const put = (text, by) => text.replace(/\[([^\]]+)\]/g, (_, b) => by[b]);
-const saysNew = (id, by) => low(put(CLAIM[id] ?? T[id].text, by));
+const saysNew = (id, by) => low(fillIn(CLAIM[id] ?? T[id].text, by));
 const NUMBERS = 'zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen'.split(
   ' '
 );
@@ -63,7 +62,6 @@ function shared(a, b) {
       }
   return out;
 }
-const rx = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const WORD = "(?!(?:the|a|an|if|every) )[a-z0-9'-]+";
 // a gap holds a small word like "is" only if the example's did
 const PLAIN = `(?!(?:${[...SPLITS].filter(w => w !== ',').join('|')})\\b)[a-z0-9'-]+`;

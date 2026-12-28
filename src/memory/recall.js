@@ -108,7 +108,7 @@ function recall(mem, t, th) {
   for (const p of mem.patterns.values())
     if (p.t === id && (!th.sure || trusted(p)) && inUse(p, th))
       for (const { by, took } of fitsLines(p, lines, ask)) {
-        const sentence = put(T[id].text, by).replace(/^./, c => c.toUpperCase());
+        const sentence = fillSentence(T[id].text, by);
         if (have.has(lower(sentence))) continue;
         if (worked && took[0] !== worked) continue;
         if (T[id].makes === 'fact' && known.has(saysNew(id, by))) continue; // it would only repeat what is known
@@ -157,5 +157,5 @@ function inWords(p) {
       typeof o === 'string' ? letters(o) : o.sum > 0 ? 'the two added up' : 'what is left'
     ])
   );
-  return `From ${p.src.map(s => `“${letters(s)}”`).join(' and ')}: ${put(T[p.t].text, by).replace(/^./, c => c.toUpperCase())}`;
+  return `From ${p.src.map(s => `“${letters(s)}”`).join(' and ')}: ${fillSentence(T[p.t].text, by)}`;
 }

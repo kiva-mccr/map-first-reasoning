@@ -1,3 +1,5 @@
+const ROUTE_PACE = 0.3; // how fast the share right of a whole route follows its latest result
+const lifted = new WeakMap(); // for each map, how many patterns had been born when all its strengths were last within bounds
 /* A wrong answer blames the step that stated it in full, and each step before it by SET.earlyBlame (0 to 1). Set it to
    1 for the rule of versions 1 to 1.4. Right answers credit every step in full.
    A thought that ran out of steps rests on no answer. SET.runOut 'light' blames every step it took by SET.outBlame, so
@@ -59,16 +61,17 @@ function learn(map, th, how = {}) {
     else if (part(h.link) < 1) l.eased = (l.eased || 0) + 1 - part(h.link);
     if (rested.has(h.line)) used.add(h.link);
   });
-  /* Without fading only what was used can change. A map that has grown patterns is still gone through in full, because
-     a newborn's strengths may start below the floor. */
-  const all = everywhere > 0 || map.born > 0;
+  /* Without fading only what was used can change. The strengths of a newborn pattern may start below the floor, so the
+     first time after a birth the whole map is gone through, which lifts them. */
+  const all = everywhere > 0 || (map.born > 0 && lifted.get(map) !== map.born);
+  if (all) lifted.set(map, map.born);
   for (const id of all ? Object.keys(map.links) : used) {
     const l = map.links[id];
     const before = l.strength;
     const push = used.has(id)
       ? Math.max(-SET.maxChange, Math.min(SET.maxChange, SET.rate * surprise * (right ? 1 : -1) * part(id)))
       : 0;
-    l.strength = Math.min(SET.high, Math.max(SET.low, before + push - everywhere * before));
+    l.strength = inBounds(before + push - everywhere * before);
     if (push) changes[id] = [before, l.strength];
   }
   for (const id of used) {
@@ -103,12 +106,9 @@ function learn(map, th, how = {}) {
     const push = called.has(key)
       ? Math.max(-SET.maxChange, Math.min(SET.maxChange, SET.rate * surprise * (right ? 1 : -1) * part(key, true)))
       : 0;
-    map.words[key] = Math.min(
-      SET.high,
-      Math.max(SET.low, s + push - (rivals.has(key) ? SET.fadeRivals : everywhere) * s)
-    );
+    map.words[key] = inBounds(s + push - (rivals.has(key) ? SET.fadeRivals : everywhere) * s);
   }
-  map.routes[route] = rate + 0.3 * ((right ? 1 : 0) - rate);
+  map.routes[route] = rate + ROUTE_PACE * ((right ? 1 : 0) - rate);
   if (hormone) feel(map, th, right, share, apart);
   if (SET.patterns === 'on') noteTaken(map, th);
   if ((how.curious ?? SET.curious) > 0) noteTried(map, th);

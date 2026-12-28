@@ -110,12 +110,12 @@
       // up to 2.2 worst first was only the default, and it got stuck
       if (kept.switches && !kept.switches.runout) SIDES.model.practice = 'turn';
       turn(kept.switches ?? {}, false);
-      const newer = ['reading', 'patterns'].filter(id => kept.switches && !kept.switches[id]);
-      if (newer.length) {
+      const added = ['reading', 'patterns'].filter(id => kept.switches && !kept.switches[id]);
+      if (added.length) {
         const old = ['1.7', '2.1'].find(k =>
-          Object.entries(PRESETS[k]).every(([id, v]) => newer.includes(id) || unused(id) || v === SWITCH[id][0]())
+          Object.entries(PRESETS[k]).every(([id, v]) => added.includes(id) || unused(id) || v === SWITCH[id][0]())
         );
-        if (old) turn(Object.fromEntries(newer.map(id => [id, PRESETS[old][id]])), false);
+        if (old) turn(Object.fromEntries(added.map(id => [id, PRESETS[old][id]])), false);
       } // saved before these switches
       map = loadMap(kept.map);
       scores = kept.scores ?? [];

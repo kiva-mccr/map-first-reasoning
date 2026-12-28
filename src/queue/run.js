@@ -103,7 +103,7 @@ function setUp(job, i, run, at) {
   return {
     on: {
       ...run.map,
-      puzzlesSeen: 5000 + at.at,
+      puzzlesSeen: TEST_FROM + at.at,
       practised: run.map.puzzlesSeen,
       doing: `${at.part === 'test' ? 'test' : 'new'} puzzle ${at.at + 1} of ${sizesOf(job)[at.part]}`
     },

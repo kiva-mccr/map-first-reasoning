@@ -35,8 +35,8 @@ function lessonPick(map, puzzles) {
   const n = map.puzzlesSeen;
   if (l.level === LEVELS.length) return null;
   const passed = all.slice(0, l.level).flat();
-  if (passed.length && chance(map.seed, 8121, n) < LESSON.review)
-    return passed[Math.floor(chance(map.seed, 8122, n) * passed.length)];
+  if (passed.length && chance(map.seed, LUCK.review, n) < LESSON.review)
+    return passed[Math.floor(chance(map.seed, LUCK.reviewPick, n) * passed.length)];
   const list = all[l.level];
   return shuffled(list, map.seed, 100 + 10 * l.level + Math.floor(l.tries / list.length))[l.tries % list.length];
 }

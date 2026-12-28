@@ -19,19 +19,18 @@ function startThread(p) {
   });
   return { puzzle: p, lines, last: 'start', hops: [], skip: new Set(), done: false, answer: null, calls: 0, tried: 0 };
 }
-/* What the lines of a thread hold: how many of each kind, and every word. Lines are only ever added, so only new ones
-   are read. */
+/* What the lines of a thread hold: how many of each kind, every word, and which line has which label. Lines are only
+   ever added, so only new ones are read. */
 const holding = new WeakMap();
 function heldBy(lines) {
-  const h = keep(holding, lines, () => ({ read: 0, count: {}, words: new Set() }));
+  const h = keep(holding, lines, () => ({ read: 0, count: {}, words: new Set(), at: new Map() }));
   for (; h.read < lines.length; h.read++) {
     const l = lines[h.read];
     (l.kinds ?? [l.kind]).forEach(k => {
       h.count[k] = (h.count[k] || 0) + 1;
     });
-    lower(l.sentence)
-      .split(/[^a-z]+/)
-      .forEach(w => h.words.add(w));
+    for (const w of wordsOf(l.sentence)) h.words.add(w);
+    for (const label of [l.label, ...(l.labels ?? [])]) if (!h.at.has(label)) h.at.set(label, l);
   }
   return h;
 }
@@ -49,15 +48,19 @@ function needsMet(t, lines) {
   return !t.triggers.length || t.triggers.some(w => words.has(w));
 }
 /*{{src/unused.js}}*/
+/* The rows of a puzzle's table for one step. */
+const tables = new WeakMap();
+const rowsFor = (table, id) => keep(tables, table, () => Map.groupBy(table, row => row[0])).get(id) ?? [];
 /* What the hop table would write for this template now: a filling that is not in the thread yet, about what was asked
    if there is one, and among those the one that uses the newest line. Returns null when there is none. */
 function lookUp(t, th) {
   let best = null;
   let bestNew = 0;
   let bestSide = true;
-  const at = label => th.lines.find(l => l.label === label || l.labels?.includes(label));
-  for (const [id, label, blanks, after, about] of th.puzzle.table) {
-    if (id !== (t.base ?? t.id) || at(label) || (after && !at(after))) continue;
+  const lineOf = heldBy(th.lines).at;
+  const at = label => lineOf.get(label);
+  for (const [id, label, blanks, after, about] of rowsFor(th.puzzle.table, t.base ?? t.id)) {
+    if (at(label) || (after && !at(after))) continue;
     if (
       about?.from?.some(s => !at(s)) ||
       (about?.spends &&
@@ -107,13 +110,10 @@ function lookUp(t, th) {
     });
   return { ...best, base, swaps, sentence: wording(t, best.fillers) };
 }
-const wording = (t, fillers) => {
-  const by = Object.fromEntries(fillers.map(f => [f.blank, f.words]));
-  return t.text.replace(/\[([^\]]+)\]/g, (_, b) => by[b]).replace(/^./, c => c.toUpperCase());
-};
-const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const wording = (t, fillers) => fillSentence(t.text, Object.fromEntries(fillers.map(f => [f.blank, f.words])));
+/* Every "a" in the words becomes "b", and every "b" becomes "a". */
+const swapRules = new Map();
+const swapRule = (a, b) =>
+  keepText(swapRules, a + '|' + b, () => new RegExp(`\\b(${escapeRe(a)}|${escapeRe(b)})\\b`, 'gi'));
 const swapped = (words, swaps) =>
-  swaps.reduce(
-    (w, [a, b]) => w.replace(new RegExp(`\\b(${esc(a)}|${esc(b)})\\b`, 'gi'), x => (lower(x) === lower(a) ? b : a)),
-    words
-  );
+  swaps.reduce((w, [a, b]) => w.replace(swapRule(a, b), x => (lower(x) === lower(a) ? b : a)), words);

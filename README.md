@@ -12,6 +12,7 @@ An LLM-enabled system you can watch think. It takes one small step at a time by 
 | `views/` | The 3D map (`3d/`), the ways each step could have gone, what keeps the page still, and the browser checks |
 | `packs/` | The harder puzzles and the thinking puzzles, with the scripts that write them |
 | `test/` | The tests that need no browser, and the list of those known to fail |
+| [docs/how-it-works.md](docs/how-it-works.md) | How the code fits together, and where to change what |
 | `docs/test-results.md` | What every version's tests showed |
 | `releases/` | Finished pages, never changed afterwards |
 | `experiments/` | Trial scripts, kept as a record |

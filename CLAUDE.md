@@ -1,3 +1,4 @@
+- Read `docs/how-it-works.md` first: how the parts fit together, where to change what, and what is fixed on purpose. Update it when that changes.
 - `src/` is the source. Never edit `dist/` or a page in `releases/`.
 - Run `npm run format` before a commit. It lays out `src/`, `views/`, `test/` and `packs/`, and the checks fail without it. Write one statement a line and keep a file under about 500 lines: put a new part in a file of its own and name it where it belongs.
 - Every mechanism gets its own switch, and saved data records which were on.

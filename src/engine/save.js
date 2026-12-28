@@ -14,6 +14,8 @@ const saveMap = map =>
       1
     )
   ); // the long parts on one line each
+const LONGEST_TEXT = 900; // a saved text longer than this is not trusted
+const MOST_GROWN = 60;
 function loadMap(text) {
   let m;
   try {
@@ -31,7 +33,7 @@ function loadMap(text) {
   const older = m.version === 2 || m.version === 2.1;
   fresh.puzzlesSeen = Math.max(0, Number(m.puzzlesSeen) | 0);
   /* Patterns the map grew. Anything that does not fit together is left out rather than trusted. */
-  const isText = x => typeof x === 'string' && x.length < 900;
+  const isText = x => typeof x === 'string' && x.length < LONGEST_TEXT;
   const taught = s => T[s?.base ?? s?.id] && isText(s.text) && Array.isArray(s.triggers);
   const okGrown = t =>
     /^p\d+[ab]?$/.test(t?.id) &&
@@ -43,7 +45,7 @@ function loadMap(text) {
     Array.isArray(t.triggers) &&
     Array.isArray(t.parents) &&
     (t.steps ? Array.isArray(t.steps) && t.steps.length <= SET.longest && t.steps.every(taught) : !!T[t.base]);
-  fresh.grown = (Array.isArray(m.grown) ? m.grown : []).filter(okGrown).slice(0, 60);
+  fresh.grown = (Array.isArray(m.grown) ? m.grown : []).filter(okGrown).slice(0, MOST_GROWN);
   const has = id => id === 'start' || !!find(fresh, id);
   fresh.resting = (Array.isArray(m.resting) ? m.resting : []).filter(id =>
     fresh.grown.some(t => t.move === 'split' && t.parents[0] === id)

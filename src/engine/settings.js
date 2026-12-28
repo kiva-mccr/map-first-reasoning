@@ -3,105 +3,91 @@ const VERSION = '2.16';
 // older maps load too; whatever they did not store starts fresh. From 2.10 on a version is text, because as a number
 // 2.10 is 2.1
 const READS = [
-  1,
-  1.1,
-  1.2,
-  1.3,
-  1.4,
-  1.5,
-  1.6,
-  1.7,
-  2,
-  2.1,
-  2.2,
-  2.3,
-  2.4,
-  2.5,
-  2.6,
-  2.7,
-  2.8,
-  2.9,
-  '2.10',
-  '2.11',
-  '2.12',
-  '2.13',
-  '2.14',
-  '2.15',
-  '2.15.1',
-  '2.15.2',
-  '2.16'
+  ...[1, 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 1.7, 2, 2.1, 2.2, 2.3, 2.4, 2.5, 2.6, 2.7, 2.8, 2.9],
+  ...'2.10 2.11 2.12 2.13 2.14 2.15 2.15.1 2.15.2 2.16'.split(' ')
 ];
 const KINDS = ['question', 'event', 'fact', 'goal', 'note', 'choice', 'answer'];
+/* A new setting starts as the rule that was there before, and the page's own choice stands in the presets of
+   src/ui/switches.js. */
 const SET = {
-  rate: 0.1,
-  maxChange: 0.35,
-  decay: 0.01,
-  low: 0.02,
+  /* Learning */
+  rate: 0.1, // how far one right or wrong answer moves a strength, times how surprising it was
+  maxChange: 0.35, // and the most it can move at once
+  decay: 0.01, // with fade 'all', the share every strength loses after each thought
+  low: 0.02, // a strength stays between low and high
   high: 0.98,
-  startLow: 0.2,
+  startLow: 0.2, // a new link starts somewhere between these two
   startHigh: 0.5,
-  noiseFloor: 0.1,
-  maxHops: 12,
-  mistakeWeight: 1 / 3,
-  earlyBlame: 0.25,
-  runOut: 'light',
+  noiseFloor: 0.1, // the least luck a pick can have; an untrusted step has more
+  maxHops: 12, // steps a thought may take
+  mistakeWeight: 1 / 3, // how much a remembered mistake makes a step less tempting
+  earlyBlame: 0.25, // of a wrong answer, the share that reaches the steps before the one that said it
+  runOut: 'light', // a thought that ran out of steps: 'light' blames every step by outBlame
   outBlame: 0.25,
-  hormone: 'off',
-  reach: 0.1,
-  reachHalf: 200,
-  reachMost: 12,
-  reachNew: 5,
-  feelGood: 0.1,
+  /* Hormones */
+  hormone: 'off', // whether blame reaches the rest of the map, and how
+  reach: 0.1, // how strongly, as a share of the usual blame
+  reachHalf: 200, // thoughts until what lingers has halved
+  reachMost: 12, // the most that can linger in one step
+  reachNew: 5, // tries after which a question feels half as new
+  feelGood: 0.1, // how much good and bad feelings make a step more or less tempting
   feelBad: 0.1,
-  feelTries: 10,
-  curious: 0,
-  hopeKeep: 0.98,
-  fixedNoise: 0.5,
-  trouble: 0.25,
-  shaky: 0.3, // repeated runs
-  growEvery: 100,
-  keepCases: 500,
-  minUses: 6,
-  minWin: 0.65,
-  margin: 0.02,
-  tries: 3,
-  longest: 4,
-  room: 14,
-  quiet: 700,
-  fade: 'none',
-  names: 'ignore',
-  steps: 'all',
-  fadeRivals: 0.1,
-  luck: 0.25,
-  splitErrors: 0.3,
-  splitMargin: 0.06,
-  fill: 'given',
-  starter: 'easy',
-  lessons: 'off',
-  unused: 'off',
-  patterns: 'off',
-  askWhen: 'wrong too',
-  notes: 'off',
-  askMore: 'off',
-  pushAfter: 4,
-  pushMost: 6,
-  noteFails: 3,
-  noteKeep: 1000,
-  maxAsks: 8,
-  dropAfter: 20,
-  dropRatio: 4,
-  coach: 'learned',
-  coachEvery: 50,
-  coachLooks: 200,
-  coachCost: 0.03,
-  coachTrial: 10,
-  coachTools: 'order',
-  coachWhen: 'always',
-  coachAsks: 6,
-  kin: 'off',
-  dream: 'off',
-  dreamEvery: 3,
-  dreamFrom: 20,
-  idle: 'keep',
-  idleAfter: 6
-}; // growing patterns
+  feelTries: 10, // with 'apart', feelings steer only in the first tries of a question
+  curious: 0, // how much a step tried rarely is favoured; 0 is off
+  hopeKeep: 0.98, // what stays of an old result each time a new one comes in
+  fixedNoise: 0.5, // the luck of a pick when noise is 'fixed'
+  trouble: 0.25, // with repeat 'trouble', the mistakes remembered at a step from which its words are checked
+  shaky: 0.3, // with repeat 'noisy', the luck from which a blank is filled three times
+  /* Growing patterns */
+  growEvery: 100, // puzzles between two looks at the map
+  keepCases: 500, // solved puzzles kept to try changes on
+  minUses: 6, // uses before a step or pattern is judged
+  minWin: 0.65, // share right a chain of steps needs to become a pattern
+  margin: 0.02, // how much more must be right before a change is kept
+  tries: 3, // changes tried at each look
+  longest: 4, // steps in one pattern
+  room: 14, // patterns in use at once
+  quiet: 700, // puzzles a new pattern is left alone, and an unused one is kept
+  /* Rules with a menu */
+  fade: 'none', // what fades: 'none', 'similar' or 'all'
+  names: 'ignore', // whether the names in a question count: 'ignore' or 'keep'
+  steps: 'all', // which steps a map has: 'all', 'first' or 'few'
+  fadeRivals: 0.1, // with fade 'similar', what the rivals lose
+  luck: 0.25, // how much luck there is in a pick
+  splitErrors: 0.3, // a step is split only if at least this share of its uses was wrong
+  splitMargin: 0.06, // and the split needs this margin instead
+  /* Lifeline */
+  fill: 'given', // who fills the blanks: 'given' or 'memory'
+  starter: 'easy', // the examples a new memory starts with: 'easy' or 'all'
+  lessons: 'off', // the thinking lessons: 'on' or 'off'
+  unused: 'off', // whether the step “Nothing left in the story changes this” may be used (unused.js)
+  patterns: 'off', // whether the memory reads new wording by patterns
+  askWhen: 'wrong too', // it asks the LLM when 'stuck', or when 'wrong too'
+  notes: 'off', // whether it keeps notes on what the LLM wrote
+  askMore: 'off', // whether it asks again about puzzles that keep failing
+  pushAfter: 4, // tries before a failing puzzle is asked about
+  pushMost: 6, // and the most times it is
+  noteFails: 3, // wrong thoughts running after which a reply is not used again
+  noteKeep: 1000, // puzzles a note lasts
+  maxAsks: 8, // requests in one thought
+  dropAfter: 20, // a lesson from the LLM goes after this many different failures
+  dropRatio: 4, // if they are also this many times what it helped
+  /* Coach */
+  coach: 'learned', // 'learned', or 'random' to pick fixes by luck
+  coachEvery: 50, // puzzles between two looks
+  coachLooks: 200, // wrong thoughts it keeps
+  coachCost: 0.03, // the most a fix may lose on other puzzles
+  coachTrial: 10, // sentences a change to itself is on trial
+  coachTools: 'order', // what it may use: 'order' or 'lessons'
+  coachWhen: 'always', // 'always', or only when 'stuck'
+  coachAsks: 6, // lines it may ask for in one lesson
+  /* Since 2.14 */
+  kin: 'off', // whether words join into concepts by themselves
+  dream: 'off', // whether it practises on made-up puzzles
+  dreamEvery: 3, // practice puzzles for each made-up one
+  dreamFrom: 20, // different puzzles solved before it starts
+  idle: 'keep', // lessons that never helped: 'keep' or 'aside'
+  idleAfter: 6 // thoughts for each puzzle practised before one steps aside
+};
+/* A puzzle whose recent share right is below this counts as one the map can hardly ever do. */
+const HOPELESS = 0.15;

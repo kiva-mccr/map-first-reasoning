@@ -8,8 +8,6 @@
    experiments/self-improving/dream.md. map.solved: for each puzzle got right, what is needed to join it. map.dreams:
    how many were made up, how many of those it got right, and the puzzle count at the last one. */
 const SMALL_WORDS = new Set('is are was were in of at to than has had and or if not says that always every'.split(' '));
-const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-const cap = s => s.replace(/^./, c => c.toUpperCase());
 /* The parts of a line that could be something else: "the ring", a name, or a whole happening such as "the cat hides".
    Null if it is no plain fact. */
 function shape(sentence) {
@@ -27,7 +25,7 @@ function shape(sentence) {
 const rename = (s, pairs) =>
   cap(
     pairs
-      .reduce((r, [a], i) => r.replace(new RegExp(`\\b${esc(a)}\\b`, 'gi'), `#${i}#`), s)
+      .reduce((r, [a], i) => r.replace(new RegExp(`\\b${escapeRe(a)}\\b`, 'gi'), `#${i}#`), s)
       .replace(/#(\d+)#/g, (_, i) => pairs[i][1])
   );
 const thingsIn = s => [
@@ -86,13 +84,14 @@ function solved(map, th) {
       : null;
   (map.solved ??= {})[th.puzzle.id] = { steps, lines, fact };
 }
+const TRIES = 60; // how many pairs of puzzles it looks at before it gives up
 /* One made-up puzzle, or null if nothing fits. */
 function madeUp(map) {
   const n = (map.dreams?.made ?? 0) + 1;
   const list = Object.keys(map.solved ?? {});
   if (list.length < 2) return null;
-  for (let go = 0; go < 60; go++) {
-    const pick = (l, k) => l[Math.floor(chance(map.seed, 77, n, go, k) * l.length)];
+  for (let go = 0; go < TRIES; go++) {
+    const pick = (l, k) => l[Math.floor(chance(map.seed, LUCK.dream, n, go, k) * l.length)];
     const [p, q] = [pick(list, 1), pick(list, 2)].map(id => PUZZLE[id]);
     const a = map.solved[p.id];
     const b = map.solved[q.id];
