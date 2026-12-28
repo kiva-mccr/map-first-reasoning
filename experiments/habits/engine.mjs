@@ -1,6 +1,6 @@
 // The engine of src/ with the chosen habits put in. With none, it is the engine as it is.
 import { readFileSync } from 'node:fs';
-import { read } from '../../parts.mjs';
+import { engineText } from '../engine-2.16.mjs';
 import { STEPS, CLAIMS, HABITS } from './habits.mjs';
 import { rowsFor } from './lessons.mjs';
 import { practice } from './puzzles.mjs';
@@ -8,7 +8,7 @@ const swap = (s, a, b) => { if (s.split(a).length !== 2) throw new Error('Expect
 /* habits: names from HABITS. words 'old' teaches the new kinds with the map's own "it follows" step instead; 'none' gives no lesson of that sort. */
 export function engine(habits = [], { words = 'none', set = {}, shared = false } = {}) {
   const ids = new Set(habits.flatMap(h => HABITS[h].steps)), extra = STEPS.filter(t => ids.has(t.id)), judged = extra.filter(t => ['settled', 'choice'].includes(t.id));
-  let s = read('src/engine.js');
+  let s = engineText();
   if (extra.length) {
     s = swap(s, '/* ===== Firmware:', `const EXTRA = ${JSON.stringify(extra)}, isX = id => +id.split('>').some(x => EXTRA.some(t => t.id === x));\n/* ===== Firmware:`);
     s = swap(s, '].concat(PACK.templates)', '].concat(PACK.templates, EXTRA)');

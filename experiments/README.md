@@ -2,6 +2,7 @@
 
 Trial scripts, kept as a record of how the findings in [docs/test-results.md](../docs/test-results.md) were made. Most are not maintained, and many point to paths on the machine they were written on or to an engine cut out of a released page.
 
+- `time-left/`: replays saved queues and measures how far the page's time left was from the real time. `make-past.mjs` makes the table of past jobs in `src/past-requests.json`. These scripts run as they are, on files from “Save everything”.
 - `self-improving/`: blanks filled from remembered examples, a model asked only when stuck, and a map that proposes fixes to the map. These scripts run as they are.
 - `habits/`: habits of thinking from philosophy, taught once at the start as steps with worked examples, and compared with teaching the same in plain steps.
 - `by-meaning/`: unfamiliar story lines put into the closest wording the memory knows, by a small checker that runs in a browser. The models it needs stay outside the repository.

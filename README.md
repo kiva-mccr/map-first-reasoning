@@ -2,14 +2,14 @@
 
 An LLM-enabled system you can watch think. It takes one small step at a time by filling in sentences with blanks. A map that learns from experience picks the next step, and every step is written into a thread you can read. It is a research prototype, called Thought-Map until version 2.13.
 
-**To try it**, download the newest page from [releases](releases) and open it in Chrome. Version 2.16 works with or without a language model: “No model” is a choice in its Model menu. A real model is downloaded the first time, and needs the page saved to your computer. Versions 1 to 1.7 have no model, 2 and 2.1 always need one.
+**To try it**, download the newest page from [releases](releases) and open it in Chrome. Version 2.16 (the file ending in `-time` is the newest) works with or without a language model: “No model” is a choice in its Model menu. A real model is downloaded the first time, and needs the page saved to your computer. Versions 1 to 1.7 have no model, 2 and 2.1 always need one.
 
 ## What is where
 
 | Folder | What it holds |
 | --- | --- |
-| `src/` | The page, in parts, with and without a language model. It can be ahead of the newest release. |
-| `views/` | The 3D map, the ways each step could have gone, what keeps the page still, and the browser checks |
+| `src/` | The page, in parts, with and without a language model: `engine/` thinks and learns, `memory/` holds worked examples, `ui/` draws the page, `queue/` and `plan/` run comparisons. It can be ahead of the newest release. |
+| `views/` | The 3D map (`3d/`), the ways each step could have gone, what keeps the page still, and the browser checks |
 | `packs/` | The harder puzzles and the thinking puzzles, with the scripts that write them |
 | `test/` | The tests that need no browser, and the list of those known to fail |
 | `docs/test-results.md` | What every version's tests showed |
@@ -23,6 +23,7 @@ Needs Node 22.
 ```
 npm ci
 npm run build      # joins the parts into dist/thought-map.html
+npm run format     # lays out the code the same way everywhere
 npm test           # the page's own tests that need no model, about a minute on four cores
 node test/same.mjs # with the switches of 1.7 or 2.1, it still does exactly what they did
 npm test -- swap   # only the tests you name
