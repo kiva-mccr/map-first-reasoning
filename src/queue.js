@@ -12,6 +12,7 @@ const HELD_BACK = ['story', 'wording', 'mix'].flatMap(HELD);
 const newFor = set =>
   ({ short: FRESH, thinking: THINKING.held, both: [...HELD_BACK, ...THINKING.held] })[set] ?? HELD_BACK;
 const sizesOf = job => sizeOf(job, SETS[job.puzzles][1].length, newFor(job.puzzles).length);
+MEM.alsoKnown([...MEANING.WORDED, ...PUBLIC_PRACTICE]); // so that it can say it practised questions like these
 /* What a side practises on, and how many of its maps are finished. */
 const schoolIn = (job, i) => (job.kind === 'public' ? schoolOf(job.sides[i]) : SETS[job.puzzles][1]);
 const finishedIn = job =>

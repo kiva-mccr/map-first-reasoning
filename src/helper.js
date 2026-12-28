@@ -465,7 +465,9 @@ function* askModel(mem, t, th, how) {
   ask.requests = 1;
   const r = how.teacher ? how.teacher(t, th, note.avoid) : yield* fillBetter(t, th, ask, note.avoid);
   if (!r) return useless();
-  const says = noteKey(t.id, Object.fromEntries(r.fillers.map(f => [f.blank, f.words])));
+  const by = Object.fromEntries(r.fillers.map(f => [f.blank, f.words]));
+  if (held(mem, t.id, by, th)) return useless();
+  const says = noteKey(t.id, by);
   const old =
     note.avoid.some(n => noteKey(t.id, n.by) === says) ||
     (keeps && th.lines.some(l => lower(l.sentence) === lower(r.sentence)));

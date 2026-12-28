@@ -138,6 +138,10 @@ function drawThread() {
       if (l.said) body.append(p, make('div', 'readas', `Read as: ${s}`));
     }
     if (p.parentNode !== body) body.append(p);
+    if (th.odds && l.n === th.lines.length) {
+      body.append(make('div', 'sure' + (th.odds.chance < 0.5 ? ' not' : ''), MEM.saySure(th.odds)));
+      if (opened.has(l.n)) body.append(make('div', 'sure why', MEM.whySure(th.odds)));
+    }
     li.append(body);
     box.append(li);
     for (const a of (th.asks ?? []).filter(a => a.at === l.n && a.step === l.template))

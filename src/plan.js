@@ -90,7 +90,13 @@ function readPlan(text, rules) {
       if (
         model !== 'none' &&
         s.fills !== 'stuck' &&
-        (s.thinking === 'on' || s.settled === 'on' || s.kin === 'on' || s.idle === 'aside' || s.dream === 'on')
+        (s.thinking === 'on' ||
+          s.settled === 'on' ||
+          s.kin === 'on' ||
+          s.idle === 'aside' ||
+          s.dream === 'on' ||
+          s.whole === 'on' ||
+          s.howsure === 'on')
       )
         no(
           `“${name}” turns on a switch for the map’s own thinking, which does nothing when the model fills every blank.`

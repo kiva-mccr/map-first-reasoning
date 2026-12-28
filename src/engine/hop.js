@@ -53,6 +53,8 @@ function* hopSteps(map, th, how = {}) {
     runner: ranked[1] ? { filled: ranked[1].r } : opts[1] ? { rival: opts[1].id } : null,
     options: opts.map(({ id, strength, missed, draw, luck, score }) => ({ id, strength, missed, draw, luck, score }))
   });
+  /* Before the map learns whether it was right. */
+  if (SET.howSure === 'on' && SET.fill === 'memory' && th.answer !== null) th.odds = MEM.oddsOf(map, th);
   th.skip = new Set();
   how.watch?.({ is: 'kept', id: t.id });
   return th;
