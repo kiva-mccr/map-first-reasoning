@@ -9,6 +9,9 @@
    sentence, and that is how it changes itself. Such a change is on trial for SET.coachTrial sentences and is undone
    unless they earned more than the ones before. No language model is used here. */
 const CHANGE = { 'hold it back': 0.5, 'try it first': 1.8 };
+/* What the coach's own links gain or lose: when a fix was kept or refused, and when a question to the model led to a
+   lesson or to nothing. Most ideas fail, so a failure costs a tenth. */
+const PAY = { kept: 0.3, refused: -0.03, won: 0.2, lost: -0.02 };
 const leftOver = th => {
   const used = new Set(th.lines.flatMap(l => l.from ?? l.fillers.map(f => f.line)));
   return th.lines.some(l => !l.template && !l.asks && !used.has(l.n));
@@ -118,7 +121,7 @@ function paid(c, path, kept) {
     const l = linkIn(c, p);
     l.uses++;
     if (kept) l.wins++;
-    l.strength = Math.min(SET.high, Math.max(SET.low, l.strength + (kept ? 0.3 : -0.03)));
+    l.strength = inBounds(l.strength + (kept ? PAY.kept : PAY.refused));
   }
 }
 
@@ -218,7 +221,7 @@ function waysToAsk(th) {
 const keepsFailing = (map, id) => {
   const r = map.practice[id];
   if (!r || r[1] < SET.pushAfter) return false;
-  if (r[0] < 0.15) return true;
+  if (r[0] < HOPELESS) return true;
   const l = (map.coach?.recent ?? []).filter(s => s.p === id);
   return l.length > 1 && l.every(s => !s.right || s.luck);
 };
@@ -275,7 +278,7 @@ function* lessonSteps(map, known, draw, random, note, how) {
         const l = linkIn(c, k);
         l.uses++;
         if (won) l.wins++;
-        l.strength = Math.min(SET.high, Math.max(SET.low, l.strength + (won ? 0.2 : -0.02)));
+        l.strength = inBounds(l.strength + (won ? PAY.won : PAY.lost));
       }
   };
   const about = { puzzle: p.id, calls: got.calls };
@@ -350,7 +353,7 @@ function* coachSteps(map, th, how) {
   const puzzles = [...new Set(known.map(s => s.p))].map(id => PUZZLE[id]);
   const gate = puzzles.filter(p => !mine.has(p.family));
   const rest = puzzles.filter(p => mine.has(p.family));
-  const draw = () => chance(map.seed, 4242, c.luck++);
+  const draw = () => chance(map.seed, LUCK.coach, c.luck++);
   const random = SET.coach === 'random';
   const note = x => {
     c.log.push({ at: map.puzzlesSeen, ...x });

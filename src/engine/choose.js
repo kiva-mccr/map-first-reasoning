@@ -1,21 +1,22 @@
-/* One run of a step. attempt is 0 for the first run, 1 for the second and so on. */
-function call(map, t, th, attempt, slips) {
+/* One run of a step. attempt is 0 for the first run, 1 for the second and so on. known is what the hop table writes
+   here without slips, if that was looked up already. */
+function call(map, t, th, attempt, slips, known) {
   if (t === LAST_CHECK) return lastCheck(th);
   if (t.steps) return callMerged(map, t, th, attempt, slips);
   if (SET.fill === 'memory') return MEM.recall(MEM.memoryOf(map), t, th);
-  const good = lookUp(t, th);
+  const good = known ?? lookUp(t, th);
   if (!good || !SLIPS[slips ?? 'none']) return good;
   const base = good.base;
   const key = th.puzzle.id + '|' + base + '|' + good.label;
   const [rate, blind] = slipRate(slips, key);
-  if (chance(map.seed, 71, map.puzzlesSeen, th.tried, th.hops.length, th.part ?? 0, attempt, hash(base)) >= rate)
+  if (chance(map.seed, LUCK.slip, map.puzzlesSeen, th.tried, th.hops.length, th.part ?? 0, attempt, hash(base)) >= rate)
     return good;
   const ways = mixupsOf(th.puzzle, base, good.label);
   if (!ways.length) return good;
   const way =
     ways[
       Math.floor(
-        (blind ? chance(hash(key), 5) : chance(map.seed, 73, map.puzzlesSeen, th.tried, attempt, hash(key))) *
+        (blind ? chance(hash(key), 5) : chance(map.seed, LUCK.slipWay, map.puzzlesSeen, th.tried, attempt, hash(key))) *
           ways.length
       )
     ];
@@ -124,7 +125,7 @@ function options(
           (feels ? feeling(map, id) : 1) +
         (wonders ? curious / (1 + triedHere(map, th.puzzle, key)) : 0),
       missed,
-      draw: chance(map.seed, 31, map.puzzlesSeen, hop, drawKey(key), ...(th.tried ? [th.tried] : [])),
+      draw: chance(map.seed, LUCK.step, map.puzzlesSeen, hop, drawKey(key), ...(th.tried ? [th.tried] : [])),
       filled
     });
   }

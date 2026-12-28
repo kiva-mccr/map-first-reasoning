@@ -4,7 +4,7 @@
    ended right and rested on it. A lesson is on trial until it has helped on two other puzzles, and it is dropped if it
    mostly ends in wrong answers. */
 // their blanks are invented, so there is nothing to look up or to teach
-const MADE_UP = new Set(['goal', 'split', 'need', 'check', LAST_CHECK.id]);
+const MADE_UP = new Set([...CROWD, LAST_CHECK.id]);
 /* A step is only worth a question if the memory has no pattern at all that fits these lines. If one fits, the step is
    known and there is simply nothing new to say. The answer is the exception: it is asked for when the newest thing
    worked out has an unknown shape. */
@@ -37,7 +37,7 @@ const canAsk = (mem, t, th) =>
    forever. A right answer starts the count again. */
 const stubborn = (map, mem, p) => {
   const r = map.practice[p.id];
-  return !!r && r[1] >= SET.pushAfter && r[0] < 0.15 && (mem.pushed?.[p.id] ?? 0) < SET.pushMost;
+  return !!r && r[1] >= SET.pushAfter && r[0] < HOPELESS && (mem.pushed?.[p.id] ?? 0) < SET.pushMost;
 };
 const trusted = p => !p.trial || p.helped.size >= 2;
 /* The fewest lines that hold all the words the model copied. */
@@ -87,10 +87,11 @@ function lessonsOf(th) {
    answer without them starts again with all of them (th.wide), and one that then helps is back in use. A lesson from
    the model isn't touched, it has a trial of its own. */
 const inUse = (p, th) => !p.aside || th?.wide || SET.idle !== 'aside'; // with the switch off again, all are in use
+const LOOK_EVERY = 25; // thoughts between two looks
 function stepAside(map, mem) {
   mem.turns = (mem.turns ?? 0) + 1;
   const due = SET.idleAfter * Object.keys(map.practice).length;
-  if (mem.turns < due || mem.turns % 25) return;
+  if (mem.turns < due || mem.turns % LOOK_EVERY) return;
   let n = 0;
   for (const p of mem.patterns.values())
     if (!p.aside && !p.trial && !p.x.puzzle && !p.helped?.size && mem.turns - (p.from ?? 0) >= due) {
@@ -367,7 +368,7 @@ function* fillBetter(t, th, ask, avoid = []) {
       words: by[b],
       line: (lines.filter(l => l.kind !== 'ask' && within(low(by[b]), l.text)).pop() ?? {}).n ?? null
     }));
-    return { fillers, sentence: put(t.text, by).replace(/^./, c => c.toUpperCase()) };
+    return { fillers, sentence: fillSentence(t.text, by) };
   }
   return null;
 }
@@ -400,7 +401,7 @@ function noted(mem, t, th) {
         continue;
       }
       const at = Math.max(...n.from.map(f => lines.findIndex(l => said(l) === f)));
-      if (!told.has(lower(put(t.text, n.by))) && at > news) {
+      if (!told.has(lower(fillIn(t.text, n.by))) && at > news) {
         news = at;
         out.use = n;
       }
@@ -408,6 +409,7 @@ function noted(mem, t, th) {
   return out;
 }
 const askedBefore = (t, th) => `${th.puzzle.id}|${t.id}|${hash(th.lines.map(l => l.sentence).join('|'))}`;
+const MOST_NOTES = 2000;
 function writeNotes(mem, th, right) {
   const lines = seenLines(th.lines);
   const notes = notesOf(mem);
@@ -424,8 +426,8 @@ function writeNotes(mem, th, right) {
       notes.set(k, n);
     }
   for (const [k, at] of mem.useless ?? [])
-    if (mem.useless.size > 2000 || th.at - at >= SET.noteKeep) mem.useless.delete(k);
-  for (const [k, n] of notes) if (notes.size > 2000 || th.at - n.at >= SET.noteKeep) notes.delete(k);
+    if (mem.useless.size > MOST_NOTES || th.at - at >= SET.noteKeep) mem.useless.delete(k);
+  for (const [k, n] of notes) if (notes.size > MOST_NOTES || th.at - n.at >= SET.noteKeep) notes.delete(k);
 }
 /* One question to the model. It is written down in th.asks: at, the line it is for; try, 1 or 2; step; why; wrote, the
    sentence; requests, how often the model had to be asked, 0 when a note was used; learned, the pattern kept from it,
@@ -490,7 +492,7 @@ const asReply = (t, th, by) => {
       words: by[b],
       line: lines.filter(l => l.kind !== 'ask' && within(low(by[b]), l.text)).pop()?.n ?? null
     })),
-    sentence: put(t.text, by).replace(/^./, c => c.toUpperCase())
+    sentence: fillSentence(t.text, by)
   });
 };
 /* One puzzle with help, from the end of the first try, which the map did alone. If that has no answer or a story line

@@ -17,7 +17,7 @@ const pack = mem => ({
 });
 function unpack(m) {
   const mem = blank();
-  const text = s => typeof s === 'string' && s.length < 900;
+  const text = s => typeof s === 'string' && s.length < LONGEST_TEXT;
   const texts = (l, most = 40) => Array.isArray(l) && l.length <= most && l.every(text);
   const gaps = [`(?:the|a|an) ${WORD}(?: ${WORD})?`, WORD, '[^|,]+?', `${PLAIN}(?: ${PLAIN})+?`];
   const line = l => l && Number.isInteger(l.n) && text(l.kind) && text(l.text);

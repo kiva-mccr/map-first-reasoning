@@ -117,7 +117,7 @@ const ready = p =>
             .split(/(\{\d+\})/)
             .map(q => {
               const m = /^\{(\d+)\}$/.exec(q);
-              if (!m) return rx(q);
+              if (!m) return escapeRe(q);
               const g = 'v' + m[1];
               if (names.includes(g)) return `\\k<${g}>`;
               names.push(g);

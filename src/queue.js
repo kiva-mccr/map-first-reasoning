@@ -23,7 +23,7 @@ const keyOf = (job, side) => job.id + '|' + side;
 const inQueue = () => running === 'queue';
 const saveJobs = () => shelf.put('state', { jobs, keeps }, 'queue');
 const planRules = {
-  models: MODELS.map(m => m[0]),
+  models: MODELS.map(m => m.id),
   sets: Object.keys(SETS),
   tableOnly: TABLE_ONLY,
   modelOnly: MODEL_ONLY,

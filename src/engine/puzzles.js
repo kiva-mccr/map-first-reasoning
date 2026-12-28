@@ -3,8 +3,6 @@
    A filling is [template, label, {blank: [words, source]}, label that must come first].
    A source is "s1" (story line 1), "q" (the question), the label of an earlier filling, or null for an open blank.
    Wrong fillings are left in on purpose; they are what makes a bad route fail. */
-const lower = s => s.toLowerCase();
-const cap = s => s[0].toUpperCase() + s.slice(1);
 const FAMILIES = { swap: 'Who ran away', chaser: 'Who did the chasing', place: 'Two facts', late: 'Late clue' };
 const PUZZLES = [];
 

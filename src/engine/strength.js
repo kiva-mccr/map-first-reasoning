@@ -8,10 +8,6 @@ const linkPull = (l, useRecord = true) =>
   useRecord ? (l.strength + winShare(l.wins, l.uses - (l.eased || 0))) / 2 : l.strength;
 const wordPull = (map, key, useRecord = true) =>
   useRecord ? (wordStrength(map, key) + winShare(...(map.wordRecord[key] ?? [0, 0]))) / 2 : wordStrength(map, key);
-const keep = (store, p, make) => {
-  if (!store.has(p)) store.set(p, make());
-  return store.get(p);
-};
 const told = new WeakMap();
 const SMALL = new Set(
   'the a an is are was were of in at to and there then back went it one which where what who did'.split(' ')
@@ -27,16 +23,20 @@ const askShape = p =>
     const inStory = new Set(p.story.flatMap(([sentence]) => sentence.toLowerCase().match(/[a-z]+/g)));
     return all.filter(w => SMALL.has(w) || !inStory.has(w));
   });
+/* The same words as one text. Everything a map counts for each wording of a question is stored under it. */
+const askTexts = { keep: new WeakMap(), ignore: new WeakMap() };
+const askText = p =>
+  keep(askTexts[SET.names], p, () =>
+    SET.names === 'keep' ? p.ask.toLowerCase().replace(/[^a-z ]/g, '') : askShape(p).join(' ')
+  );
 const askWords = p => keep(wordSets[SET.names], p, () => [...new Set(askShape(p))]);
 const storyWords = p =>
   keep(told, p, () => new Set((p.story.map(s => s[0]).join(' ') + ' ' + p.ask).toLowerCase().match(/[a-z]+/g)));
-const wordStart = (map, key) =>
-  SET.startLow + (SET.startHigh - SET.startLow) * chance(map.seed, 55, ...[...key].map(c => c.charCodeAt(0)));
+const wordStart = (map, key) => startAt(chance(map.seed, LUCK.word, ...[...key].map(c => c.charCodeAt(0))));
 const wordStrength = (map, key) => map.words[key] ?? wordStart(map, key);
 /* For each question and link, how many times in a row it has led to a wrong answer. One right answer clears it.
    Every repeat holds the link back further on that question: after 3 its pull is halved, after 6 it is a third. */
-const mistakeKey = (p, link) =>
-  (SET.names === 'keep' ? p.ask.toLowerCase().replace(/[^a-z ]/g, '') : askShape(p).join(' ')) + '|' + link;
+const mistakeKey = (p, link) => askText(p) + '|' + link;
 const mistakesOf = (map, p, link) => map.mistakes[mistakeKey(p, link)] ?? 0;
 const average = a => a.reduce((x, y) => x + y, 0) / a.length;
 /* How much luck a choice gets, from the strengths of the links that are possible at that point.

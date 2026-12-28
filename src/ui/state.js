@@ -40,7 +40,7 @@ function coachRules() {
 }
 const side = () => (helping() ? 'stuck' : using() ? 'model' : 'table');
 const ready = () => !using() || (!!engine && modelId === using());
-const nameOf = id => (id ? (MODELS.find(m => m[0] === id)?.[1].split(',')[0] ?? id) : 'no model');
+const nameOf = id => (id ? (MODELS.find(m => m.id === id)?.name ?? id) : 'no model');
 const howNow = () =>
   helping()
     ? { help: true, helper: using(), back: HOW.back, coach: HOW.coach }

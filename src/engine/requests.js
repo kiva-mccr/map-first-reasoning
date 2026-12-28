@@ -59,7 +59,6 @@ const SHOWN = {
 };
 const bare = s => s.replace(/[.?!,:]+$/, '');
 const quote = s => '"' + s.replace(/\\/g, '\\\\').replace(/"/g, '\\"') + '"';
-const escapeRe = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 /* What a copy blank may take: every run of one to four words from the lines it is allowed to use, and each whole
    line. */
 function phrases(lines, claims = false) {
@@ -309,8 +308,5 @@ function* fill(t, th) {
   if (fillers.some(f => f.line === undefined) || (t.id === 'follows' && fillers[0].line === fillers[1].line))
     return null;
   const by = Object.fromEntries([...fillers].reverse().map(f => [f.blank, f.words]));
-  return {
-    fillers: fillers.filter((f, i) => names.indexOf(f.blank) === i),
-    sentence: t.text.replace(/\[([^\]]+)\]/g, (_, b) => by[b]).replace(/^./, c => c.toUpperCase())
-  };
+  return { fillers: fillers.filter((f, i) => names.indexOf(f.blank) === i), sentence: fillSentence(t.text, by) };
 }

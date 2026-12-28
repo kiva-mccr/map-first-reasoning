@@ -49,13 +49,16 @@ function* solveSteps(map, p, how = {}) {
   while (!th.done) yield* hopSteps(map, th, how);
   return yield* settleSteps(map, th, how);
 }
+const RECENT = 0.4; // how much the latest try counts in a puzzle's recent share
 /* practice: for each puzzle, its recent share of right first tries, how often it was tried, and when it was last
    tried. */
 function noteTry(map, th, model) {
   const id = th.puzzle.id;
   const right = isRight(th) ? 1 : 0;
   const was = map.practice[id];
-  map.practice[id] = was ? [was[0] + 0.4 * (right - was[0]), was[1] + 1, map.puzzlesSeen] : [right, 1, map.puzzlesSeen];
+  map.practice[id] = was
+    ? [was[0] + RECENT * (right - was[0]), was[1] + 1, map.puzzlesSeen]
+    : [right, 1, map.puzzlesSeen];
   if (map.lesson) noteLesson(map, th.puzzle, right);
   if (model) map.raisedWith[model] = (map.raisedWith[model] ?? 0) + 1;
 }
@@ -64,6 +67,7 @@ function noteTry(map, th, model) {
    is random, so the map does not get stuck on a puzzle the model cannot do, or forget one it could. "capped" is worst
    first, but a failing puzzle waits 12 puzzles for each time it was tried, up to 48, so that a few of them cannot take
    over. */
+const WORST = { any: 0.25, rest: 12, times: 4, failing: 0.5 };
 let dealt = null;
 function nextPick(map, puzzles, how) {
   const n = map.puzzlesSeen;
@@ -77,12 +81,13 @@ function nextPick(map, puzzles, how) {
   if (how !== 'worst' && how !== 'capped') return dealt.list[n % puzzles.length];
   const untried = dealt.list.find(p => !map.practice[p.id]);
   if (untried) return untried;
-  if (chance(map.seed, 8111, n) < 0.25) return puzzles[Math.floor(chance(map.seed, 8112, n) * puzzles.length)];
+  if (chance(map.seed, LUCK.worst, n) < WORST.any)
+    return puzzles[Math.floor(chance(map.seed, LUCK.worstPick, n) * puzzles.length)];
   const rested =
     how === 'capped'
       ? puzzles.filter(p => {
           const [right, tries, at] = map.practice[p.id];
-          return n - at >= (right < 0.5 ? 12 * Math.min(4, tries) : 0);
+          return n - at >= (right < WORST.failing ? WORST.rest * Math.min(WORST.times, tries) : 0);
         })
       : [];
   return [...(rested.length ? rested : puzzles)].sort(

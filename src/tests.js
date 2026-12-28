@@ -35,7 +35,7 @@ async function raise(seed, puzzles, who, note = () => {}) {
 async function probe(map, puzzles, who, note = () => {}) {
   const out = [];
   for (const [i, p] of puzzles.entries()) {
-    map.puzzlesSeen = 5000 + i;
+    map.puzzlesSeen = TEST_FROM + i;
     out.push(await think(map, p, who, { learning: false }));
     note(`puzzle ${i + 1} of ${puzzles.length}`);
   }
@@ -349,7 +349,7 @@ const raiseQuick = (seed, puzzles, passes, opts) => {
 const probeQuick = (m, puzzles, how) => {
   const seen = m.puzzlesSeen;
   const out = puzzles.map((p, i) => {
-    m.puzzlesSeen = 5000 + i;
+    m.puzzlesSeen = TEST_FROM + i;
     return solve(m, p, { ...how, learning: false });
   });
   m.puzzlesSeen = seen;

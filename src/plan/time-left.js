@@ -31,11 +31,12 @@ const usualIn = (size, how, part) =>
   USUAL[how.fills !== 'stuck' ? 'every' : size.test < 60 ? 'few' : how.starter === 'all' ? 'big' : 'many'][
     SLOTS.indexOf(slotOf(part))
   ];
-/* Seconds a request on the laptop that the past jobs ran on. The first two were measured, the others are guessed from
-   the size of the model. */
-const REQUEST = { 'Qwen3-0.6B': 1.7, 'Qwen3-1.7B': 4.3, 'Llama-3.2-1B-Instruct': 3, 'Qwen3.5-2B': 6 };
-const SAVING = 0.065;
-const TABLE = 0.01;
+/* Seconds a request on the laptop that the past jobs ran on. In models.json the first two were measured, the others are
+   guessed from the size of the model. */
+const REQUEST = Object.fromEntries(/*{{src/models.json}}*/.map(m => [m.id, m.seconds]));
+const REQUEST_ELSE = 4.3; // for a model that is not in the list
+const SAVING = 0.065; // seconds of thinking and saving a puzzle, with a model
+const TABLE = 0.01; // and without one
 /* Writes down one puzzle, or several of the table's: how many requests it made and what they took, and what the rest
    took. */
 function timeIt(job, i, map, part, { took, asked = 0, seconds = 0 }) {
@@ -77,7 +78,7 @@ function secondsIn(job, own, others) {
   const table = job.model === 'none';
   const rest0 = table ? TABLE : SAVING;
   const alike = others.filter(p => p && (p.model === 'none') === table);
-  const usual = p => REQUEST[p.model] ?? REQUEST['Qwen3-1.7B'];
+  const usual = p => REQUEST[p.model] ?? REQUEST_ELSE;
   const asked = alike.findLast(p => p.asked[1] >= 10);
   const rest = alike.findLast(p => p.rest[1] >= 20);
   const mix = ([s, n] = [0, 0], by) => (s + 20 * by) / (n + 20);

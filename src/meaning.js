@@ -15,7 +15,6 @@ const MEANING = (() => {
   );
   const STARTERS =
     /^(The|If|Every|Then|A|An|When|Whenever|Once|As|Each|Any|Inside|Nothing|Everything|According|Some|Few|No) /;
-  const cap = s => s.replace(/^./, c => c.toUpperCase());
   const namesOf = lines =>
     new Set(lines.flatMap(s => s.replace(STARTERS, '').match(/\b[A-Z][a-z]+/g) ?? []).map(w => w.toLowerCase()));
   /* Cuts a line into its parts and the words between them. A part is a name, a thing ("the red cup"), a kind ("a hen"),

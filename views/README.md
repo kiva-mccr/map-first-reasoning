@@ -27,7 +27,7 @@ All lines of a layer are one mesh of flat ribbons in one draw call; the graphics
 
 The graphics chip is shared with the language model, so the map draws nothing unless something moves. `wake()` starts the drawing and it stops by itself. The breathing ring is a page element laid over the map, so it moves while the map rests. A step or number is painted again only when it looks different: whatever changes its look must be in its `as` line.
 
-While the map alone solves puzzles as fast as it can, `runFast` in `src/ui.js` thinks in turns of 8 ms and draws the page every 400 ms. During such a run new strengths move the steps at most once every 6 seconds, and only when they add up to a real change. The last move comes right when the run ends, so nothing shifts later. `node views/check-updates.cjs dist/thought-map.html` checks this.
+While the map alone solves puzzles as fast as it can, `runFast` in `src/ui/controls.js` thinks in turns of 8 ms and draws the page every 400 ms. During such a run new strengths move the steps at most once every 6 seconds, and only when they add up to a real change. The last move comes right when the run ends, so nothing shifts later. `node views/check-updates.cjs dist/thought-map.html` checks this.
 
 While a queue runs, Follow, the wire and the soup's spreading rest. If the queue uses a language model, the map also draws only a few times a second (`doze`) and steps move to new places at most every 24 seconds, because the model needs the same chip. `check-window.cjs` counts the pictures.
 
@@ -45,7 +45,7 @@ Only the first drawing of a map is put in place at once. After that, steps glide
 
 ## Live thinking
 
-What is on screen while a step is being worked on is `live` in `src/ui.js`, with its look in `live.css`. It only reads and draws, and nothing waits for it.
+What is on screen while a step is being worked on is `live` in `src/ui/live.js`, with its look in `live.css`. It only reads and draws, and nothing waits for it.
 
 ## Holding still, newest thought first
 

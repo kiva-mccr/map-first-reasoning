@@ -1,0 +1,73 @@
+# How the code fits together
+
+For whoever changes the code next, a person or an LLM. The rules for a change are in [CLAUDE.md](../CLAUDE.md), and how to build and test is in the [README](../README.md).
+
+## One page, made of parts
+
+`npm run build` joins everything into one HTML file, `dist/thought-map.html`. A part goes in wherever a file names it, as in `/*{{src/engine.js}}*/`. That is plain text put in place, done by `read()` in `parts.mjs`, and it has three effects:
+
+- There are no imports. A file sees every name that was written before it, and some files start inside a function of the file that names them.
+- The order in the parent file matters. A constant must come before the first line that runs with it.
+- A part can be data. A `.json` file stands where a value would.
+
+`src/page.html` names the largest parts in order. The engine and the tests need no browser, so Node runs the same text: `new Function(read('src/engine.js') + 'return { newMap, solve };')()`.
+
+## What happens to one puzzle
+
+1. `startThread` (`engine/thread.js`) writes the story and the question as the first lines.
+2. `options` (`engine/choose.js`) lists the steps that are possible now and how strongly the map pulls to each. A bit of luck is added, and the strongest wins.
+3. The blanks of that step are filled: from the puzzle table (Solo), by the LLM (Duo), or from the map's memory, with the LLM only when it is stuck (Lifeline).
+4. `hop.js` adds the line to the thread. Steps 2 to 4 repeat until a step gives an answer or `SET.maxHops` is reached.
+5. `learn` (`engine/learn.js`) moves the strength of every link and word that was used, by how surprising the result was.
+6. Now and then the map grows patterns (`grow.js`), practises on a puzzle it made up (`dream.js`), or is looked at by the coach (`coach.js`).
+
+`solveSteps` in `engine/solve.js` runs all of this. It is a generator that stops at every request, so the same code works at once with the table and slowly with an LLM.
+
+## Where things are
+
+| To change | Look in |
+| --- | --- |
+| A number or rule of the map | `src/engine/settings.js` |
+| The steps, their sentences and blanks | `src/engine/steps.js` |
+| How a step is chosen | `src/engine/choose.js`, `strength.js`, `feelings.js` |
+| What an answer teaches | `src/engine/learn.js` |
+| Growing patterns | `src/engine/grow.js` |
+| What the LLM is told and how its reply is read | `src/engine/requests.js` |
+| When the LLM is asked, notes, lessons | `src/helper.js` |
+| Worked examples and how they are recalled | `src/memory/` |
+| Which models there are, their size and speed | `src/models.json` |
+| The menus and the presets of 1.7 and 2.1 | `src/ui/switches.js`, `src/page.html` |
+| The named setups, such as Lifeline | `src/setups.js` |
+| Running, drawing and controls of the page | `src/ui/` |
+| The 3D map | `views/`, explained in [views/README.md](../views/README.md) |
+| The queue: running, showing, plans | `src/queue/` |
+| What a plan may hold, time left, results | `src/plan.js`, `src/plan/` |
+| The tests on the page | `src/tests.js`, `src/tests/` |
+
+## To add something
+
+**A switch.** Put the setting in `SET` (`engine/settings.js`) with the old rule as its value. Add its menu to `page.html` and one line to `SWITCH` in `ui/switches.js`, then its value in all three presets there: the page's own choice under `here`, the old rule under 1.7 and 2.1. If only some setups use it, name it in `STUCK_ONLY`, `MODEL_ONLY` or `TABLE_ONLY`. If it changes how many requests a puzzle takes, name it in `MUCH` or `SLIGHT` in `plan/time-left.js`. Then run `node test/same.mjs`.
+
+**A step.** Add it to `engine/steps.js`, a place on the 2D map in `SPOT` (`ui.js`), its plain wording in `plain.js`, and finished examples for the LLM in `SHOWN` (`engine/requests.js`).
+
+**A model.** Add a line to `models.json`. The web library must know the model by that id.
+
+**A use of luck.** Add a number of its own to `LUCK` in `engine/map.js`.
+
+**A test.** One on the page goes in `src/tests.js`, or in `src/tests/table.js` if it needs thousands of puzzles. A file `test/*.mjs` or `views/check-*.cjs` is found by its name.
+
+## What must not change by accident
+
+- **The same seed gives the same map.** All luck comes from `chance(seed, ...)`. An extra call does no harm, but a changed number changes every result.
+- **Old maps still open.** `loadMap` reads every version in `READS`. What a map stores is checked on the way in, never trusted.
+- **`VERSION` belongs to saved work.** A queue job that is under way starts again if it changes, so it only changes with a release.
+
+## Fixed on purpose
+
+Some lists name steps or words one by one: `stem` in `engine/requests.js`, `CLAIM` in `memory.js`, the wordings in `plain.js`, and lists of steps such as `CROWD`, `CLAUSE`, `SPENT` and `ONWARD`. They say what those particular steps mean. Making them general would change what the maps learn, so that is an experiment with a switch, not a clean-up.
+
+## Where the time goes
+
+With an LLM, nearly all of it goes to the requests, so fewer or shorter requests are what helps. Without one, it goes to filling the blanks of every possible step, and to trying out patterns on saved puzzles. These keep what they worked out, each for a reason given beside it: `keep` and `keepText` in `engine/words.js`, `askText` in `strength.js`, `lifted` in `learn.js`, and the early stop of `replay` in `grow.js`.
+
+The trials in `experiments/` that swap out exact lines of the engine use its text from release 2.16, through `experiments/engine-2.16.mjs`, so a clean-up does not break them.
