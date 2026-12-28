@@ -65,58 +65,95 @@ function nextSide(runs, job, size, spent) {
   if (job.hours && least && did.every(d => d === least) && least % size.map === 0 && spent >= job.hours * 3600) return -1;
   return did.indexOf(least);
 }
-/* The time left. A puzzle costs very different amounts in different parts of a job: a new map asks the model a lot in its first round and
-   hardly at all later, and it asks again when it meets new puzzles. So each side has its own cost for the first round, the second, the
-   later ones, the test and the new puzzles. A part starts at a usual cost and moves to what was timed as puzzles come in; how the timed
-   parts compare with their usual costs moves the others. job.times holds { part: [seconds, puzzles] } for each side. */
-const PARTS = ['one', 'two', 'later', 'test', 'fresh'], costs = (...list) => Object.fromEntries(PARTS.map((p, i) => [p, list[i]]));
-/* Seconds a puzzle. With help only when stuck, from the runs on a laptop with Qwen3 1.7B: on the short stories, and on everything with
-   a memory that starts with all the examples (big) or fewer. Sides often ask the same thing, and only the first to ask pays for it. */
-const USUAL = { table: costs(.01, .01, .01, .01, .01), model: costs(40, 40, 40, 40, 40), few: costs(2.5, .5, .5, .3, 1.5), big: costs(1.5, 1.2, 1, .7, 1.2), many: costs(8, 5, 2, 2, 8) };
-const usualIn = (job, size, side) => job.model === 'none' ? USUAL.table : side.settings.fills !== 'stuck' ? USUAL.model : size.test < 60 ? USUAL.few : side.settings.starter === 'all' ? USUAL.big : USUAL.many;
-const partOf = (at, size) => at.part === 'first' ? PARTS[Math.min(2, Math.floor(at.at / size.test))] : at.part;
-function timeIt(job, i, part, seconds) { const t = ((job.times ??= [])[i] ??= {})[part] ??= [0, 0]; t[0] += seconds; t[1]++; }
-/* What a puzzle costs, and the share of that number that is still a guess. */
-function costIn(job, size, i, part) {
-  const usual = usualIn(job, size, job.sides[i]), times = job.times?.[i] ?? {}, base = 10 * usual.one, [took, meant] = Object.entries(times).reduce(([a, b], [p, [s, n]]) => [a + s, b + n * usual[p]], [base, base]), [s, n] = times[part] ?? [0, 0];
-  /* A side that hardly asks in practice may still ask about puzzles it never met, so for those the comparison counts only in part. */
-  const pull = part === 'fresh' ? Math.sqrt(took / meant) : took / meant;
-  return { cost: (s + 8 * usual[part] * pull) / (n + 8), guess: 8 / (n + 8) };
+/* The time left. Nearly all the time goes to new requests to the model, and a request takes about as long whatever the setup. So the guess is
+   the requests still to come, times the seconds a request takes on this computer, and the little that thinking and saving take for each puzzle.
+   How many requests a puzzle needs depends on the setup, the puzzles and the part of the job. It is guessed from past jobs, most of all from
+   those with a similar setup, and then follows what the job itself shows. Past jobs are the finished ones in the queue and a table that comes
+   with the page, for a queue that is still empty. The replay of real runs behind all this is in experiments/time-left. */
+const PAST = /*{{src/past-requests.json}}*/;
+/* A part is a round of practice, 0 for the first, or 'test' or 'fresh'. */
+const partOf = (at, size) => at.part === 'first' ? Math.floor(at.at / size.test) : at.part, slotOf = part => typeof part === 'number' ? Math.min(2, part) : part;
+const jobParts = (job, size) => [...Array.from({ length: job.passes }, (_, k) => [k, size.test]), ['test', size.test], ['fresh', size.fresh]];
+const doneAt = (map, part, size) => !map ? 0 : typeof part === 'number' ? Math.max(0, Math.min(size.test, map.first.length - part * size.test)) : map[part].length;
+/* Requests a puzzle when nothing is known: rounds one, two and later, the test, the new puzzles. */
+const USUAL = { every: [9, 9, 9, 9, 9], few: [.6, .12, .12, .07, .35], big: [.35, .28, .23, .16, .28], many: [1.9, 1.2, .5, .5, 1.9] }, SLOTS = [0, 1, 2, 'test', 'fresh'];
+const usualIn = (size, how, part) => USUAL[how.fills !== 'stuck' ? 'every' : size.test < 60 ? 'few' : how.starter === 'all' ? 'big' : 'many'][SLOTS.indexOf(slotOf(part))];
+/* Seconds a request on the laptop that the past jobs ran on. The first two were measured, the others are guessed from the size of the model. */
+const REQUEST = { 'Qwen3-0.6B': 1.7, 'Qwen3-1.7B': 4.3, 'Llama-3.2-1B-Instruct': 3, 'Qwen3.5-2B': 6 }, SAVING = .065, TABLE = .01;
+/* Writes down one puzzle, or several of the table's: how many requests it made and what they took, and what the rest took. */
+function timeIt(job, i, map, part, { took, asked = 0, seconds = 0 }) {
+  const cell = (((job.asks ??= [])[i] ??= [])[map] ??= {})[part] ??= [0, 0], pace = job.pace ??= { asked: [0, 0], rest: [0, 0] }; cell[0] += asked; cell[1]++;
+  const add = (t, s, n, most) => { t[0] += s; t[1] += n; if (t[1] > most) { t[0] *= .9; t[1] *= .9; } };          // what was long ago fades, because a computer may slow down
+  if (asked) add(pace.asked, seconds, asked, 300); add(pace.rest, Math.max(0, took - seconds), 1, 3000);
 }
-/* How many puzzles a map still has in each part. */
-function restOf(map, size) {
-  const n = size.test, done = map?.first.length ?? 0;
-  return [Math.max(0, n - done), Math.max(0, Math.min(2 * n, size.practice) - Math.max(n, done)), Math.max(0, size.practice - Math.max(2 * n, done)), n - (map?.test.length ?? 0), size.fresh - (map?.fresh.length ?? 0)];
+/* What a job shows of this computer's pace: { model, asked: [seconds, requests], rest }, or null. A job from an older page has only its maps to tell. */
+function paceOf(job, runs) {
+  if (job.kind === 'speed') return job.result ? { model: job.model, asked: [30 * (job.result.use ? job.result.remembering : job.result.today), 30], rest: [0, 0] } : null;
+  if (job.pace?.asked[1] >= 10) return { model: job.model, ...job.pace };
+  const maps = runs.flatMap(r => r.maps), sum = k => maps.reduce((n, m) => n + (m[k] ?? 0), 0), asked = [sum('seconds'), sum('asked')], rest = job.pace?.rest ?? [0, 0]; return asked[1] || rest[1] ? { model: job.model, asked, rest } : null;
 }
-/* Returns { left, loose }: the seconds left up to the time limit, in whole rounds of maps, and how far off that may be either way. */
-function secondsLeft(runs, job, size, spent, costOf = (i, part) => costIn(job, size, i, part)) {
-  const k = PARTS.map(p => job.sides.map((_, i) => costOf(i, p))), begun = Math.max(...runs.map(r => r.maps.length)); let left = 0, guess = 0;
-  const add = map => i => restOf(map, size).forEach((c, p) => { const by = c * k[p][i].cost; left += by; guess += by * k[p][i].guess; });
-  for (let m = 0; m < begun; m++) runs.forEach((r, i) => add(r.maps[m])(i));
-  for (let m = begun; m < job.maps && !(job.hours && (begun || left) && spent + left >= job.hours * 3600); m++) runs.forEach((_, i) => add(null)(i));
-  return { left, loose: .1 * left + .4 * guess };
+/* Seconds a request and seconds of the rest for a job, from its own pace and from the others', newest last. */
+function secondsIn(job, own, others) {
+  const table = job.model === 'none', rest0 = table ? TABLE : SAVING, alike = others.filter(p => p && (p.model === 'none') === table), usual = p => REQUEST[p.model] ?? REQUEST['Qwen3-1.7B'];
+  const asked = alike.findLast(p => p.asked[1] >= 10), rest = alike.findLast(p => p.rest[1] >= 20), mix = ([s, n] = [0, 0], by) => (s + 20 * by) / (n + 20);
+  return { request: mix(own?.asked, asked ? asked.asked[0] / asked.asked[1] * usual(job) / usual(asked) : usual(job)), rest: mix(own?.rest, rest ? rest.rest[0] / rest.rest[1] : rest0) };
 }
-/* The three stages of the map being raised now: { name, done, of, left, loose }, counting the side that is furthest behind. */
-function stagesOf(runs, job, size, costOf = (i, part) => costIn(job, size, i, part)) {
+/* The rows of a job for later guesses: { model, set, passes, how, part, map, asked, of }. */
+const rowsOf = job => job.model === 'none' ? [] : (job.asks ?? []).flatMap((maps, i) => (maps ?? []).flatMap((parts, map) => Object.entries(parts ?? {}).map(([part, [asked, of]]) => ({ model: job.model, set: job.puzzles, passes: job.passes, how: job.sides[i].settings, part: isNaN(part) ? part : +part, map, asked, of }))));
+const past0 = () => PAST.flatMap(({ set, how, later, parts }) => Object.entries(parts).map(([part, [asked, of]]) => ({ set, how, part: isNaN(part) ? part : +part, map: later ? 1 : 0, asked, of })));
+/* Some switches change how much is asked a lot, others a little. */
+const MUCH = ['fills', 'starter', 'thinking', 'lessons', 'coach'], SLIGHT = ['hormone', 'curious', 'settled', 'askmore', 'story', 'notes', 'patterns', 'kin', 'idle', 'dream'];
+const likeness = (a, b) => [[MUCH, .03], [SLIGHT, .6]].reduce((w, [list, by]) => list.reduce((n, k) => (a[k] ?? 'off') === (b[k] ?? 'off') ? n : n * by, w), 1);
+/* Requests a puzzle for one side, map and part, before the job has shown anything. An answer is saved the first time, so what an earlier job did in just the same way costs next to nothing. */
+function expected(job, size, i, map, part, past) {
+  const how = job.sides[i].settings, same = h => h.model === job.model && h.set === job.puzzles && h.part === part && h.map === map && (typeof part === 'number' || h.passes === job.passes) && Object.keys(how).every(k => h.how[k] === undefined || h.how[k] === how[k]);
+  if (past.some(same)) return .01; let asked = 6 * usualIn(size, how, part), of = 6;
+  for (const h of past) {
+    if (slotOf(h.part) !== slotOf(part)) continue;
+    const w = likeness(how, h.how) * (h.set === job.puzzles ? 1 : (h.set === 'short') !== (job.puzzles === 'short') ? .01 : .3) * (h.map > 0 === map > 0 ? 1 : .4) * (h.part === part ? 1 : .3); asked += w * h.asked; of += w * h.of;
+  }
+  return asked / of;
+}
+/* Returns cost(side, map, part): the seconds a puzzle takes there. first(side, map, part) is what expected() says, which the page keeps. */
+function costsIn(job, size, runs, { request, rest }, first) {
+  if (job.model === 'none') return () => rest;
+  const KEEP = 30, seen = runs.map((r, i) => r.maps.reduce(([a, b], m, k) => [a + (m.asked ?? 0), b + jobParts(job, size).reduce((n, [part]) => { const d = doneAt(m, part, size); return d ? n + d * first(i, k, part) : n; }, 0)], [0, 0])), all = seen.reduce(([a, b], [c, d]) => [a + c, b + d], [KEEP, KEEP]);
+  return (i, map, part) => {
+    const pull = (seen[i][0] + KEEP * all[0] / all[1]) / (seen[i][1] + KEEP), [asked, of] = job.asks?.[i]?.[map]?.[part] ?? [0, 0];
+    /* A side that hardly asks in practice may still ask about puzzles it never met, so for those the comparison counts only in part. */
+    return rest + request * (asked + KEEP * first(i, map, part) * (part === 'fresh' ? Math.sqrt(pull) : pull)) / (of + KEEP);
+  };
+}
+/* How far off a guess usually is, as a share of it: a lot for a job that has not begun, little near the end. From the replayed runs. */
+const offBy = done => Math.max(.08, .55 * (1 - done) ** .7);
+/* Returns { left, loose }: the seconds left up to the time limit, in whole rounds of maps, and how far off that usually is. */
+function secondsLeft(runs, job, size, spent, cost) {
+  const begun = Math.max(...runs.map(r => r.maps.length)), parts = jobParts(job, size); let left = 0;
+  const add = k => runs.forEach((r, i) => { for (const [part, of] of parts) { const more = of - doneAt(r.maps[k], part, size); if (more > 0) left += more * cost(i, k, part); } });
+  for (let k = 0; k < job.maps && (k < begun || !(job.hours && (begun || left) && spent + left >= job.hours * 3600)); k++) add(k);
+  return { left, loose: left * offBy(spent / (spent + left || 1)) };
+}
+/* Several jobs together. Their misses partly cancel out, but not wholly, because a guess that is off for one is often off for the next. */
+function together(list) {
+  const sum = f => list.reduce((n, e) => n + f(e), 0), loose = sum(e => e.loose); return { left: sum(e => e.left), loose: Math.sqrt(.75 * sum(e => e.loose ** 2) + .25 * loose ** 2) };
+}
+/* The three stages of the map being raised now: { name, done, of, left }, counting the side that is furthest behind. */
+function stagesOf(runs, job, size, cost) {
   const now = Math.min(job.maps, ...runs.map(r => r.maps.length - (r.maps.length && doneIn(r.maps.at(-1)) >= size.map ? 0 : 1)).map(k => Math.max(0, k) + 1)), maps = runs.map(r => r.maps[now - 1]);
-  return { map: now, stages: [['Practice', 'first', size.practice, [0, 1, 2]], ['Test on practised puzzles', 'test', size.test, [3]], ['Puzzles it never practised', 'fresh', size.fresh, [4]]].map(([name, part, of, which]) => {
-    let left = 0, guess = 0; maps.forEach((m, i) => { const rest = restOf(m, size); for (const p of which) { const { cost, guess: g } = costOf(i, PARTS[p]); left += rest[p] * cost; guess += rest[p] * cost * g; } });
-    return { name, part, of, done: Math.min(...maps.map(m => m?.[part].length ?? 0)), left, loose: .1 * left + .4 * guess };
-  }) };
+  return { map: now, stages: [['Practice', 'first', size.practice], ['Test on practised puzzles', 'test', size.test], ['Puzzles it never practised', 'fresh', size.fresh]].map(([name, key, of]) => ({
+    name, part: key, of, done: Math.min(...maps.map(m => m?.[key].length ?? 0)),
+    left: maps.reduce((n, m, i) => n + jobParts(job, size).filter(([p]) => (typeof p === 'number' ? 'first' : p) === key).reduce((s, [p, all]) => { const more = all - doneAt(m, p, size); return more > 0 ? s + more * cost(i, now - 1, p) : s; }, 0), 0)
+  })) };
 }
-/* The range on show stays put, and only runs down with the clock, until the best guess leaves it or it could be much narrower. */
+/* The time on show only runs down with the clock, until the best guess has moved well away from it. late is the time that nine runs in ten should make. */
 function steady(was, { left, loose }, spent) {
-  if (was) { const ran = spent - was.spent, lo = was.lo - ran, hi = was.hi - ran; if (left >= lo && left <= hi && hi - lo <= 3 * loose + 60) return { lo, hi, spent }; }
-  return { lo: left - loose, hi: left + loose, spent };
+  const late = by => by * Math.exp(1.28 * loose / (left || 1)); if (was) { const by = was.left - (spent - was.spent); if (by > 0 && Math.abs(left - by) <= .12 * left + 30) return { left: by, late: late(by), spent }; }
+  return { left, late: late(left), spent };
 }
 const clock = s => s < 60 ? 'under a minute' : s < 3600 ? `${Math.round(s / 60)} min` : s < 36000 ? `${Math.floor(Math.round(s / 60) / 60)} h${Math.round(s / 60) % 60 ? ` ${Math.round(s / 60) % 60} min` : ''}` : `${Math.round(s / 3600)} hours`;
 /* Whole steps that suit the size, so the words change now and then instead of all the time. */
-const stepFor = s => s < 600 ? 60 : s < 3600 ? 300 : s < 18000 ? 900 : 3600, tidy = (s, how = Math.round) => how(s / stepFor(s)) * stepFor(s);
-function endsOf({ lo, hi }) { const by = stepFor(hi); return [Math.max(0, Math.floor(lo / by) * by), Math.ceil(hi / by) * by]; }
-function rangeSay(range) {
-  const [a, b] = endsOf(range); if (range.hi < 60) return 'Under a minute left'; if (!a) return `Under ${clock(b)} left`; if (a === b) return `About ${clock(b)} left`;
-  return b < 3600 ? `${a / 60} to ${b / 60} min left` : b >= 36000 && a >= 36000 ? `${a / 3600} to ${b / 3600} hours left` : `${clock(a)} to ${clock(b)} left`;
-}
+const stepFor = s => s < 600 ? 60 : s < 3600 ? 300 : s < 18000 ? 900 : 3600, tidy = s => Math.round(s / stepFor(s)) * stepFor(s);
+const leftSay = s => tidy(s) < 60 ? 'Under a minute left' : `About ${clock(tidy(s))} left`;
 
 /* ----- what came out ----- */
 const shareOf = bits => bits.length ? [...bits].filter(b => b === '1').length / bits.length : 0;

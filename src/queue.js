@@ -5,7 +5,7 @@ const RULES = Object.keys(SWITCH).filter(id => !(id in SIDES.table) || id === 's
 const shelf = makeStore('thought-map-queue', db => { for (const name of ['state', 'runs', 'log']) db.createObjectStore(name); });
 const HELD_BACK = ['story', 'wording', 'mix'].flatMap(HELD), newFor = set => ({ short: FRESH, thinking: THINKING.held, both: [...HELD_BACK, ...THINKING.held] })[set] ?? HELD_BACK;
 const sizesOf = job => sizeOf(job, SETS[job.puzzles][1].length, newFor(job.puzzles).length);
-const REQUEST = 4.2, SPEED = /*{{src/speed-requests.json}}*/;       // seconds a request, before this computer has been timed
+const SPEED = /*{{src/speed-requests.json}}*/;
 let jobs = [], runs = {}, keeps = {}, look1 = null, queueNote = '';
 const waiting = () => jobs.find(j => !j.over), keyOf = (job, side) => job.id + '|' + side;
 const inQueue = () => running === 'queue';
@@ -49,7 +49,7 @@ const works = id => keeps[id] !== false, mayRemember = () => inQueue() && waitin
 const early = job => job.kind === 'compare' && job.model !== 'none' && job.spent > 0 && (job.kept ? !works(job.model) : !!keeps[job.model]) && !seenRuns(job).some(r => r.maps.some(m => doneIn(m) === sizesOf(job).map));
 /* A job saved by an older page knows nothing of newer switches. They get their usual setting, never the one chosen by hand. */
 const fillIn = job => { for (const s of job.sides ?? []) s.settings = { ...planRules.fill(job.model, 'here'), ...s.settings }; };
-async function startOver(job) { for (const i of job.sides?.keys() ?? []) { delete runs[keyOf(job, i)]; await shelf.run('runs', 'readwrite', s => s.delete(keyOf(job, i))); } job.spent = 0; delete job.times; delete job.form; }
+async function startOver(job) { for (const i of job.sides?.keys() ?? []) { delete runs[keyOf(job, i)]; await shelf.run('runs', 'readwrite', s => s.delete(keyOf(job, i))); } job.spent = 0; delete job.asks; delete job.pace; delete job.form; }
 async function dropModel() { try { await engine?.unload(); } catch { /* it may be gone already */ } engine = null; modelId = null; }
 
 /* One puzzle for one side. Practice teaches the map. The test and the new puzzles do not, and each has its own fixed luck: luck follows
@@ -86,18 +86,20 @@ async function tablePuzzle(job, i, run, at) {
 }
 async function runCompare(job) {
   const size = sizesOf(job), live1 = job.sides.map((_, i) => wake(runs[keyOf(job, i)] ?? blankRun())), table = job.model === 'none'; Object.defineProperty(job, 'live', { value: live1, configurable: true, enumerable: false });
-  const ask = table ? null : loaded(live.text); if (table) live.stop(); else live.start(); let i, drawn = 0, side = 0, turned = performance.now(), savedLast = performance.now();
+  const ask = table ? null : loaded(live.text); if (table) live.stop(); else live.start(); let i, drawn = 0, side = 0, t0, turned = performance.now(), savedLast = performance.now();
   const store1 = async () => { savedLast = performance.now(); for (const k of live1.keys()) await keepRun(job, k, live1[k]); await saveJobs(); };
   try {
     while ((i = nextSide(live1, job, size, job.spent)) >= 0) {
-      if (!alive()) throw new Stopped(); const t0 = performance.now();
+      if (!alive()) throw new Stopped(); if (table) t0 = performance.now(); else t0 ??= performance.now();
       if (table) {
-        const did = []; let more = 0; do { const at = nextIn(live1[i], job, size); await tablePuzzle(job, i, live1[i], at); did.push([i, partOf(at, size)]); i = nextSide(live1, job, size, job.spent); } while (i >= 0 && (performance.now() - t0 < TURN || performance.now() - drawn > PACE && shownSide !== side && ++more < job.sides.length));      // the page follows one side for a while, so it does not flicker between them
-        if (performance.now() - drawn > PACE) { draw(); drawQueue(); drawn = performance.now(); if (drawn - turned > 6000) { side = (side + 1) % job.sides.length; turned = drawn; } } await nextTurn(); const took = (performance.now() - t0) / 1000; job.spent += took; for (const [side, part] of did) timeIt(job, side, part, took / did.length);
+        const did = []; let more = 0; do { const at = nextIn(live1[i], job, size); await tablePuzzle(job, i, live1[i], at); did.push([i, at.map, partOf(at, size)]); i = nextSide(live1, job, size, job.spent); } while (i >= 0 && (performance.now() - t0 < TURN || performance.now() - drawn > PACE && shownSide !== side && ++more < job.sides.length));      // the page follows one side for a while, so it does not flicker between them
+        if (performance.now() - drawn > PACE) { draw(); drawQueue(); drawn = performance.now(); if (drawn - turned > 6000) { side = (side + 1) % job.sides.length; turned = drawn; } } await nextTurn(); const took = (performance.now() - t0) / 1000; job.spent += took; for (const d of did) timeIt(job, ...d, { took: took / did.length });
         if (performance.now() - savedLast > 3000) { await store1(); await backUp(); }
       } else {
-        const at = nextIn(live1[i], job, size); await modelPuzzle(job, i, live1[i], at, ask); const took = (performance.now() - t0) / 1000; job.spent += took; timeIt(job, i, partOf(at, size), took); await keepRun(job, i, live1[i]); await saveJobs();
-        drawQueue(); await backUp();
+        const at = nextIn(live1[i], job, size), before = live1[i].maps[at.map] ?? {}, asked = before.asked ?? 0, seconds = before.seconds ?? 0; await modelPuzzle(job, i, live1[i], at, ask); await keepRun(job, i, live1[i]);
+        /* The clock runs on from puzzle to puzzle, so saving and drawing count too. A backup is not part of any puzzle. */
+        const m = live1[i].maps[at.map], now = performance.now(), took = (now - t0) / 1000; t0 = now; job.spent += took; timeIt(job, i, at.map, partOf(at, size), { took, asked: m.asked - asked, seconds: m.seconds - seconds }); await saveJobs();
+        drawQueue(); const saved = performance.now(); await backUp(); t0 += performance.now() - saved;
       }
     }
     job.over = true;
@@ -148,21 +150,32 @@ $('qgo').onclick = async () => {
 function queueButton() { $('qgo').disabled = !inQueue() && (!!running || loading || !waiting()); $('qgo').textContent = inQueue() ? 'Pause' : jobs.some(j => j.spent) && waiting() ? 'Carry on' : 'Start'; $('ownmap').style.visibility = guest && !inQueue() ? '' : 'hidden'; }
 
 /* ----- what the queue shows ----- */
-const leftIn = job => { if (job.over) return { left: 0, loose: 0 }; if (job.kind !== 'speed') return secondsLeft(seenRuns(job), job, sizesOf(job), job.spent); const left = Math.max(20, 4 * SPEED.length * REQUEST - job.spent); return { left, loose: left * .3 }; };
-let range = null;           // the time left on show
+/* What the finished jobs say about the next ones. A guess before a job has shown anything is worked out once, and again when another job has finished. */
+let past = { of: -1, rows: [] }, firsts = new Map();
+function pastRows() { const over = jobs.filter(j => j.over && j.asks); if (past.of !== over.length) { past = { of: over.length, rows: [...over.flatMap(rowsOf), ...past0()] }; firsts = new Map(); } return past.rows; }
+function costOf(job) {
+  const rows = pastRows(), size = sizesOf(job), own = seenRuns(job), known = firsts.get(job.id) ?? firsts.set(job.id, new Map()).get(job.id);
+  const first = (i, map, part) => { const k = `${i}|${map}|${part}`; if (!known.has(k)) known.set(k, expected(job, size, i, map, part, rows)); return known.get(k); };
+  return costsIn(job, size, own, secondsIn(job, paceOf(job, own), jobs.filter(j => j !== job).map(j => paceOf(j, j.kind === 'speed' ? [] : seenRuns(j)))), first);
+}
+const leftIn = job => {
+  if (job.over) return { left: 0, loose: 0 }; if (job.kind !== 'speed') return secondsLeft(seenRuns(job), job, sizesOf(job), job.spent, costOf(job));
+  const all = 4 * SPEED.length, did = job.spent ? job.rows?.length ?? 0 : 0, left = Math.max(1, all - did) * (did ? job.spent / did : secondsIn(job, null, jobs.filter(j => j !== job).map(j => paceOf(j, j.kind === 'speed' ? [] : seenRuns(j)))).request); return { left, loose: left * .3 };
+};
+let shownTime = null;           // the time left on show
 const HUES = ['var(--side1)', 'var(--side2)', 'var(--side3)'];
 let shownJob = null, over1 = null;
 function drawQueue() {
-  const job = jobs.find(j => j.id === look1) ?? (inQueue() ? waiting() : null) ?? waiting() ?? jobs.at(-1), each = jobs.map(leftIn), left = each.reduce((n, e) => n + e.left, 0), loose = each.reduce((n, e) => n + e.loose, 0), spent = jobs.reduce((n, j) => n + j.spent, 0), now = waiting(); shownJob = job; queueButton();
-  range = now ? steady(range, { left, loose }, spent) : null; $('qleft').textContent = !jobs.length ? 'Nothing in the queue' : !now ? 'All done' : rangeSay(range);
-  const when = s => { const end = new Date(Math.round((Date.now() + s * 1000) / 3e5) * 3e5); return (end.toDateString() === new Date().toDateString() ? '' : end.toLocaleDateString([], { weekday: 'long' }) + ' ') + end.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }); }, ends = now ? endsOf(range).map(when) : [];
-  $('qdone').textContent = now ? inQueue() ? ends[0] === ends[1] ? `Done at about ${ends[0]}` : `Done between ${ends[0]} and ${ends[1]}` : 'You can pause at any time, or close the page. It carries on from there.' : '';
-  $('qfill').style.width = (range ? spent / (spent + Math.max(0, range.lo + range.hi) / 2) * 100 : jobs.length ? 100 : 0) + '%'; $('qnote').textContent = queueNote;
+  const job = jobs.find(j => j.id === look1) ?? (inQueue() ? waiting() : null) ?? waiting() ?? jobs.at(-1), each = new Map(jobs.map(j => [j, leftIn(j)])), spent = jobs.reduce((n, j) => n + j.spent, 0), now = waiting(); shownJob = job; queueButton();
+  shownTime = now ? steady(shownTime, together([...each.values()]), spent) : null; $('qleft').textContent = !jobs.length ? 'Nothing in the queue' : !now ? 'All done' : leftSay(shownTime.left);
+  const when = s => { const end = new Date(Math.round((Date.now() + s * 1000) / 3e5) * 3e5); return (end.toDateString() === new Date().toDateString() ? '' : end.toLocaleDateString([], { weekday: 'long' }) + ' ') + end.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }); }, ends = now ? [when(shownTime.left), when(shownTime.late)] : [];
+  $('qdone').textContent = now ? inQueue() ? ends[0] === ends[1] ? `Done at about ${ends[0]}` : `Done at about ${ends[0]}, likely by ${ends[1]}` : 'You can pause at any time, or close the page. It carries on from there.' : '';
+  $('qfill').style.width = (shownTime ? spent / (spent + shownTime.left || 1) * 100 : jobs.length ? 100 : 0) + '%'; $('qnote').textContent = queueNote;
   $('qlist').textContent = '';
   for (const j of jobs) {
     const li = make('li', j === job ? 'on' : ''), b = make('button', 'qjob'), begun = !j.over && j.spent > 0; b.setAttribute('aria-pressed', j === job); b.onclick = () => { look1 = look1 === j.id ? null : j.id; drawQueue(); };
     b.append(make('span', '', j.ask), make('small', '', j.over ? saysOf(j) : j === now && inQueue() ? 'Running' : begun ? 'Paused' : 'Waiting'));
-    li.append(make('span', 'qmark', j.over ? '✓' : j === now && inQueue() ? '●' : ''), b, make('span', 'soft', j.over ? clock(j.spent) : clock(tidy(leftIn(j).left))));
+    li.append(make('span', 'qmark', j.over ? '✓' : j === now && inQueue() ? '●' : ''), b, make('span', 'soft', j.over ? clock(j.spent) : clock(tidy(each.get(j).left))));
     const x = make('button', 'small', 'Remove'); x.setAttribute('aria-label', `Remove “${j.ask}”`); x.disabled = j === now && inQueue(); x.hidden = j.over || begun; x.onclick = () => { jobs = jobs.filter(o => o !== j); saveJobs(); drawQueue(); }; li.append(x); $('qlist').append(li);
   }
   $('qask').textContent = job?.ask ?? 'Paste a plan to begin'; $('qnums').textContent = ''; const compares = job?.kind === 'compare'; if (!compares) $('qmap').textContent = $('qstages').textContent = ''; $('qchart').style.visibility = compares ? '' : 'hidden'; $('queue').classList.toggle('brief', !jobs.some(j => j.kind === 'compare'));      // room for the numbers and curves only once a comparison is in the queue
@@ -174,11 +187,11 @@ function drawQueue() {
   drawCurves(job, got, size.practice); if (guest) drawScores();
 }
 /* Where the map on show stands, and what each stage still takes. */
-let stageRange = { key: '' };
+let stageShown = { key: '' };
 function drawStages(job, got, size) {
-  const { map: k, stages } = stagesOf(got, job, size), now = job.over ? -1 : stages.findIndex(s => s.done < s.of), key = `${job.id}|${k}|${now}`; if (stageRange.key !== key) stageRange = { key }; if (now >= 0) stageRange.range = steady(stageRange.range, stages[now], job.spent);
+  const { map: k, stages } = stagesOf(got, job, size, costOf(job)), now = job.over ? -1 : stages.findIndex(s => s.done < s.of), key = `${job.id}|${k}|${now}`; if (stageShown.key !== key) stageShown = { key }; if (now >= 0) stageShown.time = steady(stageShown.time, { left: stages[now].left, loose: 0 }, job.spent);
   $('qmap').textContent = job.over ? '' : `Map ${k} of ${job.maps}`; $('qstages').textContent = '';
-  stages.forEach((s, i) => { const li = make('li', i === now ? 'on' : ''), done = job.over || i < now || now < 0; li.append(make('span', '', s.name), make('small', '', done ? 'Done' : i === now ? `${s.done} of ${s.of}, ${rangeSay(stageRange.range).replace(/^[AU]/, x => x.toLowerCase()).replace(/ left$/, '')}` : `about ${clock(tidy(s.left)).replace('under a', 'a')}`)); $('qstages').append(li); });
+  stages.forEach((s, i) => { const li = make('li', i === now ? 'on' : ''), done = job.over || i < now || now < 0; li.append(make('span', '', s.name), make('small', '', done ? 'Done' : i === now ? `${s.done} of ${s.of}, ${leftSay(stageShown.time.left).replace(/^[AU]/, x => x.toLowerCase()).replace(/ left$/, '')}` : `about ${clock(tidy(s.left)).replace('under a', 'a')}`)); $('qstages').append(li); });
 }
 const saysOf = job => job.says ?? verdictOf(job, compare(seenRuns(job), sizesOf(job)), true);
 function drawCurves(job, got, length) {

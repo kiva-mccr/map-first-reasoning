@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { read } from '../parts.mjs';
 
-const Q = new Function(read('src/plan.js') + '\nreturn { readPlan, sizeOf, nextIn, nextSide, compare, verdictOf, curve, linesOf, testOf, stagesOf, timeIt, partOf, costIn, steady, rangeSay, secondsLeft, doneIn, callsSay, winners };')();
+const Q = new Function(read('src/plan.js') + '\nreturn { readPlan, sizeOf, nextIn, nextSide, compare, verdictOf, curve, linesOf, testOf, stagesOf, timeIt, partOf, paceOf, secondsIn, rowsOf, past0, expected, costsIn, together, steady, leftSay, secondsLeft, doneIn, callsSay, winners };')();
 const rules = {
   models: ['Qwen3-0.6B'], sets: ['all', 'short', 'worded'], modelSets: ['worded'], tableOnly: ['slips'], modelOnly: ['reading'],
   menus: { steps: ['few', 'first', 'all'], fade: ['none', 'all'], luck: ['0.25', '1'], slips: ['none', 'mixed'], reading: ['once', 'again'], practice: ['turn', 'worst'], fills: ['every', 'stuck'], notes: ['on', 'off'], coach: ['off', 'learned'], lessons: ['off', 'on'], settled: ['off', 'on'] },
@@ -40,19 +40,39 @@ const whole = play(good, 1); assert.equal(whole.order.length, 2 * 3 * 18); asser
 const cut = play({ ...good, hours: .005 }, 1); assert.deepEqual(cut.runs.map(r => r.maps.map(Q.doneIn)), [[18], [18]], 'a limit of 18 seconds still finishes the first map of each side');
 
 /* Time left is right when the pace holds, wherever the job is, with a limit and without. */
-for (const hours of [null, .005, .015]) { const j = { ...good, hours }, total = play(j, 1).order.length; for (const at of [0, 1, 17, 35, 36, 37, 70]) if (at < total) assert.equal(Q.secondsLeft(play(j, 1, at).runs, j, size, at, () => ({ cost: 1, guess: 0 })).left, total - at, `limit ${hours}, after ${at}`); }
-/* Lifeline puzzles take no time or many seconds. The guess starts from the job's own puzzles, not from the job before, ends right, and the words on show hold still. */
-{
-  const sides = ['A', 'B'].map(name => ({ name, settings: { fills: 'stuck' } })), j = { model: 'Qwen3-1.7B', maps: 1, passes: 3, sides }, big = Q.sizeOf(j, 173, 128), real = { one: [.6, 14], two: [.3, 12], later: [.1, 10], test: [.1, 10], fresh: [.6, 14] };
-  let spent = 0, seed = 7, range = null, words = [], i; const luck = () => (seed = seed * 16807 % 2147483647) / 2147483647, runs = sides.map(() => ({ maps: [] })), notes = [], first = Q.secondsLeft(runs, j, big, 0).left; assert.ok(first > 3600, 'everything is hours of work, not minutes');
-  while ((i = Q.nextSide(runs, j, big, spent)) >= 0) {
-    const at = Q.nextIn(runs[i], j, big), part = Q.partOf(at, big), s = luck() < real[part][0] ? real[part][1] * (.5 + luck()) : .1; if (!runs[i].maps.length) runs[i].maps.push({ first: '', end: '', test: '', fresh: '' });
-    runs[i].maps[0][at.part] += '1'; spent += s; Q.timeIt(j, i, part, s); const now = Q.secondsLeft(runs, j, big, spent); range = Q.steady(range, now, spent); const say = Q.rangeSay(range); if (say !== words.at(-1)) words.push(say); notes.push([spent, now.left, range.lo, range.hi]);
+for (const hours of [null, .005, .015]) { const j = { ...good, hours }, total = play(j, 1).order.length; for (const at of [0, 1, 17, 35, 36, 37, 70]) if (at < total) assert.equal(Q.secondsLeft(play(j, 1, at).runs, j, size, at, () => 1).left, total - at, `limit ${hours}, after ${at}`); }
+/* Lifeline puzzles take no time or many seconds. sim lets a job run with a set number of requests a puzzle for each part, and gives what the page would have shown. */
+const life = { fills: 'stuck', starter: 'all' }, twin = more => ({ id: 'a', model: 'Qwen3-1.7B', puzzles: 'all', maps: 1, passes: 3, spent: 0, sides: ['off', 'on'].map(hormone => ({ name: hormone, settings: { ...life, hormone } })), ...more }), big = Q.sizeOf(twin(), 173, 128);
+const costFor = (j, runs, rows, others = []) => Q.costsIn(j, big, runs, Q.secondsIn(j, Q.paceOf(j, runs), others), (i, map, part) => Q.expected(j, big, i, map, part, rows));
+function sim(j, need, request, rows, others) {
+  let seed = 7, shown = null, i; const luck = () => (seed = seed * 16807 % 2147483647) / 2147483647, runs = j.sides.map(() => ({ maps: [] })), notes = [], words = [];
+  while ((i = Q.nextSide(runs, j, big, j.spent)) >= 0) {
+    if (!(notes.length % 5)) { const now = Q.secondsLeft(runs, j, big, j.spent, costFor(j, runs, rows, others)); shown = Q.steady(shown, now, j.spent); const say = Q.leftSay(shown.left); if (say !== words.at(-1)) words.push(say); } notes.push([j.spent, shown.left, shown.late]);
+    const at = Q.nextIn(runs[i], j, big), part = Q.partOf(at, big), asked = luck() < need[part] / 3 ? 3 : 0, seconds = asked * request * (.7 + .6 * luck()); if (at.part === 'first' && !at.at) runs[i].maps.push({ first: '', end: '', test: '', fresh: '', asked: 0, seconds: 0 });
+    const m = runs[i].maps.at(-1); m[at.part] += '1'; m.asked += asked; m.seconds += seconds; j.spent += seconds + .06; Q.timeIt(j, i, at.map, part, { took: seconds + .06, asked, seconds });
   }
-  const late = notes.slice(100).filter(([at, , lo, hi]) => at < spent * .9), inside = late.filter(([at, , lo, hi]) => spent - at >= lo * .85 && spent - at <= hi * 1.15).length / late.length;
-  if (process.env.SHOW) console.log(first, spent, inside, words); assert.ok(inside > .9, `the range holds the true time left: ${inside}`); assert.ok(words.length < 60, `the words changed ${words.length} times in ${notes.length} puzzles`); assert.ok(notes.at(-1)[1] < 1);
-  assert.deepEqual([[10, 40], [100, 290], [1300, 1700], [4000, 7000], [40000, 50000], [280, 300]].map(([lo, hi]) => Q.rangeSay({ lo, hi })), ['Under a minute left', '1 to 5 min left', '20 to 30 min left', '1 h to 2 h left', '11 to 14 hours left', '4 to 5 min left']);
+  return { runs, notes, words, real: j.spent };
 }
+const need = { 0: 1.5, 1: .6, 2: .3, test: .6, fresh: .8 };
+{
+  const j = twin({ maps: 2 }); j.sides.forEach(s => { s.settings.luck = '0.25'; }); const one = sim(j, need, 4, Q.past0()), late = one.notes.filter(([at]) => at > .1 * one.real && at < .9 * one.real), off = late.reduce((n, [at, left]) => n + Math.abs(Math.log(left / (one.real - at))), 0) / late.length;
+  if (process.env.SHOW) console.log(one.real, off, one.words); assert.ok(off < .25, `the time on show is near the real one: ${off}`); assert.ok(late.filter(([at, , by]) => by >= one.real - at).length > .9 * late.length, 'it is done by the late time'); assert.ok(one.words.length < 60, `the words changed ${one.words.length} times`);
+  /* A job that waits learns from this one: what a similar setup needs, and how fast this computer is. */
+  const next = twin({ id: 'b', maps: 2 }); next.sides.forEach(s => { s.settings.luck = '1'; }); const none = next.sides.map(() => ({ maps: [] })), rows = [...Q.rowsOf(j), ...Q.past0()], guess = others => Q.secondsLeft(none, next, big, 0, costFor(next, none, rows, others)).left, same = guess([Q.paceOf(j, one.runs)]);
+  assert.ok(Math.abs(Math.log(same / one.real)) < .25, `the next job: ${same}, really ${one.real}`); const quick = sim(twin({ id: 'c' }), need, 1, []), pace = Q.paceOf({ kind: 'compare', model: 'Qwen3-1.7B' }, quick.runs); assert.ok(guess([pace]) < .4 * same, 'a computer four times as fast needs far less');
+  const check = Q.paceOf({ kind: 'speed', model: 'Qwen3-0.6B', result: { today: .66, remembering: .51, use: true } }, []); assert.ok(guess([check]) < .4 * guess([]), 'and a speed check with another model already shows it'); assert.equal(Q.paceOf({ kind: 'speed', model: 'Qwen3-0.6B' }, []), null);
+  /* Just the same again: the answers are saved. */
+  const again = { ...twin({ id: 'd', maps: 2 }), sides: j.sides }; assert.ok(Q.secondsLeft(none, again, big, 0, costFor(again, none, rows)).left < .15 * one.real, 'the same job again is nearly free');
+  /* A job that an older page began has no counts of its own, only what its maps say. */
+  const old = { ...j, asks: undefined, pace: undefined, times: [{ one: [220, 173] }] }, half = one.runs.map(r => ({ maps: r.maps.slice(0, 1) })), rest = Q.secondsLeft(half, old, big, one.real / 2, costFor(old, half, Q.past0())).left; assert.ok(rest > one.real / 5 && rest < one.real * 1.2, `an older job: ${rest} of ${one.real / 2}`);
+  Q.timeIt(old, 0, 1, 0, { took: 4, asked: 1, seconds: 4 }); assert.ok(Q.paceOf(old, half).asked[1] > 100, 'and what its maps say still counts once the new page goes on with it');
+}
+/* Without a model a puzzle takes no requests, only its own time. */
+{ const j = twin({ model: 'none' }), runs = [{ maps: [] }, { maps: [] }]; for (let n = 0; n < 200; n++) Q.timeIt(j, n % 2, 0, 0, { took: .05 }); assert.ok(Math.abs(Q.secondsLeft(runs, j, big, 0, costFor(j, runs, [])).left / (2 * big.map * .05) - 1) < .1); assert.deepEqual(Q.rowsOf(j), []); }
+/* Misses of several jobs partly cancel out. The time on show runs down with the clock until the guess has moved well away. */
+{ const t = Q.together([{ left: 100, loose: 40 }, { left: 100, loose: 40 }]); assert.ok(t.left === 200 && t.loose > 57 && t.loose < 80); }
+{ const a = Q.steady(null, { left: 3600, loose: 0 }, 0), b = Q.steady(a, { left: 3700, loose: 0 }, 60), c = Q.steady(b, { left: 7000, loose: 700 }, 90); assert.deepEqual([a.left, b.left, c.left], [3600, 3540, 7000]); assert.ok(c.late > 7700 && c.late < 8200); }
+assert.deepEqual([20, 250, 1500, 9000, 43000, 0].map(Q.leftSay), ['Under a minute left', 'About 4 min left', 'About 25 min left', 'About 2 h 30 min left', 'About 12 hours left', 'Under a minute left']);
 
 /* Results: nothing is called clear before three maps, or when maps disagree. */
 const bits = (n, right) => '1'.repeat(right) + '0'.repeat(n - right), side = rights => ({ maps: rights.map(r => ({ first: bits(12, 6), end: bits(12, 6), test: bits(4, r), fresh: bits(2, r >> 1) })) });
@@ -70,12 +90,9 @@ const at3 = (first, test, fresh) => Q.testOf({ first, test, fresh }, { practice:
 assert.deepEqual([at3('1', '', ''), at3('11', '', ''), at3('11', '110', ''), at3('11', '1100', '1'), Q.testOf(undefined, size)], [null, { part: 'test', done: 0, of: 4, right: null }, { part: 'test', done: 3, of: 4, right: 2 / 3 }, { part: 'fresh', done: 1, of: 2, right: 1 }, null]);
 /* The stages of the map being raised: a side that is ahead waits for the other, and the whole is what the three stages take. */
 {
-  const j = { model: 'Qwen3-1.7B', maps: 2, passes: 2, sides: ['Big', 'Small'].map(name => ({ name, settings: { fills: 'stuck' } })) }, big = Q.sizeOf(j, 173, 128), one = '1'.repeat(346), runs = [{ maps: [{ first: one, test: '11', fresh: '' }] }, { maps: [{ first: one, test: '1', fresh: '' }] }], flat = () => ({ cost: 2, guess: 0 });
+  const j = { model: 'Qwen3-1.7B', maps: 2, passes: 2, sides: ['Big', 'Small'].map(name => ({ name, settings: { fills: 'stuck' } })) }, big = Q.sizeOf(j, 173, 128), one = '1'.repeat(346), runs = [{ maps: [{ first: one, test: '11', fresh: '' }] }, { maps: [{ first: one, test: '1', fresh: '' }] }], flat = () => 2;
   const { map, stages } = Q.stagesOf(runs, j, big, flat); assert.deepEqual([map, stages.map(s => [s.done, s.of, s.left])], [1, [[346, 346, 0], [1, 173, 2 * 343], [0, 128, 2 * 256]]]);
   assert.equal(Q.secondsLeft(runs, { ...j, maps: 1 }, big, 0, flat).left, 2 * (343 + 256)); assert.equal(Q.stagesOf([{ maps: [] }, { maps: [] }], j, big, flat).map, 1);
-  /* From a real run: 346 practice puzzles took 317 seconds with the big start and 3,406 with the small one. */
-  const real = { ...j, times: [{ one: [220, 173], two: [97, 173] }, { one: [2300, 173], two: [1106, 173] }] }, fresh = [0, 1].map(i => Q.costIn(real, big, i, 'fresh').cost), test = [0, 1].map(i => Q.costIn(real, big, i, 'test').cost);
-  assert.ok(fresh[1] > 8 && fresh[1] > 2 * test[1] && fresh[0] > 3 * test[0] && fresh[1] > 2 * fresh[0], `new puzzles are slower: ${fresh}, ${test}`);
 }
 /* The learning graph of the queue: the share right on the latest first try of each puzzle, and the calls it took, for the newest map alone. */
 const graph = new Function('PUZZLE', read('src/queue-graph.js') + '\nreturn pointsOf;')({ a: { family: 'x' }, b: { family: 'y' } });
