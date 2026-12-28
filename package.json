@@ -6,6 +6,7 @@
   "scripts": {
     "build": "node build.mjs",
     "checks": "node checks.mjs",
+    "format": "node format.mjs",
     "test": "node test/run.mjs"
   },
   "devDependencies": {
@@ -16,6 +17,7 @@
     "d3-force-3d": "3.0.9",
     "esbuild": "0.28.2",
     "playwright": "1.63.0",
+    "prettier": "3.10.3",
     "three": "0.188.0",
     "three-spritetext": "1.10.0"
   }
