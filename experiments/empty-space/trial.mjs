@@ -1,10 +1,10 @@
 // The trial a grown step has to pass. No language model: a step that was truly reinvented works like the hidden one, any other proposal only repeats the last line.
 // node trial.mjs <maps> <workers> <out.json>
 import { Worker, isMainThread, parentPort } from 'node:worker_threads'; import { writeFileSync } from 'node:fs';
-import { read } from '../../parts.mjs'; import { USEFUL, mean } from './space.mjs'; import { fresh } from '../self-improving/fresh.mjs';
+import { engineText } from '../engine-2.16.mjs'; import { USEFUL, mean } from './space.mjs'; import { fresh } from '../self-improving/fresh.mjs';
 const FILL = [1, 2, 3, 4].map(i => ({ id: 'filler' + i, name: 'Note ' + i, text: ['', 'Note that [claim].', 'Remember [claim].', 'Keep in mind that [claim].', 'So far, [claim].'][i], needs: ['question'], triggers: [], makes: 'note', blanks: { claim: ['whole'] }, shown: [] }));
 export function engine() {
-  let s = read('src/engine.js'); const put = (a, b) => { if (s.split(a).length !== 2) throw new Error('Expected once in src/engine.js: ' + a); s = s.replace(a, () => b); };
+  let s = engineText(); const put = (a, b) => { if (s.split(a).length !== 2) throw new Error('Expected once in src/engine.js: ' + a); s = s.replace(a, () => b); };
   put('].concat(PACK.templates)', `].concat(PACK.templates, ${JSON.stringify(FILL)})`);
   put("(FROM.flatMap(a => TO.map(b => a + '>' + b)));", "(FROM.flatMap(a => TO.map(b => a + '>' + b))).sort((a, b) => a.includes('filler') - b.includes('filler'));");
   put('stepIn = id => SET.steps', 'HIDE = new Set(), stepIn = id => !HIDE.has(id) && (SET.steps'); put('&& CROWD.has(id));', '&& CROWD.has(id)));');

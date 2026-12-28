@@ -1,9 +1,9 @@
 // When a look proves the map wrong: did it have the lesson and choose badly, or is a lesson missing? If one is missing, somebody picks the
 // sentence that leads to what was seen, and it becomes a lesson on trial, as in src/helper.js.
-import { read } from '../../parts.mjs';
+import { engineText } from '../engine-2.16.mjs';
 
 export function load() {
-  const src = read('src/engine.js'), more = src.replace('within, seenLines, put };', 'within, seenLines, put, fitsLines, shapeOf, namesIn, saysNew, mark };'); if (more === src) throw new Error('the engine no longer gives out its memory this way');
+  const src = engineText(), more = src.replace('within, seenLines, put };', 'within, seenLines, put, fitsLines, shapeOf, namesIn, saysNew, mark };'); if (more === src) throw new Error('the engine no longer gives out its memory this way');
   const E = new Function(more + '\nreturn { SET, MEM, T, PRACTICE, newMap, solve, solveSteps, later, isRight, startThread, needsMet, shuffled, chance, lower, hash };')(); Object.assign(E.SET, { fill: 'memory', starter: 'all' }); return E;
 }
 

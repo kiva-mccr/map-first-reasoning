@@ -1,9 +1,9 @@
 // The space the steps live in: where each step sits by meaning, how the map uses it, and the holes between them.
 import { existsSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { createRequire } from 'node:module'; import { pathToFileURL } from 'node:url';
-import { read } from '../../parts.mjs';
+import { engineText } from '../engine-2.16.mjs';
 export const HOME = process.env.LAB ?? '/tmp/gs';          // models and scratch files, outside the repository
-export const load = (hide = []) => { const at = 'const awake = (map, model) => model ? TO.filter(stepIn)', src = read('src/engine.js'); if (!src.includes(at)) throw new Error('awake has moved');
+export const load = (hide = []) => { const at = 'const awake = (map, model) => model ? TO.filter(stepIn)', src = engineText(); if (!src.includes(at)) throw new Error('awake has moved');
   return new Function(src.replace("stepIn = id => SET.steps", "stepIn = id => !HIDE.has(id) && (SET.steps").replace("&& CROWD.has(id));", "&& CROWD.has(id)));").replace('const FIRST = ', `const HIDE = new Set(${JSON.stringify(hide)}), FIRST = `) + '\nreturn { SET, T, TO, TEMPLATES, PRACTICE, HELD, newMap, runPass, solve, isRight, average, awake };')(); };
 export const USEFUL = ['runs', 'catches', 'follows', 'carries', 'gets', 'hadit', 'flip', 'rule', 'because', 'ruleout', 'liar', 'trust', 'belongs', 'adds', 'takes'];   // on the shortest right route of some practice puzzle
 export const SPARE = ['check', 'need', 'split', 'goal', 'top', 'bottom', 'stays'];                                                                       // never needed there: only used to choose settings

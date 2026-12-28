@@ -1,5 +1,58 @@
-#thread .now{border-color:var(--hot)}#thread .now small{color:var(--hot)}#thread .undone{border:1px dashed var(--line)}.undone p{text-decoration:line-through;color:var(--soft)}
-#thread li small{display:block;font-size:14px;color:var(--soft)}.gap{color:var(--soft);border-bottom:2px solid var(--line);padding:0 4px}
-.caret{display:inline-block;width:2px;height:1em;background:var(--hot);vertical-align:-2px;margin-left:2px;animation:caret 1s steps(2) infinite}@keyframes caret{50%{opacity:0}}
-.node.working::after{content:'';position:absolute;inset:-3px;border:2px solid var(--hot);border-radius:inherit;pointer-events:none;animation:working 1.3s ease-out infinite}@keyframes working{to{inset:-14px;opacity:0}}
-@media(prefers-reduced-motion:reduce){.caret,.node.working::after{animation:none}}
+#thread .now {
+  border-color: var(--hot);
+}
+#thread .now small {
+  color: var(--hot);
+}
+#thread .undone {
+  border: 1px dashed var(--line);
+}
+.undone p {
+  text-decoration: line-through;
+  color: var(--soft);
+}
+#thread li small {
+  display: block;
+  font-size: 14px;
+  color: var(--soft);
+}
+.gap {
+  color: var(--soft);
+  border-bottom: 2px solid var(--line);
+  padding: 0 4px;
+}
+.caret {
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  background: var(--hot);
+  vertical-align: -2px;
+  margin-left: 2px;
+  animation: caret 1s steps(2) infinite;
+}
+@keyframes caret {
+  50% {
+    opacity: 0;
+  }
+}
+.node.working::after {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  border: 2px solid var(--hot);
+  border-radius: inherit;
+  pointer-events: none;
+  animation: working 1.3s ease-out infinite;
+}
+@keyframes working {
+  to {
+    inset: -14px;
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .caret,
+  .node.working::after {
+    animation: none;
+  }
+}

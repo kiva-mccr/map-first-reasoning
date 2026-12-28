@@ -2,7 +2,7 @@
 // everything and the thinking puzzles), with a stand-in for the model that is wrong 30% of the time. node losses.mjs <maps> <first seed> "<arm/arm/...>" [rounds] [first pack seed]
 import { isMainThread } from 'node:worker_threads';
 import { writeFileSync } from 'node:fs';
-import { read } from '../../parts.mjs';
+import { engineText } from '../engine-2.16.mjs';
 import { standIn } from '../../test/lifeline.mjs';
 import { fresh } from '../self-improving/fresh.mjs';
 import { pool, mean, margin } from '../self-improving/pool.mjs';
@@ -10,7 +10,7 @@ import { FIXES } from './losses-fixes.mjs';
 const LOST = ['drop', 'giver', 'least'];
 /* An arm is off, lessons, step or both, then the fixes to try: both+dropped. */
 export default function run({ arm, seed, rounds, pack }) {
-  const [what, ...fixes] = arm.split('+'), code = fixes.reduce((s, f) => FIXES[f](s), read('src/engine.js'));
+  const [what, ...fixes] = arm.split('+'), code = fixes.reduce((s, f) => FIXES[f](s), engineText());
   const E = new Function(code + '\nreturn { SET, MEM, T, PRACTICE, THINKING, HELD, newMap, runPass, solve, isRight, chance, hash, lower };')();
   Object.assign(E.SET, { fill: 'memory', starter: 'all', askWhen: 'stuck', notes: 'on', askMore: 'on', patterns: 'off', lessons: /lessons|both/.test(what) ? 'on' : 'off', unused: /step|both/.test(what) ? 'on' : 'off' });
   const how = { help: true, back: true, teacher: standIn(E, .3) }, map = E.newMap(seed), list = [...E.PRACTICE, ...E.THINKING.puzzles], asks = t => (t.asks ?? []).filter(a => a.requests !== 0).length, out = {}; let calls = 0;

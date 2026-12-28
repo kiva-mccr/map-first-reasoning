@@ -1,0 +1,28 @@
+const CSS = `
+:root{--p1:light-dark(#257de0,#338ced);--p2:light-dark(#00b894,#00a888);--p3:light-dark(#f2a600,#d28e05);--p4:light-dark(#ee7fac,#e24d8b);--p5:light-dark(#008a17,#0aac23);--p6:light-dark(#6a4ce2,#9887ef)}
+.vswitch{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.vswitch button{border:0;border-radius:0;min-height:36px;padding:0 12px;font-size:14px;background:none;color:var(--soft)}
+.vswitch button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.vswitch button:focus-visible{outline-offset:-3px}
+.vhide{display:none!important}.vflat{height:0!important;min-height:0!important;overflow:hidden;visibility:hidden;margin-bottom:-12px}
+#web3d{position:relative;height:min(clamp(380px,62vh,600px),100vw);border-radius:8px;overflow:hidden;cursor:grab}
+#web3d:active{cursor:grabbing}#web3d canvas{display:block}
+#web3d:focus-visible{outline:2px solid var(--haze);outline-offset:-2px}
+.vring{position:absolute;left:0;top:0;border-radius:50%;pointer-events:none}.vring{border:solid var(--ink)}
+.vhint{font-size:14px;line-height:20px;height:60px;max-width:none;overflow:hidden;color:var(--soft)}@media(max-width:560px){.vhint{height:140px}}
+.vpatterns{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(200px,46%),1fr));gap:6px}.vpatterns button{display:flex;align-items:center;gap:8px;min-width:0;min-height:36px;padding:0 10px;font-size:14px;text-align:start;border:1px solid var(--line);border-radius:6px;background:none;color:var(--ink)}.vpatterns button:disabled{opacity:1;color:var(--soft);border-style:dashed}.vpatterns button[aria-pressed=true]{border-color:var(--ink);font-weight:600}.vpatterns i{flex:none;width:18px;height:5px;border-radius:3px;background:var(--tint)}.vpatterns button:disabled i{opacity:.35}.vpatterns span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vlinks{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--soft);min-height:36px}.vlinks label{color:var(--ink);margin-right:4px}.vlinks input{flex:0 1 200px;min-width:80px;accent-color:var(--ink)}
+.vhormones,.vhormones span{align-items:center}.vhormones span{display:inline-flex;gap:4px}.vhormones b{font-weight:600;color:var(--ink)}.vhormones .flake{flex:none;width:14px;height:14px;border:0;margin:0;background:var(--tint);clip-path:polygon(28% 4%,78% 0,100% 44%,72% 96%,20% 90%,0 42%)}.viso{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}.viso path{fill:currentColor;fill-opacity:.05;stroke:currentColor;stroke-opacity:.7}
+.vtwig{display:grid;grid-template-columns:34px minmax(0,1fr);width:100%;min-height:28px;height:28px;align-items:center;padding:0;border:0;background:none;font:inherit;font-size:14px;text-align:start;color:var(--soft);cursor:pointer}.vtwig svg{width:34px;height:28px}.vtwig path{fill:none;stroke:var(--twig,var(--soft));stroke-linecap:round}.vtwig span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-inline-start:6px}.vtwig:hover,.vtwig:focus-visible{color:var(--ink)}.node.vpeek{outline:2px dashed var(--haze);outline-offset:2px}
+/* 3D: map and thread in one window. The picture runs on behind the thread, which has a shade of its own so that it reads well. */
+.views.vone{grid-template-columns:minmax(0,1fr)}
+.vwin{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,380px);height:clamp(420px,70vh,660px);overflow:hidden;margin:0 -16px 12px;border-block:1px solid var(--line)}
+.vframe{position:relative;min-width:0;min-height:0}.vwin #web3d{height:100%;overflow:visible;border-radius:0}.vwin #web3d canvas{max-width:none}
+.vwin>section{--veil:light-dark(#fff,#10171f);position:relative;isolation:isolate;display:flex;flex-direction:column;gap:8px;min-height:0;padding:12px 16px 0 4px;background:none;border-radius:0;font-size:15px;line-height:1.4}
+.vwin>section::before{content:'';position:absolute;z-index:-1;inset:0 0 0 -90px;pointer-events:none;background:linear-gradient(to right,transparent,color-mix(in srgb,var(--veil) 86%,transparent) 88px,color-mix(in srgb,var(--veil) 92%,transparent) 170px)}
+.vwin>section>.key{display:none}.vwin #verdict{background:var(--veil)}.vwin #thread{gap:2px}
+.vwin #thread li{position:relative;padding:3px 4px 5px 0;border-color:transparent;border-radius:0}.vwin #thread .thought::before{content:'';position:absolute;left:8.5px;top:12px;bottom:-14px;width:3px;border-radius:2px;background:var(--own,var(--hot))}
+.vwin #thread .thought>.num{position:relative;font-size:0}.vwin #thread .thought>.num::before{content:'';position:absolute;left:5px;top:6px;width:10px;height:10px;border-radius:50%;background:var(--own,var(--hot))}.vwin #thread .thought:last-child>.num::before{left:3px;top:4px;width:14px;height:14px}
+.vwin #thread .now small{color:var(--own,var(--hot))}.vwin #thread .thought:not(:last-child) .say{color:var(--soft)}.vwin #thread .vtwig{margin-inline-start:-23px;width:calc(100% + 23px)}
+.vzoom{position:absolute;left:10px;bottom:10px;display:flex;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--card)}.vzoom button{min-width:36px;min-height:34px;padding:0;border:0;border-radius:0;font:inherit;font-size:14px;color:var(--ink);background:none}.vzoom button+button{border-inline-start:1px solid var(--line)}.vzoom .wide{min-width:58px;padding:0 10px}.vzoom button[aria-pressed=true]{background:var(--hazebg);font-weight:600}.vzoom button:focus-visible{outline-offset:-3px}
+@media(max-width:820px){.vwin{grid-template-columns:minmax(0,1fr);grid-template-rows:380px 420px;height:auto}.vwin>section{padding:12px 16px 0;border-top:1px solid var(--line);background:var(--card);z-index:1}.vwin>section::before{display:none}}`;
