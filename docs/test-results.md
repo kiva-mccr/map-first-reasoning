@@ -10,7 +10,16 @@ Two new switches, for Lifeline only and off to start. With both off nothing in h
 - **Says how sure it is** (`howsure`). A line under the answer, and the reasons when it is pressed. Below 50% it says that it is not sure and that the answer is only its best guess. The number was off by about 6 points in the trial, and by 10 for a kind of puzzle the weights never saw. It picks no step and teaches the map nothing (`test/sure.mjs`). The best guess still counts in the scores.
 - Results of a queue hold, for each fifth of how sure it was, how many answers there were and how many were right (`sure`).
 - The engine gives the same thoughts as the trial's own with the story-only rule on: 716 of 716.
-- The page also has the new time left described below. It has only been tried with a stand-in for the model, not with a real one.
+- The page also has the public test and the new time left described below. The switches have only been tried with a stand-in for the model, not with a real one.
+
+## Version 2.16 with a public test, 28 December 2026
+
+The page is `releases/map-first-reasoning-v2.16-public.html`. The version number stays 2.16, so a job begun in 2.16 goes on in it. No rule of thinking or learning changed.
+
+- **A new kind of queue job, `public`.** The LLM alone (answering at once, and step by step) and maps with the same LLM take the same test of up to 460 puzzles from bAbI and BIG-Bench Hard, 20 of each of 23 kinds. One judge scores all of them. Half of the maps practise only this project's own puzzles, the other half also practise 200 public ones that are not in the test.
+- The rules for scoring are those of the small trial in `experiments/public-puzzles`. Its 115 puzzles are left out of the new test, because the way story lines are marked was chosen after seeing them.
+- The column "Answer in the story" counts only the 11 kinds whose answer always stands in the story. A map can say no other.
+- `node test/public.mjs` checks the puzzles, the judge, the order and the verdict. `node views/check-public.cjs dist/thought-map.html` runs a small test in a browser with a stand-in for the LLM, also with pauses and the page closed in between, which changed no result. The test has not been run with a real LLM in the page yet.
 
 ## Version 2.16 with a new time left, 28 December 2026
 

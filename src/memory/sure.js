@@ -6,9 +6,14 @@
    practised. On others it was off by about 6 points, and by 10 for a kind of puzzle the weights never saw. */
 const WEIGHTS = { start: -4.1, ended: 4.9, newWay: 1.9, practised: 0.7, story: 2.2 };
 const UNSURE = 0.5; // below this it says that it is not sure
-let shapes = null; // how the question of each puzzle is put, by the puzzle's id
+const shapes = new Map(); // how the question of each puzzle is put, by the puzzle's id
+const others = []; // practice puzzles the engine doesn't have itself, such as the public ones
+const alsoKnown = puzzles => {
+  others.push(...puzzles);
+  shapes.clear();
+};
 const practisedLike = (map, ask) => {
-  shapes ??= new Map([...PUZZLES, ...THINKING.puzzles].map(p => [p.id, shapeOf(p)]));
+  if (!shapes.size) for (const p of [...PUZZLES, ...THINKING.puzzles, ...others]) shapes.set(p.id, shapeOf(p));
   return Object.keys(map.practice).some(id => shapes.get(id) === ask);
 };
 function oddsOf(map, th) {

@@ -11,6 +11,11 @@ function pastRows() {
   }
   return past.rows;
 }
+/* Seconds a request and seconds of the rest for a job, from what it and the others showed of this computer. */
+const paceNow = job => {
+  const own = j => paceOf(j, j.kind === 'speed' ? [] : seenRuns(j));
+  return secondsIn(job, job.kind === 'speed' ? null : own(job), jobs.filter(j => j !== job).map(own));
+};
 function costOf(job) {
   const rows = pastRows();
   const size = sizesOf(job);
@@ -21,32 +26,15 @@ function costOf(job) {
     if (!known.has(k)) known.set(k, expected(job, size, i, map, part, rows));
     return known.get(k);
   };
-  return costsIn(
-    job,
-    size,
-    own,
-    secondsIn(
-      job,
-      paceOf(job, own),
-      jobs.filter(j => j !== job).map(j => paceOf(j, j.kind === 'speed' ? [] : seenRuns(j)))
-    ),
-    first
-  );
+  return costsIn(job, size, own, paceNow(job), first);
 }
 const leftIn = job => {
   if (job.over) return { left: 0, loose: 0 };
+  if (job.kind === 'public') return publicLeft(seenRuns(job), job, paceNow(job));
   if (job.kind !== 'speed') return secondsLeft(seenRuns(job), job, sizesOf(job), job.spent, costOf(job));
   const all = 4 * SPEED.length;
   const did = job.spent ? (job.rows?.length ?? 0) : 0;
-  const left =
-    Math.max(1, all - did) *
-    (did
-      ? job.spent / did
-      : secondsIn(
-          job,
-          null,
-          jobs.filter(j => j !== job).map(j => paceOf(j, j.kind === 'speed' ? [] : seenRuns(j)))
-        ).request);
+  const left = Math.max(1, all - did) * (did ? job.spent / did : paceNow(job).request);
   return { left, loose: left * 0.3 };
 };
 let shownTime = null; // the time left on show
@@ -113,12 +101,18 @@ function drawQueue() {
   $('qask').textContent = job?.ask ?? 'Paste a plan to begin';
   $('qnums').textContent = '';
   const compares = job?.kind === 'compare';
+  $('queue').classList.toggle('public', job?.kind === 'public');
   if (!compares) $('qmap').textContent = $('qstages').textContent = '';
   $('qchart').style.visibility = compares ? '' : 'hidden';
   // room for the numbers and curves only once a comparison is in the queue
-  $('queue').classList.toggle('brief', !jobs.some(j => j.kind === 'compare'));
+  $('queue').classList.toggle('brief', !jobs.some(j => j.kind !== 'speed'));
   if (!job) {
     $('qnow').textContent = '';
+    return;
+  }
+  if (job.kind === 'public') {
+    drawPublic(job);
+    if (guest) drawScores();
     return;
   }
   if (!compares) {
@@ -214,7 +208,11 @@ function drawStages(job, got, size) {
     $('qstages').append(li);
   });
 }
-const saysOf = job => job.says ?? verdictOf(job, compare(seenRuns(job), sizesOf(job)), true);
+const saysOf = job =>
+  job.says ??
+  (job.kind === 'public'
+    ? publicVerdict(seenRuns(job), job, true)
+    : verdictOf(job, compare(seenRuns(job), sizesOf(job)), true));
 function drawCurves(job, got, length) {
   const svg = $('qchart');
   const W = svg.clientWidth;

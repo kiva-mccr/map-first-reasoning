@@ -8,6 +8,7 @@ const MEM = (() => {
     anyAside,
     onTopic,
     oddsOf,
+    alsoKnown,
     saySure,
     whySure,
     isWhole,

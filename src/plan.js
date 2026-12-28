@@ -2,7 +2,8 @@
    A plan is plain data, never code: { "plan": "thought-map", "replace": true or false, "jobs": [...] }. A job asks one
    question and runs two or three sides that differ in their switches, on maps with the same numbers, so the sides meet
    the same luck and the same order of puzzles. Every map practises, then takes a test with learning off: the puzzles it
-   practised, then new ones. Nothing in here touches the page, so test/queue.mjs can check it. */
+   practised, then new ones. A job of the kind "public" is the public test (public.js) and a "speed" job times the
+   computer. Nothing in here touches the page, so test/queue.mjs can check it. */
 const MOST = { jobs: 20, sides: 3, maps: 24, passes: 30, hours: 48 };
 /* Turns pasted text into jobs, or throws an error that says in plain words what is wrong.
    rules is { models: [ids], sets: [names], menus: { switch: [values] }, tableOnly: [switches], modelOnly: [switches],
@@ -38,14 +39,15 @@ function readPlan(text, rules) {
     const kind = j.kind ?? 'compare';
     if (model !== 'none' && !rules.models.includes(model)) no(`this page has no model called “${model}”.`);
     if (kind === 'speed') return model === 'none' ? no('a speed check needs a model.') : { kind, ask, model };
-    if (kind !== 'compare') no(`this page cannot do “${kind}”.`);
+    if (kind === 'public' && model === 'none') no('the public test needs a model.');
+    if (kind !== 'compare' && kind !== 'public') no(`this page cannot do “${kind}”.`);
     const puzzles = j.puzzles ?? (model === 'none' ? 'all' : 'short');
     if (!rules.sets.includes(puzzles)) no(`there is no set of puzzles called “${puzzles}”.`);
     if (model === 'none' && rules.modelSets?.includes(puzzles))
       no(
         `the puzzles “${puzzles}” need a model. Without one the blanks come from a table, so new words would test nothing.`
       );
-    if (!Array.isArray(j.sides) || j.sides.length < 2 || j.sides.length > MOST.sides)
+    if (kind === 'compare' && (!Array.isArray(j.sides) || j.sides.length < 2 || j.sides.length > MOST.sides))
       no(`it needs 2 or ${MOST.sides} sides to compare.`);
     if (j.hours !== undefined && !(j.hours > 0 && j.hours <= MOST.hours))
       no(`hours must be between 0 and ${MOST.hours}.`);
@@ -62,6 +64,21 @@ function readPlan(text, rules) {
       ...(rules.fill(model, j.base ?? 'here') ?? no(`there are no switches saved as “${j.base}”.`)),
       ...settings(j.shared, 'it')
     };
+    /* The public test has four sides of its own (public.js), so a plan only sets how the maps think. */
+    if (kind === 'public') {
+      const how = { ...all, fills: 'stuck', steps: 'all', practice: 'turn', coach: 'off', lessons: 'off' };
+      return {
+        kind,
+        ask,
+        model,
+        puzzles: 'public',
+        each: whole(j.each, rules.publicEach, rules.publicEach, 'each'),
+        maps: whole(j.maps, 3, MOST.maps, 'maps'),
+        passes: whole(j.passes, 3, MOST.passes, 'passes'),
+        hours: j.hours ?? null,
+        sides: rules.publicSides.map(s => ({ ...s, settings: how }))
+      };
+    }
     const sides = j.sides.map((s, k) => ({
       name: words(s?.name, `the name of side ${k + 1}`),
       settings: { ...all, ...settings(s.set, `side ${k + 1}`) }

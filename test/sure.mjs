@@ -53,6 +53,13 @@ for (const t of [...sure.thoughts, ...sure.tests]) {
   assert.match(E.MEM.whySure(t.odds), /^(I never thought|Thinking) in .* the (whole )?story\.$/);
 }
 assert.equal(sure.thoughts[0].odds?.practised ?? false, false, 'the first puzzle is like nothing it practised');
+/* Practice puzzles from outside the engine count too, once it is told of them. */
+const strange = { id: 'out-1', story: [['Ben is in the barn.']], ask: 'Whither did Ben wander?', answer: 'the barn' };
+const thought = { ...sure.tests[0], puzzle: strange };
+const knows = { ...sure.map, practice: { ...sure.map.practice, 'out-1': [1, 1, 0] } };
+assert.equal(E.MEM.oddsOf(knows, thought).practised, false);
+E.MEM.alsoKnown([strange]);
+assert.equal(E.MEM.oddsOf(knows, thought).practised, true);
 /* It is honest enough to be of use: what it is sure of is right far more often, and the average is near. */
 const later = [...sure.thoughts.slice(sure.thoughts.length / 2), ...sure.tests]
   .map(t => t.first ?? t)
