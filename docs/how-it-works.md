@@ -42,6 +42,7 @@ For whoever changes the code next, a person or an LLM. The rules for a change ar
 | The 3D map | `views/`, explained in [views/README.md](../views/README.md) |
 | The queue: running, showing, plans | `src/queue/` |
 | What a plan may hold, time left, results | `src/plan.js`, `src/plan/` |
+| The public test: its puzzles, judge, order and table | `src/public.js`, `src/public/`, `packs/make-public.mjs` |
 | The tests on the page | `src/tests.js`, `src/tests/` |
 
 ## To add something

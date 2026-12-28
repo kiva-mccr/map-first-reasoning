@@ -2,9 +2,37 @@
 
 What the page contains that was made by others. Each part keeps its own license.
 
-- **Puzzles**: some short stories in `src/engine.js`, and in the pages in `releases/`, come from tasks 2 and 15 of the [bAbI tasks](https://huggingface.co/datasets/facebook/babi_qa) (Weston and others, 2015), under [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). They were picked and put into this project's format.
+- **Puzzles**: some short stories in `src/engine.js`, and in the pages in `releases/`, come from tasks 2 and 15 of the [bAbI tasks](https://huggingface.co/datasets/facebook/babi_qa) (Weston and others, 2015), under [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). They were picked and put into this project's format. The public test, `packs/public-puzzles.json`, holds more of them, from most of the 20 tasks, and stories from [BIG-Bench Hard](https://github.com/suzgunmirac/BIG-Bench-Hard) (Suzgun and others, 2022), under the MIT license below. `packs/make-public.mjs` picked them and put them into this project's format.
 - **Models**: none is stored here. The page downloads them, and each comes with its own license.
 - **Libraries and fonts**: listed below with their licenses. Older pages in `releases/` hold fewer of them, or earlier versions.
+
+## BIG-Bench Hard (puzzles)
+
+MIT
+
+```
+MIT License
+
+Copyright (c) 2022 suzgunmirac
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
 
 ## @babel/runtime 7.29.20
 

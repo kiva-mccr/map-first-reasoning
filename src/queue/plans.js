@@ -35,6 +35,7 @@ const forClaude = () =>
           puzzles: j.puzzles,
           maps: j.maps,
           passes: j.passes,
+          each: j.each,
           hours: j.hours,
           verdict: j.spent ? saysOf(j) : undefined,
           sides: j.sides.map((s, i) => ({
@@ -68,7 +69,7 @@ function queueParts() {
     ],
     *maps() {
       for (const j of jobs)
-        if (j.kind === 'compare')
+        if (j.kind !== 'speed')
           for (const [i, s] of j.sides.entries()) {
             const { map } = seenRuns(j)[i];
             if (map) yield { type: 'map', job: j.id, side: s.name, map: plain(map) };

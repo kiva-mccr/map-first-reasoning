@@ -41,9 +41,13 @@ const TABLE = 0.01; // and without one
    took. */
 function timeIt(job, i, map, part, { took, asked = 0, seconds = 0 }) {
   const cell = ((((job.asks ??= [])[i] ??= [])[map] ??= {})[part] ??= [0, 0]);
-  const pace = (job.pace ??= { asked: [0, 0], rest: [0, 0] });
   cell[0] += asked;
   cell[1]++;
+  paceIt(job, { took, asked, seconds });
+}
+/* The same for the pace alone. */
+function paceIt(job, { took, asked, seconds }) {
+  const pace = (job.pace ??= { asked: [0, 0], rest: [0, 0] });
   const add = (t, s, n, most) => {
     t[0] += s;
     t[1] += n;

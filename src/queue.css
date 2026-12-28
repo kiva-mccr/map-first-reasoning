@@ -159,6 +159,52 @@
 #queue.brief :is(#qwhere, #qnums, #qchart) {
   display: none;
 }
+#qpublic,
+#qpublicnote {
+  display: none;
+}
+#queue.public :is(#qwhere, #qnums, #qchart) {
+  display: none;
+}
+#queue.public #qpublic {
+  display: table;
+  width: 100%;
+  height: 310px;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+#queue.public #qpublicnote {
+  display: block;
+  height: 46px;
+  overflow: hidden;
+  font-size: 14px;
+}
+#qpublic :is(th, td) {
+  border-top: 1px solid var(--line);
+  padding: 6px 0 6px 12px;
+  text-align: right;
+  font-size: 15px;
+  line-height: 1.25;
+}
+#qpublic th:first-child {
+  padding-left: 0;
+  text-align: left;
+  font-weight: 400;
+}
+#qpublic thead th {
+  border: 0;
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--soft);
+}
+#qpublic td {
+  font-size: 20px;
+}
+#qpublic small {
+  display: block;
+  font-size: 14px;
+  color: var(--soft);
+}
 #queue.brief #qlist {
   height: auto;
   max-height: 290px;

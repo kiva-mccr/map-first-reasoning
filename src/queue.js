@@ -12,6 +12,16 @@ const HELD_BACK = ['story', 'wording', 'mix'].flatMap(HELD);
 const newFor = set =>
   ({ short: FRESH, thinking: THINKING.held, both: [...HELD_BACK, ...THINKING.held] })[set] ?? HELD_BACK;
 const sizesOf = job => sizeOf(job, SETS[job.puzzles][1].length, newFor(job.puzzles).length);
+/* What a side practises on, and how many of its maps are finished. */
+const schoolIn = (job, i) => (job.kind === 'public' ? schoolOf(job.sides[i]) : SETS[job.puzzles][1]);
+const finishedIn = job =>
+  job.kind === 'speed'
+    ? 0
+    : seenRuns(job).reduce(
+        (n, r, i) =>
+          n + r.maps.filter(m => (job.kind === 'public' ? endedIn(job, i, m) : doneIn(m) >= sizesOf(job).map)).length,
+        0
+      );
 const SPEED = /*{{src/speed-requests.json}}*/;
 let jobs = [];
 let runs = {};
@@ -25,6 +35,8 @@ const saveJobs = () => shelf.put('state', { jobs, keeps }, 'queue');
 const planRules = {
   models: MODELS.map(m => m.id),
   sets: Object.keys(SETS),
+  publicSides: PUBLIC_SIDES,
+  publicEach: PUBLIC_EACH,
   tableOnly: TABLE_ONLY,
   modelOnly: MODEL_ONLY,
   modelSets: ['worded'],
@@ -114,5 +126,7 @@ document.addEventListener(
 );
 
 /*{{src/queue/run.js}}*/
+/*{{src/public/run.js}}*/
+/*{{src/public/show.js}}*/
 /*{{src/queue/show.js}}*/
 /*{{src/queue/plans.js}}*/
