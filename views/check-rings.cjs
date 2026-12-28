@@ -1,6 +1,6 @@
-// Checks the soup of hormones in the 3D map, the names on it, and that the map is drawn at most once for each picture
+// Checks the rings of the hormones in the 3D map, the names on it, and that the map is drawn at most once for each picture
 // on screen:
-// node views/check-soup.cjs dist/thought-map.html
+// node views/check-rings.cjs dist/thought-map.html
 const { launch, watch3D, url } = require('./browser.cjs');
 (async () => {
   const b = await launch({ threeD: true });
@@ -29,20 +29,13 @@ const { launch, watch3D, url } = require('./browser.cjs');
     await p.evaluate(() => document.querySelector('#all').click());
     await p.waitForFunction(() => !window.__state().running);
   };
-  const flakes = () =>
-    p.evaluate(() =>
-      Object.fromEntries(
-        window.__graph
-          .scene()
-          .children.filter(o => o.name.startsWith('soup '))
-          .map(o => {
-            const c = o.geometry.attributes.cell;
-            let n = 0;
-            for (let i = 0; i < c.count; i++) if (c.getZ(i) > 0) n++;
-            return [o.name.slice(5), n];
-          })
-      )
-    );
+  /* How strong each hormone is at its strongest spot, or nothing when no rings are drawn. */
+  const rings = () =>
+    p.evaluate(() => {
+      const pane = window.__graph.scene().getObjectByName('rings');
+      const [blame, comfort] = pane.material.uniforms.tops.value.toArray();
+      return pane.visible ? { blame, comfort } : null;
+    });
   /* Pictures on screen and drawings of the map over some time. */
   const drawn = ms =>
     p.evaluate(
@@ -76,23 +69,15 @@ const { launch, watch3D, url } = require('./browser.cjs');
   await p.locator('#web3d canvas').first().waitFor();
   await p.evaluate(() => document.getElementById('web3d').scrollIntoView({ block: 'center' }));
   await p.waitForTimeout(1500);
-  say(
-    Object.values(await flakes()).every(n => n === 0) &&
-      !(await p.evaluate(() => window.__graph.scene().getObjectByName('rings').visible)),
-    'without hormones there are no flakes and no rings'
-  );
+  say((await rings()) === null, 'without hormones there are no rings');
   await hormone('all');
   await all();
   await p.waitForTimeout(2500);
-  const some = await flakes();
-  say(some.blame > 20 && !some.comfort, `blame brings flakes of its own colour (${some.blame})`);
-  say(
-    await p.evaluate(() => window.__graph.scene().getObjectByName('rings').visible),
-    'and rings around the densest spots'
-  );
+  const some = await rings();
+  say(some?.blame > 0.05 && !some.comfort, `blame brings rings of its own colour (${some?.blame.toFixed(2)})`);
   await p.waitForTimeout(8500);
   const [, still] = await drawn(1500);
-  say(still === 0, `once they have spread, nothing is drawn (${still} drawings in 1.5 seconds)`);
+  say(still === 0, `once all stands still, nothing is drawn (${still} drawings in 1.5 seconds)`);
 
   const box = await p.locator('#web3d').boundingBox();
   await p.mouse.move(box.x + 200, box.y + 150);
@@ -141,8 +126,8 @@ const { launch, watch3D, url } = require('./browser.cjs');
   await hormone('apart');
   await all();
   await p.waitForTimeout(5000);
-  const two = await flakes();
-  say(two.comfort > 0, `comfort has flakes too when the map has it (${JSON.stringify(two)})`);
+  const two = await rings();
+  say(two?.comfort > 0.05, `comfort has rings too when the map has it (${two?.comfort.toFixed(2)})`);
 
   await p.evaluate(() => document.querySelector('#keep').click());
   const [pictures, drawings] = await drawn(4000);

@@ -1,8 +1,12 @@
-/* The hormones: soup.js. */
-const soup = HormoneSoup.on(L, g.scene(), { place, colour: name => new Color(`rgb(${c[name]})`), calm: () => calm() });
+/* The hormones: rings.js. */
+const rings = HormoneRings.on(L, g.scene(), {
+  place,
+  colour: name => new Color(`rgb(${c[name]})`),
+  calm: () => calm()
+});
 let stirred = false;
 const stir = () => {
-  stirred = soup.step(Math.max(60, ...[...nodes.values()].map(n => Math.hypot(n.x ?? 0, n.y ?? 0, n.z ?? 0))));
+  stirred = rings.step();
 };
 /* Drawing costs the graphics chip, which the language model needs too. So the map is drawn only while something on it
    moves: a new state, steps gliding to new places, or someone turning it. Otherwise it stands still. */

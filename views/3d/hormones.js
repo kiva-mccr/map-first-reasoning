@@ -4,8 +4,8 @@ const HORMONES = {
   comfort: ['Comfort', 'this step helped lead to a right answer']
 };
 function legend(has) {
-  const flake = id => {
-    const i = make('i', 'flake');
+  const ring = id => {
+    const i = make('i', 'ring');
     i.style.setProperty('--tint', `var(--${id})`);
     return i;
   };
@@ -16,11 +16,11 @@ function legend(has) {
   };
   return [
     line(make('b', '', 'Hormones')),
-    ...has.map(id => line(flake(id), `${HORMONES[id][0]}: ${HORMONES[id][1]}`)),
+    ...has.map(id => line(ring(id), `${HORMONES[id][0]}: ${HORMONES[id][1]}`)),
     line('More rings mean more of it, and it fades as the map thinks on')
   ];
 }
-/* The hormones on the 2D map: lines of equal strength around the steps that hold the most, like the height lines of a
+/* The hormones on the 2D map (3D: rings.js): lines of equal strength around the steps that hold the most, like the height lines of a
    hill. Where there is little in all, there are fewer lines. held: { blame: { step: 0 to 1 } }. */
 const RINGS = [0.4, 0.55, 0.7, 0.85];
 const CELL = 10;
