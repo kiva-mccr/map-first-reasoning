@@ -1,8 +1,8 @@
-// The engine of src/ with this trial's checks put in, each with its own switch in SET. With both off it is the engine as it is (node check.mjs).
+// The engine of release 2.16 with this trial's checks put in, each with its own switch in SET. With both off it is the engine as it is (node check.mjs).
 // SET.whole 'on': a blank may only be filled with whole things from the story or from an earlier step, in the sort of place the worked examples put them.
 // SET.believe 'ask': before a chosen thought is written down, how.believes(story lines, thought, map, thread) says yes or no. After a no the map takes its next idea.
-import { read } from '../../parts.mjs';
-const swap = (s, a, b) => { if (s.split(a).length !== 2) throw new Error('Expected once in src/: ' + a.slice(0, 80)); return s.replace(a, () => b); };
+import { engineText } from '../engine-2.16.mjs';
+const swap = (s, a, b) => { if (s.split(a).length !== 2) throw new Error('Expected once in the engine: ' + a.slice(0, 80)); return s.replace(a, () => b); };
 export const FREE = ['goal', 'split', 'need', 'check', 'event', 'answer', 'settled'];      // no claim about the story, a line copied as it is, or the answer itself
 const WHOLE = String.raw`
 /* The sort of thing some words are, or null if they are no whole thing of this story. */
@@ -24,7 +24,7 @@ function isWhole(mem, t, by, th) {
 }
 `;
 export function engine(more = '') {
-  let s = read('src/engine.js');
+  let s = engineText();
   s = swap(s, "kin: 'off',", "kin: 'off', whole: 'off', believe: 'off',");
   s = swap(s, 'const ONWARD = new Set(', WHOLE + 'const ONWARD = new Set(');
   s = swap(s, "if (have.has(lower(sentence))) continue;", "if (have.has(lower(sentence)) || th.no?.has(lower(sentence)) || SET.whole === 'on' && !whole(mem, id, by, th)) continue;");
