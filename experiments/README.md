@@ -7,6 +7,7 @@ Trial scripts, kept as a record of how the findings in [docs/test-results.md](..
 - `by-meaning/`: unfamiliar story lines put into the closest wording the memory knows, by a small checker that runs in a browser. The models it needs stay outside the repository.
 - `empty-space/`: hide a step and see whether the gap it leaves in a map of meanings brings it back. It does not. Showing the model puzzles the map fails does, with the 4B. An LLM can also judge whether a new step is true, the small checker cannot.
 - `small-world/`: a small world in words, with one way in for every sense. The map answers, then looks, so the world says if it was right. A second trial lets an LLM add a missing lesson when a look proves the map wrong. A third tries a gate that picks what gets in when a lot is going on. A fourth tries two small additions to that gate. A fifth lets the map name something again when it happens again.
+- `made-up/`: how often a map writes a false thought, what stops it, and whether it can tell how sure it is. Letting only whole things into a blank helps a little, a small LLM as checker of every thought does harm, and three signs of a thought tell well when to say "I'm not sure".
 - `growth/`: repeated runs, going back, growing patterns, and why learning was slow. `v1.7/` holds the checks of 1.7 against 1.6.
 - `blame/`: hormone-style blame, the early alarm and comfort.
 - `model-v2.1/`: the source of version 2.1, with a language model. Its stored model answers (24 MB) are not in the repository.
