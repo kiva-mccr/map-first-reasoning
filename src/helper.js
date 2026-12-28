@@ -475,7 +475,8 @@ function* askModel(mem, t, th, how) {
     if (keeps && ask.requests && !th.sure && !th.puzzle.held) (mem.useless ??= new Map()).set(exact, th.at);
     return null;
   };
-  if (note.use) {
+  const usable = note.use && !offBoard(t.id, note.use.by, sourcesOf(t.id, note.use.by, seenLines(th.lines)) ?? [], th);
+  if (usable) {
     const r = give(asReply(t, th, note.use.by));
     how.watch?.({ is: 'noted', step: t.id, wrote: r.sentence });
     return r;

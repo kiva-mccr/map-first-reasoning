@@ -12,7 +12,7 @@ const CARDS = [
   [/^(.+?) gave (.+?) to (.+)$/, ['who', 'what', 'to']],
   [/^(.+?) (?:picked up|grabbed|took) (.+)$/, ['who', 'what']],
   [/^(.+?) (?:put down|dropped) (.+)$/, ['who', 'what']],
-  [/^(.+?) (?:went to|was moved to) (.+)$/, ['who', 'where']],
+  [/^(.+?) (?:(?:went|moved|walked|travelled|journeyed)(?: back)?|was moved) to (.+)$/, ['who', 'where']],
   [/^(.+?) (?:found|lost) (\S+) (?:more|of them)$/, ['who', 'how many']],
   [/^(.+?) has (?!the |a |an )(\S+) (\S+)$/, ['who', 'how many', 'what']],
   [/^every (\S+) (.+)$/, ['kind', 'trait']],
@@ -67,9 +67,9 @@ function onCards(id, by, th) {
 /* What a happening changes: a place on the board, and what stands there from then on. */
 const CHANGES = [
   [/^(.+?) gave (.+?) to (.+)$/, m => ['who has ' + m[2], m[3]]],
-  [/^(.+?) picked up (.+)$/, m => ['who has ' + m[2], m[1]]],
-  [/^(.+?) put down (.+)$/, m => ['who has ' + m[2], 'nobody']],
-  [/^(.+?) (?:went to|was moved to) (.+)$/, m => ['where is ' + m[1], m[2]]]
+  [/^(.+?) (?:picked up|grabbed|took) (.+)$/, m => ['who has ' + m[2], m[1]]],
+  [/^(.+?) (?:put down|dropped) (.+)$/, m => ['who has ' + m[2], 'nobody']],
+  [/^(.+?) (?:(?:went|moved|walked|travelled|journeyed)(?: back)?|was moved) to (.+)$/, m => ['where is ' + m[1], m[2]]]
 ];
 function changeOf(text) {
   for (const [re, say] of CHANGES) {

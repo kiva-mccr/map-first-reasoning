@@ -49,7 +49,10 @@ const again = E.loadMap(E.saveMap(on.map));
 assert.deepEqual(again.signs, on.map.signs);
 const odd = JSON.parse(E.saveMap(on.map));
 odd.signs = { 'any>answer': [1, 2], 'any>nothing': [1, 2], '<b>>answer': [1, 2], 'any>event': [3, 2], 'any>gets': 'x' };
-assert.deepEqual(E.loadMap(JSON.stringify(odd)).signs, { 'any>answer': [1, 2] });
+odd.signs['any>runs'] = ['10', '9'];
+odd.signs['any>answer>gets'] = [1, 2];
+const saved = JSON.stringify(odd).replace('"any>event":[3,2]', '"any>event":[1e999,1e999]');
+assert.deepEqual(E.loadMap(saved).signs, { 'any>answer': [1, 2] });
 assert.equal(E.loadMap(E.saveMap(off.map)).signs, undefined, 'an older map opens as before');
 
 /* Copies are exact: a part of a card, whole, and numbers of any length. */
@@ -106,6 +109,30 @@ assert.deepEqual(says(moved), [
 ]);
 notice(moved, 4, 'Max', 'went to', 'the barn');
 assert.deepEqual(says(moved), ['Max is in the barn, line 4', 'Max has the key, line 2'], 'the key went along');
+/* What it can't be sure of is not called true. */
+const told = (id, lines, seen) => {
+  const th = E.startThread(puzzle(id, lines, 'Where is the key?', ''));
+  for (const n of seen) {
+    const [, X, did, Y] = /^(\w+) (.*?) ?(the \w+|\w+)\.$/.exec(lines[n - 1]);
+    notice(th, n, X, did, Y);
+  }
+  return th;
+};
+const round = ['Max went to the hall.', 'Max went to the barn.', 'Max went to the hall.'];
+assert.deepEqual(says(told('b4', round, [1])), ['Max is in the hall, line 1']);
+assert.deepEqual(says(told('b5', round, [1, 2])), ['Max is in the hall, line 3'], 'a line said twice');
+const drops = ['Max picked up the key.', 'Max dropped the key.', 'Max went back to the hall.'];
+assert.deepEqual(says(told('b6', drops, [1, 2, 3])), ['Max is in the hall, line 3', 'Nobody has the key, line 2']);
+const odd2 = ['Max picked up the key.', 'Max hid the key.'];
+assert.deepEqual(says(told('b7', odd2, [1, 2])), [], 'words it can not read');
+const again2 = ['Max went to the hall.', 'Max put down the key.', 'Ben picked up the key.', 'Ben went to the barn.'];
+const late = told('b8', again2, [1, 2, 3, 4]);
+line(late, 'stays', 'fact', '', [
+  ['X', 'Max', 6],
+  ['thing', 'the key', 7],
+  ['place', 'the hall', 6]
+]);
+assert.ok(!says(late).some(s => s.startsWith('The key is in')), 'a fact that comes too late');
 const hedged = puzzle('b3', ['Pia says the coin is in the cup.', 'The hat is in the box or the bag.'], 'Where?', '');
 assert.deepEqual(MEM.factsOf(E.startThread(hedged)), [], 'a claim or a list is no fact');
 

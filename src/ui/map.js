@@ -231,7 +231,7 @@ function drawMap() {
   const again = now.chosen ? (th.hops[now.upto].repeats ?? []) : [];
   $('mapnote').textContent +=
     heldText(now.opts) +
-    heldByBoard(now.opts, now.chosen ? th.hops[now.upto].signs : th.signs) +
+    heldByBoard((now.chosen ? th.hops[now.upto] : th).held) +
     (again.length
       ? ` Dropped because it did not fit or said nothing new: ${again.map(i => `“${T[i].name}”`).join(', ')}.`
       : '');

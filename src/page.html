@@ -15,7 +15,7 @@
 <header>
   <h1>Map-First Reasoning <span>version 2.19</span></h1>
   <p>Watch a map learn to reason, one step at a time. The map picks one sentence with blanks at a time, the blanks are filled in, and the sentence joins the thread. Steps that led to a right answer get stronger in the map.</p>
-  <p class="soft">New in 2.19: a shared board of facts for Lifeline, off to start. Thoughts copy exact facts, the map looks at the board when it picks a step, and you can open it under the question. It knows only set wordings, such as “gave” and “went to”. New in 2.18: every sum is worked out by the page, so it is always exact, with whole numbers of any size, in digits or words. Hormones in the 3D map show as lines only, without particles. New in 2.17: two switches for Lifeline, both off to start. The map can say how sure it is of an answer, with the reasons when you press it, and it can fill blanks only with what the story says. The queue can run a test on public puzzles against the LLM alone, and its time left follows this computer’s own speed. New in 2.16: the queue can back itself up to a folder you choose. New in 2.15.2: a very long queue no longer runs out of memory. New in 2.15: two switches for Lifeline, both off to start. The map can set aside lessons that never helped until it is stuck, and it can practise on puzzles it makes up itself. The queue section stays small until a comparison is in it. New in 2.14: the queue highlights the best side for each kind of puzzle.</p>
+  <p class="soft">New in 2.19: a shared board of facts for Lifeline, off to start. What a thought copies must be a whole fact or part of one, the map looks at the board when it picks a step, and you can open it under the question. It knows only set wordings, such as “gave” and “went to”. New in 2.18: every sum is worked out by the page, so it is always exact, with whole numbers of any size, in digits or words. Hormones in the 3D map show as lines only, without particles. New in 2.17: two switches for Lifeline, both off to start. The map can say how sure it is of an answer, with the reasons when you press it, and it can fill blanks only with what the story says. The queue can run a test on public puzzles against the LLM alone, and its time left follows this computer’s own speed. New in 2.16: the queue can back itself up to a folder you choose. New in 2.15.2: a very long queue no longer runs out of memory. New in 2.15: two switches for Lifeline, both off to start. The map can set aside lessons that never helped until it is stuck, and it can practise on puzzles it makes up itself. The queue section stays small until a comparison is in it. New in 2.14: the queue highlights the best side for each kind of puzzle.</p>
 </header>
 <details id="queue" open>
   <summary>Let it run by itself</summary>
@@ -127,7 +127,7 @@
   <section aria-labelledby="hthread">
     <h2 id="hthread">Thread</h2>
     <div id="board" hidden>
-      <button id="boardtop" aria-expanded="false" aria-controls="boardfacts" title="Show what is true now"><span id="boardnew"></span><i class="chev" aria-hidden="true"></i><span id="boardsays"></span></button>
+      <button id="boardtop" aria-expanded="false" aria-controls="boardfacts" title="Show all facts so far"><span id="boardnew"></span><i class="chev" aria-hidden="true"></i><span id="boardsays"></span></button>
       <ul id="boardfacts" hidden></ul>
     </div>
     <ol id="thread"></ol>

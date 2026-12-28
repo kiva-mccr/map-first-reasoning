@@ -90,6 +90,11 @@ const underSign = (map, sign, id) => {
   return (wins + SIGN_DOUBT * usual) / (uses + SIGN_DOUBT) / usual;
 };
 const signPull = (map, signs, id) => (signs ? Math.min(1, ...signs.map(s => underSign(map, s, id))) ** 2 : 1);
+/* The step held back most, and the sign that does it, to show with the choice. */
+const heldMost = (map, signs, opts) =>
+  opts
+    .flatMap(o => signs.map(sign => ({ id: o.id, sign, by: underSign(map, sign, o.id) })))
+    .sort((a, b) => a.by - b.by)[0];
 /* part: the share of the blame for a step, which is 1 after a right answer. */
 function noteSigns(map, hops, right, part) {
   const seen = new Set();
@@ -154,6 +159,7 @@ function options(
       filled
     });
   }
+  th.held = th.signs && out.length > 1 ? heldMost(map, th.signs, out) : null;
   return rank(out, noise, luck);
 }
 /* The question words that favoured the chosen step over the others that were possible, strongest first. */

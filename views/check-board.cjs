@@ -89,6 +89,10 @@ async function look(b, name, options) {
 
   assert.ok((await p.evaluate(() => document.documentElement.scrollWidth - innerWidth)) <= 0, 'no sideways scroll');
   assert.equal(await p.evaluate(() => window.__state().settings.useboard), 'on', 'saved data says it was on');
+  await p.selectOption('#useboard', 'off');
+  await p.locator('#nodes [data-id="answer"]').click({ force: true });
+  assert.ok(!(await p.textContent('#picked')).includes('board'), 'switched off, nothing speaks of it');
+  await p.selectOption('#useboard', 'on');
   await p.click('input[value="Duo"]');
   assert.ok(await p.isHidden('#board'), 'Duo has none');
   assert.deepEqual(bad, []);

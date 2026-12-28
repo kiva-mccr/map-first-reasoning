@@ -6,12 +6,15 @@ $('boardtop').onclick = () => {
   boardOpen = !boardOpen;
   draw();
 };
+const boardOn = () => SET.board === 'on' && helping();
+/* In a queue it stays for all sides of a job, so the thread doesn't jump when they take turns. */
+const boardInJob = () => !!guest && !!shownJob?.sides?.some(s => s.settings.useboard === 'on');
 function drawBoard() {
-  const on = SET.board === 'on' && helping();
-  $('board').hidden = !on;
-  if (!on) return;
-  const facts = MEM.factsOf(th);
-  const { says, goesOn } = MEM.outlook(map, th);
+  const on = boardOn();
+  $('board').hidden = !on && !boardInJob();
+  if ($('board').hidden) return;
+  const facts = on ? MEM.factsOf(th) : [];
+  const { says, goesOn } = on ? MEM.outlook(map, th) : { says: 'This side thinks without the board.', goesOn: null };
   $('boardnew').textContent = facts.length
     ? facts[0].says + (facts.length > 1 ? `, and ${facts.length - 1} more` : '')
     : 'The board is empty so far';
@@ -49,18 +52,18 @@ function showLine(n) {
   const gap = li.getBoundingClientRect().top - reel.getBoundingClientRect().top;
   reel.scrollTop += gap - (reel.clientHeight - li.offsetHeight) / 2;
 }
-/* The step that the board held back most at this choice, and the sign that did it. */
-const heldByBoard = (opts, signs) => {
-  if (!signs || opts.length < 2) return '';
-  const worst = opts
-    .flatMap(o => signs.map(sign => ({ id: o.id, sign, by: underSign(map, sign, o.id) })))
-    .sort((a, b) => a.by - b.by)[0];
-  return worst.by < 0.8 ? ` Held back by the board: “${find(map, worst.id)?.name}”, because ${worst.sign}.` : '';
-};
+/* A step the board holds back shows it from here on. */
+const HELD_FROM = 0.8;
+const heldByBoard = h =>
+  h?.by < HELD_FROM ? ` Held back by the board: “${find(map, h.id)?.name}”, because ${h.sign}.` : '';
 /* Under which signs a step did worse than it does as a rule, for the panel of a picked step. */
 const worseUnder = id =>
-  Object.entries(map.signs ?? {})
-    .map(([key, [wins, uses]]) => ({ sign: key.split('>')[0], to: key.split('>')[1], wins, uses }))
-    .filter(x => x.to === id && x.sign !== ANY && underSign(map, x.sign, id) < 0.8)
-    .sort((a, b) => underSign(map, a.sign, id) - underSign(map, b.sign, id))
-    .slice(0, 3);
+  boardOn()
+    ? Object.keys(map.signs ?? {})
+        .map(key => key.split('>'))
+        .filter(([sign, to]) => to === id && sign !== ANY)
+        .map(([sign]) => ({ sign, by: underSign(map, sign, id) }))
+        .filter(x => x.by < HELD_FROM)
+        .sort((a, b) => a.by - b.by)
+        .slice(0, 3)
+    : [];
