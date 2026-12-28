@@ -1,0 +1,56 @@
+{"start":"Nothing on","seed":1,"arm":"off","checker":"q4b","right":58.7,"old":64.8,"none":3.5,"bad":76,"n":521,"rests":20.9,"asks":160,"looked":0,"told":{"FT":0,"FS":0,"TT":0,"TS":0}}
+{"start":"Nothing on","seed":1,"arm":"whole","checker":"q4b","right":58.1,"old":64.8,"none":4.1,"bad":36,"n":456,"rests":12.2,"asks":110,"looked":0,"told":{"FT":0,"FS":0,"TT":0,"TS":0}}
+{"start":"Nothing on","seed":1,"arm":"perfect","checker":"q4b","right":64.5,"old":68,"none":1.7,"bad":0,"n":460,"rests":0,"asks":137,"looked":660,"told":{"FT":0,"FS":0,"TT":0,"TS":0}}
+{"start":"Nothing on","seed":1,"arm":"ask-llm","checker":"q4b","right":59.9,"old":64.8,"none":4.7,"bad":44,"n":476,"rests":13.4,"asks":127,"looked":638,"told":{"FT":6,"FS":38,"TT":13,"TS":16}}
+{"start":"Nothing on","seed":1,"arm":"ask","checker":"q4b","right":41.9,"old":39.8,"none":3.5,"bad":17,"n":282,"rests":5.8,"asks":126,"looked":635,"told":{"FT":23,"FS":139,"TT":290,"TS":183}}
+{"start":"Philosophy","seed":2,"arm":"off","checker":"q4b","right":69.8,"old":68,"none":0.6,"bad":12,"n":317,"rests":5.2,"asks":29,"looked":0,"told":{"FT":0,"FS":0,"TT":0,"TS":0}}
+{"start":"Philosophy","seed":2,"arm":"whole","checker":"q4b","right":70.9,"old":68.8,"none":0.6,"bad":10,"n":317,"rests":4.7,"asks":18,"looked":0,"told":{"FT":0,"FS":0,"TT":0,"TS":0}}
+{"start":"Philosophy","seed":2,"arm":"perfect","checker":"q4b","right":73.8,"old":68.8,"none":0.6,"bad":0,"n":321,"rests":0,"asks":29,"looked":383,"told":{"FT":0,"FS":0,"TT":0,"TS":0}}
+{"start":"Philosophy","seed":2,"arm":"ask-llm","checker":"q4b","right":70.3,"old":68,"none":0.6,"bad":15,"n":321,"rests":5.8,"asks":26,"looked":375,"told":{"FT":3,"FS":2,"TT":4,"TS":2}}
+{"start":"Philosophy","seed":2,"arm":"ask","checker":"q4b","right":43.6,"old":42.2,"none":2.3,"bad":18,"n":234,"rests":9.3,"asks":29,"looked":464,"told":{"FT":20,"FS":44,"TT":234,"TS":166}}
+{"start":"Hormones on everything","seed":10,"arm":"off","checker":"q4b","right":41.9,"old":46.1,"none":2.9,"bad":90,"n":496,"rests":21.5,"asks":161,"looked":0,"told":{"FT":0,"FS":0,"TT":0,"TS":0}}
+{"start":"Hormones on everything","seed":10,"arm":"whole","checker":"q4b","right":46.5,"old":47.7,"none":2.9,"bad":51,"n":432,"rests":11,"asks":123,"looked":0,"told":{"FT":0,"FS":0,"TT":0,"TS":0}}
+{"start":"Hormones on everything","seed":10,"arm":"perfect","checker":"q4b","right":51.2,"old":53.1,"none":2.3,"bad":0,"n":449,"rests":0,"asks":149,"looked":694,"told":{"FT":0,"FS":0,"TT":0,"TS":0}}
+{"start":"Hormones on everything","seed":10,"arm":"ask-llm","checker":"q4b","right":43,"old":46.1,"none":3.5,"bad":67,"n":462,"rests":18.6,"asks":142,"looked":660,"told":{"FT":6,"FS":45,"TT":16,"TS":20}}
+{"start":"Hormones on everything","seed":10,"arm":"ask","checker":"q4b","right":38.4,"old":37.5,"none":2.3,"bad":12,"n":316,"rests":5.8,"asks":140,"looked":764,"told":{"FT":16,"FS":195,"TT":328,"TS":225}}
+{"start":"Philosophy and curiosity","seed":7,"arm":"off","checker":"q4b","right":69.8,"old":65.6,"none":0,"bad":12,"n":331,"rests":2.3,"asks":39,"looked":0,"told":{"FT":0,"FS":0,"TT":0,"TS":0}}
+{"start":"Philosophy and curiosity","seed":7,"arm":"whole","checker":"q4b","right":70.9,"old":66.4,"none":0,"bad":9,"n":326,"rests":1.7,"asks":23,"looked":0,"told":{"FT":0,"FS":0,"TT":0,"TS":0}}
+{"start":"Philosophy and curiosity","seed":7,"arm":"perfect","checker":"q4b","right":72.1,"old":65.6,"none":0,"bad":0,"n":324,"rests":0,"asks":37,"looked":372,"told":{"FT":0,"FS":0,"TT":0,"TS":0}}
+{"start":"Philosophy and curiosity","seed":7,"arm":"ask-llm","checker":"q4b","right":70.9,"old":66.4,"none":0,"bad":10,"n":335,"rests":2.3,"asks":40,"looked":373,"told":{"FT":2,"FS":4,"TT":7,"TS":3}}
+{"start":"Philosophy and curiosity","seed":7,"arm":"ask","checker":"q4b","right":39.5,"old":35.9,"none":2.3,"bad":20,"n":221,"rests":9.9,"asks":42,"looked":522,"told":{"FT":22,"FS":87,"TT":219,"TS":194}}
+{"start":"Curiosity","seed":4,"arm":"off","checker":"q4b","right":46.5,"old":51.6,"none":1.2,"bad":79,"n":503,"rests":18.6,"asks":215,"looked":0,"told":{"FT":0,"FS":0,"TT":0,"TS":0}}
+{"start":"Curiosity","seed":4,"arm":"whole","checker":"q4b","right":48.8,"old":52.3,"none":1.2,"bad":40,"n":433,"rests":12.2,"asks":144,"looked":0,"told":{"FT":0,"FS":0,"TT":0,"TS":0}}
+{"start":"Curiosity","seed":4,"arm":"perfect","checker":"q4b","right":51.7,"old":53.9,"none":1.2,"bad":0,"n":450,"rests":0,"asks":226,"looked":625,"told":{"FT":0,"FS":0,"TT":0,"TS":0}}
+{"start":"Curiosity","seed":4,"arm":"ask-llm","checker":"q4b","right":48.8,"old":50.8,"none":2.3,"bad":54,"n":458,"rests":12.2,"asks":179,"looked":624,"told":{"FT":5,"FS":55,"TT":27,"TS":30}}
+{"start":"Curiosity","seed":4,"arm":"ask","checker":"q4b","right":35.5,"old":34.4,"none":2.9,"bad":21,"n":313,"rests":8.7,"asks":173,"looked":666,"told":{"FT":29,"FS":142,"TT":312,"TS":183}}
+{"start":"Philosophy and feelings","seed":8,"arm":"off","checker":"q4b","right":70.9,"old":67.2,"none":0,"bad":14,"n":349,"rests":5.2,"asks":36,"looked":0,"told":{"FT":0,"FS":0,"TT":0,"TS":0}}
+{"start":"Philosophy and feelings","seed":8,"arm":"whole","checker":"q4b","right":72.7,"old":68.8,"none":0.6,"bad":11,"n":347,"rests":4.1,"asks":21,"looked":0,"told":{"FT":0,"FS":0,"TT":0,"TS":0}}
+{"start":"Philosophy and feelings","seed":8,"arm":"perfect","checker":"q4b","right":73.8,"old":68,"none":0,"bad":0,"n":352,"rests":0,"asks":35,"looked":413,"told":{"FT":0,"FS":0,"TT":0,"TS":0}}
+{"start":"Philosophy and feelings","seed":8,"arm":"ask-llm","checker":"q4b","right":72.1,"old":68,"none":0,"bad":13,"n":350,"rests":5.2,"asks":38,"looked":394,"told":{"FT":3,"FS":2,"TT":7,"TS":3}}
+{"start":"Philosophy and feelings","seed":8,"arm":"ask","checker":"q4b","right":38.4,"old":35.2,"none":2.3,"bad":17,"n":228,"rests":8.1,"asks":37,"looked":536,"told":{"FT":19,"FS":74,"TT":235,"TS":208}}
+{"start":"All three","seed":3,"arm":"off","checker":"q4b","right":69.8,"old":66.4,"none":0.6,"bad":21,"n":416,"rests":5.2,"asks":40,"looked":0,"told":{"FT":0,"FS":0,"TT":0,"TS":0}}
+{"start":"All three","seed":3,"arm":"whole","checker":"q4b","right":71.5,"old":68,"none":0,"bad":11,"n":401,"rests":4.1,"asks":23,"looked":0,"told":{"FT":0,"FS":0,"TT":0,"TS":0}}
+{"start":"All three","seed":3,"arm":"perfect","checker":"q4b","right":72.1,"old":65.6,"none":0,"bad":0,"n":405,"rests":0,"asks":44,"looked":466,"told":{"FT":0,"FS":0,"TT":0,"TS":0}}
+{"start":"Feelings","seed":5,"arm":"off","checker":"q4b","right":64.5,"old":75,"none":0,"bad":40,"n":414,"rests":9.9,"asks":165,"looked":0,"told":{"FT":0,"FS":0,"TT":0,"TS":0}}
+{"start":"Feelings","seed":5,"arm":"whole","checker":"q4b","right":65.7,"old":74.2,"none":1.2,"bad":10,"n":359,"rests":3.5,"asks":101,"looked":0,"told":{"FT":0,"FS":0,"TT":0,"TS":0}}
+{"start":"Feelings","seed":5,"arm":"perfect","checker":"q4b","right":69.2,"old":75,"none":0,"bad":0,"n":382,"rests":0,"asks":147,"looked":490,"told":{"FT":0,"FS":0,"TT":0,"TS":0}}
+{"start":"Curiosity and feelings","seed":6,"arm":"off","checker":"q4b","right":48.3,"old":53.9,"none":0.6,"bad":48,"n":415,"rests":14,"asks":197,"looked":0,"told":{"FT":0,"FS":0,"TT":0,"TS":0}}
+{"start":"Curiosity and feelings","seed":6,"arm":"whole","checker":"q4b","right":50.6,"old":55.5,"none":0.6,"bad":32,"n":375,"rests":10.5,"asks":156,"looked":0,"told":{"FT":0,"FS":0,"TT":0,"TS":0}}
+{"start":"Curiosity and feelings","seed":6,"arm":"perfect","checker":"q4b","right":55.2,"old":56.3,"none":0.6,"bad":0,"n":380,"rests":0,"asks":172,"looked":491,"told":{"FT":0,"FS":0,"TT":0,"TS":0}}
+{"start":"Hormones on new kinds","seed":9,"arm":"off","checker":"q4b","right":48.8,"old":50.8,"none":1.2,"bad":54,"n":447,"rests":12.8,"asks":134,"looked":0,"told":{"FT":0,"FS":0,"TT":0,"TS":0}}
+{"start":"Hormones on new kinds","seed":9,"arm":"whole","checker":"q4b","right":48.8,"old":50.8,"none":1.2,"bad":37,"n":401,"rests":8.1,"asks":87,"looked":0,"told":{"FT":0,"FS":0,"TT":0,"TS":0}}
+{"start":"Hormones on new kinds","seed":9,"arm":"perfect","checker":"q4b","right":51.2,"old":52.3,"none":1.2,"bad":0,"n":412,"rests":0,"asks":115,"looked":567,"told":{"FT":0,"FS":0,"TT":0,"TS":0}}
+{"start":"Philosophy and hormones","seed":11,"arm":"off","checker":"q4b","right":62.8,"old":60.9,"none":1.7,"bad":36,"n":463,"rests":15.7,"asks":53,"looked":0,"told":{"FT":0,"FS":0,"TT":0,"TS":0}}
+{"start":"Philosophy and hormones","seed":11,"arm":"whole","checker":"q4b","right":61.6,"old":59.4,"none":1.7,"bad":21,"n":434,"rests":7.6,"asks":30,"looked":0,"told":{"FT":0,"FS":0,"TT":0,"TS":0}}
+{"start":"Philosophy and hormones","seed":11,"arm":"perfect","checker":"q4b","right":63.4,"old":58.6,"none":1.2,"bad":0,"n":447,"rests":0,"asks":48,"looked":597,"told":{"FT":0,"FS":0,"TT":0,"TS":0}}
+{"start":"Nothing on","seed":1,"arm":"whole+ask-llm","checker":"q4b","right":58.7,"old":64.8,"none":4.7,"bad":27,"n":445,"rests":6.4,"asks":97,"looked":550,"told":{"FT":2,"FS":15,"TT":1,"TS":7}}
+{"start":"Philosophy","seed":2,"arm":"whole+ask-llm","checker":"q4b","right":71.5,"old":68.8,"none":0.6,"bad":10,"n":318,"rests":4.7,"asks":19,"looked":363,"told":{"FT":1,"FS":1,"TT":1,"TS":0}}
+{"start":"Hormones on everything","seed":10,"arm":"whole+ask-llm","checker":"q4b","right":46.5,"old":47.7,"none":2.9,"bad":43,"n":420,"rests":7.6,"asks":117,"looked":550,"told":{"FT":2,"FS":17,"TT":6,"TS":7}}
+{"start":"Philosophy and curiosity","seed":7,"arm":"whole+ask-llm","checker":"q4b","right":70.9,"old":66.4,"none":0,"bad":9,"n":326,"rests":1.7,"asks":23,"looked":351,"told":{"FT":1,"FS":0,"TT":3,"TS":0}}
+{"start":"Curiosity","seed":4,"arm":"whole+ask-llm","checker":"q4b","right":50,"old":51.6,"none":1.7,"bad":35,"n":420,"rests":10.5,"asks":131,"looked":510,"told":{"FT":2,"FS":12,"TT":7,"TS":14}}
+{"start":"Philosophy and feelings","seed":8,"arm":"whole+ask-llm","checker":"q4b","right":73.3,"old":68.8,"none":0.6,"bad":10,"n":347,"rests":3.5,"asks":20,"looked":381,"told":{"FT":0,"FS":1,"TT":2,"TS":0}}
+{"start":"All three","seed":3,"arm":"whole+ask-llm","checker":"q4b","right":72.1,"old":68,"none":0,"bad":11,"n":402,"rests":4.1,"asks":27,"looked":428,"told":{"FT":1,"FS":1,"TT":4,"TS":0}}
+{"start":"Feelings","seed":5,"arm":"whole+ask-llm","checker":"q4b","right":65.7,"old":74.2,"none":1.2,"bad":4,"n":351,"rests":0.6,"asks":94,"looked":398,"told":{"FT":1,"FS":6,"TT":4,"TS":2}}
+{"start":"Curiosity and feelings","seed":6,"arm":"whole+ask-llm","checker":"q4b","right":53.5,"old":55.5,"none":0.6,"bad":17,"n":348,"rests":5.8,"asks":127,"looked":410,"told":{"FT":2,"FS":19,"TT":6,"TS":6}}
+{"start":"Hormones on new kinds","seed":9,"arm":"whole+ask-llm","checker":"q4b","right":49.4,"old":50.8,"none":0.6,"bad":30,"n":389,"rests":5.2,"asks":84,"looked":487,"told":{"FT":1,"FS":10,"TT":2,"TS":6}}
+{"start":"Philosophy and hormones","seed":11,"arm":"whole+ask-llm","checker":"q4b","right":62.2,"old":59.4,"none":1.7,"bad":22,"n":435,"rests":7.6,"asks":36,"looked":530,"told":{"FT":1,"FS":7,"TT":3,"TS":2}}
