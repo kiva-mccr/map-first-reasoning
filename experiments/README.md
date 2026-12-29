@@ -13,6 +13,7 @@ Trial scripts, kept as a record of how the findings in [docs/test-results.md](..
 - `hindsight/`: a map goes back over a wrong thought once the right answer is known, and learns from the mended one. It finds the wrong step itself better than an LLM does. In practice this only speeds learning up; on real questions whose outcome comes later it helps a lot.
 - `board/`: thoughts that pass on exact facts, on one board every thought can see, with signs the map reads when it picks a step. Together they help clearly, also with a real LLM, mostly on three kinds of puzzle. Alone each does little.
 - `improver/`: a map that improves a map, with no LLM. An improver writes steps for a map that starts blank, and a judge outside both decides. Many thoughts side by side help most. An improver that also changes its own way of thinking gets a little better from restart to restart. With a page that runs it live.
+- `split-and-meet/`: the same map may split a question into several lines of thought that meet again: end to end, from both ends, gathered and counted, or moment by moment. It solves kinds of puzzle that one path could not, and routes longer than any it practised. The ways to meet are built in, the map learns when and how to use them.
 - `growth/`: repeated runs, going back, growing patterns, and why learning was slow. `v1.7/` holds the checks of 1.7 against 1.6.
 - `blame/`: hormone-style blame, the early alarm and comfort.
 - `model-v2.1/`: the source of version 2.1, with a language model. Its stored model answers (24 MB) are not in the repository.
