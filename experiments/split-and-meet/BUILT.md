@@ -54,3 +54,7 @@ What a sentence means for a line is counted from practice, for each way apart, a
 ## Running it
 
 `node check-built.mjs` needs no files and shows a map building ways from nothing in a few seconds. `build-run.mjs` is the comparison.
+
+## On the page
+
+The page of the improver (`../improver/page/`) has a switch for this, “Split and meet”, which starts off. Then the page does exactly what it did before. `along.mjs` puts the building of ways beside the improver's rounds. `node check-page.mjs` checks the switch, saving and opening, the queue and the drawing's words, without any files.

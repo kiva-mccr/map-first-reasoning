@@ -21,7 +21,7 @@ A trial of self-improvement with no LLM. The **first map** answers questions abo
 | `improver.mjs` | the improver, its changes to itself, and the judge |
 | `loop.mjs` | one round, saving and opening |
 | `data.mjs`, `run.mjs` | puzzles, comparisons |
-| `page/` | the page that runs it live, with a queue of tests (`queue.mjs` holds the first plan and what a plan may say) |
+| `page/` | the page that runs it live, with a queue of tests (`queue.mjs` holds the first plan and what a plan may say). Its switch “Split and meet” uses `../split-and-meet/`: `split.mjs` puts such a thought in words, `split-view.mjs` draws it. `../split-and-meet/check-page.mjs` checks both |
 | `lifeline.mjs` | an LLM that is asked only about a kind of question the improver is stuck on, off to start; `lifeline-base`, `-ask` and `-run` do the comparison |
 | `with-llm/` | the first design, where an LLM wrote the steps. Far too slow on a processor, and dropped |
 

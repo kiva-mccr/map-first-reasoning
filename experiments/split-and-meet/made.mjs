@@ -131,7 +131,25 @@ const bestAsk = (w, m, v, tail = '') => {
   }
   return best;
 };
-const lineTell = (p, l) => ({ line: l.path[0].l.items[l.path[0].i], says: l.path.map(h => p.story[h.l.at]), to: l.x });
+/* The thought told line by line. line: what the line of thought follows, at: the sentences of the story it went along, to: where it got. */
+const lineTell = (p, l) => ({ line: l.path[0].l.items[l.path[0].i], says: l.path.map(h => p.story[h.l.at]), at: l.path.map(h => h.l.at), to: l.x });
+/* A way that was walked from both ends is told as the two lines that met. */
+function endsTell(p, l) {
+  const k = l.left;
+  const [a, b] = [l.path.slice(0, k), l.path.slice(k).reverse()];
+  const part = (line, path) => ({ line, says: path.map(h => p.story[h.l.at]), at: path.map(h => h.l.at), to: l.met });
+  return [a.length && part(l.path[0].l.items[l.path[0].i], a), b.length && part(l.x, b)].filter(Boolean);
+}
+const and = list => list.join(', ').replace(/, ([^,]*)$/, ' and $1');
+const MEET = {
+  thing: a => `It got to: ${a}.`,
+  list: a => `All that belong: ${and(a.split(','))}.`,
+  count: a => `Counted: ${a}.`,
+  words: a => `In words: ${a}.`,
+  length: a => `Sentences on the way: ${a}.`,
+  vote: a => `The way speaks for: ${a}.`
+};
+const ROWS = { before: (a, y) => `The one before ${y}: ${a}.`, after: (a, y) => `The one after ${y}: ${a}.`, oldest: a => `The first one: ${a}.`, latest: a => `The last one: ${a}.`, different: (a, y, l) => `Different ones: ${and([...new Set(l)])}. That makes ${a}.` };
 
 export function thinkMade(m, w, p, v, made) {
   const say = m.parts.at(-1);
@@ -143,11 +161,13 @@ export function thinkMade(m, w, p, v, made) {
     if (!best) return null;
     const list = rowOf(w, of, v, best.ask, v.ask.items[0]);
     const answer = pick(list, say, v.ask.items.at(-1));
-    return answer && { answer, used: list.map(r => r.at), sign: 'row', tell: () => [...list.map(r => ({ line: 'After line ' + (r.at + 1), says: [p.story[r.at], best.ask.replace('[1]', v.ask.items[0]) + '? ' + r.answer + '.'] })), { meet: `In a row, ${PARTS[say].name}: ${answer}.` }] };
+    const smaller = best.ask.replace(/\[(\d+)\]/g, (_, k) => v.ask.items[k - 1] ?? '');
+    const tell = () => [...list.map(r => ({ line: 'After line ' + (r.at + 1), says: [p.story[r.at], `${smaller}? ${r.answer}.`], at: [r.at], to: r.answer })), { meet: ROWS[say](answer, v.ask.items.at(-1), list.map(r => r.answer)) }];
+    return answer && { answer, used: list.map(r => r.at), sign: 'row', tell };
   }
   const lines = run(m.parts.slice(0, -1), v).filter(l => l.path.length);
   if (!lines.length) return null;
-  const tell = (l, answer) => () => [...l.map(x => lineTell(p, x)), { meet: `Together, ${PARTS[say].name}: ${answer}.` }];
+  const tell = (l, answer) => () => [...l.flatMap(x => (x.met ? endsTell(p, x) : lineTell(p, x))), { meet: (l[0]?.met && l[0].path.length > 1 ? `Both reach ${l[0].met}. ` : '') + MEET[say](answer) }];
   if (say === 'thing') {
     const l = thingAt(w, m, v, v.ask.form);
     return l && done(l.x, [l], 'thing', tell([l], l.x));
