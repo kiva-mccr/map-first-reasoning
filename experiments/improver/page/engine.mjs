@@ -16,10 +16,10 @@ const thought = (p, own) => { loop.map.seen++; const th = S.think(loop.map, p, {
 export function handle(m) {
   if (m.is === 'load') { data = m.data; fresh(m.seed ?? 1, 'self', null); return [state()]; }
   if (m.is === 'new') { part = m.part ?? 0; fresh(m.seed, m.side, null); return [state()]; }
-  if (m.is === 'next part') { const me = L.copyOf(loop.me); part = 1 - part; fresh(loop.seed, loop.side, me); return [state()]; }
+  if (m.is === 'blank') { const me = L.copyOf(loop.me); part = m.part; fresh(loop.seed, loop.side, me); return [state()]; }
   if (m.is === 'think') { const l = tests(), p = m.own ?? l[Math.floor(chance(loop.seed, 5, turn++) * l.length)]; return [thought(p, !!m.own)]; }
   if (m.is === 'save') return [{ is: 'saved', auto: m.auto, text: JSON.stringify({ ...JSON.parse(L.save(loop)), part, curve }) }];
-  if (m.is === 'open') { const s = JSON.parse(m.text); if (s.format !== 'map-improves-map' || !s.map?.steps || !s.improver?.links) throw new Error('This file was not saved by this page.'); part = s.part ? 1 : 0; loop = L.newLoop({ seed: s.seed, side: s.side, me: s.improver, map: s.map, pool: of('pool', tasks()), gate: of('gate', tasks()), from: s }); curve = (s.curve ?? []).map(Number); return [state()]; }
+  if (m.is === 'open') { const s = JSON.parse(m.text); if (s.format !== 'map-improves-map' || !s.map?.steps || !s.improver?.links) throw new Error('This file was not saved by this page.'); part = data.parts[s.part] ? s.part : 0; loop = L.newLoop({ seed: s.seed, side: s.side, me: s.improver, map: s.map, pool: of('pool', tasks()), gate: of('gate', tasks()), from: s }); curve = (s.curve ?? []).map(Number); return [state()]; }
   if (m.is === 'step') {
     const e = L.step(loop); if (!e) return [{ ...state(), done: true }]; const { thought: t, verdict: v, self, late } = e, out = { is: 'round', round: e.round, lines: t.thread.map(x => ({ move: x.move, name: x.name, about: x.about })), path: t.hops.map(h => h.id), draft: t.best ? S.asSentence(I.stepOf(t.best.draft)) : null, rivals: t.rivals.length + 1,
       verdict: { kept: v.kept, again: !!v.again, up: v.up, harm: v.harm, steps: v.kept ? v.steps.map(S.asSentence) : [], together: !!v.together, dropped: v.drop?.length ?? 0, luck: !!v.luck }, late: late && { says: S.asSentence(late.step), waited: late.waited, up: late.up }, waiting: trial(), self: self && { what: self.what, says: I.sayRecipe(self), was: self.was, next: self.next, kept: self.kept } };

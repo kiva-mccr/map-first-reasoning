@@ -3,7 +3,7 @@
 import { AGE, chance, choose, learn } from './mind.mjs';
 /* A block: a condition that is a smaller question the map asks itself. “where is [a] -> [b]” holds if its own answer to “where is [a]” fits [b]. */
 export const SELF_ASK = ' -> ', DEEP = 2;
-export const MAX = 12, LOOKS = 300, BUDGET = 6000;
+export const MAX = 12, LOOKS = 300, BUDGET = 2500;
 /* Looks spent on one question with all its smaller questions. Past the budget it gives up, so no story can hold up the loop. */
 let spent = 0;
 const ODD = { mice: 'mouse', wolves: 'wolf' };

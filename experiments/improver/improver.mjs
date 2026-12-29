@@ -4,7 +4,7 @@
 import { average, chance, choose, learn, newMap, shuffled, twin } from './mind.mjs';
 import * as S from './story.mjs';
 /* HOPS: moves in one thought. WIDE: thoughts side by side in a round. TOPS: how many of them count as good. SHORT: a shorter way to the same draft is worth a little more. */
-export const HOW = { HOPS: 16, WIDE: 4, WANDER: 3, TOPS: 4, NEW: 1, LOST: 0.1, SHORT: 0.97, BLOCKS: true, PATIENT: 40, TOGETHER: 0 };
+export const HOW = { HOPS: 16, WIDE: 4, WANDER: 3, TOPS: 4, NEW: 1, LOST: 0.1, SHORT: 0.97, BLOCKS: true, ASKS: 16, PATIENT: 40, TOGETHER: 0 };
 const { low, same, LITTLE } = S;
 const tokens = s => s.split(' ').filter(Boolean), big = w => w !== ',' && !LITTLE.has(w) && w[0] !== '[';
 const cond = (kind, raw) => ({ kind, raw: raw.trim().replace(/[.?!]+$/, ''), text: low(raw) }), NAMES = 'abcdefghjk';
@@ -46,7 +46,7 @@ function canAsk(map, pool) {
 }
 const formOf = p => { const told = new Set(p.story.flatMap(s => tokens(low(s)).filter(big).map(same))), l = tokens(low(p.ask)).map(w => big(w) && told.has(same(w)) ? '[]' : w), out = l.filter((w, i) => w !== '[]' || l[i - 1] !== '[]').join(' '); return out.split('[]').length === 2 ? out : null; };
 /* What it could ask itself here: such a form about something the draft or the question names, and what the map says to it. */
-const selves = t => { const key = t.draft.if.map(c => c.raw).join('|'); if (t.selvesFor === key) return t.selvesOf; const out = [], words = new Set([t.p.ask, ...lineConds(t.draft).map(c => c.raw)].flatMap(s => tokens(low(s)).filter(big))), m = { ...t.map, seen: 3.5e6 }; for (const f of t.can) for (const w of words) { const q = f.replace('[]', w); if (q === low(t.p.ask)) continue; const r = S.askOnce(m, t.p.story, q, 0, [low(t.p.ask)]); if (r && !shares(q, r.text)) out.push({ q, a: r.text }); } t.selvesFor = key; return (t.selvesOf = out); };
+const selves = t => { const key = t.draft.if.map(c => c.raw).join('|'); if (t.selvesFor === key) return t.selvesOf; const out = [], words = new Set([t.p.ask, ...lineConds(t.draft).map(c => c.raw)].flatMap(s => tokens(low(s)).filter(big))), m = { ...t.map, seen: 3.5e6 }; for (const [f, w] of shuffled(t.can.flatMap(f => [...words].map(w => [f, w])), 13, t.me.seen, t.hops.length).slice(0, HOW.ASKS)) { const q = f.replace('[]', w); if (q === low(t.p.ask)) continue; const r = S.askOnce(m, t.p.story, q, 0, [low(t.p.ask)]); if (r && !shares(q, r.text)) out.push({ q, a: r.text }); } t.selvesFor = key; return (t.selvesOf = out); };
 const M = (id, name, when, run) => ({ id, name, when, run });
 export const MOVES = [
   M('most', 'Look at the questions that fail most', t => !t.g, t => look(t, g => g.fails.length / (1 + tries(t, g)))),
