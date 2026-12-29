@@ -78,7 +78,8 @@ export const usualOf = puzzles => { const n = new Map(), all = new Map(); for (c
 export const worth = (map, puzzles, usual, from = 1e6) => { const was = map.seen; const out = puzzles.map((p, i) => { map.seen = from + i; const th = think(map, p, { learning: false }); return th.answer === null ? 0 : +isRight(th) - usual(p, th.answer); }); map.seen = was; return out; };
 /* A step as text and back. What can't work is dropped: a blank in the conclusion that no condition fills. */
 export const asText = s => s.if.map(c => `IF ${c.kind === 'question' ? 'question' : 'sentence'}: ${c.raw ?? c.text}`).join('\n') + `\nTHEN ${s.then.kind === 'answer' ? 'answer' : 'sentence'}: ${s.then.text}`;
-export const asSentence = s => 'When ' + s.if.map(c => c.kind === 'question' ? `the question is “${c.raw}?”` : `“${c.raw}”`).join(' and ') + (s.then.kind === 'answer' ? `, the answer is ${s.then.text}.` : `, then ${s.then.text}.`);
+export const show = t => t.replace(/\[([^\]]+)\]/g, (_, b) => `[${b.toUpperCase()}]`);
+export const asSentence = s => show('When ' + s.if.map(c => c.kind === 'question' ? `the question is “${c.raw}?”` : `“${c.raw}”`).join(' and ') + (s.then.kind === 'answer' ? `, the answer is ${s.then.text}.` : `, then ${s.then.text}.`));
 export function readSteps(text) {
   const out = []; let cond = [];
   for (const l of text.split('\n')) {

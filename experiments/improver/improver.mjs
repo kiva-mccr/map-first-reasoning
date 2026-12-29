@@ -3,15 +3,18 @@
 // Which move to make next is learned with the same code as the first map (mind.mjs), from one thing only: was the change kept or not.
 import { average, chance, choose, learn, newMap, shuffled, twin } from './mind.mjs';
 import * as S from './story.mjs';
-export const HOPS = 16, PAY = { new: +(process.env.PN ?? 0.3), lost: +(process.env.PL ?? 0.1) };
-const { low, same, LITTLE } = S, tokens = s => s.split(' ').filter(Boolean), big = w => w !== ',' && !LITTLE.has(w) && w[0] !== '[';
-const cond = (kind, raw) => ({ kind, raw: raw.trim().replace(/[.?!]+$/, ''), text: low(raw) }), NAMES = 'ABCDEFGHJK';
+/* HOPS: moves in one thought. WIDE: thoughts side by side in a round. TOPS: how many of them count as good. SHORT: a shorter way to the same draft is worth a little more. */
+export const HOW = { HOPS: 16, WIDE: 4, WANDER: 3, TOPS: 4, NEW: 1, LOST: 0.1, SHORT: 0.97 };
+const { low, same, LITTLE } = S;
+const tokens = s => s.split(' ').filter(Boolean), big = w => w !== ',' && !LITTLE.has(w) && w[0] !== '[';
+const cond = (kind, raw) => ({ kind, raw: raw.trim().replace(/[.?!]+$/, ''), text: low(raw) }), NAMES = 'abcdefghjk';
 const parts = d => [...d.if, d.then], lineConds = d => d.if.filter(c => c.kind === 'line');
 export const stepOf = d => { const s = { if: [...d.if].sort((a, b) => (b.kind === 'question') - (a.kind === 'question')).map(c => ({ kind: c.kind, raw: c.raw, text: low(c.raw) })), then: { ...d.then } }; const names = new Map(); const tidy = x => x.replace(/\[[^\]]+\]/g, b => { if (!names.has(b)) names.set(b, `[${NAMES[names.size]}]`); return names.get(b); }); for (const c of s.if) { c.raw = tidy(c.raw); c.text = low(c.raw); } s.then.text = tidy(s.then.text); s.id = S.asText(s).toLowerCase(); return s; };
 /* A draft can be tried if every sentence keeps a word of its own and the conclusion only uses blanks that are filled. */
 const sound = d => d && d.if.length && d.if.length <= 4 && d.if.every(c => tokens(c.text).some(w => w[0] !== '[' && w !== ',')) && S.blanksOf(d.then.text).every(b => d.if.some(c => c.raw.includes(b)));
-const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), put = (raw, words, name) => raw.replace(new RegExp(`(?<![\\w\\[-])${esc(words).replace(/ /g, '\\s+(?:the |a |an )?')}(?:es|s)?(?![\\w\\]-])`, 'gi'), name);
-const nextName = d => { const used = parts(d).map(c => c.raw ?? c.text).join(' '); return `[${[...NAMES].find(n => !used.includes(`[${n}]`)) ?? 'Z'}]`; };
+/* Puts a blank for these words wherever they stand, also as "cats" for "cat". Articles in between don't count. */
+const put = (raw, words, name) => { const want = tokens(words).map(same), l = raw.split(/(\s+|,)/), art = /^(the|a|an)$/i; for (let i = 0; i < l.length; i++) { if (!l[i].trim()) continue; let j = i, k = 0, end = -1; while (j < l.length && k < want.length) { const x = l[j]; if (!x.trim()) { j++; continue; } if (k && art.test(x)) { j++; continue; } if (x[0] === '[' || same(low(x) || x.toLowerCase()) !== want[k]) break; k++; end = j++; } if (k === want.length) l.splice(i, end - i + 1, name); } return l.join(''); };
+const nextName = d => { const used = parts(d).map(c => c.raw ?? c.text).join(' '); return `[${[...NAMES].find(n => !used.includes(`[${n}]`)) ?? 'z'}]`; };
 const change = (t, f) => { const d = structuredClone(t.draft); f(d); if (JSON.stringify(d) === JSON.stringify(t.draft)) return false; t.draft = d; return true; };
 /* The longest runs of words that two texts share. */
 function runs(a, b) { const x = tokens(a), y = tokens(b), out = []; for (let i = 0; i < x.length; i++) for (let j = 0; j < y.length; j++) if (big(x[i]) && same(x[i]) === same(y[j]) && !(i && j && big(x[i - 1]) && same(x[i - 1]) === same(y[j - 1]))) { let n = 1; while (i + n < x.length && j + n < y.length && big(x[i + n]) && same(x[i + n]) === same(y[j + n])) n++; out.push(x.slice(i, i + n).join(' ')); } return out; }
@@ -19,6 +22,8 @@ const shares = (a, b) => runs(a, b).length > 0;
 /* The words in the middle where two sentences of one form differ. */
 function middle(a, b) { const x = tokens(a), y = tokens(b), eq = (u, v) => u[0] === '[' ? big(v) : u === v; let i = 0, j = 0; while (i < x.length && i < y.length && eq(x[i], y[i])) i++; while (j < x.length - i && j < y.length - i && eq(x[x.length - 1 - j], y[y.length - 1 - j])) j++; const m = x.slice(i, x.length - j), k = y.slice(i, y.length - j); return i + j > 0 && m.length && k.length && m.length < 4 && k.length < 4 && !m.some(w => w[0] === '[') && m.some(big) ? m.join(' ') : null; }
 
+/* How much thinking the improver spends: stories on which a draft was tried. */
+export const COUNT = { n: 0 };
 export const groupsOf = (map, pool) => { const by = new Map(); for (const p of pool) { const k = S.kindOf(p); (by.get(k) ?? by.set(k, []).get(k)).push(p); } const was = map.seen; map.seen = 2e6; const out = [...by].map(([kind, all]) => { const done = all.map(p => ({ p, th: S.think(map, p, { learning: false }) })); return { kind, all, fails: done.filter(x => !S.isRight(x.th)), good: done.filter(x => S.isRight(x.th)) }; }).filter(g => g.all.length >= 4 && g.fails.length / g.all.length > 0.05); map.seen = was; return out; };
 const inStory = p => (' ' + low(p.story.join(' ')) + ' ').includes(' ' + low(p.answer) + ' ') || p.story.some(s => shares(low(s), low(p.answer)));
 const lines = (t, f) => t.p.story.map((s, i) => [s.trim(), i]).filter(([s]) => f(low(s)) && !t.draft?.source?.includes(s)).reverse();
@@ -63,7 +68,7 @@ function tryOut(t) {
   const s = stepOf(t.draft), l = (t.g.others ??= shuffled(t.g.fails, 5, t.g.fails.length).map(x => x.p)).filter(p => p !== t.p).slice(0, 60), usual = (t.g.usual ??= S.usualOf(t.g.all)), known = (t.g.known ??= new Map()), key = s.id + '|' + t.p.id; let r = known.get(key);
   if (!r) {
     const line = s.then.kind !== 'answer', m = { ...t.map, seen: 3e6 }, only = line ? { ...t.map.steps, [s.id]: s } : { [s.id]: s }; r = { worth: 0, right: 0, wrong: 0, fits: 0, of: l.length };
-    for (const p of l) { const th = S.think(m, p, { only, learning: false }), ok = S.isRight(th), used = th.hops.some(h => h.id === s.id); if (!used) continue; r.fits++; if (ok) r.right++; else if (th.answer !== null) r.wrong++; if (th.answer !== null) r.worth += (ok - usual(p, th.answer)) / l.length; } known.set(key, r);
+    COUNT.n += l.length; for (const p of l) { const th = S.think(m, p, { only, learning: false }), ok = S.isRight(th), used = th.hops.some(h => h.id === s.id); if (!used) continue; r.fits++; if (ok) r.right++; else if (th.answer !== null) r.wrong++; if (th.answer !== null) r.worth += (ok - usual(p, th.answer)) / l.length; } known.set(key, r);
   }
   t.tried = { ...r, was: was?.worth ?? 0 }; if (r.worth > (t.best?.worth ?? 0.004)) t.best = { draft: structuredClone(t.draft), worth: r.worth, at: t.hops.length };
 }
@@ -76,13 +81,13 @@ export function stateOf(t) {
   out.push(d.if.some(c => c.kind === 'question') ? 'The draft has the question.' : 'The draft has no question.', `The draft has ${['no', 'one', 'two', 'three', 'four'][lineConds(d).length]} sentence${lineConds(d).length === 1 ? '' : 's'}.`, d.if.some(c => c.raw.includes('[')) ? 'The draft has blanks.' : 'The draft has no blanks.');
   const r = t.tried; out.push(!r?.fits ? 'The draft fits no other story.' : r.worth < 0.004 ? 'The draft is no better than guessing.' : r.right > 3 * r.wrong ? 'The draft is right wherever it fits.' : 'The draft is better than guessing.'); if (r && t.hops.length && r.worth !== r.was) out.push(r.worth > r.was ? 'The last move made it better.' : 'The last move made it worse.'); return out;
 }
-const wordsOf = l => process.env.W === 'one' ? [l.join(' ')] : process.env.W === 'both' ? [...l, ...Array(l.length).fill(l.join(' '))] : l;
+const wordsOf = l => [...l, ...Array(l.length).fill(l.join(' '))];
 /* One thought of the improver. picks: 'learned', or 'random' for comparison. first: moves that are forced at the start. */
 export function* moves(me, map, groups, log, { random = false, advise = null, from = null, no = 0 } = {}) {
   let n = 0; const t = { me, map, groups, log, hops: [], last: 'start', done: false, thread: [], luck: () => chance(me.seed, 57, me.seen, no, n++), ...(from ? { g: from.g, p: from.p, x: from.x, hops: from.hops.slice(0, 2), thread: from.thread.slice(0, 2), last: from.hops[1].id } : {}) };
-  while (!t.done && t.hops.length < HOPS) {
+  while (!t.done && t.hops.length < HOW.HOPS) {
     const words = wordsOf(stateOf(t)), open = [...MOVES, ...(me.recipes ?? []).map(asMove)].filter(m => !t.skip?.has(m.id) && m.when(t)); if (!open.length) break;
-    const extra = advise?.(words, open), o = choose(me, t.last, words, open.map(m => ({ id: m.id, m })), t.hops.length + 100 * no, random, WANDER), pick = (extra && o.find(x => x.id === extra)) || o[0];
+    const extra = advise?.(words, open), o = choose(me, t.last, words, open.map(m => ({ id: m.id, m })), t.hops.length + 100 * no, random, HOW.WANDER), pick = (extra && o.find(x => x.id === extra)) || o[0];
     yield { t, words, open, pick }; if (!pick.m.run(t)) { (t.skip ??= new Set()).add(pick.id); continue; } t.skip = null; if (t.draft) tryOut(t); else t.tried = null;
     t.hops.push({ link: t.last + '>' + pick.id, id: pick.id, words, rested: true, ends: false, advised: !!extra }); t.last = pick.id; t.thread.push({ move: pick.id, name: pick.m.name, about: aboutMove(t, pick.id) });
   }
@@ -91,11 +96,9 @@ export function* moves(me, map, groups, log, { random = false, advise = null, fr
 export const improve = (...a) => { const g = moves(...a); let s; do s = g.next(); while (!s.done); return s.value; };
 const aboutMove = (t, id) => ['most', 'some', 'least'].includes(id) ? `“${t.g.fails[0].p.ask}” fails ${t.g.fails.length} of ${t.g.all.length} times.` : ['short', 'any'].includes(id) ? `“${t.p.ask}” The right answer is “${t.p.answer}”, and the map said ${t.x.th.answer === null ? 'nothing' : `“${t.x.th.answer}”`}.` : id === 'again' ? '' : t.draft.if.length ? S.asSentence(t.draft) + (t.tried.fits ? ` Right on ${t.tried.right}, wrong on ${t.tried.wrong} of ${t.tried.of} other stories.` : '') : `The answer is ${t.draft.then.text}.`;
 /* One round: several thoughts about the same story, side by side. The one with the best draft is handed to the judge. Thinking is cheap here, so this is where processing power goes. */
-export const WANDER = +(process.env.K ?? 3), TOPS = +(process.env.TOPS ?? 4);
-export const WIDE = +(process.env.WIDE ?? 16);
 export function round(me, map, groups, log, how = {}) {
-  const all = [improve(me, map, groups, log, how)]; for (let no = 1; no < WIDE; no++) all.push(improve(me, map, groups, log, { ...how, from: all[0], no }));
-  const had = map.drafts?.[all[0].g.kind]?.ids ?? [], value = t => t.best ? t.best.worth * (+(process.env.SH ?? 0.97)) ** t.best.at - (had.includes(stepOf(t.best.draft).id) ? 1 : 0) : -9; all.sort((a, b) => value(b) - value(a)); return Object.assign(all[0], { rivals: all.slice(1) });
+  const all = [improve(me, map, groups, log, how)]; for (let no = 1; no < HOW.WIDE; no++) all.push(improve(me, map, groups, log, { ...how, from: all[0], no }));
+  const had = map.drafts?.[all[0].g.kind]?.ids ?? [], value = t => t.best ? t.best.worth * HOW.SHORT ** t.best.at - (had.includes(stepOf(t.best.draft).id) ? 1 : 0) : -9; all.sort((a, b) => value(b) - value(a)); return Object.assign(all[0], { rivals: all.slice(1) });
 }
 /* ===== The improver on itself =====
    A recipe is a row of its own moves that it takes as one. It starts as the way a good thought went. Then the improver changes it: a move out, a move in, or one for another.
@@ -107,7 +110,7 @@ const runMoves = (t, ids) => { let any = false; for (const id of ids) { const m 
 const asMove = r => (r.move ??= { id: r.id, name: `Recipe ${r.no}`, when: t => t.p && !t.draft && BY[r.moves[0]].when(t), run: t => runMoves(t, r.moves), recipe: r });
 export const sayRecipe = r => r.moves.map(id => BY[id].name.toLowerCase()).join(', then ');
 /* How good the best draft of a recipe gets on each of these stories. */
-function outcome(me, map, list, moves) { return list.map(({ g, x }, i) => { let n = 0; const t = { me, map, groups: [g], log: [], hops: [], g, x, p: x.p, luck: () => chance(me.seed, 91, i, n++) }; runMoves(t, moves); return t.best?.worth ?? 0; }); }
+export function outcome(me, map, list, moves) { return list.map(({ g, x }, i) => { let n = 0; const t = { me, map, groups: [g], log: [], hops: [], g, x, p: x.p, luck: () => chance(me.seed, 91, i, n++) }; runMoves(t, moves); return t.best?.worth ?? 0; }); }
 export function reflect(me, map, groups, won) {
   me.recipes ??= []; me.pool ??= []; me.thoughts ??= []; const luck = (() => { let n = 0; return () => chance(me.seed, 93, me.seen, n++); })(), any = l => l[Math.floor(luck() * l.length)];
   if (won?.best) { const path = won.hops.slice(2, won.best.at + 1).flatMap(h => me.recipes.find(r => r.id === h.id)?.moves ?? [h.id]).filter(id => id !== 'undo' && id !== 'hand'); if (path.length > 1 && FIRST.has(path[0])) me.pool.push({ moves: path.slice(0, SELF.length), kind: won.g.kind }); if (me.pool.length > 40) me.pool.shift(); }
@@ -124,7 +127,7 @@ export function reflect(me, map, groups, won) {
    because most ideas fail. Each move learns from how things stood when it was made. */
 export function learned(me, t, kept, again = false) {
   const seen = me.seen, top = t.best?.worth ?? 0, all = [t, ...(t.rivals ?? [])];
-  for (const [r, x] of all.entries()) { const good = x.best && !again && (r === 0 || (r < TOPS && x.best.worth >= 0.7 * top)), at = good ? x.best.at : -1; x.hops.forEach((h, i) => { if (r && i < 2) return; const ok = i <= at; learn(me, h.words, [{ ...h, part: ok ? (kept ? 1 : PAY.new) : PAY.lost }], ok, !ok); }); }
+  for (const [r, x] of all.entries()) { const good = x.best && !again && (r === 0 || (r < HOW.TOPS && x.best.worth >= 0.7 * top)), at = good ? x.best.at : -1; x.hops.forEach((h, i) => { if (r && i < 2) return; const ok = i <= at; learn(me, h.words, [{ ...h, part: ok ? (kept ? 1 : HOW.NEW) : HOW.LOST }], ok, !ok); }); }
   me.seen = seen + 1;
 }
 /* The judge. Copies of the first map, with and without the new steps, practise on the judge's own puzzles and are compared on others of them.
