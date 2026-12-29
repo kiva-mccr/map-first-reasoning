@@ -13,7 +13,7 @@ const RANK = { question: 2, line: 1, self: 0 };
 const parts = d => [...d.if, d.then], lineConds = d => d.if.filter(c => c.kind === 'line');
 export const stepOf = d => { const s = { if: [...d.if].sort((a, b) => RANK[b.kind] - RANK[a.kind]).map(c => ({ kind: c.kind, raw: c.raw, text: low(c.raw) })), then: { ...d.then } }; const names = new Map(); const tidy = x => x.replace(/\[[^\]]+\]/g, b => { if (!names.has(b)) names.set(b, `[${NAMES[names.size]}]`); return names.get(b); }); for (const c of s.if) { c.raw = tidy(c.raw); c.text = low(c.raw); } s.then.text = tidy(s.then.text); s.id = S.asText(s).toLowerCase(); return s; };
 /* A draft can be tried if every sentence keeps a word of its own and the conclusion only uses blanks that are filled. */
-const sound = d => d && d.if.length && d.if.length <= 4 && d.if.every(c => tokens(c.text).some(w => w[0] !== '[' && w !== ',')) && S.blanksOf(d.then.text).every(b => d.if.some(c => c.raw.includes(b)));
+export const sound = d => d && d.if.length && d.if.length <= 4 && d.if.every(c => tokens(c.text).some(w => w[0] !== '[' && w !== ',')) && S.blanksOf(d.then.text).every(b => d.if.some(c => c.raw.includes(b)));
 /* Puts a blank for these words wherever they stand, also as "cats" for "cat". Articles in between don't count. */
 const put = (raw, words, name) => { const want = tokens(words).map(same), l = raw.split(/(\s+|,)/), art = /^(the|a|an)$/i; for (let i = 0; i < l.length; i++) { if (!l[i].trim()) continue; let j = i, k = 0, end = -1; while (j < l.length && k < want.length) { const x = l[j]; if (!x.trim()) { j++; continue; } if (k && art.test(x)) { j++; continue; } if (x[0] === '[' || same(low(x) || x.toLowerCase()) !== want[k]) break; k++; end = j++; } if (k === want.length) l.splice(i, end - i + 1, name); } return l.join(''); };
 const nextName = d => { const used = parts(d).map(c => c.raw ?? c.text).join(' '); return `[${[...NAMES].find(n => !used.includes(`[${n}]`)) ?? 'z'}]`; };
@@ -67,10 +67,14 @@ export const MOVES = [
   M('word', 'Put a blank for one more word', t => t.draft && t.draft.if.some(c => tokens(c.text).some(big)), t => change(t, d => blank(d, pickOf(t, d.if.flatMap(c => tokens(c.text).filter(big)))))),
   M('less', 'Leave a sentence out', t => t.draft && t.draft.if.length > 1, t => change(t, d => { d.if.splice(Math.floor(t.luck() * d.if.length), 1); })),
   M('bridge', 'Say it in words that a step can read', t => t.draft && t.draft.then.kind === 'answer' && lineConds(t.draft).length && bridges(t).length, t => { const [c, s] = pickOf(t, bridges(t)); return change(t, d => { d.if = [c]; d.then = { kind: 'line', text: s }; }); }),
+  M('count', 'Count what fits', t => canTally(t), t => tallied(t, 'how many')),
+  M('list', 'List what fits', t => canTally(t), t => tallied(t, 'every')),
   M('undo', 'Go back to the best draft so far', t => t.draft && t.best && t.best.worth > t.tried.worth, t => { t.draft = structuredClone(t.best.draft); return true; }),
   M('hand', 'Hand it in', t => t.draft && sound(t.draft) && t.best && t.best.worth <= t.tried.worth, t => { t.done = true; return true; })
 ];
 const blank = (d, words) => { const n = nextName(d); for (const c of d.if) { c.raw = put(c.raw, words, n); c.text = low(c.raw); } d.then.text = low(put(d.then.text, words, n)); };
+const canTally = t => S.WRITE.notes && t.draft && t.draft.then.kind === 'answer' && !/^(how many|every) /.test(t.draft.then.text) && t.draft.if.some(c => c.kind === 'question') && lineConds(t.draft).some(c => S.blanksOf(c.raw).some(b => !t.draft.if.some(q => q.kind === 'question' && q.raw.includes(b))));
+const tallied = (t, how) => change(t, d => { const asked = d.if.filter(c => c.kind === 'question').map(c => c.raw).join(' '); d.then.text = `${how} ${pickOf(t, lineConds(d).flatMap(c => S.blanksOf(c.raw)).filter(b => !asked.includes(b)))}`; });
 const tries = (t, g) => t.log.filter(x => x.kind === g.kind).length;
 const look = (t, f) => { t.g = [...t.groups].map(g => [f(g) + 1e-3 * t.luck(), g]).sort((a, b) => b[0] - a[0])[0][1]; return true; };
 const take = (t, l) => { t.x = pickOf(t, l); t.p = t.x.p; return true; };
@@ -79,10 +83,12 @@ const bridges = t => { const out = []; for (const s of readers(t)) { const q = s
 /* After every move the draft is tried on the other failed stories of this kind: what it earns beyond blind guessing. */
 function tryOut(t) {
   const was = t.tried; if (!sound(t.draft)) { t.tried = { worth: 0, right: 0, wrong: 0, fits: 0, of: 0, was: was?.worth ?? 0 }; return; }
-  const s = stepOf(t.draft), l = (t.g.others ??= shuffled(t.g.fails, 5, t.g.fails.length).map(x => x.p)).filter(p => p !== t.p).slice(0, 60), usual = (t.g.usual ??= S.usualOf(t.g.all)), known = (t.g.known ??= new Map()), key = s.id + '|' + t.p.id; let r = known.get(key);
+  /* A row of steps is tried on all stories of the kind, also those the map gets right. On the failed ones alone a fixed guess looks good. */
+  const s = stepOf(t.draft), l = t.chain ? (t.g.some ??= shuffled(t.g.all, 6, t.g.all.length).slice(0, 80)).filter(p => p !== t.p) : (t.g.others ??= shuffled(t.g.fails, 5, t.g.fails.length).map(x => x.p)).filter(p => p !== t.p).slice(0, 60), usual = (t.g.usual ??= S.usualOf(t.g.all)), known = (t.g.known ??= new Map()), chain = t.chain, key = s.id + '|' + t.p.id + (chain ? '|' + chain.map(c => c.id).join('+') : ''); let r = known.get(key);
   if (!r) {
-    const line = s.then.kind !== 'answer', m = { ...t.map, seen: 3e6 }, only = line ? { ...t.map.steps, [s.id]: s } : { [s.id]: s }; r = { worth: 0, right: 0, wrong: 0, fits: 0, of: l.length };
-    COUNT.n += l.length; for (const p of l) { const th = S.think(m, p, { only, learning: false }), ok = S.isRight(th), used = th.hops.some(h => h.id === s.id); if (!used) continue; r.fits++; if (ok) r.right++; else if (th.answer !== null) r.wrong++; if (th.answer !== null) r.worth += (ok - usual(p, th.answer) - (ok ? 0 : BAR.wrong)) / l.length; } known.set(key, r);
+    const line = s.then.kind !== 'answer', m = { ...t.map, seen: 3e6 }, only = chain ? Object.fromEntries([...chain, s].map(c => [c.id, c])) : line ? { ...t.map.steps, [s.id]: s } : { [s.id]: s }; r = { worth: 0, right: 0, wrong: 0, fits: 0, of: l.length };
+    const before = S.WRITE.notes && line && !chain && (t.g.before ??= new Map(t.g.fails.map(x => [x.p, x.th.answer])));
+    COUNT.n += l.length; for (const p of l) { const th = S.think(m, p, { only, learning: false }), ok = S.isRight(th), used = th.hops.some(h => h.id === s.id); if (S.WRITE.notes && line && !chain) { /* A note works through other steps, so what counts is what changes. */ const was = before.get(p), v = x => x === null ? 0 : S.isRight({ answer: x, puzzle: p }) - usual(p, x) - (S.isRight({ answer: x, puzzle: p }) ? 0 : BAR.wrong); if (th.answer === was) continue; r.fits++; if (ok) r.right++; else r.wrong++; r.worth += (v(th.answer) - v(was)) / l.length; continue; } if (!used && !chain) continue; r.fits += used || !!chain; if (ok) r.right++; else if (th.answer !== null) r.wrong++; if (th.answer !== null) r.worth += (ok - usual(p, th.answer) - (ok ? 0 : BAR.wrong)) / l.length; } known.set(key, r);
   }
   t.tried = { ...r, was: was?.worth ?? 0 }; if (r.worth > (t.best?.worth ?? 0.004)) t.best = { draft: structuredClone(t.draft), worth: r.worth, at: t.hops.length };
 }
@@ -97,8 +103,8 @@ export function stateOf(t) {
 }
 const wordsOf = l => [...l, ...Array(l.length).fill(l.join(' '))];
 /* One thought of the improver. picks: 'learned', or 'random' for comparison. first: moves that are forced at the start. */
-export function* moves(me, map, groups, log, { random = false, advise = null, from = null, no = 0 } = {}) {
-  let n = 0; const t = { me, map, groups, log, pool: groups.pool, hops: [], last: 'start', done: false, thread: [], luck: () => chance(me.seed, 57, me.seen, no, n++), ...(from ? { g: from.g, p: from.p, x: from.x, hops: from.hops.slice(0, 2), thread: from.thread.slice(0, 2), last: from.hops[1].id } : {}) };
+export function* moves(me, map, groups, log, { random = false, advise = null, from = null, start = null, no = 0 } = {}) {
+  let n = 0; const t = { me, map, groups, log, pool: groups.pool, hops: [], last: 'start', done: false, thread: [], luck: () => chance(me.seed, 57, me.seen, no, n++), ...(from ? { g: from.g, p: from.p, x: from.x, hops: from.hops.slice(0, 2), thread: from.thread.slice(0, 2), last: from.hops[1].id } : {}), ...(start ? { ...start, p: start.x.p, last: 'known' } : {}) }; if (start) tryOut(t);
   while (!t.done && t.hops.length < HOW.HOPS) {
     const words = wordsOf(stateOf(t)), open = [...MOVES, ...(me.recipes ?? []).map(asMove)].filter(m => !t.skip?.has(m.id) && m.when(t)); if (!open.length) break;
     const extra = advise?.(words, open), o = choose(me, t.last, words, open.map(m => ({ id: m.id, m })), t.hops.length + 100 * no, random, HOW.WANDER), pick = (extra && o.find(x => x.id === extra)) || o[0];
@@ -109,6 +115,8 @@ export function* moves(me, map, groups, log, { random = false, advise = null, fr
 }
 export const improve = (...a) => { const g = moves(...a); let s; do s = g.next(); while (!s.done); return s.value; };
 const aboutMove = (t, id) => ['most', 'some', 'least'].includes(id) ? `“${t.g.fails[0].p.ask}” fails ${t.g.fails.length} of ${t.g.all.length} times.` : ['short', 'any'].includes(id) ? `“${t.p.ask}” The right answer is “${t.p.answer}”, and the map said ${t.x.th.answer === null ? 'nothing' : `“${t.x.th.answer}”`}.` : id === 'again' ? '' : t.draft.if.length ? S.asSentence(t.draft) + (t.tried.fits ? ` Right on ${t.tried.right}, wrong on ${t.tried.wrong} of ${t.tried.of} other stories.` : '') : `The answer is ${t.draft.then.text}.`;
+/* What a draft with the steps around it is worth as it stands. */
+export const start = (me, map, groups, log, { start }) => { const t = { me, map, groups, log, hops: [], ...start, p: start.x.p }; tryOut(t); return t.tried.worth; };
 /* One round: several thoughts about the same story, side by side. The one with the best draft is handed to the judge. Thinking is cheap here, so this is where processing power goes. */
 export function round(me, map, groups, log, how = {}) {
   const all = [improve(me, map, groups, log, how)]; for (let no = 1; no < HOW.WIDE; no++) all.push(improve(me, map, groups, log, { ...how, from: all[0], no }));
@@ -166,8 +174,8 @@ export function judge(map, draft, kind, gate, seed, shelf = [], again = false) {
 /* What the judge decided is carried out, and kept on the map: map.shelf by kind of question. */
 export function settle(map, t, gate, seed) {
   const kind = t.g.kind, shelf = ((map.shelf ??= {})[kind] ??= []); if (!t.draft) return { kept: false, up: 0, harm: 0 };
-  const id = stepOf(t.draft).id, had = ((map.drafts ??= {})[kind] ??= { top: 0, ids: [] }); t.fresh = !had.ids.includes(id) && t.best.worth > had.top; if (had.ids.includes(id) && !(had.shelf !== shelf.length)) return { kept: false, up: 0, harm: 0, again: true };
-  had.ids.push(id); if (t.fresh) had.top = t.best.worth; had.shelf = shelf.length; let v = judge(map, [stepOf(t.draft)], kind, gate, seed, shelf);
+  const list = t.chain ?? [stepOf(t.draft)], id = list.map(s => s.id).join('+'), had = ((map.drafts ??= {})[kind] ??= { top: 0, ids: [] }); t.fresh = !had.ids.includes(id) && t.best.worth > had.top; if (had.ids.includes(id) && !(had.shelf !== shelf.length)) return { kept: false, up: 0, harm: 0, again: true };
+  had.ids.push(id); if (t.fresh) had.top = t.best.worth; had.shelf = shelf.length; let v = judge(map, list, kind, gate, seed, shelf);
   /* A second look with the puzzles split another way. What was luck the first time rarely wins twice. */
   if (v.kept && BAR.twice) { const w = judge(map, v.steps, kind, gate, seed + 5e5, [], true); if (!w.kept) v = { kept: false, up: w.up, harm: w.harm, shelf: v.steps, luck: true }; }
   if (v.kept) { delete map.drafts[kind]; for (const s of v.steps) map.steps[s.id] = s; for (const id of v.drop) delete map.steps[id]; map.shelf[kind] = shelf.filter(s => !v.steps.includes(s)); } else map.shelf[kind] = [...shelf.filter(s => !v.shelf.some(z => z.id === s.id)), ...v.shelf].slice(-BAR.shelf);

@@ -1,0 +1,8 @@
+// Maps that have come as far as the improver gets them by itself, for lifeline.mjs. node lifeline-base.mjs <rounds> <first seed> <maps> <folder> <valid|test>
+import { Worker, isMainThread, parentPort, workerData } from 'node:worker_threads'; import { writeFileSync } from 'node:fs'; import { load, ODD, EVEN } from './data.mjs'; import * as L from './loop.mjs'; import * as S from './story.mjs'; import * as I from './improver.mjs';
+const [, , N = 200, first = 1, maps = 4, out, split = 'valid'] = process.argv; S.WRITE.notes = !!process.env.NOTES; Object.assign(I.HOW, { WIDE: 16, BLOCKS: false, PATIENT: 0 });
+export const puzzles = (D, seed, split) => { const all = [...ODD, ...EVEN].sort((a, b) => a - b), l = D.sample(D.get('train'), all, 180, seed); return { pool: l.filter((_, i) => i % 3 === 0), gate: l.filter((_, i) => i % 3), test: D.sample(D.get(split), all, 30, 6) }; };
+if (process.argv[1].endsWith('lifeline-base.mjs')) {
+  if (isMainThread) { const jobs = Array.from({ length: +maps }, (_, i) => +first + i); await Promise.all([0, 1, 2, 3].map(async () => { for (let s; (s = jobs.shift());) await new Promise((r, x) => new Worker(new URL(import.meta.url), { workerData: s, argv: process.argv.slice(2) }).on('message', m => { console.log(m); r(); }).on('error', x)); })); }
+  else { const seed = workerData, p = puzzles(load(process.env.DATA), seed, split), loop = L.newLoop({ seed, side: 'learned', pool: p.pool, gate: p.gate }); for (let r = 0; r < +N; r++) L.step(loop); writeFileSync(`${out}/base-${seed}.json`, L.save(loop)); parentPort.postMessage(`${seed}: ${(100 * L.right(loop, p.test)).toFixed(1)}`); }
+}

@@ -12,10 +12,12 @@ export function step(loop) {
   const thought = I.round(me, map, loop.groups, log, { random }), verdict = I.settle(map, thought, gate, 100 * seed + loop.round), kind = thought.g.kind;
   if (!random) I.learned(me, thought, verdict.kept, verdict.again); else me.seen++;
   const self = side === 'self' ? I.reflect(me, map, loop.groups, thought) : null; const late = I.onTrial(map, thought, verdict, gate, loop.round); log.push({ kind, kept: verdict.kept, up: verdict.up }); loop.work += I.COUNT.n;
-  if (verdict.kept || late) { for (let k = 0; k < 3; k++) for (const p of shuffled(pool, seed, loop.round, k)) S.think(map, p); loop.groups = I.groupsOf(map, pool); }
+  if (verdict.kept || late) practise(loop);
   loop.round++; return { round: loop.round, thought, verdict, self, late };
 }
+/* The first map gets used to what is new. */
+export function practise(loop) { for (let k = 0; k < 3; k++) for (const p of shuffled(loop.pool, loop.seed, loop.round, k)) S.think(loop.map, p); loop.groups = I.groupsOf(loop.map, loop.pool); }
 export const right = (loop, tests) => average(S.score(loop.map, tests));
 const clean = me => ({ ...me, recipes: me.recipes?.map(({ move, ...r }) => r) });
-export const save = loop => JSON.stringify({ format: 'map-improves-map', version: 1, seed: loop.seed, side: loop.side, round: loop.round, work: loop.work, how: { ...I.HOW }, log: loop.log, map: loop.map, improver: clean(loop.me) });
+export const save = loop => JSON.stringify({ format: 'map-improves-map', version: 1, seed: loop.seed, side: loop.side, round: loop.round, work: loop.work, how: { ...I.HOW, NOTES: S.WRITE.notes }, log: loop.log, map: loop.map, improver: clean(loop.me) });
 export const copyOf = me => structuredClone(clean(me));
