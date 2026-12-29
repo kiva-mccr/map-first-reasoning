@@ -14,7 +14,7 @@ const trial = () => (loop.map.trial ?? []).map(x => ({ says: S.asSentence(x.step
 const state = () => ({ is: 'state', round: loop.round, side: loop.side, seed: loop.seed, part, wide: I.HOW.WIDE, blocks: I.HOW.BLOCKS, patient: I.HOW.PATIENT > 0, kinds: kindsRight(), curve, steps: steps(), waiting: trial(), moves: moves(), recipes: (loop.me.recipes ?? []).map(r => ({ no: r.no, says: I.sayRecipe(r) })), selfTries: loop.me.thoughts?.length ?? 0, done: !loop.groups.length });
 const thought = (p, own) => { loop.map.seen++; const th = S.think(loop.map, p, { learning: false }), n = p.story.length + 1; return { is: 'thought', own, story: p.story, ask: p.ask, want: p.answer || null, said: th.answer === null ? null : th.answer, right: p.answer ? S.isRight(th) : null, lines: th.lines.slice(n).map((l, i) => ({ n: l.n, says: S.show(l.sentence), answer: l.kind === 'answer', from: l.from, asks: (l.selves ?? []).map(s => ({ ask: s.ask, said: s.text })), by: S.asSentence(loop.map.steps[l.step]) })) }; };
 export function handle(m) {
-  if (m.is === 'load') { I.HOW.WIDE = 16; data = m.data; fresh(m.seed ?? 1, 'self', null); return [state()]; }
+  if (m.is === 'load') { Object.assign(I.HOW, { WIDE: 16, BLOCKS: false, PATIENT: 0 }); data = m.data; fresh(m.seed ?? 1, 'learned', null); return [state()]; }
   if (m.is === 'new') { part = m.part ?? 0; fresh(m.seed, m.side, null); return [state()]; }
   if (m.is === 'switch') { Object.assign(I.HOW, { WIDE: m.wide, BLOCKS: m.blocks, PATIENT: m.patient ? 40 : 0 }); if (!m.patient && loop) loop.map.trial = []; return []; }
   if (m.is === 'blank') { const me = L.copyOf(loop.me); part = m.part; fresh(loop.seed, loop.side, me); return [state()]; }

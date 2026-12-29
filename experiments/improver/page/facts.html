@@ -1,13 +1,9 @@
 <h2>What the lab found</h2>
-<p>Each improver was started again and again with a blank map, and kept only what it had learned about improving. The number is the share right, averaged over the 60 rounds of a restart. 16 improvers of each sort.</p>
-<div class="wide"><table><tr><th>Improver</th><th>Restarts 1 and 2</th><th>Restarts 5 and 6</th><th>Gain</th></tr>
-<tr><td>learns and changes itself</td><td>31%</td><td>39%</td><td>+7.9 (± 1.7)</td></tr>
-<tr><td>learns</td><td>31%</td><td>31%</td><td>0.0 (± 1.1)</td></tr>
-<tr><td>picks by luck</td><td>26%</td><td>27%</td><td>+1.2 (± 1.8)</td></tr></table></div>
-<!--MORE-->
-<p>On all twenty kinds at once, after 400 rounds, eight maps got 66% of 200 new puzzles right. A small LLM alone (Qwen3 1.7B) got 59% of the same ones. That race is not fair: the map had practised these kinds with the right answers, the LLM had not.</p>
+<p><b>Many thoughts at once help most.</b> An improver that thinks 16 thoughts side by side and keeps the best got 45% right on average over a run of 60 rounds. With 4 thoughts it got 31%. With 4 thoughts and changing itself it got 33%, for more work.</p>
+<p><b>Thinking about its own thinking helps a little.</b> Each improver was started again and again with a blank map, and kept only what it had learned about improving. The one that changes itself got better by 2.5 points (± 1.0) from the first two restarts to the fifth and sixth. The one that only learns did not (−0.4 ± 1.3). A first, smaller test had shown 8 points, which was partly luck. 32 improvers of each sort decided it.</p>
+<p><b>Against an LLM.</b> On all twenty kinds at once, after 400 rounds, eight maps got 73% of 200 new puzzles right with 16 thoughts side by side, and 66% with 4. A small LLM alone (Qwen3 1.7B) got 59% of the same ones. That race is not fair: the maps had practised these kinds with the right answers, the LLM had not.</p>
+<p><b>Blocks and patience</b> both work, but gave no higher score in the lab and make each round slower. They start switched off here, so you can compare.</p>
 <h2>What to keep in mind</h2>
 <p>Everything on this page runs live in your browser, nothing is played back. “Open the lab’s map” loads a map built beforehand on this page’s own practice puzzles.</p>
-<p>The stories come from a few templates, so this is not yet reading of free text. Counting, routes and “where was it before” stay mostly unsolved. Some steps are good guesses rather than reasoning, which is what the orange marks are for.</p>
-<p>Blocks and patience both work, but gave no higher score in the lab and make each round slower. Turn them off to compare.</p>
-<p class="soft">Puzzles: bAbI tasks, Weston and others, 2015, CC BY 3.0.</p>
+<p>The stories come from a few templates, so this is not yet reading of free text. Finding the way and “where was it before” stay mostly unsolved. Some steps are good guesses rather than reasoning, which is what the orange marks are for. Most of the gain comes in the first 150 rounds, then it slows down a lot.</p>
+<p class="soft">± is one standard error: a gain is clear when it is more than twice that. Puzzles: bAbI tasks, Weston and others, 2015, CC BY 3.0.</p>

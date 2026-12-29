@@ -54,8 +54,27 @@ Something counts as clear when it is more than two standard errors from zero. Sh
 | learns | 28.9 | 33.7 | 30.8 | 30.8 | 29.9 | 32.7 | 0.0 ± 1.1 | 57,000 |
 | picks by luck | 25.4 | 25.7 | 25.3 | 25.1 | 28.3 | 25.2 | +1.2 ± 1.8 | 49,000 |
 
-- Only the improver that changes its own moves gets better from life to life, by 6.7 ± 2.4 more than luck and 7.9 ± 2.0 more than the one that only learns. At the end of a life its map was right on 44 and 52% in lives 1 and 2, and on 57 and 60% in lives 5 and 6.
 - Learning which move to make beats luck (31.2 against 25.8 over all lives), but that is learned within the first life and then stops.
+- Here the improver that changes its own moves gains 7.9 ± 2.0 more than the one that only learns. **That was too good.** See the next two runs.
+
+**Check 7.** Twelve new improvers a side, twelve lives.
+
+| Improver | Lives 1 and 2 | 5 and 6 | 11 and 12 | Drafts tried, a life |
+| --- | --- | --- | --- | --- |
+| changes itself, 4 thoughts a round | 32.1 | 32.9 | 34.2 | 267,000 |
+| only learns, 16 thoughts a round | 43.4 | 46.5 | 46.2 | 165,000 |
+
+- The improver that changes itself gained only 2.1 ± 1.8 points.
+- **Sixteen thoughts side by side are far better** than four and changing itself: 44.8 ± 0.4 against 33.2 ± 1.2 over the first six lives, for less work.
+
+**Deciding run 8.** 32 new improvers a side, six lives.
+
+| Improver | Lives 1 and 2 | 5 and 6 | Gain |
+| --- | --- | --- | --- |
+| changes itself | 32.0 | 34.6 | **+2.5 ± 1.0** |
+| only learns | 30.9 | 30.5 | -0.4 ± 1.3 |
+
+- So the gain is real but small, about 2 to 3 points over four lives. The lead over the improver that only learns, 3.0 ± 1.6, is just short of clear in this run alone. With all runs together it is 3.9 ± 1.2 (60 and 48 improvers).
 
 **Runs 4 and 5.** All twenty kinds at once, the improver that changes itself, the same 200 puzzles for all.
 
@@ -67,3 +86,13 @@ Something counts as clear when it is more than two standard errors from zero. Sh
 - Every 50 rounds: 35, 44, 52, 56, 60, 64, 66, 66%. Gains fade within one map.
 - Not a fair race, see rule 5. The map leads on who gave what to whom, color by example, and why someone goes. The LLM leads on "no longer", on above and below, and on what fits in what.
 - Hardly solved: counting (20%), "where was it before" (26%), finding the way (21%), above and below (31%).
+
+**Run 9.** All twenty kinds, 8 maps, 16 thoughts side by side, only learning: **73%** (69 to 77) of the same 200 puzzles, against 66% for run 4 and 59% for the LLM alone. Every 50 rounds: 48, 64, 69, 69, 70, 71, 73, 73%. Still weak: counting (30%), above and below (31%), finding the way (38%), "where was it before" (46%).
+
+**Blocks and steps on trial (rule 6)** were not finished with both on: the run took too long and was stopped. What stands is the tuning result, no gain.
+
+## What this says
+
+- A map can improve a map with no LLM, from nothing, and keep the thoughts readable.
+- Better thinking about thinking carries over to a blank map and new kinds of puzzle, but weakly so far. Where processing power goes matters more: many different thoughts about one story, with the best one kept.
+- Gains within one map come early and then nearly stop, after 150 to 300 rounds. The snowball does not roll by itself yet.
