@@ -15,7 +15,7 @@ function start() {
   $('swap').onclick = $('part').onchange = () => { run(false); remember(); send({ is: 'blank', part: +$('part').value }); };
   $('lab').onclick = () => { if (last?.round > 20 && !confirmed($('lab'), 'Replace this run? Press again')) return; run(false); remember(); send({ is: 'open', text: $('labmap').textContent }); };
   $('save').onclick = () => send({ is: 'save' }); $('open').onclick = () => $('file').click(); $('file').onchange = async e => { const f = e.target.files[0]; if (f) { run(false); send({ is: 'open', text: await f.text() }); } e.target.value = ''; };
-  $('blocks').onchange = $('patient').onchange = () => send({ is: 'switch', blocks: $('blocks').checked, patient: $('patient').checked });
+  $('wide').onchange = $('blocks').onchange = $('patient').onchange = () => send({ is: 'switch', wide: +$('wide').value, blocks: $('blocks').checked, patient: $('patient').checked });
   $('another').onclick = () => { asked = false; send({ is: 'think' }); }; $('ownask').onclick = () => { const story = $('ownstory').value.split(/\n|(?<=[.!])\s+/).map(s => s.trim()).filter(Boolean), ask = $('ownq').value.trim(); if (story.length && ask) { asked = true; $('question').scrollIntoView({ block: 'center', behavior: 'smooth' }); send({ is: 'think', own: { story, ask, answer: '' } }); } };
   const confirmed = (b, text) => { if (b.dataset.sure) { b.textContent = b.dataset.sure; delete b.dataset.sure; return true; } b.dataset.sure = b.textContent; b.textContent = text; setTimeout(() => { if (b.dataset.sure) { b.textContent = b.dataset.sure; delete b.dataset.sure; } }, 4000); return false; };
   const remember = () => { if (last?.round > 3) { older.push(last.curve); older = older.slice(-6); } };
@@ -32,7 +32,7 @@ function start() {
     $('kinds').replaceChildren(...m.kinds.map(k => { const r = el('div', undefined, 'kind'), bar = el('i'); bar.style.width = 100 * k.right + '%'; const b = el('span', undefined, 'bar'), mark = el('u'); mark.style.left = `min(${100 * k.guess}%, calc(100% - 2px))`; b.append(bar, mark); r.append(el('span', k.name), b, el('b', pc(k.right))); r.title = `For example: ${k.ask} Always giving one answer would get ${pc(k.guess)}.`; return r; }));
     $('steps').replaceChildren(...(m.steps.length ? m.steps.map(s => { const li = el('li', s.says); if (s.uses >= 1) li.append(el('small', ` Right ${pc(s.wins / s.uses)} of the time it was used.`)); return li; }) : [el('li', 'None yet. It starts with nothing.', 'soft')]));
     $('recipes').replaceChildren(...(m.recipes.length ? m.recipes.map(r => el('li', `Recipe ${r.no}: ${r.says}.`)).reverse() : [el('li', m.side === 'self' ? 'None yet.' : 'Only with “learns and changes itself”.', 'soft')]));
-    if (!m.selfTries || m.opened) $('selflog').replaceChildren(el('li', 'They show up here as they happen.', 'soft')); $('part').value = m.part; if (m.opened) { $('blocks').checked = m.blocks; $('patient').checked = m.patient; } drawCurve(); drawMoves(m.moves, []);
+    if (!m.selfTries || m.opened) $('selflog').replaceChildren(el('li', 'They show up here as they happen.', 'soft')); $('part').value = m.part; if (m.opened) { $('wide').value = m.wide; $('blocks').checked = m.blocks; $('patient').checked = m.patient; } drawCurve(); drawMoves(m.moves, []);
   }
   const showWaiting = l => $('waiting').replaceChildren(...(l.length ? l.map(w => { const li = el('li', w.says); li.append(el('small', `${w.left} rounds left to prove itself`)); return li; }) : [el('li', 'None right now.', 'soft')]));
   function showRound(m) {

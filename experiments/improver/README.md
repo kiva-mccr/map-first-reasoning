@@ -40,6 +40,8 @@ All tuning used the training part of bAbI (Weston and others, 2015, CC BY 3.0) f
 
 8. **Added after check 7 disagreed with run 1.** In check 7 the improver that changes itself gained 2.1 ± 1.8 points by lives 11 and 12, and next to nothing by lives 5 and 6, against 7.9 ± 1.7 in run 1. To settle it: 32 new improvers a side, one that changes itself and one that only learns, six lives, the measure of rule 1. This run alone decides whether the gain is real. All runs together are given as well.
 
+9. **Added after check 7: many thoughts at once.** The improver with 16 thoughts side by side was far ahead of the one that changes itself. So run 4 is done once more with it, on the same 200 puzzles. Its size was picked after seeing test scores, so treat the exact number with care.
+
 Something counts as clear when it is more than two standard errors from zero. Shares "beyond guessing" take off what always giving one answer to each form of question would earn.
 
 ## Results
