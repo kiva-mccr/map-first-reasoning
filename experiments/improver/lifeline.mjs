@@ -1,8 +1,8 @@
 // A lifeline for the improver: an LLM that is asked only about a kind of question the improver is stuck on. What it suggests is a draft like any other: the improver
 // may change it, and the same judge decides. The LLM never answers a question and never sees the puzzles of the judge or the test.
 import { shuffled } from './mind.mjs'; import * as S from './story.mjs'; import * as I from './improver.mjs'; import * as L from './loop.mjs';
-/* stuck: rounds spent on a kind without a kept step. fails: the share that must still go wrong. asks: how often at most per kind. ways: suggestions per ask. */
-export const LIFE = { on: false, stuck: 4, fails: 0.2, asks: 3, ways: 2 };
+/* stuck: rounds spent on a kind without a kept step. fails: the share that must still go wrong. asks: how often at most per kind. ways: suggestions per ask. again: how often a kind gets its asks back because another kind has learned something, since a refused idea may work on top of it. */
+export const LIFE = { on: false, stuck: 4, fails: 0.2, asks: 2, ways: 2, again: 1 };
 const ALSO = `A step may also write a new sentence that a later step can use:
 
 IF sentence: [x] is inside the [y]
@@ -83,10 +83,10 @@ export function polish(loop, g, steps) {
 }
 /* One turn: the kind that goes wrong most often, of those the improver is stuck on. tips: from a kind to suggestions. Without tips the improver gets as many thoughts of its own on the same kind, and works on the best of them in the same way. */
 export function turn(loop, tips, { own = false } = {}) {
-  const { me, map, gate, log, seed } = loop, asked = (loop.asked ??= {}), since = k => { let n = 0; for (let i = log.length - 1; i >= 0 && !(log[i].kind === k && log[i].kept); i--) n += log[i].kind === k; return n; };
+  const { me, map, gate, log, seed } = loop, asked = (loop.asked ??= {}), back = (loop.back ??= {}), since = k => { let n = 0; for (let i = log.length - 1; i >= 0 && !(log[i].kind === k && log[i].kept); i--) n += log[i].kind === k; return n; };
   const g = loop.groups.filter(g => tips[g.kind] && (asked[g.kind] ?? 0) < LIFE.asks && since(g.kind) >= LIFE.stuck && g.fails.length / g.all.length >= LIFE.fails).sort((a, b) => b.fails.length - a.fails.length)[0]; if (!g) return null;
   const no = (asked[g.kind] = (asked[g.kind] ?? 0) + 1) - 1, before = I.COUNT.n; I.COUNT.n = 0; let t;
   if (own) { const l = [g], wide = I.HOW.WIDE; l.pool = loop.groups.pool; I.HOW.WIDE = 96; t = I.round(me, map, l, log); I.HOW.WIDE = wide; if (t.draft) { const x = polish(loop, g, [I.stepOf(t.draft)]); if (x.worth > 0.004) Object.assign(t, { chain: x.steps, draft: x.steps[0], best: { ...t.best, worth: x.worth } }); } }
   else { const all = tips[g.kind].slice(no * LIFE.ways, (no + 1) * LIFE.ways).filter(x => x?.steps.length).map(x => ({ from: x, ...polish(loop, g, x.steps) })).sort((a, b) => b.worth - a.worth); t = { g, draft: all[0]?.worth > 0.004 ? all[0].steps[0] : null, best: { worth: all[0]?.worth ?? 0, draft: null }, chain: all[0]?.steps, all }; }
-  const verdict = I.settle(map, t, gate, 100 * seed + loop.round + 5e4), work = I.COUNT.n; I.COUNT.n = before; me.seen++; loop.work += work; if (verdict.kept) L.practise(loop); return { kind: g.kind, no, verdict, t, work };
+  const verdict = I.settle(map, t, gate, 100 * seed + loop.round + 5e4), work = I.COUNT.n; I.COUNT.n = before; me.seen++; loop.work += work; if (verdict.kept) { L.practise(loop); for (const k in asked) if (k !== g.kind && (back[k] ?? 0) < LIFE.again) { back[k] = (back[k] ?? 0) + 1; asked[k] = 0; if (map.drafts) delete map.drafts[k]; } } return { kind: g.kind, no, verdict, t, work };
 }
