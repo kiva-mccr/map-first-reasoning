@@ -88,14 +88,14 @@ export function think(map, p, { learning = true, only = null, deep = 0, above = 
   const words = [...new Set(shapeOf(p))];
   while (th.answer === null && th.hops.length < MAX) {
     const opts = []; th.newest = [...th.lines].sort((a, b) => b.when - a.when); for (const s of Object.values(only ?? map.steps)) { const f = best(s, th); if (f) opts.push({ id: s.id, step: s, f, signs: f.signs }); }
-    if (TRY.ways && !only && !deep) opts.push(...TRY.ways.options(map, th));
+    if (TRY.ways && !only && !deep) opts.push(...TRY.ways.options(map, th, learning));
     if (!opts.length) break;
     const l = choose(map, th.last, words, opts, th.hops.length), young = learning && TRY.uses ? l.filter(o => (map.signs['any>' + o.id]?.[1] ?? 0) < TRY.uses) : [], o = young.length && chance(map.seed, 37, map.seen, th.hops.length) < TRY.often ? young[0] : l[0], n = th.lines.length + 1, ends = o.step.then.kind === 'answer', said = fill(o.step.then.text, o.f.env);
     th.lines.push({ n, when: o.f.when, kind: ends ? 'answer' : 'line', text: o.f.text, sentence: said, from: o.f.took.map(l => l.n).filter(Boolean), step: o.id, ...(o.f.tell && { tell: o.f.tell }), selves: o.f.took.filter(l => l.self).map(l => l.self) }); th.have.add(o.f.text);
     th.hops.push({ link: th.last + '>' + o.id, id: o.id, line: n, signs: o.signs, ends }); th.last = o.id; if (ends) th.answer = said;
   }
   if (learning) {
-    if (TRY.ways) TRY.ways.learn(map, p);
+    if (TRY.ways) TRY.ways.learn(map, p, th);
     const ranOut = th.answer === null, rested = new Set(), walk = n => { if (rested.has(n)) return; rested.add(n); th.lines[n - 1].from?.forEach(walk); }; if (!ranOut) walk(th.lines.length);
     for (const h of th.hops) h.rested = ranOut || rested.has(h.line); learn(map, words, th.hops, isRight(th), ranOut);
   } else map.seen++;

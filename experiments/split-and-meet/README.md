@@ -1,6 +1,6 @@
 # Thoughts that split and meet, while answering
 
-A lab trial. The map that answers has one path: at each hop it takes one step, and a step reads a few sentences and gives one answer. Here a question may split into several lines of thought. Each line follows one thing through the story and leaves notes. The lines meet when one has what another needs.
+A lab trial. In a second one, [the map builds its own ways to meet](BUILT.md). The map that answers has one path: at each hop it takes one step, and a step reads a few sentences and gives one answer. Here a question may split into several lines of thought. Each line follows one thing through the story and leaves notes. The lines meet when one has what another needs.
 
 ## Rules for the real run, written down before it
 
