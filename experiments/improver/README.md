@@ -36,4 +36,6 @@ All tuning used the training part of bAbI (Weston and others, 2015, CC BY 3.0) f
 
 6. **Blocks and steps on trial.** Runs 1 to 5 have both switched off, because on the tuning puzzles they gave no higher score and took two to three times as long (100 rounds, 12 maps: 58% without, 57 to 58% with; 400 rounds on all twenty kinds, 4 maps: 65% without, 64% with steps on trial). Run 4 is done a second time with both on, 8 maps.
 
+7. **Added after run 1 to 3 were known, so a check and not part of the plan.** The improver that changes itself got better from life to life, but it also thinks about four times as much a round. So: twelve lives, 12 new improvers a side, against one that only learns but has 16 thoughts a round instead of 4, which costs about the same. Does the gain show up again, and does it go on after life 6? Same measure, lives 11 and 12 against lives 1 and 2.
+
 Something counts as clear when it is more than two standard errors from zero. Shares "beyond guessing" take off what always giving one answer to each form of question would earn.

@@ -6,7 +6,7 @@ import { read } from '../../parts.mjs'; import { babi, sample } from '../public-
 const [, , N = 400, first = 1, maps = 4, side = 'self', file, split = 'test'] = process.argv, all20 = [...ODD, ...EVEN].sort((a, b) => a - b), pc = x => (100 * x).toFixed(0);
 const E = new Function(read('src/engine.js') + '\nreturn { SHORT, FRESH };')(), used = new Set([...E.SHORT, ...E.FRESH].map(p => p.story.map(s => s[0]).join('\n') + '|' + p.ask));
 /* The same ten of each kind as in ../public-puzzles. */
-const same = () => { const l = babi(`${process.env.DATA}/babi/${split}.jsonl`, { used }), kinds = [...new Set(l.map(p => p.kind))]; return kinds.flatMap(k => sample(l.filter(p => p.kind === k), 10, 7, 10)).map(p => ({ id: p.id, task: +p.id.match(/\d+/)[0], story: p.text.split('\n'), ask: p.ask, answer: p.answer })); };
+const same = () => sample(babi(`${process.env.DATA}/babi/${split}.jsonl`, { used }), 10, 7, 10).map(p => ({ id: p.id, task: +p.id.match(/\d+/)[0], story: p.text.split('\n'), ask: p.ask, answer: p.answer }));
 if (isMainThread) {
   const jobs = Array.from({ length: +maps }, (_, i) => +first + i), res = []; await Promise.all([0, 1, 2, 3].map(async () => { for (let s; (s = jobs.shift());) await new Promise((r, x) => { const w = new Worker(new URL(import.meta.url), { workerData: s, argv: process.argv.slice(2) }); w.on('message', m => { res.push(m); r(); }); w.on('error', x); }); }));
   const tests = same(), at = ids => tests.map((p, i) => ids.has(p.id) ? i : -1).filter(i => i >= 0), show = (name, ids) => console.log(name, ids.length, 'puzzles: map', res.map(r => pc(average(ids.map(i => r.right[i])))).join(' '), '| mean', pc(average(res.map(r => average(ids.map(i => r.right[i])))))); show('all', tests.map((_, i) => i));

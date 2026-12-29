@@ -17,5 +17,5 @@ export function step(loop) {
 }
 export const right = (loop, tests) => average(S.score(loop.map, tests));
 const clean = me => ({ ...me, recipes: me.recipes?.map(({ move, ...r }) => r) });
-export const save = loop => JSON.stringify({ format: 'map-improves-map', version: 1, seed: loop.seed, side: loop.side, round: loop.round, work: loop.work, log: loop.log, map: loop.map, improver: clean(loop.me) });
+export const save = loop => JSON.stringify({ format: 'map-improves-map', version: 1, seed: loop.seed, side: loop.side, round: loop.round, work: loop.work, how: { ...I.HOW }, log: loop.log, map: loop.map, improver: clean(loop.me) });
 export const copyOf = me => structuredClone(clean(me));
