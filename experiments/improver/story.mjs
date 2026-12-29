@@ -100,8 +100,9 @@ export const shapeOf = p => { if (!shapes.has(p)) { const told = new Set(p.story
 export const kindOf = p => shapeOf(p).join(' ');
 export const start = p => ({ puzzle: p, lines: [...p.story.map((s, i) => ({ n: i + 1, when: i + 1, kind: 'line', text: low(s), sentence: s })), { n: p.story.length + 1, when: 0, kind: 'question', text: low(p.ask), sentence: p.ask }], have: new Set(p.story.map(low)), topic: new Set(content(low(p.ask))), hops: [], last: 'start', answer: null });
 export const isRight = th => th.answer !== null && same(low(th.answer)) === same(low(th.puzzle.answer));
+/* ways: thoughts that split and meet, from ../split-and-meet. Off here. */
 /* While it practises, the map tries a young step now and then although an older one looks better. Without that a better step is never found out. */
-export const TRY = { uses: 60, often: 0.7, style: true };
+export const TRY = { uses: 60, often: 0.7, style: true, ways: null };
 /* How the story is told: which little words it has and lacks, of those that some stories have and others don't. The map learns by itself which of them matter to a step. */
 const glue = new WeakMap(), glueOf = p => { let g = glue.get(p.story); if (!g) glue.set(p.story, (g = [...new Set(p.story.flatMap(s => low(s).split(' ')))].filter(w => LITTLE.has(w)))); return g; };
 function styleOf(map, p, learning) {
@@ -122,12 +123,14 @@ export function think(map, p, { learning = true, only = null, deep = 0, above = 
   const words = [...new Set(shapeOf(p))], steps = Object.values(only ?? map.steps); if (WRITE.notes) read(steps, th);
   while (th.answer === null && th.hops.length < MAX) {
     const opts = []; th.newest = standing(th); for (const s of steps) { if (WRITE.notes && s.then.kind !== 'answer') continue; const f = best(s, th); if (f) opts.push({ id: s.id, step: s, f, signs: f.signs }); }
+    if (TRY.ways && !only && !deep) opts.push(...TRY.ways.options(map, th, learning));
     if (!opts.length) break;
     const l = choose(map, th.last, words, opts, th.hops.length), young = learning && TRY.uses ? l.filter(o => (map.signs['any>' + o.id]?.[1] ?? 0) < TRY.uses) : [], o = young.length && chance(map.seed, 37, map.seen, th.hops.length) < TRY.often ? young[0] : l[0], n = th.lines.length + 1, ends = o.step.then.kind === 'answer', said = o.f.said ?? fill(o.step.then.text, o.f.env);
-    th.lines.push({ n, when: o.f.when, kind: ends ? 'answer' : 'line', text: o.f.text, sentence: said, from: o.f.took.map(l => l.n).filter(Boolean), step: o.id, selves: o.f.took.filter(l => l.self).map(l => l.self) }); th.have.add(o.f.text);
+    th.lines.push({ n, when: o.f.when, kind: ends ? 'answer' : 'line', text: o.f.text, sentence: said, from: o.f.took.map(l => l.n).filter(Boolean), step: o.id, ...(o.f.tell && { tell: o.f.tell }), selves: o.f.took.filter(l => l.self).map(l => l.self) }); th.have.add(o.f.text);
     th.hops.push({ link: th.last + '>' + o.id, id: o.id, line: n, signs: o.signs, ends }); th.last = o.id; if (ends) th.answer = said;
   }
   if (learning) {
+    if (TRY.ways) TRY.ways.learn(map, p, th);
     const ranOut = th.answer === null, rested = new Set(), walk = n => { if (rested.has(n)) return; rested.add(n); th.lines[n - 1].from?.forEach(walk); }; if (!ranOut) walk(th.lines.length);
     for (const h of th.hops) h.rested = ranOut || rested.has(h.line); learn(map, words, th.hops, isRight(th), ranOut);
   } else map.seen++;

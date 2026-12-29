@@ -98,8 +98,26 @@ Something counts as clear when it is more than two standard errors from zero. Sh
 
 **Blocks and steps on trial (rule 6)** were not finished with both on: the run took too long and was stopped. What stands is the tuning result, no gain.
 
+**Runs 10 and 11: an LLM as a lifeline.** Eight new maps that had nearly stopped gaining, scored on 600 puzzles of bAbI's test part. In percent, ± one standard error.
+
+| 40 more rounds | Start | End | Gain | Suggestions kept a map | The lead of the LLM, map by map |
+| --- | --- | --- | --- | --- | --- |
+| alone | 70.8 | 71.8 | 1.0 ± 0.4 | | 4.6 ± 0.5 |
+| extra thoughts | 70.8 | 73.6 | 2.8 ± 0.7 | 1.0 | 2.8 ± 1.0 |
+| four times the extra thoughts | 70.8 | 73.1 | 2.4 ± 0.7 | 1.3 | 3.3 ± 0.9 |
+| **LLM** | 70.8 | **76.4** | **5.6 ± 0.6** | 2.1 | |
+
+- The LLM's lead is clear against all three. Most of it comes from two of the twenty kinds: counting what someone carries 12 to 64% (extra thoughts: 30%) and listing it 54 to 81% (51%). "Maybe" went from 69 to 80% (73%), "no longer" from 81 to 89% (85%).
+- What it brings is an in-between idea the improver never found by itself: *when "[A] picked up the [B]", then [A] is carrying the [B]*, and a step that strikes it out. The improver then finds the other wordings the stories use. Usually one or two of the LLM's steps stay as written.
+- Notes get used again. One map learned to keep track of what is carried for "What is John carrying?", and then learned to count with one more step.
+- No help on finding the way, "where was it before" and where things are. There the suggestions were wrong or too narrow. "Where was it before" even lost a few points (38 to 31%).
+- Some kept steps are lucky guesses, such as *when "[A] dropped milk", the answer is none*.
+- **It took a better way of taking notes first.** Before notes, nothing the LLM suggested was kept in the tuning runs, and even perfect steps written by hand got only 40 to 60% of the carrying questions right. With notes they get 95 to 100%.
+- Limits: one set of 32 suggestions for all maps, so another round of asking may turn out differently. The kinds of question were known while tuning. Counting and listing are abilities given to the format by hand, not found by the maps. Notes cost time: some runs took three times as long.
+
 ## What this says
 
 - A map can improve a map with no LLM, from nothing, and keep the thoughts readable.
 - Better thinking about thinking carries over to a blank map and new kinds of puzzle, but weakly so far. Where processing power goes matters more: many different thoughts about one story, with the best one kept.
 - Gains within one map come early and then nearly stop, after 150 to 300 rounds. The snowball does not roll by itself yet.
+- An LLM asked only when the improver is stuck gets a map past the point where it stops by itself, with 32 short asks for eight maps. The LLM writes no answers. The next question is whether that goes on with more asks, or stops again.

@@ -16,7 +16,7 @@ export const average = l => l.length ? l.reduce((a, b) => a + b, 0) / l.length :
 /* How often the links changed. It stands beside them and is not saved. */
 export const AGE = Symbol('age');
 export const newMap = (seed, steps = []) => ({ seed, steps: Object.fromEntries(steps.map(s => [s.id, s])), links: {}, signs: {}, routes: {}, seen: 0 });
-export const twin = m => ({ ...m, steps: { ...m.steps }, links: structuredClone(m.links), signs: structuredClone(m.signs), routes: { ...m.routes } });
+export const twin = m => ({ ...m, steps: { ...m.steps }, links: structuredClone(m.links), signs: structuredClone(m.signs), routes: { ...m.routes }, copy: true });
 const linkOf = (m, k) => m.links[k] ?? { strength: 0.2 + 0.3 * chance(m.seed, 101, hash(k)), uses: 0, wins: 0, eased: 0 };
 export const pull = (m, k) => { const l = linkOf(m, k); return (l.strength + (l.wins + 1) / (l.uses - l.eased + 2)) / 2; };
 const share = ([w, u] = [0, 0]) => (w + 1) / (u + 2);
