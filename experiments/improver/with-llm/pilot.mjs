@@ -1,0 +1,8 @@
+import { llm } from './llm.mjs'; import { load, ODD } from './data.mjs'; import { newMap, average, shuffled } from './mind.mjs'; import * as S from './story.mjs'; import * as I from './improver.mjs';
+const L = await llm(), D = load(process.env.DATA), V = D.get('train'), all = D.sample(V, ODD, 60, 5), pool = all.filter((p, i) => i % 3 === 0), gate = all.filter((p, i) => i % 3), test = D.sample(D.get('valid'), ODD, 30, 6);
+const n = +process.argv[2], show = process.argv[3]; const t0 = Date.now();
+await Promise.all([1, 2, 3, 4, 5, 6, 7, 8].map(async seed => { const me = I.newImprover(seed), map = newMap(100 + seed), log = [], curve = []; let calls = 0, jt = 0;
+  for (let r = 0; r < n; r++) { const t = await I.improve(me, map, pool, log, L); if (!t) break; calls += t.calls; const j0 = Date.now(), v = t.group ? I.settle(map, t, gate, r) : {}; jt += Date.now() - j0; I.learned(me, t, v.kept); if (!t.group) continue; log.push({ kind: t.group.kind, kept: v.kept });
+    if (show === String(seed)) console.log('-----', r, t.did.join(' > '), '\n' + t.lines.join('\n'), '\n=> kept', v.kept, v.up.toFixed(2), v.harm.toFixed(2), v.together ? 'with the shelf' : '', v.kept ? v.steps.map(S.asSentence).join(' | ') : ''); for (let k = 0; k < 2; k++) for (const p of shuffled(pool, seed, r, k)) S.think(map, p); if (r === 0) console.log(seed, 'judge ms', jt, 'at', Date.now() - t0); curve.push((100 * average(S.score(map, test))).toFixed(0)); }
+  console.log(seed, 'kept', log.filter(x => x.kept).length, 'calls', calls, 'judge ms', jt, curve.join(' '), Math.round((Date.now() - t0) / 1000) + 's', '| per kind', ODD.map(k => (100 * average(S.score(map, test.filter(p => p.task === k)))).toFixed(0)).join(' ')); }));
+console.log(L.stats); process.exit(0);
