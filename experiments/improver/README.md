@@ -47,6 +47,8 @@ All tuning used the training part of bAbI (Weston and others, 2015, CC BY 3.0) f
 
 10. **An LLM as a lifeline for the improver.** Written down after tuning on eight other maps, before any test score. Maps first go on by themselves for 200 rounds on all twenty kinds, until gains have nearly stopped. Then each goes on for 40 rounds in three ways, all with notes on (`WRITE.notes`): alone; with extra thoughts of the improver's own on the kinds it is stuck on; and with an LLM's suggestions for those kinds, two turns a kind, and two more once another kind has learned something. Extra thoughts and suggestions are polished in the same way and meet the same judge. 8 new maps, bAbI's test part. The measure is the gain in the share right, and what decides is the LLM's lead over the extra thoughts, map by map. All maps meet the same suggestions, written by Qwen3 4B from stories of the validation part, so this shows what these suggestions are worth and not how much another round of asking would vary. The prompt holds one worked example, written by hand, about doors.
 
+11. **Added during run 10, after seeing how much each side tries out.** The side with the LLM tries drafts on two to three times as many stories as the side with extra thoughts, because it polishes two suggestions a turn. So the same 8 maps go on once more with four times the extra thoughts. The LLM's lead has to hold against that too.
+
 Something counts as clear when it is more than two standard errors from zero. Shares "beyond guessing" take off what always giving one answer to each form of question would earn.
 
 ## Results

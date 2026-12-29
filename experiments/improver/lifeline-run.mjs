@@ -9,6 +9,6 @@ if (isMainThread) {
 } else {
   const { seed, side } = workerData, p = puzzles(load(process.env.DATA), seed, split), j = JSON.parse(readFileSync(`${folder}/base-${seed}.json`, 'utf8')), tips = JSON.parse(readFileSync(file, 'utf8')), loop = L.newLoop({ seed, side: 'learned', me: j.improver, map: j.map, pool: p.pool, gate: p.gate, from: j });
   const kinds = [...new Set(p.test.map(x => x.task))], by = () => { const r = S.score(loop.map, p.test); return kinds.map(k => average(r.filter((_, i) => p.test[i].task === k))); }, was = by(), turns = [];
-  for (let r = 0; r < +N; r++) { if (side !== 'alone' && r % every === 0) { const t = F.turn(loop, tips, { own: side === 'extra' }); if (t) turns.push({ round: r, kind: t.kind, no: t.no, kept: t.verdict.kept, up: t.verdict.up, worth: t.t.best?.worth ?? 0, work: t.work, steps: t.verdict.kept ? t.verdict.steps.map(S.asSentence) : null, asked: t.t.all?.[0]?.from.steps.map(S.asSentence) }); } L.step(loop); }
+  for (let r = 0; r < +N; r++) { if (side !== 'alone' && r % every === 0) { const t = F.turn(loop, tips, { own: { extra: 1, more: 4 }[side] ?? 0 }); if (t) turns.push({ round: r, kind: t.kind, no: t.no, kept: t.verdict.kept, up: t.verdict.up, worth: t.t.best?.worth ?? 0, work: t.work, steps: t.verdict.kept ? t.verdict.steps.map(S.asSentence) : null, asked: t.t.all?.[0]?.from.steps.map(S.asSentence) }); } L.step(loop); }
   const tasks = by(); parentPort.postMessage({ seed, side, start: average(was), end: average(tasks), was, tasks, turns, n: Object.keys(loop.map.steps).length });
 }
