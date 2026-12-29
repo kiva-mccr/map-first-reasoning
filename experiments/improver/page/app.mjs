@@ -1,12 +1,15 @@
-import { handle } from './engine.mjs';
-if (typeof document === 'undefined') self.onmessage = e => { try { for (const r of handle(e.data)) self.postMessage(r); } catch (x) { self.postMessage({ is: 'trouble', text: String(x.message ?? x) }); } };
+import { handle } from './engine.mjs'; import { run } from './queue.mjs'; import { queue } from './queue-ui.mjs';
+if (typeof document === 'undefined') self.onmessage = e => { try { if (e.data.is === 'run') run(e.data.data, e.data.run, m => self.postMessage(m)); else for (const r of handle(e.data)) self.postMessage(r); } catch (x) { self.postMessage({ is: 'trouble', text: String(x.message ?? x) }); } };
 else start();
 function start() {
   const $ = id => document.getElementById(id), el = (tag, text, cls) => { const e = document.createElement(tag); if (text !== undefined) e.textContent = text; if (cls) e.className = cls; return e; }, pc = x => Math.round(100 * x) + '%', data = JSON.parse($('data').textContent);
   let send, running = false, wait = 0, last = null, timer = null, older = [], busy = false, asked = false;
-  try { const w = new Worker(URL.createObjectURL(new Blob([$('app').textContent], { type: 'text/javascript' }))); send = m => w.postMessage(m); w.onmessage = e => hear(e.data); w.onerror = () => { if (!last) beside(); }; } catch { beside(); }
+  const code = URL.createObjectURL(new Blob([$('app').textContent], { type: 'text/javascript' })), newWorker = () => new Worker(code);
+  try { const w = newWorker(); send = m => w.postMessage(m); w.onmessage = e => hear(e.data); w.onerror = () => { if (!last) beside(); }; } catch { beside(); }
   function beside() { send = m => setTimeout(() => { try { handle(m).forEach(hear); } catch (x) { hear({ is: 'trouble', text: String(x.message ?? x) }); } }); send({ is: 'load', data }); }
   if (!last) send({ is: 'load', data });
+  function chosen() { const o = id => $(id).selectedOptions[0].textContent, side = { improver: $('side').value, wide: +$('wide').value, blocks: $('blocks').checked, patient: $('patient').checked }; return { part: +$('part').value, side, name: `${o('side')}, ${side.wide} at once${side.blocks ? ', blocks' : ''}${side.patient ? ', patience' : ''}` }; }
+  queue({ $, el, data, newWorker, settings: chosen });
   const next = () => { if (busy) return; busy = true; send({ is: 'step' }); }, slow = () => $('pace').value === 'read';
   function run(on) { running = on; $('go').textContent = on ? 'Pause' : 'Start'; if (on) next(); else clearTimeout(timer); }
   $('go').onclick = () => run(!running); $('one').onclick = () => { run(false); next(); };

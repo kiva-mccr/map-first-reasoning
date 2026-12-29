@@ -20,10 +20,11 @@ const regex = t => { let r = res.get(t); if (!r) { const names = []; r = { re: n
 export const blanksOf = t => t.match(/\[[^\]]+\]/g) ?? [];
 const fill = (t, env) => t.replace(/\[[^\]]+\]/g, b => env[b] ?? b);
 /* What a sentence puts in the blanks of a condition, kept because the same pairs come up again and again. */
+export const CACHE = { most: 3e6 };
 const parsed = new Map(); let held = 0;
 function parse(cond, text) {
   let m = parsed.get(cond); if (!m) parsed.set(cond, (m = new Map())); let r = m.get(text);
-  if (r === undefined) { const x = regex(cond), got = x.re.exec(text); r = got ? x.names.map((b, i) => [b, got[i + 1], same(got[i + 1])]) : null; m.set(text, r); if (++held > 3e6) { parsed.clear(); held = 0; } }
+  if (r === undefined) { const x = regex(cond), got = x.re.exec(text); r = got ? x.names.map((b, i) => [b, got[i + 1], same(got[i + 1])]) : null; m.set(text, r); if (++held > CACHE.most) { parsed.clear(); held = 0; } }
   return r;
 }
 /* The blanks of one condition, given what is known already. Blanks with the same name hold the same, others hold different things. */
