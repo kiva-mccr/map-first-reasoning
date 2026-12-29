@@ -79,6 +79,9 @@ export function splitView({ $, el }) {
     now = { ask: q, steps: rows, lines: parts, end: last };
     draw();
     const reveal = l => {
+      /* The story follows, without moving the page. */
+      const first = story[Math.min(...l.flatMap(x => x.at))];
+      if (first) first.parentNode.scrollTop = first.offsetTop - first.parentNode.offsetTop - 60;
       for (const { e, at, c } of l) {
         e.classList.remove('wait');
         for (const i of at) {

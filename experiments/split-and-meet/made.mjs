@@ -161,8 +161,9 @@ export function thinkMade(m, w, p, v, made) {
     if (!best) return null;
     const list = rowOf(w, of, v, best.ask, v.ask.items[0]);
     const answer = pick(list, say, v.ask.items.at(-1));
-    const smaller = best.ask.replace(/\[(\d+)\]/g, (_, k) => v.ask.items[k - 1] ?? '');
-    const tell = () => [...list.map(r => ({ line: 'After line ' + (r.at + 1), says: [p.story[r.at], `${smaller}? ${r.answer}.`], at: [r.at], to: r.answer })), { meet: ROWS[say](answer, v.ask.items.at(-1), list.map(r => r.answer)) }];
+    /* A row can borrow what it learned for this very question. Then naming it again would say nothing. */
+    const smaller = best.ask === v.ask.form ? 'at that moment:' : best.ask.replace(/\[(\d+)\]/g, (_, k) => v.ask.items[k - 1] ?? '') + '?';
+    const tell = () => [...list.map(r => ({ line: 'After line ' + (r.at + 1), says: [p.story[r.at], `${smaller} ${r.answer}.`], at: [r.at], to: r.answer })), { meet: ROWS[say](answer, v.ask.items.at(-1), list.map(r => r.answer)) }];
     return answer && { answer, used: list.map(r => r.at), sign: 'row', tell };
   }
   const lines = run(m.parts.slice(0, -1), v).filter(l => l.path.length);

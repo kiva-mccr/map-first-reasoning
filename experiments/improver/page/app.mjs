@@ -56,9 +56,9 @@ function start() {
   }
   const flash = e => { if (!e) return; e.classList.add('new'); setTimeout(() => e.classList.remove('new'), 1600); };
   function showThought(m) {
-    shown = m; const story = m.story.map(t => el('li', t)), split = m.lines.find(l => l.split)?.split; $('story').replaceChildren(...story);
+    shown = m; const list = t => t?.replace(/,(?=\S)/g, ', '), said = list(m.said), want = list(m.want), story = m.story.map(t => el('li', t)), split = m.lines.find(l => l.split)?.split; $('story').replaceChildren(...story);
     const steps = m.lines.filter(l => !l.split).map(l => ({ text: l.answer ? `So the answer is ${l.says}.` : `So ${l.says}.`, small: [...l.asks.map(a => `It asks itself: ${a.ask}? It says: ${a.said}.`), `Step used: ${l.by}`], from: (l.from ?? []).map(n => n - 1) }));
-    const end = m.own ? { text: m.said ? `It says: ${m.said}` : 'It has no answer.', cls: '' } : m.right ? { text: `It says ${m.said}. Right.`, cls: 'good' } : { text: m.said ? `It says ${m.said}. The right answer is ${m.want}.` : `No answer. The right answer is ${m.want}.`, cls: 'bad' };
+    const end = m.own ? { text: said ? `It says: ${said}` : 'It has no answer.', cls: '' } : m.right ? { text: `It says ${said}. Right.`, cls: 'good' } : { text: said ? `It says ${said}. The right answer is ${want}.` : `No answer. The right answer is ${want}.`, cls: 'bad' };
     drawThought({ ask: m.ask, steps: steps.length || split ? steps : [{ text: 'No step it has can read this.', small: [], from: [] }], split, end, story, play: m.play });
   }
   const svg = (tag, at, text) => { const e = document.createElementNS('http://www.w3.org/2000/svg', tag); for (const k in at) e.setAttribute(k, at[k]); if (text !== undefined) e.textContent = text; return e; };
