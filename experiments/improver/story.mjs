@@ -8,6 +8,9 @@ export const MAX = 12, LOOKS = 300, BUDGET = 2500, READ = 20000;
    and a step may answer with “how many [a]” or “every [a]”, which code counts or lists. */
 export const WRITE = { notes: false };
 const NOTES = 80, NUMBERS = 'none one two three four five six seven eight nine ten'.split(' '), TALLY = /^(how many|every) (\[[^\]]+\])$/;
+/* A step reads a note only if it asks for the note's own words, so that “[a] is [b]” doesn't take “john is carrying the milk” for how John feels. */
+const fixedOf = new Map(), fixed = t => { let r = fixedOf.get(t); if (!r) { if (fixedOf.size > 2e5) fixedOf.clear(); fixedOf.set(t, (r = low(t.replace(/\[[^\]]+\]/g, ' ')).split(' ').filter(Boolean))); } return r; };
+const reads = (cond, l) => !WRITE.notes || !l.form || fixed(l.form).every(w => fixed(cond).includes(w));
 const bare = s => s.replace(/\b(not|no longer) /, '');
 /* Looks spent on one question with all its smaller questions. Past the budget it gives up, so no story can hold up the loop. */
 let spent = 0;
@@ -43,7 +46,7 @@ export function fit(cond, text, env) { const got = parse(cond, text); return got
 function best(step, th) {
   if (WRITE.notes && step.then.kind === 'answer' && TALLY.test(step.then.text)) return tally(step, th);
   let top = null, looks = 0; const can = [];      // for each condition the lines that fit it by themselves, newest first, because the search gives up after LOOKS of them
-  for (const c of step.if) { if (c.kind === 'self') { if ((th.deep ?? 0) >= DEEP) return null; can.push(null); continue; } const l = th.newest.filter(l => l.kind === c.kind && parse(c.text, l.text)); if (!l.length) return null; can.push(l); }
+  for (const c of step.if) { if (c.kind === 'self') { if ((th.deep ?? 0) >= DEEP) return null; can.push(null); continue; } const l = th.newest.filter(l => l.kind === c.kind && reads(c.text, l) && parse(c.text, l.text)); if (!l.length) return null; can.push(l); }
   const go = (i, env, took) => {
     if (i === step.if.length) {
       const text = low(fill(step.then.text, env)); if (step.then.kind !== 'answer' && !th.now && th.have.has(text)) return;
@@ -70,7 +73,7 @@ function best(step, th) {
 function tally(step, th) {
   const [, how, b] = TALLY.exec(step.then.text), rest = step.if.filter(c => !c.text.includes(b)), some = step.if.filter(c => c.text.includes(b)); if (!rest.length || some.some(c => c.kind !== 'line')) return null;
   const f = best({ if: rest, then: { kind: 'answer', text: '-' } }, th); if (!f) return null; const found = new Map(); let looks = 0;
-  const go = (i, env, took) => { if (i === some.length) { const k = same(env[b]), when = Math.max(...took.map(l => l.when)); if (!(found.get(k)?.when >= when)) found.set(k, { said: env[b], when, took }); return; } for (const l of th.newest) if (l.kind === 'line' && !took.includes(l)) { if (++looks > 4 * LOOKS) return; const e = fit(some[i].text, l.text, env); if (e) go(i + 1, e, [...took, l]); } };
+  const go = (i, env, took) => { if (i === some.length) { const k = same(env[b]), when = Math.max(...took.map(l => l.when)); if (!(found.get(k)?.when >= when)) found.set(k, { said: env[b], when, took }); return; } for (const l of th.newest) if (l.kind === 'line' && !took.includes(l) && reads(some[i].text, l)) { if (++looks > 4 * LOOKS) return; const e = fit(some[i].text, l.text, env); if (e) go(i + 1, e, [...took, l]); } };
   go(0, f.env, []); const l = [...found.values()].sort((a, b) => a.when - b.when), said = how === 'every' ? l.map(x => x.said).join(',') || 'nothing' : NUMBERS[l.length] ?? String(l.length);
   return { ...f, said, text: low(said), took: [...f.took, ...l.flatMap(x => x.took)], when: Math.max(f.when, ...l.map(x => x.when)) };
 }
@@ -87,7 +90,7 @@ function read(steps, th) {
   const list = steps.filter(s => s.then.kind !== 'answer').sort((a, b) => own(b) - own(a) || (a.id < b.id ? -1 : 1)); if (!list.length) return; th.at = new Map(); th.beaten = (s, took) => (made.get(key(s, { took })) ?? 0) > own(s); let n = 0;
   for (const line of th.puzzle.story.map((_, i) => th.lines[i])) {
     th.now = line.when; th.at.set(line.text, line.when); th.newest = standing(th, th.now);
-    for (let more = true; more && n < NOTES;) { more = false; for (const s of list) for (let f; n < NOTES && (f = best(s, th)); n++) { th.lines.push({ n: th.lines.length + 1, when: f.when, kind: 'line', text: f.text, sentence: fill(s.then.text, f.env), from: f.took.map(l => l.n).filter(Boolean), step: s.id, selves: [] }); th.at.set(f.text, f.when); made.set(key(s, f), Math.max(own(s), made.get(key(s, f)) ?? 0)); th.have.add(f.text); th.newest = standing(th, th.now); more = true; } }
+    for (let more = true; more && n < NOTES;) { more = false; for (const s of list) for (let f; n < NOTES && (f = best(s, th)); n++) { th.lines.push({ n: th.lines.length + 1, when: f.when, kind: 'line', text: f.text, sentence: fill(s.then.text, f.env), from: f.took.map(l => l.n).filter(Boolean), step: s.id, form: s.then.text, selves: [] }); th.at.set(f.text, f.when); made.set(key(s, f), Math.max(own(s), made.get(key(s, f)) ?? 0)); th.have.add(f.text); th.newest = standing(th, th.now); more = true; } }
   }
   th.now = 0;
 }
