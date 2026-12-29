@@ -38,6 +38,8 @@ All tuning used the training part of bAbI (Weston and others, 2015, CC BY 3.0) f
 
 7. **Added after run 1 to 3 were known, so a check and not part of the plan.** The improver that changes itself got better from life to life, but it also thinks about four times as much a round. So: twelve lives, 12 new improvers a side, against one that only learns but has 16 thoughts a round instead of 4, which costs about the same. Does the gain show up again, and does it go on after life 6? Same measure, lives 11 and 12 against lives 1 and 2.
 
+8. **Added after check 7 disagreed with run 1.** In check 7 the improver that changes itself gained 2.1 ± 1.8 points by lives 11 and 12, and next to nothing by lives 5 and 6, against 7.9 ± 1.7 in run 1. To settle it: 32 new improvers a side, one that changes itself and one that only learns, six lives, the measure of rule 1. This run alone decides whether the gain is real. All runs together are given as well.
+
 Something counts as clear when it is more than two standard errors from zero. Shares "beyond guessing" take off what always giving one answer to each form of question would earn.
 
 ## Results
