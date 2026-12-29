@@ -3,11 +3,11 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { cpus } from 'node:os';
 import { Worker, isMainThread, parentPort, workerData } from 'node:worker_threads';
-import { HOW, groupsOf } from '../improver/improver.mjs';
+import { HOW } from '../improver/improver.mjs';
 import * as L from '../improver/loop.mjs';
 import { average, shuffled } from '../improver/mind.mjs';
 import * as S from '../improver/story.mjs';
-import { BUILD, build, newBuilder } from './builder.mjs';
+import { buildAlong } from './along.mjs';
 import { newKinds, routes } from './new-kinds.mjs';
 import { WAY, WAYS } from './ways.mjs';
 
@@ -42,9 +42,8 @@ if (isMainThread) {
   Object.assign(HOW, { BLOCKS: false, PATIENT: 0, WIDE: 16 });
   if (ARMS[arm]) {
     S.TRY.ways = WAYS;
-    const { luck, ...way } = ARMS[arm];
+    const { luck: _, ...way } = ARMS[arm];
     Object.assign(WAY, way);
-    BUILD.learned = !luck;
   }
   const all = JSON.parse(readFileSync(process.env.PUZZLES, 'utf8')).puzzles.map((p, i) => ({ ...p, id: 'p' + i }));
   const own = KINDS.slice(0, 20).map(k => shuffled(all.filter(p => p.task === k && p.role !== 'test'), 4242, k));
@@ -55,20 +54,15 @@ if (isMainThread) {
   const mine = [...cut(40, 180), ...newKinds(long(cut(40, 180)), 140, 7)];
   const practice = KINDS.flatMap(k => shuffled(mine.filter(p => p.task === k), seed, k));
   const loop = L.newLoop({ seed, side: 'learned', pool: practice.filter((_, i) => i % 3 === 0), gate: practice.filter((_, i) => i % 3) });
-  const me = newBuilder(seed);
+  const byLuck = ARMS[arm]?.luck;
   const curve = [];
   const log = [];
   const t0 = Date.now();
   for (let r = 0; r < +rounds; r++) {
     L.step(loop);
     if (WAY.made) {
-      if (!loop.map.ways) for (const p of shuffled(loop.pool, seed, 1)) S.think(loop.map, p);
-      const b = build(me, loop.map, loop.groups, loop.pool, loop.gate, r);
+      const b = buildAlong(loop, r, byLuck);
       if (b) log.push({ r, kind: b.kind, best: b.best?.id, worth: b.best?.worth, kept: b.v.kept, parts: b.parts, up: b.v.up });
-      if (b?.v.kept) {
-        for (const p of shuffled(loop.pool, seed, r)) S.think(loop.map, p);
-        loop.groups = groupsOf(loop.map, loop.pool);
-      }
     }
     if ((r + 1) % (rounds / 10) === 0) curve.push(L.right(loop, tests));
   }

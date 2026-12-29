@@ -1,14 +1,15 @@
-import { handle } from './engine.mjs'; import { run } from './queue.mjs'; import { queue } from './queue-ui.mjs';
+import { handle } from './engine.mjs'; import { run } from './queue.mjs'; import { queue } from './queue-ui.mjs'; import { splitView } from './split-view.mjs';
 if (typeof document === 'undefined') self.onmessage = e => { try { if (e.data.is === 'run') run(e.data.data, e.data.run, m => self.postMessage(m)); else for (const r of handle(e.data)) self.postMessage(r); } catch (x) { self.postMessage({ is: 'trouble', text: String(x.message ?? x) }); } };
 else start();
 function start() {
   const $ = id => document.getElementById(id), el = (tag, text, cls) => { const e = document.createElement(tag); if (text !== undefined) e.textContent = text; if (cls) e.className = cls; return e; }, pc = x => Math.round(100 * x) + '%', data = JSON.parse($('data').textContent);
+  let shown = null; const drawThought = splitView({ $, el });
   let send, running = false, wait = 0, last = null, timer = null, older = [], busy = false, asked = false;
   const code = URL.createObjectURL(new Blob([$('app').textContent], { type: 'text/javascript' })), newWorker = () => new Worker(code);
   try { const w = newWorker(); send = m => w.postMessage(m); w.onmessage = e => hear(e.data); w.onerror = () => { if (!last) beside(); }; } catch { beside(); }
   function beside() { send = m => setTimeout(() => { try { handle(m).forEach(hear); } catch (x) { hear({ is: 'trouble', text: String(x.message ?? x) }); } }); send({ is: 'load', data }); }
   if (!last) send({ is: 'load', data });
-  function chosen() { const o = id => $(id).selectedOptions[0].textContent, side = { improver: $('side').value, wide: +$('wide').value, blocks: $('blocks').checked, patient: $('patient').checked }; return { part: +$('part').value, side, name: `${o('side')}, ${side.wide} at once${side.blocks ? ', blocks' : ''}${side.patient ? ', patience' : ''}` }; }
+  function chosen() { const o = id => $(id).selectedOptions[0].textContent, side = { improver: $('side').value, wide: +$('wide').value, blocks: $('blocks').checked, patient: $('patient').checked, split: $('split').checked }; return { part: +$('part').value, side, name: `${o('side')}, ${side.wide} at once${side.blocks ? ', blocks' : ''}${side.patient ? ', patience' : ''}${side.split ? ', split and meet' : ''}` }; }
   queue({ $, el, data, newWorker, settings: chosen });
   const next = () => { if (busy) return; busy = true; send({ is: 'step' }); }, slow = () => $('pace').value === 'read';
   function run(on) { running = on; $('go').textContent = on ? 'Pause' : 'Start'; if (on) next(); else clearTimeout(timer); }
@@ -18,41 +19,47 @@ function start() {
   $('swap').onclick = $('part').onchange = () => { run(false); remember(); send({ is: 'blank', part: +$('part').value }); };
   $('lab').onclick = () => { if (last?.round > 20 && !confirmed($('lab'), 'Replace this run? Press again')) return; run(false); remember(); send({ is: 'open', text: $('labmap').textContent }); };
   $('save').onclick = () => send({ is: 'save' }); $('open').onclick = () => $('file').click(); $('file').onchange = async e => { const f = e.target.files[0]; if (f) { run(false); send({ is: 'open', text: await f.text() }); } e.target.value = ''; };
-  $('wide').onchange = $('blocks').onchange = $('patient').onchange = () => send({ is: 'switch', wide: +$('wide').value, blocks: $('blocks').checked, patient: $('patient').checked });
-  $('another').onclick = () => { asked = false; send({ is: 'think' }); }; $('ownask').onclick = () => { const story = $('ownstory').value.split(/\n|(?<=[.!])\s+/).map(s => s.trim()).filter(Boolean), ask = $('ownq').value.trim(); if (story.length && ask) { asked = true; $('question').scrollIntoView({ block: 'center', behavior: 'smooth' }); send({ is: 'think', own: { story, ask, answer: '' } }); } };
+  $('wide').onchange = $('blocks').onchange = $('patient').onchange = $('split').onchange = () => send({ is: 'switch', wide: +$('wide').value, blocks: $('blocks').checked, patient: $('patient').checked, split: $('split').checked });
+  $('another').onclick = () => { asked = false; send({ is: 'think', play: true }); }; $('again').onclick = () => { if (shown) showThought({ ...shown, play: true }); }; $('ownask').onclick = () => { const story = $('ownstory').value.split(/\n|(?<=[.!])\s+/).map(s => s.trim()).filter(Boolean), ask = $('ownq').value.trim(); if (story.length && ask) { asked = true; $('watch').scrollIntoView({ block: 'center', behavior: 'smooth' }); send({ is: 'think', own: { story, ask, answer: '' } }); } };
   const confirmed = (b, text) => { if (b.dataset.sure) { b.textContent = b.dataset.sure; delete b.dataset.sure; return true; } b.dataset.sure = b.textContent; b.textContent = text; setTimeout(() => { if (b.dataset.sure) { b.textContent = b.dataset.sure; delete b.dataset.sure; } }, 4000); return false; };
   const remember = () => { if (last?.round > 3) { older.push(last.curve); older = older.slice(-6); } };
-  let had = null; try { had = localStorage.getItem('map-improves-map'); } catch { }
+  let had = null; try { had = localStorage.getItem('map-improves-map-split'); } catch { }
   function hear(m) {
     if (m.is === 'trouble') { busy = false; run(false); $('note').textContent = m.text; return; }
-    if (m.is === 'saved') { if (m.auto) { try { localStorage.setItem('map-improves-map', m.text); } catch { } return; } const a = el('a'); a.href = URL.createObjectURL(new Blob([m.text], { type: 'application/json' })); a.download = `map-improves-map-round-${last.round}.json`; a.click(); return; }
+    if (m.is === 'saved') { if (m.auto) { try { localStorage.setItem('map-improves-map-split', m.text); } catch { } return; } const a = el('a'); a.href = URL.createObjectURL(new Blob([m.text], { type: 'application/json' })); a.download = `map-improves-map-round-${last.round}.json`; a.click(); return; }
     if (m.is === 'state') { const first = !last; last = m; showState(m); if (first && had) { const t = had; had = null; send({ is: 'open', text: t }); return; } if (!asked) send({ is: 'think' }); if (m.round && !running) send({ is: 'save', auto: true }); if (m.done) { run(false); $('note').textContent = 'Nothing left that it fails often. Try other puzzles.'; } }
-    if (m.is === 'thought') showThought(m);
+    if (m.is === 'thought') showThought(m); if (m.is === 'noway') $('waynote').textContent = 'No new puzzle needs this way right now.';
     if (m.is === 'round') { last.round = m.round; if (m.curve) last.curve = m.curve; if (m.moves) last.moves = m.moves; showRound(m); drawCurve(); $('round').textContent = m.round; if (m.round % 10 === 0) send({ is: 'save', auto: true }); }
   }
   function showState(m) {
-    $('round').textContent = m.round; $('side').value = m.side; $('nsteps').textContent = m.steps.length; const now = m.kinds.reduce((a, k) => a + k.right, 0) / m.kinds.length; $('right').textContent = pc(now); $('luck').textContent = pc(m.kinds.reduce((a, k) => a + k.guess, 0) / m.kinds.length); showWaiting(m.waiting);
+    $('round').textContent = m.round; $('side').value = m.side; $('nsteps').textContent = m.steps.length; const now = m.kinds.reduce((a, k) => a + k.right, 0) / m.kinds.length; $('right').textContent = pc(now); $('luck').textContent = pc(m.kinds.reduce((a, k) => a + k.guess, 0) / m.kinds.length); showWaiting(m.waiting); showWays(m);
     $('kinds').replaceChildren(...m.kinds.map(k => { const r = el('div', undefined, 'kind'), bar = el('i'); bar.style.width = 100 * k.right + '%'; const b = el('span', undefined, 'bar'), mark = el('u'); mark.style.left = `min(${100 * k.guess}%, calc(100% - 2px))`; b.append(bar, mark); r.append(el('span', k.name), b, el('b', pc(k.right))); r.title = `For example: ${k.ask} Always giving one answer would get ${pc(k.guess)}.`; return r; }));
     $('steps').replaceChildren(...(m.steps.length ? m.steps.map(s => { const li = el('li', s.says); if (s.uses >= 1) li.append(el('small', ` Right ${pc(s.wins / s.uses)} of the time it was used.`)); return li; }) : [el('li', 'None yet. It starts with nothing.', 'soft')]));
     $('recipes').replaceChildren(...(m.recipes.length ? m.recipes.map(r => el('li', `Recipe ${r.no}: ${r.says}.`)).reverse() : [el('li', m.side === 'self' ? 'None yet.' : 'Only with “learns and changes itself”.', 'soft')]));
-    if (!m.selfTries || m.opened) $('selflog').replaceChildren(el('li', 'They show up here as they happen.', 'soft')); $('part').value = m.part; if (m.opened) { $('wide').value = m.wide; $('blocks').checked = m.blocks; $('patient').checked = m.patient; } drawCurve(); drawMoves(m.moves, []);
+    if (!m.selfTries || m.opened) $('selflog').replaceChildren(el('li', 'They show up here as they happen.', 'soft')); $('part').value = m.part; if (m.opened) { $('wide').value = m.wide; $('blocks').checked = m.blocks; $('patient').checked = m.patient; $('split').checked = m.split; } drawCurve(); drawMoves(m.moves, []);
   }
   const showWaiting = l => $('waiting').replaceChildren(...(l.length ? l.map(w => { const li = el('li', w.says); li.append(el('small', `${w.left} rounds left to prove itself`)); return li; }) : [el('li', 'None right now.', 'soft')]));
+  function showWays(m) {
+    $('ways').classList.toggle('off', !m.split); $('waynote').textContent = m.split ? '' : m.ways.length ? 'The switch is off, so it does not use these.' : 'The switch is off, so it builds none.';
+    $('ways').replaceChildren(...m.ways.map(w => { const li = el('li'), b = el('button', w.says); b.disabled = !m.split || w.part; b.onclick = () => { asked = false; $('waynote').textContent = ''; $('watch').scrollIntoView({ block: 'center', behavior: 'smooth' }); send({ is: 'way', id: w.id }); }; if (w.smaller) b.append(el('small', `The smaller question: ${w.smaller}`)); b.append(el('small', w.part ? 'Only used inside other ways.' : w.uses >= 1 ? `Right ${pc(w.wins / w.uses)} of the time it was used.` : 'Not used yet.')); li.append(b); return li; }), ...(m.split && !m.ways.length ? [el('li', 'None yet. The first ones usually come within ten or twenty rounds.', 'soft')] : []));
+  }
   function showRound(m) {
     showWaiting(m.waiting);
     const list = $('lines'), v = m.verdict, rows = m.lines.filter(l => l.about).map(l => { const li = el('li'); li.append(el('b', l.name + '. '), document.createTextNode(l.about)); return li; });
     const end = el('li', undefined, v.kept ? 'kept' : 'refused'), up = Math.round(100 * v.up); end.append(el('b', v.kept ? 'The judge keeps it. ' : m.draft ? 'The judge refuses it. ' : 'Nothing to judge. '), document.createTextNode(v.kept ? `On ${v.up >= 0.1 ? 'many' : 'some'} other puzzles it does better, ${up} points beyond guessing.${v.together ? ' It works together with steps refused earlier.' : ''}${v.dropped ? ' An older step is dropped.' : ''}` : !m.draft ? 'No draft came out of it.' : v.again ? 'The same draft was refused before.' : v.luck ? 'It looked good once, but not on a second set of puzzles.' : 'On other puzzles it brings too little.')); rows.push(end);
     if (m.late) { const li = el('li', undefined, 'kept'); li.append(el('b', 'Patience paid off. '), document.createTextNode(`After ${m.late.waited} rounds on trial, this step proved itself: ${m.late.says}`)); rows.push(li); }
+    if (m.way) { const w = m.way, li = el('li', undefined, w.kept ? 'kept' : 'refused'); li.append(el('b', w.kept ? 'A new way to meet. ' : w.says ? 'A way to meet, refused. ' : 'No new way to meet. '), document.createTextNode(`${w.says ?? 'Nothing it put together beat guessing.'} It was looking at questions like “${w.kind}”.`)); rows.push(li); }
     $('best').textContent = `Best of ${m.rivals} thoughts about this story.`; list.replaceChildren(); clearTimeout(timer); let i = 0; const token = (showRound.token = {});
-    const after = () => { busy = false; if (v.kept || m.late) flash($('steps').firstChild); if (running) timer = setTimeout(next, slow() ? 1400 : 0); };
+    const after = () => { busy = false; if (v.kept || m.late) flash($('steps').firstChild); if (m.way?.kept) flash($('ways').firstChild); if (running) timer = setTimeout(next, slow() ? 1400 : 0); };
     drawMoves(last.moves, m.path); if (m.self) { const li = el('li', undefined, m.self.kept ? 'kept' : ''); li.append(el('b', m.self.kept ? 'Kept: ' : 'Not better: '), document.createTextNode(`${m.self.says}, ${m.self.what}.`)); $('selflog').querySelector('.soft')?.remove(); $('selflog').prepend(li); while ($('selflog').children.length > 40) $('selflog').lastChild.remove(); }
     if (slow()) { const one = () => { if (showRound.token !== token) return; if (i < rows.length) { list.append(rows[i++]); list.scrollTop = list.scrollHeight; timer = setTimeout(one, 420); } else after(); }; one(); } else { list.append(...rows); list.scrollTop = list.scrollHeight; requestAnimationFrame ? requestAnimationFrame(after) : after(); }
   }
   const flash = e => { if (!e) return; e.classList.add('new'); setTimeout(() => e.classList.remove('new'), 1600); };
   function showThought(m) {
-    $('story').replaceChildren(...m.story.map((s, i) => { const li = el('li', s); if (m.lines.some(l => l.from?.includes(i + 1))) li.className = 'used'; return li; })); $('question').textContent = m.ask;
-    $('think').replaceChildren(...(m.lines.length ? m.lines.map(l => { const li = el('li'); for (const a of l.asks) li.append(el('small', `It asks itself: ${a.ask}? It says: ${a.said}.`)); li.append(document.createTextNode(l.answer ? `So the answer is ${l.says}.` : `So ${l.says}.`), el('small', ` Step used: ${l.by}`)); return li; }) : [el('li', 'No step it has can read this.', 'soft')]));
-    const a = $('answer'); a.className = m.right === null ? '' : m.right ? 'good' : 'bad'; a.textContent = m.own ? (m.said ? `It says: ${m.said}` : 'It has no answer.') : m.right ? 'Right.' : m.said ? `Wrong. The right answer is ${m.want}.` : `No answer. The right answer is ${m.want}.`;
+    shown = m; const list = t => t?.replace(/,(?=\S)/g, ', '), said = list(m.said), want = list(m.want), story = m.story.map(t => el('li', t)), split = m.lines.find(l => l.split)?.split; $('story').replaceChildren(...story);
+    const steps = m.lines.filter(l => !l.split).map(l => ({ text: l.answer ? `So the answer is ${l.says}.` : `So ${l.says}.`, small: [...l.asks.map(a => `It asks itself: ${a.ask}? It says: ${a.said}.`), `Step used: ${l.by}`], from: (l.from ?? []).map(n => n - 1) }));
+    const end = m.own ? { text: said ? `It says: ${said}` : 'It has no answer.', cls: '' } : m.right ? { text: `It says ${said}. Right.`, cls: 'good' } : { text: said ? `It says ${said}. The right answer is ${want}.` : `No answer. The right answer is ${want}.`, cls: 'bad' };
+    drawThought({ ask: m.ask, steps: steps.length || split ? steps : [{ text: 'No step it has can read this.', small: [], from: [] }], split, end, story, play: m.play });
   }
   const svg = (tag, at, text) => { const e = document.createElementNS('http://www.w3.org/2000/svg', tag); for (const k in at) e.setAttribute(k, at[k]); if (text !== undefined) e.textContent = text; return e; };
   function drawCurve() {

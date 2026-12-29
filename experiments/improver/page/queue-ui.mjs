@@ -1,6 +1,7 @@
 // The queue on the page. Every run has a worker of its own, so the page stays smooth and all but the runs in progress are safe when it is closed.
 import { FIRST, keyOf, readPlan, readTest, runsOf } from './queue.mjs';
-const KEEP = 'map-improves-map-queue', pc = x => Math.round(100 * x) + '%', points = x => `${x >= 0 ? '+' : '−'}${Math.abs(100 * x).toFixed(1)}`;
+/* A key of its own: pages opened as files share one store, and the page without splitting may have a queue going. */
+const KEEP = 'map-improves-map-split-queue', pc = x => Math.round(100 * x) + '%', points = x => `${x >= 0 ? '+' : '−'}${Math.abs(100 * x).toFixed(1)}`;
 export function queue({ $, el, data, newWorker, settings }) {
   let plan = readPlan(FIRST), results = {}, going = new Map(), on = false, awake = null, full = false, started = 0, failed = new Map();
   try { const s = JSON.parse(localStorage.getItem(KEEP)); if (s) { plan = readPlan(s.plan); results = s.results ?? {}; } } catch { }
