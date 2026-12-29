@@ -83,6 +83,7 @@ export function polish(loop, g, steps) {
 }
 /* One turn: the kind that goes wrong most often, of those the improver is stuck on. tips: from a kind to suggestions. Without tips the improver gets as many thoughts of its own on the same kind, and works on the best of them in the same way. */
 export function turn(loop, tips, { own = false } = {}) {
+  if (!own && !LIFE.on) return null; loop.life = { ...LIFE, own };
   const { me, map, gate, log, seed } = loop, asked = (loop.asked ??= {}), back = (loop.back ??= {}), since = k => { let n = 0; for (let i = log.length - 1; i >= 0 && !(log[i].kind === k && log[i].kept); i--) n += log[i].kind === k; return n; };
   const g = loop.groups.filter(g => tips[g.kind] && (asked[g.kind] ?? 0) < LIFE.asks && since(g.kind) >= LIFE.stuck && g.fails.length / g.all.length >= LIFE.fails).sort((a, b) => b.fails.length - a.fails.length)[0]; if (!g) return null;
   const no = (asked[g.kind] = (asked[g.kind] ?? 0) + 1) - 1, before = I.COUNT.n; I.COUNT.n = 0; let t;
