@@ -7,11 +7,15 @@
 //   moments the same smaller question at every moment of the story, put in a row
 // No way knows a word of any story. What a sentence means for a line ("holds it", "holds it no more", "go east") is
 // counted from practice, and so is when to split at all: a way is an option beside the map's own steps, picked by the same links.
-import { LITTLE as FEW, low, same } from '../improver/story.mjs';
+import { chance } from '../improver/mind.mjs';
+import { LITTLE as FEW, isRight, low, same } from '../improver/story.mjs';
+import { learnMade, stepOfMade, thinkMade } from './made.mjs';
 
-export const WAY = { chain: true, ends: true, gather: true, moments: true };
+export const WAY = { chain: true, ends: true, gather: true, moments: true, careful: false, made: false };
+/* careful: it splits only where splitting was right more often than its one path, for each form of question.
+   made: only the ways that the improving map built (builder.mjs), and none of the four above. */
 const LITTLE = new Set([...FEW, 'than']);
-const NUMBERS = 'none one two three four five six seven eight nine ten'.split(' ');
+export const NUMBERS = 'none one two three four five six seven eight nine ten'.split(' ');
 const SEEN = 2; // a reading counts from this many examples on
 const FAR = 4; // the longest way between two ends
 
@@ -21,22 +25,22 @@ const FAR = 4; // the longest way between two ends
    rec: how often a choice was right */
 export const newWays = () => ({ asks: {}, words: {}, thing: {}, read: {}, rec: {} });
 const waysOf = map => (map.ways ??= newWays());
-const note = (table, key, what) => {
+export const note = (table, key, what) => {
   const r = (table[key] ??= {});
   r[what] = (r[what] ?? 0) + 1;
   r['#'] = (r['#'] ?? 0) + 1;
 };
-const top = r => {
+export const top = r => {
   let best = null;
   for (const k in r) if (k !== '#' && (best === null || r[k] > r[best])) best = k;
   return best;
 };
-const record = (w, key, right) => {
+export const record = (w, key, right) => {
   const r = (w.rec[key] ??= [0, 0]);
   r[0] += right ? 1 : 0;
   r[1]++;
 };
-const share = (w, key) => {
+export const share = (w, key) => {
   const r = w.rec[key] ?? [0, 0];
   return (r[0] + 0.5) / (r[1] + 2);
 };
@@ -82,7 +86,7 @@ function split(text, thing) {
   return { form: form.join(' '), items };
 }
 const views = new WeakMap();
-function viewOf(w, p) {
+export function viewOf(w, p) {
   let by = views.get(p.story);
   if (!by) views.set(p.story, (by = new Map()));
   const key = w.key + '|' + p.ask;
@@ -90,8 +94,8 @@ function viewOf(w, p) {
   if (!v) by.set(key, (v = { ask: split(p.ask, w.thing), lines: p.story.map((s, i) => ({ at: i, ...split(s, w.thing) })) }));
   return v;
 }
-const pairs = l => l.items.flatMap((a, i) => l.items.flatMap((b, j) => (i !== j && a !== b ? [[i, j]] : [])));
-const sayForm = (l, i, j) => l.form + '|' + i + '>' + j;
+export const pairs = l => l.items.flatMap((a, i) => l.items.flatMap((b, j) => (i !== j && a !== b ? [[i, j]] : [])));
+export const sayForm = (l, i, j) => l.form + '|' + i + '>' + j;
 
 /* ===== End to end =====
    The first line takes the newest sentence about the thing asked for and finds who has to do with it. The next line follows
@@ -160,7 +164,7 @@ const chain = {
 /* ===== From both ends =====
    Two lines take turns, one step each, until they reach the same thing. Then the way between the ends is read from the first
    to the last: each sentence on it gives a word, or speaks for one of the answers. */
-function wayBetween(v) {
+export function wayBetween(v) {
   const [a, b] = [v.ask.items[0], v.ask.items.at(-1)];
   if (v.ask.items.length !== 2 || a === b) return null;
   const from = [new Map([[a, []]]), new Map([[b, []]])];
@@ -372,29 +376,74 @@ const ALL = [
 const right = p => low(p.answer).split(' ').map(same).join(' ').replace(/ , /g, ',');
 
 /* What story.mjs calls: the ways that can say something here, as options beside its steps, and what practice teaches them. */
+const listOf = map =>
+  WAY.made
+    ? (map.made ?? []).map(m => ({ part: m.part, step: stepOfMade(m), think: (w, p, v) => thinkMade(m, w, p, v, map.made), learn: (w, p, v, a) => learnMade(m, w, p, v, a, map.made) }))
+    : ALL.filter(a => WAY[a.part]).map(({ way, step }) => ({ step, ...way }));
+const fitKey = (v, id) => 'fit|' + v.ask.form + '|' + id;
+/* The same form of question can be about a person or a thing, or told with or without times of day. So it also looks at how the
+   newest sentence about the first thing asked is told. With few examples of that, the form of the question counts more. */
+const toldKey = (v, id) => {
+  const x = v.ask.items[0];
+  const l = (v.told ??= v.lines.findLast(l => l.items.includes(x)) ?? {});
+  return 'told|' + v.ask.form + '|' + l.form + '|' + l.items?.indexOf(x) + '|' + id;
+};
+const FEW_TOLD = 4;
+const fits = (w, v, id) => {
+  const r = w.rec[toldKey(v, id)] ?? [0, 0];
+  return (r[0] + FEW_TOLD * share(w, fitKey(v, id))) / (r[1] + FEW_TOLD);
+};
+/* Careful: a way is offered if it is right at least now and then, more often than the one path, and not far behind the best way. */
+const LEAST = 0.25;
+function worthIt(w, v, all) {
+  const l = all.filter(x => x.r).map(x => ({ ...x, fit: fits(w, v, x.step.id) }));
+  const least = Math.max(LEAST, fits(w, v, 'path'), ...l.map(x => x.fit / 2));
+  return l.filter(x => x.fit >= least);
+}
+const noteFit = (w, v, id, right) => {
+  lately(w, fitKey(v, id), right);
+  lately(w, toldKey(v, id), right);
+};
+/* Newer tries count more, because the map gets better. */
+export const lately = (w, key, right) => {
+  const r = (w.rec[key] ??= [0, 0]);
+  r[0] = 0.97 * r[0] + (right ? 1 : 0);
+  r[1] = 0.97 * r[1] + 1;
+};
 export const WAYS = {
-  options(map, th) {
+  options(map, th, learning) {
     const w = waysOf(map);
     const v = viewOf(w, th.puzzle);
+    /* In practice it goes by its one path half of the time, or it would never find out which of the two is better. */
+    if (WAY.careful && learning && chance(map.seed, 71, map.seen) < 0.5) return [];
     /* What the ways say changes only with practice, and a story is often thought about many times in between. */
-    if (v.said?.w !== w || v.said.n !== w.n) v.said = { w, n: w.n, all: ALL.map(({ part, way }) => WAY[part] && way.think(w, th.puzzle, v)) };
-    const out = [];
-    for (const [i, { step }] of ALL.entries()) {
-      const r = v.said.all[i];
-      if (!r) continue;
+    const made = map.made?.length ?? 0;
+    if (v.said?.w !== w || v.said.n !== w.n || v.said.made !== made) {
+      const all = listOf(map).filter(x => !x.part).map(x => ({ step: x.step, r: x.think(w, th.puzzle, v) }));
+      v.said = { w, n: w.n, made, all: WAY.careful ? worthIt(w, v, all) : all.filter(x => x.r) };
+    }
+    return v.said.all.map(({ step, r }) => {
       const took = r.used.map(i => th.lines[i]);
       const signs = [r.sign, ...th.style];
-      out.push({ id: step.id, step, signs, f: { env: { '[z]': r.answer }, text: r.answer, took, when: Math.max(...took.map(l => l.when)), signs, tell: r.tell } });
-    }
-    return out;
+      return { id: step.id, step, signs, f: { env: { '[z]': r.answer }, text: r.answer, took, when: Math.max(0, ...took.map(l => l.when)), signs, tell: r.tell } };
+    });
   },
   /* A copy of the map, made to judge a step, reads with what the map knows and learns nothing new about reading. */
-  learn(map, p) {
+  learn(map, p, th) {
     if (map.copy) return;
     const w = waysOf(map);
     w.n = (w.n ?? 0) + 1;
     const v = viewOf(w, p);
-    for (const { part, way } of ALL) if (WAY[part]) way.learn(w, p, v, right(p));
+    if (WAY.careful && !th.hops.some(h => h.id.startsWith('way '))) noteFit(w, v, 'path', isRight(th));
+    for (const x of listOf(map)) teach(w, p, v, x);
     noteWords(w, p);
   }
 };
+/* One way learns from one puzzle. Whether it would have been right is noted before it learns from the answer. */
+export function teach(w, p, v, x) {
+  if (WAY.careful) {
+    const r = x.think(w, p, v);
+    noteFit(w, v, x.step.id, !!r && isRight({ answer: r.answer, puzzle: p }));
+  }
+  x.learn(w, p, v, right(p));
+}
