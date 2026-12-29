@@ -32,7 +32,7 @@ function start() {
     $('kinds').replaceChildren(...m.kinds.map(k => { const r = el('div', undefined, 'kind'), bar = el('i'); bar.style.width = 100 * k.right + '%'; const b = el('span', undefined, 'bar'), mark = el('u'); mark.style.left = `min(${100 * k.guess}%, calc(100% - 2px))`; b.append(bar, mark); r.append(el('span', k.name), b, el('b', pc(k.right))); r.title = `For example: ${k.ask} Always giving one answer would get ${pc(k.guess)}.`; return r; }));
     $('steps').replaceChildren(...(m.steps.length ? m.steps.map(s => { const li = el('li', s.says); if (s.uses >= 1) li.append(el('small', ` Right ${pc(s.wins / s.uses)} of the time it was used.`)); return li; }) : [el('li', 'None yet. It starts with nothing.', 'soft')]));
     $('recipes').replaceChildren(...(m.recipes.length ? m.recipes.map(r => el('li', `Recipe ${r.no}: ${r.says}.`)).reverse() : [el('li', m.side === 'self' ? 'None yet.' : 'Only with “learns and changes itself”.', 'soft')]));
-    if (!m.selfTries) $('selflog').replaceChildren(); $('part').value = m.part; $('blocks').checked = m.blocks; $('patient').checked = m.patient; drawCurve(); drawMoves(m.moves, []);
+    if (!m.selfTries) $('selflog').replaceChildren(); $('part').value = m.part; if (m.opened) { $('blocks').checked = m.blocks; $('patient').checked = m.patient; } drawCurve(); drawMoves(m.moves, []);
   }
   const showWaiting = l => $('waiting').replaceChildren(...(l.length ? l.map(w => { const li = el('li', w.says); li.append(el('small', `${w.left} rounds left to prove itself`)); return li; }) : [el('li', 'None right now.', 'soft')]));
   function showRound(m) {

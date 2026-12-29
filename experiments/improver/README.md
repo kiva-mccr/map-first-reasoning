@@ -39,3 +39,27 @@ All tuning used the training part of bAbI (Weston and others, 2015, CC BY 3.0) f
 7. **Added after run 1 to 3 were known, so a check and not part of the plan.** The improver that changes itself got better from life to life, but it also thinks about four times as much a round. So: twelve lives, 12 new improvers a side, against one that only learns but has 16 thoughts a round instead of 4, which costs about the same. Does the gain show up again, and does it go on after life 6? Same measure, lives 11 and 12 against lives 1 and 2.
 
 Something counts as clear when it is more than two standard errors from zero. Shares "beyond guessing" take off what always giving one answer to each form of question would earn.
+
+## Results
+
+**Runs 1 to 3.** Share right averaged over a life, in percent, on bAbI's test part. 16 improvers a side, two standard errors are about twice the number after ±.
+
+| Improver | Life 1 | 2 | 3 | 4 | 5 | 6 | Lives 5, 6 against 1, 2 | Drafts tried on stories, a life |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| learns and changes itself | 28.7 | 33.8 | 32.3 | 32.7 | 38.2 | 40.1 | **+7.9 ± 1.7** | 230,000 |
+| learns | 28.9 | 33.7 | 30.8 | 30.8 | 29.9 | 32.7 | 0.0 ± 1.1 | 57,000 |
+| picks by luck | 25.4 | 25.7 | 25.3 | 25.1 | 28.3 | 25.2 | +1.2 ± 1.8 | 49,000 |
+
+- Only the improver that changes its own moves gets better from life to life, by 6.7 ± 2.4 more than luck and 7.9 ± 2.0 more than the one that only learns. At the end of a life its map was right on 44 and 52% in lives 1 and 2, and on 57 and 60% in lives 5 and 6.
+- Learning which move to make beats luck (31.2 against 25.8 over all lives), but that is learned within the first life and then stops.
+
+**Runs 4 and 5.** All twenty kinds at once, the improver that changes itself, the same 200 puzzles for all.
+
+| | Right |
+| --- | --- |
+| The map, no LLM, 8 maps, 400 rounds | 66% (58 to 74) |
+| Qwen3 1.7B alone, step by step | 59% |
+
+- Every 50 rounds: 35, 44, 52, 56, 60, 64, 66, 66%. Gains fade within one map.
+- Not a fair race, see rule 5. The map leads on who gave what to whom, color by example, and why someone goes. The LLM leads on "no longer", on above and below, and on what fits in what.
+- Hardly solved: counting (20%), "where was it before" (26%), finding the way (21%), above and below (31%).
