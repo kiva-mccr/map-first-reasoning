@@ -11,9 +11,9 @@ export function step(loop) {
   const { me, map, pool, gate, side, seed, log } = loop, random = side === 'random'; if (!loop.groups.length) return null; I.COUNT.n = 0;
   const thought = I.round(me, map, loop.groups, log, { random }), verdict = I.settle(map, thought, gate, 100 * seed + loop.round), kind = thought.g.kind;
   if (!random) I.learned(me, thought, verdict.kept, verdict.again); else me.seen++;
-  const self = side === 'self' ? I.reflect(me, map, loop.groups, thought) : null; log.push({ kind, kept: verdict.kept, up: verdict.up }); loop.work += I.COUNT.n;
-  if (verdict.kept) { for (let k = 0; k < 3; k++) for (const p of shuffled(pool, seed, loop.round, k)) S.think(map, p); loop.groups = I.groupsOf(map, pool); }
-  loop.round++; return { round: loop.round, thought, verdict, self };
+  const self = side === 'self' ? I.reflect(me, map, loop.groups, thought) : null; const late = I.onTrial(map, thought, verdict, gate, loop.round); log.push({ kind, kept: verdict.kept, up: verdict.up }); loop.work += I.COUNT.n;
+  if (verdict.kept || late) { for (let k = 0; k < 3; k++) for (const p of shuffled(pool, seed, loop.round, k)) S.think(map, p); loop.groups = I.groupsOf(map, pool); }
+  loop.round++; return { round: loop.round, thought, verdict, self, late };
 }
 export const right = (loop, tests) => average(S.score(loop.map, tests));
 const clean = me => ({ ...me, recipes: me.recipes?.map(({ move, ...r }) => r) });

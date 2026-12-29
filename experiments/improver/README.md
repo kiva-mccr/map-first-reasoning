@@ -1,0 +1,37 @@
+# A map that improves a map
+
+A trial of self-improvement with no LLM. The **first map** answers questions about short stories and starts with nothing. The **improver** is a second map: it looks at a story the first one gets wrong, writes a new step for it move by move, and a **judge** outside both decides whether the step stays. The improver learns which ways of improving work, and can change its own way of thinking.
+
+## How it works
+
+- **A step** is one sentence: *When the question is “Where is [A]?” and “[A] [B] to the [C]”, the answer is [C].* Letters are blanks. The same letter means the same words.
+- **A block** is a smaller question the map asks itself inside a step: *… and asking itself “where is [B]?” gives “[C]”*. Whatever the map can answer by then can be used as a part of something new, also for another kind of question.
+- **The improver** has about twenty general moves, such as "take a sentence that holds the answer", "put a blank where the parts share a word" or "ask itself something it can already answer". None of them knows what a puzzle is about. It picks them by learned links, with the same code as the first map (`mind.mjs`), from how things stand in plain sentences: "The draft fits no other story."
+- **The judge** lets copies of the first map practise with and without the new step, and compares them on other puzzles. What always giving the same answer would earn does not count, a wrong answer costs a little, the gain must stand out from luck, and it must hold on a second split.
+- **On trial:** a harmless step that was refused waits for 40 rounds. It is weighed again with the map as it is by then, and later drafts may build on it.
+- **Young steps** get tried in practice although an older step looks better. Without that, a step that is right half the time kept every better one out.
+- **Changing itself:** the improver saves rows of its own moves as recipes, changes them, and keeps a change if it leads to better drafts on kinds of question it was not made from.
+
+| File | What |
+| --- | --- |
+| `mind.mjs` | choosing and learning, the same for both maps |
+| `story.mjs` | the first map: reading, answering, asking itself |
+| `improver.mjs` | the improver, its changes to itself, and the judge |
+| `loop.mjs` | one round, saving and opening |
+| `data.mjs`, `run.mjs` | puzzles, comparisons |
+| `page/` | the page that runs it live |
+| `with-llm/` | the first design, where an LLM wrote the steps. Far too slow on a processor, and dropped |
+
+Every part has a switch: `HOW`, `SELF` and `BAR` in `improver.mjs`, `TRY` in `story.mjs`, `RULES` in `mind.mjs`.
+
+## Rules for the real run, written down before it
+
+All tuning used the training part of bAbI (Weston and others, 2015, CC BY 3.0) for practice and judging, and its validation part for scores. The real run scores on the test part, which nothing here had been scored on. Practice puzzles are new for every seed. The 460 puzzles of the page's big public test are left out everywhere.
+
+1. **Does the improver get better at improving?** Six lives of 60 rounds. In every life the first map starts blank, with ten kinds of puzzle in turn from two halves of the twenty and new puzzles, and only the improver keeps what it learned. The measure is the share right averaged over a life, because a better improver gets there faster. Lives 5 and 6 are compared with lives 1 and 2 of the same improver. 16 improvers a side.
+2. **Against luck.** The same with an improver that picks every move by luck, under the same judge. What the learning one gains from its first lives to its last, beyond what the lucky one gains, is the improver getting better, not the map practising more.
+3. **Does changing itself help?** The same with the improver that also changes its own moves. It thinks more a round, so the number of stories it tried drafts on is given too.
+4. **Do gains hold up or fade?** One map on all twenty kinds, 400 rounds, 8 maps, scored every 50 rounds.
+5. **Against the LLM alone.** Those maps and Qwen3 1.7B on the same 200 puzzles, ten of each kind. This is not a fair race: the map practised on these kinds with the right answers, the LLM did not, and the stories are made from a few templates.
+
+Something counts as clear when it is more than two standard errors from zero. Shares "beyond guessing" take off what always giving one answer to each form of question would earn.
