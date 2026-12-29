@@ -19,7 +19,7 @@ A trial of self-improvement with no LLM. The **first map** answers questions abo
 | `improver.mjs` | the improver, its changes to itself, and the judge |
 | `loop.mjs` | one round, saving and opening |
 | `data.mjs`, `run.mjs` | puzzles, comparisons |
-| `page/` | the page that runs it live |
+| `page/` | the page that runs it live, with a queue of tests (`queue.mjs` holds the first plan and what a plan may say) |
 | `with-llm/` | the first design, where an LLM wrote the steps. Far too slow on a processor, and dropped |
 
 Every part has a switch: `HOW`, `SELF` and `BAR` in `improver.mjs`, `TRY` in `story.mjs`, `RULES` in `mind.mjs`.
