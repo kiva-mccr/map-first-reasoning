@@ -1,7 +1,7 @@
 // The LLMs of the page and the two libraries that run them on the graphics chip.
 // WebLLM has ready builds of the two Qwens, also for chips without 16-bit numbers. The other two only exist for Transformers.js.
 import { CreateMLCEngine } from '@mlc-ai/web-llm';
-import { AutoModelForCausalLM, AutoTokenizer, env } from '@huggingface/transformers';
+import { AutoModelForCausalLM, AutoTokenizer, env, TextStreamer } from '@huggingface/transformers';
 env.allowLocalModels = false;
 
 export const LLMS = [
@@ -16,15 +16,20 @@ const chip = async () => {
   return a.features.has('shader-f16');
 };
 
+/* ask(messages, most, think, saw) gives the whole reply. While it is written, saw(text so far, tokens so far) is called for every token. */
 export async function open(llm, note) {
   const small = await chip();
   if (llm.web) {
     const engine = await CreateMLCEngine(`${llm.web}-q4f${small ? 16 : 32}_1-MLC`, { initProgressCallback: p => note(p.progress, p.text) });
     return {
-      async ask(messages, most, think) {
+      async ask(messages, most, think, saw) {
         await engine.resetChat();
-        const r = await engine.chat.completions.create({ messages, temperature: 0, max_tokens: most, extra_body: { enable_thinking: think } });
-        return r.choices[0].message.content ?? '';
+        let text = '', n = 0;
+        for await (const part of await engine.chat.completions.create({ messages, temperature: 0, max_tokens: most, stream: true, extra_body: { enable_thinking: think } })) {
+          const more = part.choices[0]?.delta?.content;
+          if (more) saw((text += more), ++n);
+        }
+        return text;
       },
       close: () => engine.unload(),
     };
@@ -39,11 +44,14 @@ export async function open(llm, note) {
   // Gemma's word table alone is over 2 GB, so it stays in the computer's own memory.
   const model = await AutoModelForCausalLM.from_pretrained(llm.onnx, { dtype: small ? 'q4f16' : 'q4', device: llm.split ? { embed_tokens: 'wasm', decoder_model_merged: 'webgpu' } : 'webgpu', progress_callback });
   return {
-    async ask(messages, most, think) {
+    async ask(messages, most, think, saw) {
+      let part = '', n = 0;
+      const streamer = new TextStreamer(read, { skip_prompt: true, token_callback_function: () => saw(part, ++n), callback_function: more => (part += more) });
       const input = read.apply_chat_template(messages, { add_generation_prompt: true, return_dict: true, enable_thinking: think });
-      const out = await model.generate({ ...input, max_new_tokens: most, do_sample: false });
+      const out = await model.generate({ ...input, max_new_tokens: most, do_sample: false, streamer });
       const text = read.batch_decode(out.slice(null, [input.input_ids.dims[1], null]), { skip_special_tokens: !think })[0];
-      return text.replace(/<\|im_end\|>|<turn\|>|<end_of_turn>|<eos>|<\/s>/g, '').replace(/^\s*<think>\s*<\/think>\s*/, '').trim();
+      // Gemma ends its thinking with a mark of its own.
+      return text.replace(/<channel\|>/g, '</think>').replace(/<\|im_end\|>|<turn\|>|<end_of_turn>|<eos>|<\/s>/g, '').replace(/^\s*<think>\s*<\/think>\s*/, '').trim();
     },
     close: () => model.dispose(),
   };

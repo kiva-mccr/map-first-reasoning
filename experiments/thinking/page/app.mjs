@@ -1,7 +1,7 @@
 // The page: draws what the queue does, keeps every reply in the browser, and saves the results as a file.
 import { thread } from '../map.mjs';
 import { LLMS, open } from './llms.mjs';
-import { left, requests, result, run } from './queue.mjs';
+import { left, requests, result, run, speed } from './queue.mjs';
 
 const $ = id => document.getElementById(id), data = JSON.parse($('data').textContent), list = requests(data), state = {}, results = {}, skipped = new Set(JSON.parse(localStorage.getItem('map-against-llm-skip') ?? '[]'));
 const NAMES = { read: 'reading a story', word16: 'answering with one word', steps16: 'answering step by step, with examples', steps0: 'answering step by step', thinking0: 'thinking long' };
@@ -19,6 +19,7 @@ async function kept(llm) {
 }
 
 const time = s => (s > 5400 ? `about ${Math.round(s / 3600)} hours` : s > 90 ? `about ${Math.round(s / 60)} minutes` : 'about a minute');
+const perSecond = x => (x ? `${x < 10 ? x.toFixed(1) : Math.round(x)} tokens a second` : '');
 const pc = x => (x === null || x === undefined ? '–' : `${Math.round(x)}%`), doing = () => LLMS.filter(l => !skipped.has(l.id));
 const counts = llm => { const r = state[llm.id]?.replies ?? []; let n = 0; list.forEach((_, i) => { if (r[i] !== undefined) n++; }); return n; };
 function row(llm) {
@@ -29,6 +30,7 @@ function row(llm) {
     b ? `<b>${b.lead.by > 0 ? '+' : ''}${Math.round(b.lead.by)}</b><small>${Math.round(b.lead.low)} to ${Math.round(b.lead.high)}</small>` : '–',
     s?.failed ? `Left out<small></small>` : `${Math.floor((100 * counts(llm)) / list.length)}%<small>${s?.doing ?? ''}</small>`,
   ];
+  $('speed-' + llm.id).textContent = perSecond(speed(s?.wrote));
   cells.forEach((c, i) => { tr.children[i + 1].innerHTML = c; });
   if (s?.failed) tr.children[4].querySelector('small').textContent = s.failed;
 }
@@ -41,8 +43,10 @@ const news = llm => { results[llm.id] = result(data, list, state[llm.id].replies
 
 const host = {
   state, open: llm => open(llm, (part, text) => { $('state').textContent = `Getting ${llm.name} ready: ${Math.round(100 * part)}% ${text ?? ''}`; }), stopped: () => stop, kept,
-  keep: (llm, i, reply) => store('readwrite', s => s.put(reply, place(llm, i))),
-  now(llm, r) { if (!r) return; state[llm.id].doing = NAMES[r.kind]; $('state').textContent = `${llm.name} is ${NAMES[r.kind]}.`; $('story').textContent = r.say.at(-1).content; },
+  keep: (llm, i, reply, wrote) => store('readwrite', s => { s.put({ ...wrote }, `${VERSION}/${llm.id}/wrote`); return s.put(reply, place(llm, i)); }),
+  wrote: llm => store('readonly', s => s.get(`${VERSION}/${llm.id}/wrote`)),
+  live(text, fast) { $('reply').textContent = text; $('fast').textContent = perSecond(fast); },
+  now(llm, r) { if (!r) return; state[llm.id].doing = NAMES[r.kind]; $('state').textContent = `${llm.name} is ${NAMES[r.kind]}.`; $('story').textContent = r.say.at(-1).content; $('reply').textContent = ''; },
   done(llm, r, reply) { $('reply').textContent = reply; const n = counts(llm); if (n % 5 === 0 || n === list.length) row(llm); if (n % 25 === 0 || n === list.length) setTimeout(() => news(llm)); total(); },
   failed(llm, why) { $('state').textContent = `${llm.name} can't run here and is left out: ${why}`; row(llm); total(); },
 };
@@ -74,7 +78,7 @@ $('go').onclick = async () => {
   going = false; $('go').disabled = false; $('go').textContent = 'Start'; total();
 };
 $('save').onclick = () => {
-  const out = { kind: 'map-against-llm', version: VERSION, llms: LLMS.map(l => { const s = state[l.id], r = results[l.id]; return { id: l.id, name: l.name, failed: s?.failed ?? null, times: s?.times ?? {}, result: r && { alone: r.alone, best: r.best, map: r.map && { never: r.map.never, practised: r.map.practised, single: r.map.single } }, replies: Array.from(s?.replies ?? [], x => x ?? null) }; }) };
+  const out = { kind: 'map-against-llm', version: VERSION, llms: LLMS.map(l => { const s = state[l.id], r = results[l.id]; return { id: l.id, name: l.name, failed: s?.failed ?? null, times: s?.times ?? {}, tokensPerSecond: speed(s?.wrote), result: r && { alone: r.alone, best: r.best, map: r.map && { never: r.map.never, practised: r.map.practised, single: r.map.single } }, replies: Array.from(s?.replies ?? [], x => x ?? null) }; }) };
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(out)], { type: 'application/json' })); a.download = 'map-against-llm-results.json'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 };
 $('other').onclick = () => { turn++; show(); };
@@ -82,11 +86,11 @@ $('who').onchange = show;
 
 for (const llm of LLMS) {
   const tr = document.createElement('tr'); tr.id = 'row-' + llm.id;
-  tr.innerHTML = `<td><label><input type="checkbox"> <span></span></label><small></small></td><td class="m">–</td><td class="l">–</td><td>–</td><td>–</td>`;
+  tr.innerHTML = `<td><label><input type="checkbox"> <span></span></label><small></small><small id="speed-${llm.id}"></small></td><td class="m">–</td><td class="l">–</td><td>–</td><td>–</td>`;
   tr.querySelector('span').textContent = llm.name; tr.querySelector('small').textContent = `${llm.size.toFixed(1)} GB to download${llm.tight ? '. ' + llm.tight : ''}`;
   const box = tr.querySelector('input'); box.checked = !skipped.has(llm.id);
   box.onchange = () => { box.checked ? skipped.delete(llm.id) : skipped.add(llm.id); localStorage.setItem('map-against-llm-skip', JSON.stringify([...skipped])); total(); };
   $('rows').append(tr);
 }
-for (const llm of LLMS) { state[llm.id] = { replies: await kept(llm), times: {}, failed: null, tries: 0 }; if (counts(llm)) news(llm); else row(llm); }
+for (const llm of LLMS) { state[llm.id] = { replies: await kept(llm), times: {}, wrote: (await host.wrote(llm)) ?? { tokens: 0, ms: 0 }, failed: null, tries: 0 }; if (counts(llm)) news(llm); else row(llm); }
 total();

@@ -49,11 +49,14 @@ export function result(data, list, replies) {
   return out;
 }
 
+export const speed = w => (w?.ms > 0 ? (1000 * w.tokens) / w.ms : null);
+
 /* Runs everything that is not done yet. host.open(llm) gives { ask(say, most, think) } and throws if this computer can't run it.
+   ask calls back for every token, which gives the speed: tokens after the first one, over the time since the first one.
    host.kept(llm) gives the replies kept from before, host.keep(llm, i, reply) keeps one. */
 export async function run({ data, llms, host }) {
   const list = requests(data), state = host.state;
-  for (const llm of llms) state[llm.id] ??= { replies: await host.kept(llm), times: {}, failed: null, tries: 0 };
+  for (const llm of llms) state[llm.id] ??= { replies: await host.kept(llm), times: {}, wrote: (await host.wrote(llm)) ?? { tokens: 0, ms: 0 }, failed: null, tries: 0 };
   for (const late of [false, true]) for (const llm of llms) {
     const s = state[llm.id], todo = list.map((r, i) => [r, i]).filter(([r, i]) => (r.kind === 'thinking0') === late && s.replies[i] === undefined);
     if (!todo.length || s.failed) continue;
@@ -63,11 +66,19 @@ export async function run({ data, llms, host }) {
       while (s.replies[i] === undefined && !s.failed && !host.stopped()) try {
         if (!engine) { host.now(llm, null); engine = await host.open(llm); }
         host.now(llm, r);
-        const began = Date.now(), reply = await engine.ask(r.say, r.most, !!r.think);
+        const began = Date.now(), now = { tokens: 0, ms: 0 };
+        let first = 0;
+        const reply = await engine.ask(r.say, r.most, !!r.think, (text, n) => {
+          const at = performance.now();
+          if (!first) first = at;
+          now.tokens = n - 1; now.ms = at - first;
+          host.live(text, speed(now));
+        });
+        s.wrote.tokens += now.tokens; s.wrote.ms += now.ms;
         const t = (s.times[r.kind] ??= { n: 0, ms: 0 });
         t.n++; t.ms += Date.now() - began; s.tries = 0;
         s.replies[i] = reply;
-        await host.keep(llm, i, reply);
+        await host.keep(llm, i, reply, s.wrote);
         host.done(llm, r, reply);
       } catch (e) {
         // A lost graphics chip or a full memory: open it once more, then leave this LLM out and go on with the next.
