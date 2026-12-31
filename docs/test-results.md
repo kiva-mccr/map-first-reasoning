@@ -11,6 +11,7 @@ One entry per version, newest first. The tests use fixed random numbers, so runn
 - After Chrome restarts it may ask again whether the page may use the folder. Load model and Start both ask. If the folder is gone, they ask for a new one. The page never deletes anything in the folder.
 - A browser that can't open folders keeps the LLMs inside itself, as before.
 - `node views/check-folder.cjs dist/thought-map.html` checks it with a folder in the browser's private storage and small made-up files, because no script can answer Chrome's folder window.
+- The real Qwen3 0.6B was downloaded into such a folder (12 files, 347 MB) on a software graphics chip. A second opening of the page loaded it with no download and took a step, and the comparison page found the same folder. Not tried: Chrome's own folder window, a folder on a real disk, and Windows.
 
 ## Version 2.19, 28 December 2026
 
