@@ -73,6 +73,7 @@
   /*{{src/ui/controls.js}}*/
   /*{{src/ui/tests.js}}*/
   /*{{src/ui/model.js}}*/
+  /*{{src/ui/llms.js}}*/
   /*{{src/ui/views.js}}*/
   /*{{src/queue.js}}*/
   /*{{src/queue-graph.js}}*/

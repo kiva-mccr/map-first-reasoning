@@ -122,6 +122,7 @@ const { launch, watch3D, url } = require('./browser.cjs');
   /* A stand-in for the model that never finishes its sentence: the ring breathes, and the graphics chip is left to the
      model. */
   await p.evaluate(() => {
+    if (window.llmFolder) window.llmFolder.ready = async () => {};
     window.makeEngine = async () => ({
       unload: async () => {},
       chat: {

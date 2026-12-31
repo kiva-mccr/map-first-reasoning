@@ -2,6 +2,16 @@
 
 One entry per version, newest first. The tests use fixed random numbers, so running them again on the same version gives the same results. The changes that came with a version stand below it. Entries above the newest version are waiting for the next one.
 
+## Version 2.20, 31 December 2026
+
+**The LLMs are kept in a folder you choose.** No rule of thinking or learning changed.
+
+- The first time an LLM is loaded, Chrome asks for a folder. The files go to `<folder>/<maker>/<LLM>/<file>`, as on Hugging Face, so any page that uses the same layout can read them. The comparison page of `experiments/thinking/` does. The checker for reading by meaning goes there too. Small helper files stay in the browser.
+- An LLM the browser already holds is moved to the folder the next time it is loaded, without a new download.
+- After Chrome restarts it may ask again whether the page may use the folder. Load model and Start both ask. If the folder is gone, they ask for a new one. The page never deletes anything in the folder.
+- A browser that can't open folders keeps the LLMs inside itself, as before.
+- `node views/check-folder.cjs dist/thought-map.html` checks it with a folder in the browser's private storage and small made-up files, because no script can answer Chrome's folder window.
+
 ## Version 2.19, 28 December 2026
 
 **One shared board of facts** (`useboard`), for Lifeline only and off to start. With it off nothing in how a map thinks or learns has changed. The trial behind it, with its limits, is `experiments/board/`.

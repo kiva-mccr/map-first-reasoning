@@ -65,14 +65,14 @@ $('preset').onchange = e => {
 function modelNote() {
   /* Most harder puzzles cannot be solved with the first 9 steps. That pairing stays possible, but it is said. */
   $('modelnote').textContent = helping()
-    ? `${ready() ? `${nameOf(using())} is loaded. It is` : 'The first time, the model is downloaded from Hugging Face and kept by the browser. It is'} asked only when the map is stuck, and the map remembers what it learns from each answer.`
+    ? `${ready() ? `${nameOf(using())} is loaded. It is` : 'The first time, the model is downloaded from Hugging Face. It is'} asked only when the map is stuck, and the map remembers what it learns from each answer.`
     : using() && SET.steps !== 'all' && ['all', 'harder', 'thinking', 'both'].includes(setName)
       ? 'Most of the harder puzzles need the newer steps, which are switched off. Choose “The short stories” below, or “All 24” under Switches.'
       : !using()
         ? 'Nothing to download. Every step is filled from a table worked out in advance, so runs take moments and mistakes have to be added on purpose.'
         : ready()
           ? `${nameOf(using())} is loaded. The map is the same whichever model you load.${reading === 'once' && !remembers() ? ' Remembering the examples does not work here, so they are read every time.' : ''}`
-          : 'The first time, the model is downloaded from Hugging Face and kept by the browser. Nothing you do here is sent anywhere.';
+          : 'The first time, the model is downloaded from Hugging Face. Nothing you do here is sent anywhere.';
 }
 $('model').onchange = () => {
   trouble('');

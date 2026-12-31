@@ -6,6 +6,7 @@ const fs = require('fs');
 const { launch, url } = require('./browser.cjs');
 function fake() {
   window.__judged = 0;
+  if (window.llmFolder) window.llmFolder.ready = async () => {};
   window.makeEngine = async () => ({
     unload: async () => {},
     chat: {
