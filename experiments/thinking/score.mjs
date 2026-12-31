@@ -1,5 +1,6 @@
 // Lets the map practise on read facts and answer. node score.mjs <practice facts> <test facts> [practice puzzles] [nights] [true]
-import { load, table, share } from './common.mjs';
+import { table, share } from './common.mjs';
+import { load } from './files.mjs';
 import { practise, think, thread, HOW } from './map.mjs';
 import { dream, DREAM } from './dream.mjs';
 const [practice, test, many = 1e9, nights = 0, truth] = process.argv.slice(2); DREAM.nights = +nights; DREAM.sure = 0.3;

@@ -66,3 +66,16 @@ function slips(a, b) {
   for (let i = 1; i <= a.length; i++) row = row.reduce((out, _, j) => [...out, j ? Math.min(out[j - 1] + 1, row[j] + 1, row[j - 1] + (a[i - 1] !== b[j - 1])) : i], []);
   return row.at(-1);
 }
+/* Read a few sentences at a time, or the whole story with piece 0. */
+export function pieces(story, piece = 0) {
+  const s = story.match(/[^.!?]+[.!?]*["')]*\s*/g) ?? [story], size = piece || s.length, out = [];
+  for (let i = 0; i < s.length; i += size) out.push([s.slice(i, i + size).join('').trim(), s.slice(0, i).join('').trim()]);
+  return out;
+}
+
+/* How many words an answer may take, and the word that counts as the answer. */
+export const MOST = { word: 8, steps: 400, careful: 900, thinking: 3000 };
+export const wordIn = (text, words) => {
+  const end = text.split('</think>').at(-1), m = [...end.matchAll(/answer:?\**:?\s*\**\s*([a-z-]+)/gi)].map(x => x[1].toLowerCase()).filter(w => words.includes(w));
+  return m.at(-1) ?? (end.toLowerCase().match(/[a-z]+(-in-law)?/g) ?? []).filter(w => words.includes(w)).at(-1) ?? null;
+};

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Map against LLM</title>
+<style>
+/*FONTS*/
+:root{color-scheme:light dark;--bg:light-dark(#e9edf2,#0f151c);--card:light-dark(#fff,#18212b);--ink:light-dark(#15202b,#e7ecf2);--soft:light-dark(#4f5b6b,#a3afbd);--line:light-dark(#c6cfda,#33404f);--map:light-dark(#1f6f8b,#5cb8d6);--llm:light-dark(#b9500a,#f08a3c)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 'IBM Plex Sans','Segoe UI',system-ui,sans-serif}
+main{max-width:1080px;margin:0 auto;padding:24px 16px 56px;display:grid;gap:16px}
+h1,h2{font-family:Sora,'Segoe UI',system-ui,sans-serif;font-weight:600;line-height:1.2;margin:0}
+h1{font-size:28px}h2{font-size:18px}p{margin:0;max-width:72ch}
+section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;display:grid;gap:12px;align-content:start}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+button,select{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 14px;min-height:42px;cursor:pointer}
+#go{background:var(--map);border-color:var(--map);color:light-dark(#fff,#0f151c);font-weight:600;padding:8px 28px}
+button:disabled{opacity:.5;cursor:default}
+.soft{color:var(--soft);font-size:14px}
+.bar{height:8px;border-radius:4px;background:var(--bg);overflow:hidden}.bar i{display:block;height:100%;background:var(--map);width:0}
+.wide{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:640px}
+th,td{text-align:left;padding:10px 14px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:14px;font-weight:500;color:var(--soft)}
+td b{font:600 22px/1.2 Sora,system-ui,sans-serif;font-variant-numeric:tabular-nums}.m b{color:var(--map)}.l b{color:var(--llm)}
+td small{display:block;color:var(--soft);font-size:13px}label{display:flex;gap:8px;align-items:center}
+.two{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr))}
+.box{height:260px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px;border-left:3px solid var(--line);padding:0 12px}
+ol{margin:0;padding:0;list-style:none;display:grid;gap:6px}ol .so{border-left:3px solid var(--map);padding-left:10px}ol .read{color:var(--soft);padding-left:13px}
+</style>
+</head>
+<body><main>
+<header><h1>Map against LLM</h1><p>An LLM reads family stories into facts, and a map that learned from easier questions does the thinking. Then the same LLM answers alone. Every LLM gets the same test.</p></header>
+<section>
+<div class="row"><button id="go">Start</button><button id="save">Save results</button><span id="left"></span></div>
+<div class="bar"><i id="bar"></i></div>
+<p id="state" role="status">Press Start and leave this page open, with the computer plugged in. Each LLM is downloaded when its turn comes. You can stop or close the page at any time: finished answers are kept.</p>
+</section>
+<section><h2>Right on questions of 4 to 10 steps, which neither side practised</h2>
+<div class="wide"><table><thead><tr><th>LLM</th><th>Map, with its facts</th><th>LLM alone, best way</th><th>The map's lead</th><th>So far</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p class="soft">The lead comes with the range luck could give it. Only a range that stays above zero is a win. A small lead between two LLMs may be luck too.</p></section>
+<div class="two"><section><h2 id="nowhead">What the LLM gets</h2><div class="box" id="story" tabindex="0"></div></section><section><h2>What it wrote</h2><div class="box" id="reply" tabindex="0"></div></section></div>
+<section><h2>Watch the map think</h2><div class="row"><select id="who" aria-label="LLM that read the story"></select><button id="other">Another question</button></div><p id="q" class="soft">This opens as soon as one LLM has read all the stories.</p><ol id="thread"></ol></section>
+</main><script type="application/json" id="data">/*DATA*/</script><script type="module">/*APP*/</script></body></html>

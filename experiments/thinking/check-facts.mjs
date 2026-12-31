@@ -1,6 +1,6 @@
 // How good are the facts? Against everything that follows from the set's own facts. node check-facts.mjs <data> <facts.json...>
 import { kin } from './kin.mjs';
-import { load } from './common.mjs';
+import { load } from './files.mjs';
 import { practise, think, HOW } from './map.mjs';
 HOW.most = 3000;
 const judge = practise(kin(process.argv[2], 'train').slice(0, 4000).map(p => ({ facts: p.true, ask: p.ask, answer: p.answer })));

@@ -1,0 +1,99 @@
+// The queue behind the page: for every LLM the same test. The LLM reads for the map, the maps practise and answer, then the LLM answers alone.
+// Knows nothing about the page or how an LLM is run, so it can be tried without a browser.
+import { alone, factsOf, known, MOST, pieces, read, wordIn } from '../ask.mjs';
+import { even, lead, meanOf, shuffled } from '../common.mjs';
+import { practise, think } from '../map.mjs';
+
+export const SIZE = { maps: 8, share: 0.8, examples: 16, thinking: 27, piece: 3 };
+export const PRACTISED = 3;
+export const ALONE = [['word', 16], ['steps', 16], ['steps', 0]];
+// Seconds a request may take, until there is something to go by.
+const GUESS = { read: 6, word16: 10, steps16: 15, steps0: 9, thinking0: 120 };
+
+const names = data => [...new Set(data.practice.map(p => p.answer))].sort();
+/* Every request of one LLM, in the order they are made. Long thinking comes last, after all LLMs have done the rest. */
+export function requests(data) {
+  const examples = even(data.practice, p => p.hops, SIZE.examples / 2, 3).slice(0, SIZE.examples), words = names(data), out = [];
+  for (const [part, list] of [['practice', data.practice], ['test', data.test]])
+    for (const p of list) for (const [now, before] of pieces(p.story, SIZE.piece)) out.push({ kind: 'read', part, p, say: read(now, true, before), most: 400 });
+  const ask = (how, shown, list) => list.forEach(p => out.push({ kind: how + shown, p, say: alone(p, words, examples.slice(0, shown), how !== 'word' && how), most: MOST[how], think: how === 'thinking' }));
+  for (const [how, shown] of ALONE) ask(how, shown, data.test);
+  ask('thinking', 0, data.test.slice(0, SIZE.thinking));
+  return out;
+}
+
+/* What an LLM's replies so far come to. replies: one for each request, or undefined. */
+export function result(data, list, replies) {
+  const words = names(data), facts = new Map(), open = new Set(), by = {}, far = p => p.hops > PRACTISED;
+  list.forEach((r, i) => {
+    if (r.kind !== 'read') { if (replies[i] !== undefined) (by[r.kind] ??= new Map()).set(r.p.id, +(wordIn(replies[i], words) === r.p.answer)); return; }
+    if (replies[i] === undefined) open.add(r.p.id);
+    facts.set(r.p.id, (facts.get(r.p.id) ?? '') + '\n' + (replies[i] ?? ''));
+  });
+  const withFacts = p => ({ ...p, facts: known(factsOf(facts.get(p.id)), p.story) }), ready = !open.size, out = { alone: {}, map: null };
+  const pc = (l, keep) => { const x = l.filter((_, i) => keep(data.test[i])); return x.length ? (100 * x.reduce((a, b) => a + b, 0)) / x.length : null; };
+  for (const kind in by) {
+    const l = data.test.filter(p => by[kind].has(p.id)), right = l.map(p => by[kind].get(p.id)), only = l.filter(far).map(p => by[kind].get(p.id));
+    out.alone[kind] = { done: l.length, never: only.length ? (100 * only.reduce((a, b) => a + b, 0)) / only.length : null, all: (100 * right.reduce((a, b) => a + b, 0)) / right.length };
+  }
+  if (!ready) return out;
+  const practice = data.practice.map(withFacts), test = data.test.map(withFacts), each = Math.round(practice.length * SIZE.share);
+  const maps = Array.from({ length: SIZE.maps }, (_, i) => practise(shuffled(practice, 101 + i).slice(0, each)));
+  const said = maps.map(m => test.map(p => think(m, p.facts, p.ask))), rows = said.map(l => l.map((r, i) => +(r.answer === test[i].answer))), mean = meanOf(rows);
+  out.map = { never: pc(mean, far), practised: pc(mean, p => !far(p)), single: rows.map(r => pc(r, far)), threads: test.map((p, i) => ({ p, r: said[0][i] })) };
+  const whole = Object.entries(out.alone).filter(([, a]) => a.done === data.test.length).sort((a, b) => b[1].never - a[1].never);
+  if (whole.length === ALONE.length) {
+    const [kind, a] = whole[0];
+    out.best = { kind, never: a.never, lead: lead(mean.filter((_, i) => far(test[i])), test.filter(far).map(p => by[kind].get(p.id))) };
+  }
+  return out;
+}
+
+/* Runs everything that is not done yet. host.open(llm) gives { ask(say, most, think) } and throws if this computer can't run it.
+   host.kept(llm) gives the replies kept from before, host.keep(llm, i, reply) keeps one. */
+export async function run({ data, llms, host }) {
+  const list = requests(data), state = host.state;
+  for (const llm of llms) state[llm.id] ??= { replies: await host.kept(llm), times: {}, failed: null, tries: 0 };
+  for (const late of [false, true]) for (const llm of llms) {
+    const s = state[llm.id], todo = list.map((r, i) => [r, i]).filter(([r, i]) => (r.kind === 'thinking0') === late && s.replies[i] === undefined);
+    if (!todo.length || s.failed) continue;
+    let engine = null;
+    for (const [r, i] of todo) {
+      if (host.stopped()) break;
+      while (s.replies[i] === undefined && !s.failed && !host.stopped()) try {
+        if (!engine) { host.now(llm, null); engine = await host.open(llm); }
+        host.now(llm, r);
+        const began = Date.now(), reply = await engine.ask(r.say, r.most, !!r.think);
+        const t = (s.times[r.kind] ??= { n: 0, ms: 0 });
+        t.n++; t.ms += Date.now() - began; s.tries = 0;
+        s.replies[i] = reply;
+        await host.keep(llm, i, reply);
+        host.done(llm, r, reply);
+      } catch (e) {
+        // A lost graphics chip or a full memory: open it once more, then leave this LLM out and go on with the next.
+        await engine?.close?.().catch(() => {});
+        engine = null;
+        if (++s.tries > 1) { s.failed = String(e?.message ?? e).slice(0, 300); host.failed(llm, s.failed); }
+      }
+      if (s.failed) break;
+    }
+    await engine?.close?.().catch(() => {});
+    if (host.stopped()) return false;
+  }
+  return true;
+}
+
+/* Seconds left, from how long each kind of request took this LLM, or the others, or a guess. */
+export function left(data, llms, state) {
+  const list = requests(data), mean = (s, k) => (s?.times[k]?.n > 2 ? s.times[k].ms / s.times[k].n / 1000 : null);
+  let sum = 0;
+  for (const llm of llms) {
+    const s = state[llm.id];
+    if (s?.failed) continue;
+    for (const [i, r] of list.entries()) if (s?.replies[i] === undefined) {
+      const others = llms.map(l => mean(state[l.id], r.kind)).filter(Boolean);
+      sum += mean(s, r.kind) ?? (others.length ? others.reduce((a, b) => a + b, 0) / others.length : GUESS[r.kind]);
+    }
+  }
+  return sum;
+}
