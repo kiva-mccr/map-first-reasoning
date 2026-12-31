@@ -37,3 +37,18 @@ Tuned so far: 72 questions of the tuning part. There the maps got 54% right on 4
 - **What decides:** questions of 4 to 10 steps, which neither side practised. The map wins if its lead over the best of the LLM's three ways is above zero in 95% of draws of the questions. If it doesn't, the claim that it reasons better is dropped.
 - **Not the same practice:** the LLM can be shown 16 solved questions, not 500. The map gets all 400 because learning from many is what it is for. So a win says “LLM plus trained map beats LLM”, not “beats a trained LLM”.
 - **Places** are a second check with the same map code, reported by itself.
+
+## Result of the last test, 31 December 2026
+
+The map wins by the rule above. Right answers on 180 questions that nobody had looked at:
+
+| | 2 and 3 steps | 4 to 10 steps, never practised | The map's lead there |
+| --- | --- | --- | --- |
+| **Map, with facts Qwen3 4B wrote** (8 maps) | 46% | **49%** (45 to 53) | |
+| Qwen3 4B alone, the word only, 16 examples | 13% | 37% | 12 points (3 to 21) |
+| Qwen3 4B alone, step by step, 16 examples | 25% | 30% | 20 points (10 to 29) |
+| Qwen3 4B alone, step by step | 35% | 29% | 20 points (10 to 30) |
+
+- The lead is smaller than in tuning (54 against 36%), as it should be on questions nothing was tuned on. The lower end of the range is near zero, so the size of the lead is uncertain.
+- The map does not fall off with length: 47% at 10 steps, 58% at 4.
+- It says nothing yet about the LLM's long thinking mode, about other LLMs, or about stories that are not about families.
