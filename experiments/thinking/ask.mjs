@@ -10,19 +10,34 @@ const SHOWN = [
   ["Olga's grandson Pavel won a prize. He thanked his sister. Her name is Vera. Igor, Vera's husband, took them all out to eat.", [['Olga', 'grandson', 'Pavel', 'grandmother'], ['Pavel', 'sister', 'Vera', 'brother'], ['Vera', 'husband', 'Igor', 'wife']]],
   ['Kwame went fishing with his son. The son, Kofi, caught nothing. Kwame and his brother Yaw laughed about it. Kofi\'s sister Esi and her uncle Yaw had to cook something else.', [['Kwame', 'son', 'Kofi', 'father'], ['Kwame', 'brother', 'Yaw', 'brother'], ['Kofi', 'sister', 'Esi', 'brother'], ['Esi', 'uncle', 'Yaw', 'niece']]],
 ];
-const SPACE = `You read where things are and write each sentence down in a fixed form.
-- One line for each sentence, as: K is upper-left of 7; 7 is lower-right of K.
+const SPACE = `You read where things are and write the sentence down in a fixed form.
+- One line for the sentence, as: K is upper-left of 7; 7 is lower-right of K. Both halves say the same thing.
+- Write only the name: K, not object K.
 - The word is one of: left, right, above, below, upper-left, upper-right, lower-left, lower-right.
-- On a clock face, 12 o'clock is above, 3 o'clock is right, 6 o'clock is below, 9 o'clock is left, and 2 o'clock is upper-right.`;
+- On a clock face, 12 o'clock is above, 3 o'clock is right, 6 o'clock is below, 9 o'clock is left, 1 and 2 are upper-right, 4 and 5 lower-right, 7 and 8 lower-left, 10 and 11 upper-left.`;
 const PLACES = [
-  ['The lamp hangs over the desk. A chair stands at the 9 o\'clock position of the desk.', [['lamp', 'above', 'desk', 'below'], ['chair', 'left', 'desk', 'right']]],
-  ['Box 5 and box 8 are next to each other, with 8 on the left. There is a box 6, and 4 is under it and to the right.', [['8', 'left', '5', 'right'], ['4', 'lower-right', '6', 'upper-left']]],
-  ['The cup is down and to the left of the jar. If the jar were the middle of a clock, the spoon would lie between 4 and 5. The plate is on the right and the fork is on the left.', [['cup', 'lower-left', 'jar', 'upper-right'], ['spoon', 'lower-right', 'jar', 'upper-left'], ['plate', 'right', 'fork', 'left']]],
+  ['Lamp is over Desk and Desk is under Lamp.', 'Lamp', 'above', 'Desk', 'below'],
+  ['Chair stands at the 9 o\'clock position of Desk.', 'Chair', 'left', 'Desk', 'right'],
+  ['Box 5 and Box 8 are next to each other, with Box 8 on the left.', 'Box 8', 'left', 'Box 5', 'right'],
+  ['Box 6 is there, and Box 4 is under it and to the right.', 'Box 4', 'lower-right', 'Box 6', 'upper-left'],
+  ['Pen and Cup are in one vertical line, with Cup at the bottom.', 'Cup', 'below', 'Pen', 'above'],
+  ['If Jar were the middle of a clock, Spoon would lie at the 7.', 'Spoon', 'lower-left', 'Jar', 'upper-right'],
+  ['Fork is over there and Plate is on the right.', 'Plate', 'right', 'Fork', 'left'],
+  ['Cup is higher than Key and on its right, at 45 degrees.', 'Cup', 'upper-right', 'Key', 'lower-left'],
+  ['Bowl is found at 12 o\'clock from Tray.', 'Bowl', 'above', 'Tray', 'below'],
+  ['There is Bag, and Cap is at the 4 position of a clock.', 'Cap', 'lower-right', 'Bag', 'upper-left'],
+  ['The object Sock is over the object Shirt and to the left of it.', 'Sock', 'upper-left', 'Shirt', 'lower-right'],
+  ['Rug is sitting at the 3:00 position to Bed.', 'Rug', 'right', 'Bed', 'left'],
+  ['Hat is diagonally up and to the left of Shoe.', 'Hat', 'upper-left', 'Shoe', 'lower-right'],
 ];
+/* One sentence at a time, and only these words. */
+export const SPACE_FACTS = `root ::= name " is " word " of " name "; " name " is " word " of " name
+name ::= [A-Z] [a-z]{0,5} (" " [0-9])?
+word ::= "left" | "right" | "above" | "below" | "upper-left" | "upper-right" | "lower-left" | "lower-right"`;
 const line = both => ([a, w, b, v]) => `${a}'s ${w} is ${b}` + (both ? `; ${b}'s ${v} is ${a}` : '');
 /* With `before`, only the next part of a story is read, and what came before is there to know who is meant. */
 const part = (story, before) => (before ? `The story so far, only to know who is meant:\n${before}\n\nWrite the facts of this next part only:\n${story}` : story);
-export const readSpace = story => [{ role: 'system', content: SPACE }, ...PLACES.flatMap(([s, f]) => [{ role: 'user', content: s }, { role: 'assistant', content: f.map(([a, w, b, v]) => `${a} is ${w} of ${b}; ${b} is ${v} of ${a}`).join('\n') }]), { role: 'user', content: story }];
+export const readSpace = story => [{ role: 'system', content: SPACE }, ...PLACES.flatMap(([s, a, w, b, v]) => [{ role: 'user', content: s }, { role: 'assistant', content: `${a} is ${w} of ${b}; ${b} is ${v} of ${a}` }]), { role: 'user', content: story }];
 export const spaceFactsOf = text => [...new Map(text.split(/\n|; /).map(l => /^(?:the )?(\S+) is (\S+) of (?:the )?(\S+?)\.?$/i.exec(l.trim())).filter(m => m && m[1] !== m[3]).map(m => [m[1], m[2], m[3]]).map(f => [f.join('|'), f])).values()];
 export const read = (story, both, before = '') => [{ role: 'system', content: KIN(both) }, ...SHOWN.flatMap(([s, f]) => [{ role: 'user', content: s }, { role: 'assistant', content: f.map(line(both)).join('\n') }]), { role: 'user', content: part(story, before) }];
 /* A fact is [who, word, whom]: “whom's word is who”. */
@@ -30,7 +45,7 @@ export const factsOf = text => { const seen = new Set(); return text.split(/\n|;
 
 const task = (words, form) => `Read the story and answer the question. The answer is one of these words: ${words.join(', ')}.\n${form}`;
 /* The question says which way round it is meant, because the LLM often answered the other way round. */
-const shown = p => `${p.story}\n${p.question} ${p.ask[0]} is the ___ of ${p.ask[1]}.`;
+const shown = p => `${p.story}\n${p.question} ${p.ask[0]} is ${p.question.startsWith("Where") ? "" : "the "}___ of ${p.ask[1]}.`;
 /* steps: think in a few sentences. careful: first write down who is what to whom, then go along from one to the next. */
 const WAYS = {
   steps: 'Think step by step in a few short sentences, then end with "Answer: " and the word.',

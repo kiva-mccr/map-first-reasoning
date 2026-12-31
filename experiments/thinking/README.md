@@ -1,0 +1,38 @@
+# Can a map think with facts an LLM read?
+
+Asked for by Kiva on 31 December 2026, after `../reading/` showed that an LLM can turn stories into facts. The LLM reads, a map does the thinking, and the same LLM alone is the one to beat.
+
+## How it works
+
+1. **The LLM reads.** Qwen3 4B gets three sentences at a time and writes facts such as “Meera's husband is Tomas; Tomas's wife is Meera”. It says each fact both ways round. It doesn't see the question.
+2. **The map practises** on solved questions of two and three steps. Every pair of facts that joins the two people asked about teaches a step, such as *when [A] is the sister of [B] and [B] is the mother of [C], then [A] is the aunt of [C]*. It also hides facts and works them out from the rest.
+3. **The map thinks.** From all steps that are possible now it takes the one it is surest of, writes the new fact down, and looks again, until the question is answered. A fact that the others speak against is doubted.
+
+Nothing in `map.mjs` knows what a mother is or which way left is. It starts with no steps.
+
+| File | What |
+| --- | --- |
+| `map.mjs` | practising, thinking, the thread of an answer; switches in `HOW` |
+| `dream.mjs` | practice the map makes up by joining two stories, off to start |
+| `ask.mjs` | what the LLM is asked, as a reader and alone |
+| `kin.mjs`, `space.mjs` | the two sets of puzzles, and which questions are left out |
+| `read.mjs`, `alone.mjs`, `as-facts.mjs` | the LLM reads; the LLM answers alone; the LLM answers from the map's facts |
+| `rank.mjs`, `score.mjs`, `check-facts.mjs` | the comparison, one map with its threads, how good the facts are |
+
+## The puzzles
+
+- **Families:** CLUTRR (Sinha and others, 2019, CC BY-NC 4.0). Stories put together from sentences that people wrote, with questions that take 2 to 10 steps. Practice comes from the training part of `gen_train23_test2to10`, tuning from its test part. The last test uses the test part of `gen_train234_test2to10`, which shares no story with either.
+- **Places:** StepGame (Shi, Zhang and Lipani, 2022, MIT). Where things stand to each other, in many wordings, 1 to 10 steps.
+- **Left out:** some CLUTRR sentences say the opposite of the fact they stand for. “X took his son Y out for pizza” is marked as Y being X's father. Questions with such a sentence have a wrong right answer, for the map and the LLM alike: 220 of the 1,146 tuning questions and 225 of the 1,048 kept for the last test. `kin.mjs` finds them by comparing sentences with the set's own facts, without looking at any answer given.
+
+## Rules for the last test, written down before it
+
+Tuned so far: 72 questions of the tuning part. There the maps got 54% right on 4 to 10 steps and the LLM alone 29 to 36%.
+
+- **Questions:** families, 20 for each number of steps from 2 to 10, picked by seed 11 from the 823 fair ones kept for the last test. Nothing of these was run before.
+- **Practice:** 500 solved questions of 2 and 3 steps, read by the same LLM. Eight maps, each practises on 400 of them, drawn by luck. No dreaming.
+- **The LLM alone:** the same Qwen3 4B, told which words may be the answer and which way round the question is meant. Three ways: the word only with 16 of the practice questions shown, step by step with those 16, and step by step with none. A fourth way, first listing who is whose, did worst in tuning (25%) and is left out.
+- **Also run:** the LLM answering step by step from the same facts the map gets, with 16 examples in facts. That says whether the map or the facts make the difference. And its long thinking mode on 27 of the questions, three of each length, because it takes minutes a question here.
+- **What decides:** questions of 4 to 10 steps, which neither side practised. The map wins if its lead over the best of the LLM's three ways is above zero in 95% of draws of the questions. If it doesn't, the claim that it reasons better is dropped.
+- **Not the same practice:** the LLM can be shown 16 solved questions, not 500. The map gets all 400 because learning from many is what it is for. So a win says “LLM plus trained map beats LLM”, not “beats a trained LLM”.
+- **Places** are a second check with the same map code, reported by itself.
