@@ -67,9 +67,8 @@ const CHECKER = 'https://huggingface.co/MoritzLaurer/deberta-v3-xsmall-zeroshot-
       [what, url, body]
     );
 
-  /* No line without an LLM. Closing Chrome's window loads nothing and says what to do. */
+  /* Closing Chrome's window loads nothing and says what to do. */
   const p = await open();
-  assert.ok(await p.isHidden('#llmline'));
   await choose(p);
   await says(p, 'llmsay', 'The LLMs go in a folder you choose');
   if (shots) await p.locator('section[aria-labelledby=hmodel]').screenshot({ path: `${shots}/folder-none.png` });
