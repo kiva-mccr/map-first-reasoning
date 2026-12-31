@@ -19,10 +19,12 @@ const llmFolder = (() => {
       q.onsuccess = () => ok(q.result);
       q.onerror = () => no(q.error);
     });
-    const q = work(base.transaction('folder', mode).objectStore('folder'));
+    const t = base.transaction('folder', mode);
+    const q = work(t.objectStore('folder'));
+    // done only once it is stored: a page that closes in the middle of storing a folder can take the browser with it
     return new Promise((ok, no) => {
-      q.onsuccess = () => ok(q.result);
-      q.onerror = () => no(q.error);
+      t.oncomplete = () => ok(q.result);
+      t.onerror = t.onabort = () => no(t.error);
     }).finally(() => base.close());
   };
   const recalled = canPick

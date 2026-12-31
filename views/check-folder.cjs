@@ -183,6 +183,6 @@ const CHECKER = 'https://huggingface.co/MoritzLaurer/deberta-v3-xsmall-zeroshot-
   console.log('PASS the folder for the LLMs: picked, shared, moved into, closed, gone, and asked for by the queue');
   await c.close();
 })().catch(e => {
-  console.log('FAIL', e.message);
+  console.log('FAIL', e.stack);
   process.exit(1);
 });
