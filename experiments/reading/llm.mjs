@@ -9,8 +9,11 @@ export function llm(slots = 8) {
   async function ask(ms, grammar = '', max = 80, think = false, slot = -1) {
     const key = JSON.stringify([ms, grammar, max, think]); if (known.has(key)) return known.get(key);
     const r = await turn(async () => {
-      const reply = await fetch(`http://127.0.0.1:${port}/completion`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ prompt: form(ms, think), temperature: 0, n_predict: max, cache_prompt: true, id_slot: slot, stop: ['<|im_end|>'], ...(grammar ? { grammar } : {}) }) });
-      if (!reply.ok) throw new Error(`${reply.status} ${(await reply.text()).slice(0, 300)}`); return reply.json();
+      const reply = await fetch(`http://127.0.0.1:${port}/completion`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ prompt: form(ms, think), stream: true, temperature: 0, n_predict: max, cache_prompt: true, id_slot: slot, stop: ['<|im_end|>'], ...(grammar ? { grammar } : {}) }) });
+      if (!reply.ok) throw new Error(`${reply.status} ${(await reply.text()).slice(0, 300)}`);
+      // Word by word, because a reply that says nothing for five minutes is given up.
+      const parts = (await reply.text()).split('\n').filter(l => l.startsWith('data: ')).map(l => JSON.parse(l.slice(6)));
+      return { content: parts.map(p => p.content).join(''), tokens_predicted: parts.at(-1).tokens_predicted };
     });
     stats.calls++; stats.words += r.tokens_predicted; if (r.tokens_predicted >= max) stats.cut++;
     known.set(key, r.content); appendFileSync(file, JSON.stringify([key, r.content]) + '\n'); return r.content;
