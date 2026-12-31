@@ -2,7 +2,9 @@
 // WebLLM has ready builds of the two Qwens, also for chips without 16-bit numbers. The other two only exist for Transformers.js.
 import { CreateMLCEngine } from '@mlc-ai/web-llm';
 import { AutoModelForCausalLM, AutoTokenizer, env, TextStreamer } from '@huggingface/transformers';
+import { patient } from './folder.mjs';
 env.allowLocalModels = false;
+env.fetch = patient;
 
 export const LLMS = [
   { id: 'qwen3', name: 'Qwen3 4B', size: 2.3, web: 'Qwen3-4B' },

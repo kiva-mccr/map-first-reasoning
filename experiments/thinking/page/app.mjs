@@ -1,5 +1,6 @@
 // The page: draws what the queue does, keeps every reply in the browser, and saves the results as a file.
 import { thread } from '../map.mjs';
+import { canPick, folderName, ready, recall, pick } from './folder.mjs';
 import { LLMS, open } from './llms.mjs';
 import { left, requests, result, run, speed } from './queue.mjs';
 
@@ -64,9 +65,23 @@ function show() {
   $('thread').replaceChildren(...thread(r).map(x => { const li = document.createElement('li'); li.className = x.startsWith('So ') ? 'so' : 'read'; li.textContent = x; return li; }));
 }
 
+function drawFolder() {
+  $('folder').textContent = !canPick ? 'This browser can\'t open folders, so the LLMs stay inside it. Chrome and Edge can.' : folderName() ? `The LLMs are kept in your folder “${folderName()}”.` : 'The LLMs go in a folder you pick, so other pages can use them too.';
+  $('pick').hidden = !canPick; $('pick').textContent = folderName() ? 'Change folder' : 'Pick folder';
+}
+/* Asks for the folder, and says whether the page may go on. */
+async function withFolder(ask) {
+  try { await ask(); drawFolder(); return true; }
+  catch (e) { $('state').textContent = e.name === 'AbortError' ? 'Pick a folder for the LLMs first, for example a new one called LLMs.' : `The browser did not open that folder: ${e.message}`; return false; }
+}
+$('pick').onclick = () => withFolder(pick);
 $('go').onclick = async () => {
   if (going) { stop = true; $('go').disabled = true; $('state').textContent = 'Stopping after this answer.'; return; }
-  going = true; stop = false; $('go').textContent = 'Stop';
+  $('go').disabled = true;
+  const may = await withFolder(ready);
+  $('go').disabled = false;
+  if (!may) return;
+  going = true; stop = false; $('go').textContent = 'Stop'; $('pick').disabled = true;
   let lock = null; const awake = async () => { try { lock = await navigator.wakeLock?.request('screen'); } catch { /* the page still runs, but the computer may go to sleep */ } };
   const back = () => { if (going && document.visibilityState === 'visible') awake(); };
   document.addEventListener('visibilitychange', back); awake(); navigator.storage?.persist?.();
@@ -75,7 +90,7 @@ $('go').onclick = async () => {
   catch (e) { $('state').textContent = `Something went wrong: ${e.message}. Start goes on where it was.`; }
   document.removeEventListener('visibilitychange', back); lock?.release?.();
   for (const l of doing()) { state[l.id].doing = ''; news(l); }
-  going = false; $('go').disabled = false; $('go').textContent = 'Start'; total();
+  going = false; $('pick').disabled = false; $('go').disabled = false; $('go').textContent = 'Start'; total();
 };
 $('save').onclick = () => {
   const out = { kind: 'map-against-llm', version: VERSION, llms: LLMS.map(l => { const s = state[l.id], r = results[l.id]; return { id: l.id, name: l.name, failed: s?.failed ?? null, times: s?.times ?? {}, tokensPerSecond: speed(s?.wrote), result: r && { alone: r.alone, best: r.best, map: r.map && { never: r.map.never, practised: r.map.practised, single: r.map.single } }, replies: Array.from(s?.replies ?? [], x => x ?? null) }; }) };
@@ -92,5 +107,6 @@ for (const llm of LLMS) {
   box.onchange = () => { box.checked ? skipped.delete(llm.id) : skipped.add(llm.id); localStorage.setItem('map-against-llm-skip', JSON.stringify([...skipped])); total(); };
   $('rows').append(tr);
 }
+await recall(); drawFolder();
 for (const llm of LLMS) { state[llm.id] = { replies: await kept(llm), times: {}, wrote: (await host.wrote(llm)) ?? { tokens: 0, ms: 0 }, failed: null, tries: 0 }; if (counts(llm)) news(llm); else row(llm); }
 total();

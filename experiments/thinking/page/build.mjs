@@ -9,7 +9,7 @@ const lab = new Set(even(kinLast(dir), p => p.hops, 20, 11, fine).map(p => p.id)
 const data = { version: 1, practice: even(kin(dir, 'train'), p => p.hops, 125, 7, fine).map(slim), test: even(kinLast(dir), p => p.hops, 10, 11, p => fine(p) && !lab.has(p.id)).map(slim) };
 // A third argument puts a stand-in in the place of the LLMs, for trying the page on a computer without a graphics chip.
 const plugins = stand ? [{ name: 'stand-in', setup: b => b.onResolve({ filter: /\/llms\.mjs$/ }, () => ({ path: stand })) }] : [];
-const js = (await build({ entryPoints: [here + 'app.mjs'], bundle: true, minify: true, format: 'esm', platform: 'browser', write: false, charset: 'ascii', logLevel: 'warning', plugins })).outputFiles[0].text;
+const js = (await build({ entryPoints: [here + 'app.mjs'], bundle: true, minify: true, format: 'esm', platform: 'browser', write: false, charset: 'ascii', logLevel: 'warning', inject: [here + 'folder.mjs'], plugins })).outputFiles[0].text;
 if (js.includes('<!--')) throw new Error('A library holds text that would end the script it sits in.');
 const put = (s, a, b) => s.replace(a, () => b);
 let page = readFileSync(here + 'page.html', 'utf8');
