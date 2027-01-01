@@ -20,6 +20,12 @@ const SETUPS = [
     id: 'Lifeline',
     what: 'The map thinks alone, and calls the language model only when stuck. It learns best from a map that practised in Solo first.',
     ...(canHelp && { model: true, stuck: true, prefer: 'Qwen3-1.7B', hormone: 'off' })
+  },
+  {
+    id: 'Relay',
+    what: 'The language model reads a story into facts, and a map of its own works out the answer from them.',
+    model: null,
+    relay: true
   }
 ];
 const ADD_ON = {
@@ -52,6 +58,7 @@ const rulesOf = s =>
 function nearest(model, settings) {
   const s = SETUPS.find(
     s =>
+      !s.relay &&
       s.model === (model !== 'none') &&
       (settings.fills === 'stuck' && model !== 'none'
         ? s.stuck
@@ -119,6 +126,18 @@ coachPick.onchange = () => {
   draw();
 };
 function pickSetup(s) {
+  if (s.relay) {
+    relay.enter();
+    buttons();
+    keepState();
+    relay.keep();
+    draw();
+    return;
+  }
+  if (relayIsOn) {
+    relay.leave();
+    relay.keep();
+  }
   if (s.model !== !!using()) {
     $('model').value = s.model ? (modelId ?? s.prefer ?? MODELS[0].id) : 'none';
     $('model').onchange();
@@ -131,7 +150,24 @@ function pickSetup(s) {
   keepState();
   draw();
 }
+/* Relay has two switches of its own, and the others don't touch it. */
+function showRelay() {
+  const names = relay.changed.map(id => `“${$(id).labels[0].textContent.replace(/ \(.*\)$/, '')}”`);
+  for (const pick of document.getElementsByName('setup')) {
+    pick.checked = pick.value === 'Relay' && !names.length;
+    pick.disabled = !!running || loading || SETUPS.find(s => s.id === pick.value).model === undefined;
+  }
+  coachPick.checked = false;
+  coachPick.disabled = true;
+  $('setupnote').textContent = names.length
+    ? `Your own mix. It is Relay, but with ${names.join(' and ')} changed.`
+    : 'It has a map of its own, which starts from nothing. Your other map waits as it is.';
+}
 function showSetup() {
+  if (relayOn()) {
+    showRelay();
+    return;
+  }
   const n = nearest(using() ?? 'none', chosen());
   const own = n.changed.length > 0;
   const names = n.changed.map(id => `“${$(id).labels[0].textContent.replace(/ \(.*\)$/, '')}”`);

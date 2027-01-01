@@ -124,6 +124,19 @@ for (const on of [true, false, false, true]) {
     assert.equal(await both.ask(examples, question), await (on ? keeping : plain).ask(examples, question));
   assert.equal(both.memory.size > 1, on);
 }
+/* A large model reads long requests in pieces, which changes how they are read but loses nothing. */
+const pieces = library();
+keepExamples(pieces);
+pieces.prefillChunkSize = 7;
+const ask = pieces.embedAndForward;
+pieces.embedAndForward = async ([tokens], n) => {
+  for (let at = 0; at < n; at += 7) await ask([tokens.slice(at, at + 7)], Math.min(7, n - at));
+};
+for (const [examples, question] of requests)
+  assert.deepEqual(
+    JSON.parse(await pieces.ask(examples, question)).flat(),
+    JSON.parse(await plain.ask(examples, question)).flat()
+  );
 /* Without examples, or with examples too long to read at once, a request is left as it was. */
 const odd = library();
 keepExamples(odd);

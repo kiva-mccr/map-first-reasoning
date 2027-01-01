@@ -2,7 +2,8 @@
    ---------- */
 const views = ThoughtViews.join({
   plain: true,
-  paced: () => !using(),
+  instead: () => (relayOn() ? relay.picture() : null),
+  paced: () => relayOn() || !using(),
   redraw: () => draw(),
   find: id => find(map, id),
   awake: () => [...awake(map, filler()), ...(lastShown() ? [LAST_CHECK] : [])],

@@ -3,6 +3,7 @@
    hthread. */
 function join({
   plain,
+  instead = () => null,
   paced,
   redraw,
   blame = () => null,
@@ -66,6 +67,9 @@ function join({
     map: { head: $('mapname').parentElement, flat: $('web') },
     thread: { head, lines: $('thread') },
     state() {
+      /* A setup with a map of another kind gives the whole picture itself. */
+      const other = instead();
+      if (other) return other;
       const m = map();
       const t = th();
       const now = shown();

@@ -73,7 +73,10 @@ async function loadModel(base) {
     engine.form = form();
     modelId = base;
     try {
-      engine.keeps = keepExamples([...engine.loadedModelIdToPipeline.values()][0]);
+      const [pipeline] = engine.loadedModelIdToPipeline.values();
+      engine.keeps = keepExamples(pipeline);
+      const { piece } = MODELS.find(m => m.id === base);
+      if (piece < pipeline.prefillChunkSize) pipeline.prefillChunkSize = piece;
     } catch (e) {
       console.warn(e);
     }

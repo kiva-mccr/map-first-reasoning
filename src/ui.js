@@ -55,6 +55,11 @@
   /*{{src/ui/map.js}}*/
   /*{{src/ui/graph.js}}*/
   function draw() {
+    relay.dress();
+    if (relayOn()) {
+      relay.draw();
+      return;
+    }
     drawBoard();
     drawThread();
     drawMade();
@@ -75,13 +80,15 @@
   /*{{src/ui/model.js}}*/
   /*{{src/ui/llms.js}}*/
   /*{{src/ui/views.js}}*/
+  /*{{src/ui/relay.js}}*/
   /*{{src/queue.js}}*/
   /*{{src/queue-graph.js}}*/
   /*{{src/backup.js}}*/
   /*{{src/reset.js}}*/
-  window.__state = () => ({
+  const stateNow = () => ({
     queue: forClaude(),
     guest: !!guest,
+    relay: relayIsOn ? relay.state() : null,
     map,
     th,
     scores,
@@ -143,14 +150,19 @@
   modelNote();
   await openQueue();
   await openBacks();
+  await relay.open();
   buttons();
   draw();
+  window.__state = stateNow; // for the checks: it is there once everything kept is back
   look().catch(e => trouble(String(e?.message ?? e)));
   const watchSize = new ResizeObserver(() => {
-    drawMap();
-    drawScores();
+    if (relayOn()) relay.draw();
+    else {
+      drawMap();
+      drawScores();
+    }
     drawQueue();
   });
   watchSize.observe($('web'));
-  document.fonts?.ready.then(drawMap);
+  document.fonts?.ready.then(draw);
 })();

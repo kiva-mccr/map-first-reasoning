@@ -2,6 +2,20 @@
 
 One entry per version, newest first. The tests use fixed random numbers, so running them again on the same version gives the same results. The changes that came with a version stand below it. Entries above the newest version are waiting for the next one.
 
+## Version 2.21, 1 January 2027
+
+**A new setup, Relay.** The LLM reads a story into facts, and a map that starts from nothing learns to work out the answer from them. No rule of the other setups changed, and their map is never touched by it.
+
+- It is the map of the trial in `experiments/thinking/`. On that trial's 140 longer questions, with the facts Qwen3 4B read there, the page's map gives the same answer and the same sureness 140 of 140 times, and 49% are right. The comparison with the LLM alone is in the trial's own README.
+- The page brings family stories of its own, put together by code, because the trial's stories may not be used commercially. It practises on 2 and 3 steps and is tested on 4 to 10, which never teach it. Scores on these stories can't be compared with the trial's.
+- With the facts the stories were made from, so without an LLM: 70% of 105 longer questions right after 300 practice questions. That shows the map learns, not how well an LLM reads.
+- Each question is answered before the map is told the answer, so the graph is a fair record. The percentage after a thought is how often the map was right when it was about that sure.
+- Two switches, both on to start: it doubts facts that don't fit the others, and it practises by hiding facts.
+- Qwen3 4B is added to the list, about 2.3 GB. It reads in pieces of 128 tokens, because on one Windows computer the graphics card was reset while an LLM read long requests. That these pieces help is likely, not shown.
+- A real Qwen3 4B, run outside the browser on a processor, read 21 of the page's longer stories with the page's own requests. A map with 300 practice questions then got 9 of 21 right, against 18 of 21 with perfect facts. It found 139 of 147 pairs of people, but about 3 in 10 of the facts it wrote were wrong, mostly turned around ("Henry is the son of Frank" for the father). So reading holds Relay back here too. 21 stories are few.
+- Not tried: Qwen3 4B inside the browser on a graphics card. On a software graphics chip the real Qwen3 0.6B loaded in the page and took the request in pieces, but was too slow to finish a story.
+- New checks: `test/relay.mjs`, `views/check-relay.cjs`, and one more case in `test/keep.mjs`.
+
 ## Version 2.20, 31 December 2026
 
 **The LLMs are kept in a folder you choose.** No rule of thinking or learning changed.
