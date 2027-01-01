@@ -1,8 +1,7 @@
 // The page: draws what the queue does, keeps every reply in the browser, and saves the results as a file.
-import { thread } from '../map.mjs';
 import { allowed, canPick, folderName, ready, recall, pick } from './folder.mjs';
 import { noCard, wasReset } from './card.mjs';
-import { liveMap } from './live.mjs';
+import { linesOf, liveMap } from './live.mjs';
 import { LLMS, open } from './llms.mjs';
 import { left, requests, result, run, speed } from './queue.mjs';
 
@@ -79,13 +78,19 @@ function remember(r, reply) {
   while ($('before').children.length > 40) $('before').lastChild.remove();
 }
 const item = (text, kind) => { const li = document.createElement('li'); li.className = kind; li.textContent = text; return li; };
-let view = null;
-const see = liveMap({ list, state, draw: v => { view = v; drawLive(); } });
+let view = null, shown = 0;
+const { see, measured } = liveMap({ list, state, draw: v => { view = v; drawLive(); } });
+/* What the numbers after the thoughts are, and how the map came along with practice. */
+function drawHow({ marks, long, n, enough }) {
+  $('track').textContent = marks.length ? `Right on practice stories it had not learned from: ${marks.map(m => `${Math.round(m.share)}% after ${m.n}`).join(', ')}.` : 'How often it is right shows after 25 stories.';
+  $('sure').textContent = enough ? `The % after a thought: of ${n} ${long ? 'other test questions of 4 steps or more' : 'practice questions it had not learned from'}, how many it got right when it was about this sure. Only whole answers can be checked, not the thoughts in between.` : `Too few ${long ? 'longer questions' : 'questions'} so far to say how often a thought like this is right.`;
+}
 /* The newest thought is on top. Once there is an answer, the thoughts it does not rest on step back. */
 function drawLive() {
   if ($('who').value || !view) return;
-  const { llm, p, practised, of, lines, end } = view;
+  const { llm, p, practised, of, lines, end, how } = view;
   $('q').textContent = `${p.question}\nThe map has practised on ${practised} of ${of} stories that ${llm} read.`;
+  drawHow(how);
   const out = lines.map(l => item(l.text, (l.read ? 'read' : 'so') + (end?.answer && !l.used ? ' aside' : ''))).reverse();
   if (end) out.unshift(item(end.answer ? `The map says ${end.answer}. ${end.right ? 'That is right.' : `The right answer is ${p.answer}.`}` : `The map finds no answer. The right answer is ${p.answer}.`, 'end'));
   $('thread').replaceChildren(...out);
@@ -94,13 +99,16 @@ function watch() {
   const can = LLMS.filter(l => results[l.id]?.map), who = $('who');
   if (who.children.length !== can.length + 1) { const was = who.value; who.replaceChildren(new Option('Live', ''), ...can.map(l => new Option(`Test with ${l.name}`, l.id))); who.value = was; }
 }
-function show() {
-  $('other').hidden = !$('who').value;
-  if (!$('who').value) return drawLive();
-  const t = results[$('who').value]?.map.threads; if (!t) return;
-  const { p, r } = t[turn % t.length];
+async function show() {
+  const id = $('who').value, mine = ++shown;
+  $('other').hidden = !id;
+  if (!id) return drawLive();
+  const t = results[id]?.map.threads; if (!t) return;
+  const { p, r } = t[turn % t.length], how = await measured(LLMS.find(l => l.id === id), list.find(x => x.part === 'test' && x.p.id === p.id).p);
+  if (mine !== shown) return;
   $('q').textContent = `${p.story}\n\n${p.question} The right answer is ${p.answer}. ${r.answer ? `The map says ${r.answer}.` : 'The map finds no answer.'}`;
-  $('thread').replaceChildren(...thread(r).map(x => item(x, x.startsWith('So ') ? 'so' : 'read')));
+  drawHow(how);
+  $('thread').replaceChildren(...linesOf(r, how.level).filter(l => l.used).map(l => item(l.text, l.read ? 'read' : 'so')));
 }
 
 function drawFolder() {
