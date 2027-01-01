@@ -40,7 +40,7 @@ async function load(llm, note) {
           const more = part.choices[0]?.delta?.content;
           if (more) saw((text += more), ++n);
         }
-        return text;
+        return think ? text : text.replace(/^\s*<think>\s*<\/think>\s*/, '');
       },
       close: () => engine.unload(),
     };

@@ -34,7 +34,7 @@ function row(llm) {
     r?.map ? `<b>${pc(r.map.never)}</b><small>${pc(r.map.practised)} on 2 and 3 steps</small>` : '–',
     first ? `<b>${pc(first[1].never)}</b><small>${WAYS[first[0]]}${b ? '' : ', still going'}</small>${long ? `<small>${pc(long.never)} with long thinking, on ${long.done} questions</small>` : ''}` : '–',
     b ? `<b>${b.lead.by > 0 ? '+' : ''}${Math.round(b.lead.by)}</b><small>${Math.round(b.lead.low)} to ${Math.round(b.lead.high)}</small>` : '–',
-    s?.failed ? `Left out<small></small>` : `${Math.floor((100 * counts(llm)) / list.length)}%<small>${s?.doing ?? ''}</small>`,
+    s?.failed ? `Left out<small></small>` : `${Math.floor((100 * counts(llm)) / list.length)}% done<small>${s?.doing ?? ''}</small>`,
   ];
   $('speed-' + llm.id).textContent = perSecond(speed(s?.wrote));
   cells.forEach((c, i) => { tr.children[i + 1].innerHTML = c; });
@@ -142,7 +142,7 @@ $('go').onclick = async () => {
   going = false; $('pick').disabled = false; $('go').disabled = false; $('go').textContent = 'Start'; total();
 };
 $('save').onclick = () => {
-  const out = { kind: 'map-against-llm', version: VERSION, troubles, llms: LLMS.map(l => { const s = state[l.id], r = results[l.id]; return { id: l.id, name: l.name, failed: s?.failed ?? null, times: s?.times ?? {}, tokensPerSecond: speed(s?.wrote), result: r && { alone: r.alone, best: r.best, map: r.map && { never: r.map.never, practised: r.map.practised, single: r.map.single } }, replies: Array.from(s?.replies ?? [], x => x ?? null) }; }) };
+  const out = { kind: 'map-against-llm', version: VERSION, troubles, llms: LLMS.map(l => { const s = state[l.id], r = results[l.id]; return { id: l.id, name: l.name, failed: s?.failed ?? null, times: s?.times ?? {}, tokensPerSecond: speed(s?.wrote), result: r && { alone: r.alone, best: r.best, fresh: r.fresh, map: r.map && { never: r.map.never, practised: r.map.practised, single: r.map.single } }, replies: Array.from(s?.replies ?? [], x => x ?? null) }; }) };
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(out)], { type: 'application/json' })); a.download = 'map-against-llm-results.json'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 };
 $('other').onclick = () => { turn++; show(); };

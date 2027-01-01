@@ -58,3 +58,19 @@ The map wins by the rule above. Right answers on 180 questions that nobody had l
 ## Does the map know when it is right?
 
 Hardly, on long questions. With 250 practice questions read by Qwen3 4B, answers on other short questions were right 63% of the time in the least sure group and 74% in the surest. On 4 to 10 steps the groups differ by less than luck explains. The sureness is good for choosing the next thought, not for telling whether the answer is right. What does show progress is how often it is right on practice questions it had not learned from: 28% after 25, 50% after 100, 70% after 250.
+
+## First run of the page on a home computer, 1 January 2027
+
+Qwen3 4B and the page's own 90 questions, 70 of them of 4 to 10 steps. The map got 35% there and the LLM alone 40% at best (step by step, no examples), a lead of -5 points (-19 to 8). So the lab's win did not repeat. Why:
+
+- **Half the practice.** The page gave each map 200 stories, the lab 400, which was a mistake in the page. On the lab's own questions 200 stories give 39% and 400 give 49%. On the page's questions, with that computer's reading of them, 200 give 38% and 400 give 50% (practice stories as read in the lab).
+- **Somewhat worse reading.** The browser's build of Qwen3 finds 89% of the true facts in the practice stories, the lab's build 92%. On the same questions and with 200 stories each, that is 35 against 40%.
+- **Not the questions.** With 400 stories the map does as well on these as on the lab's.
+
+Even with 400 stories the lead on these 70 questions would be 10 points, and luck could make it anything from -5 to 24. So the claim stands on the lab's run only until the next one is in.
+
+### Rules for the next run, written down before it
+
+- The page now has 500 practice stories, of which each map gets 400, and 84 new questions of 4 to 10 steps that nobody has looked at. Replies from the first run are kept.
+- The new questions decide, for each LLM by itself. The map wins if its lead over the best of the LLM's three ways is above zero in 95% of draws. If it is below zero in 95%, the LLM wins. Anything else is undecided, and is reported as that.
+- Long thinking on 27 questions is reported by itself and decides nothing.
