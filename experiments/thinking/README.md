@@ -1,0 +1,56 @@
+# Can a map think with facts an LLM read?
+
+Asked for by Kiva on 31 December 2026, after `../reading/` showed that an LLM can turn stories into facts. The LLM reads, a map does the thinking, and the same LLM alone is the one to beat.
+
+## How it works
+
+1. **The LLM reads.** Qwen3 4B gets three sentences at a time and writes facts such as “Meera's husband is Tomas; Tomas's wife is Meera”. It says each fact both ways round. It doesn't see the question.
+2. **The map practises** on solved questions of two and three steps. Every pair of facts that joins the two people asked about teaches a step, such as *when [A] is the sister of [B] and [B] is the mother of [C], then [A] is the aunt of [C]*. It also hides facts and works them out from the rest.
+3. **The map thinks.** From all steps that are possible now it takes the one it is surest of, writes the new fact down, and looks again, until the question is answered. A fact that the others speak against is doubted.
+
+Nothing in `map.mjs` knows what a mother is or which way left is. It starts with no steps.
+
+| File | What |
+| --- | --- |
+| `map.mjs` | practising, thinking, the thread of an answer; switches in `HOW` |
+| `dream.mjs` | practice the map makes up by joining two stories, off to start |
+| `ask.mjs` | what the LLM is asked, as a reader and alone |
+| `kin.mjs`, `space.mjs` | the two sets of puzzles, and which questions are left out |
+| `read.mjs`, `alone.mjs`, `as-facts.mjs` | the LLM reads; the LLM answers alone; the LLM answers from the map's facts |
+| `rank.mjs`, `score.mjs`, `check-facts.mjs` | the comparison, one map with its threads, how good the facts are |
+| `page/` | the comparison for four LLMs in one HTML file. `live.mjs` shows a map that practises and thinks while the LLM reads, only for watching. `folder.mjs` keeps the LLMs as plain files in a folder the user picks, laid out as on Hugging Face, and works for any page: hand it to esbuild with `inject` |
+
+## The puzzles
+
+- **Families:** CLUTRR (Sinha and others, 2019, CC BY-NC 4.0). Stories put together from sentences that people wrote, with questions that take 2 to 10 steps. Practice comes from the training part of `gen_train23_test2to10`, tuning from its test part. The last test uses the test part of `gen_train234_test2to10`, which shares no story with either.
+- **Places:** StepGame (Shi, Zhang and Lipani, 2022, MIT). Where things stand to each other, in many wordings, 1 to 10 steps.
+- **Left out:** some CLUTRR sentences say the opposite of the fact they stand for. “X took his son Y out for pizza” is marked as Y being X's father. Questions with such a sentence have a wrong right answer, for the map and the LLM alike: 220 of the 1,146 tuning questions and 225 of the 1,048 kept for the last test. `kin.mjs` finds them by comparing sentences with the set's own facts, without looking at any answer given.
+
+## Rules for the last test, written down before it
+
+Tuned so far: 72 questions of the tuning part. There the maps got 54% right on 4 to 10 steps and the LLM alone 29 to 36%.
+
+- **Questions:** families, 20 for each number of steps from 2 to 10, picked by seed 11 from the 823 fair ones kept for the last test. Nothing of these was run before.
+- **Practice:** 500 solved questions of 2 and 3 steps, read by the same LLM. Eight maps, each practises on 400 of them, drawn by luck. No dreaming.
+- **The LLM alone:** the same Qwen3 4B, told which words may be the answer and which way round the question is meant. Three ways: the word only with 16 of the practice questions shown, step by step with those 16, and step by step with none. A fourth way, first listing who is whose, did worst in tuning (25%) and is left out.
+- **Also run:** the LLM answering step by step from the same facts the map gets, with 16 examples in facts. That says whether the map or the facts make the difference. And its long thinking mode on 27 of the questions, three of each length, because it takes minutes a question here.
+- **What decides:** questions of 4 to 10 steps, which neither side practised. The map wins if its lead over the best of the LLM's three ways is above zero in 95% of draws of the questions. If it doesn't, the claim that it reasons better is dropped.
+- **Not the same practice:** the LLM can be shown 16 solved questions, not 500. The map gets all 400 because learning from many is what it is for. So a win says “LLM plus trained map beats LLM”, not “beats a trained LLM”.
+- **Places** are a second check with the same map code, reported by itself.
+
+## Result of the last test, 31 December 2026
+
+The map wins by the rule above. Right answers on 180 questions that nobody had looked at:
+
+| | 2 and 3 steps | 4 to 10 steps, never practised | The map's lead there |
+| --- | --- | --- | --- |
+| **Map, with facts Qwen3 4B wrote** (8 maps) | 46% | **49%** (45 to 53) | |
+| Qwen3 4B alone, the word only, 16 examples | 13% | 37% | 12 points (3 to 21) |
+| Qwen3 4B alone, step by step, 16 examples | 25% | 30% | 20 points (10 to 29) |
+| Qwen3 4B alone, step by step | 35% | 29% | 20 points (10 to 30) |
+
+- The lead is smaller than in tuning (54 against 36%), as it should be on questions nothing was tuned on. The lower end of the range is near zero, so the size of the lead is uncertain.
+- The map does not fall off with length: 47% at 10 steps, 58% at 4.
+- **The thinking makes the difference, not only the facts.** Given the same facts as the map and 16 examples in facts, the LLM gets 36% step by step, 13 points behind (3 to 22).
+- **The LLM's long thinking is about level with the map.** On 27 of the questions it gets 52% on 4 to 10 steps (21 questions) and the map 56%, a lead of 4 points that could be anything from -16 to 24. On 2 and 3 steps it is well ahead, 83 against 46% (6 questions). It writes about 1,600 tokens a question, the reading for the map about 100. Nine of the 27 were cut off at 3,000 tokens, so with more room it may do better.
+- So the claim that holds is narrow: with a small LLM and little writing, the map gets more right than the LLM alone. Whether it reasons better than long thinking is open. Other LLMs, and stories that are not about families, have not been tried.

@@ -1,0 +1,132 @@
+// The page: draws what the queue does, keeps every reply in the browser, and saves the results as a file.
+import { thread } from '../map.mjs';
+import { canPick, folderName, ready, recall, pick } from './folder.mjs';
+import { liveMap } from './live.mjs';
+import { LLMS, open } from './llms.mjs';
+import { left, requests, result, run, speed } from './queue.mjs';
+
+const $ = id => document.getElementById(id), data = JSON.parse($('data').textContent), list = requests(data), state = {}, results = {}, skipped = new Set(JSON.parse(localStorage.getItem('map-against-llm-skip') ?? '[]'));
+const NAMES = { read: 'reading a story', word16: 'answering with one word', steps16: 'answering step by step, with examples', steps0: 'answering step by step', thinking0: 'thinking long' };
+const WAYS = { word16: 'one word', steps16: 'step by step, 16 examples', steps0: 'step by step', thinking0: 'long thinking' };
+let going = false, stop = false, turn = 0;
+
+/* Replies live in the browser, one for each LLM and request. VERSION goes up when the test itself changes. */
+const VERSION = data.version, base = new Promise((yes, no) => { const r = indexedDB.open('map-against-llm', 1); r.onupgradeneeded = () => r.result.createObjectStore('replies'); r.onsuccess = () => yes(r.result); r.onerror = () => no(r.error); });
+const store = async (mode, work) => { const t = (await base).transaction('replies', mode), r = work(t.objectStore('replies')); return new Promise((yes, no) => { t.oncomplete = () => yes(r.result); t.onerror = () => no(t.error); }); };
+const place = (llm, i) => `${VERSION}/${llm.id}/${String(i).padStart(5, '0')}`;
+async function kept(llm) {
+  const range = IDBKeyRange.bound(place(llm, 0), place(llm, 99999)), [keys, values] = await Promise.all([store('readonly', s => s.getAllKeys(range)), store('readonly', s => s.getAll(range))]), out = [];
+  keys.forEach((k, i) => { out[+k.split('/')[2]] = values[i]; });
+  return out;
+}
+
+const time = s => (s > 5400 ? `about ${Math.round(s / 3600)} hours` : s > 90 ? `about ${Math.round(s / 60)} minutes` : 'about a minute');
+const perSecond = x => (x ? `${x < 10 ? x.toFixed(1) : Math.round(x)} tokens a second` : '');
+const pc = x => (x === null || x === undefined ? '–' : `${Math.round(x)}%`), doing = () => LLMS.filter(l => !skipped.has(l.id));
+const counts = llm => { const r = state[llm.id]?.replies ?? []; let n = 0; list.forEach((_, i) => { if (r[i] !== undefined) n++; }); return n; };
+function row(llm) {
+  const r = results[llm.id], s = state[llm.id], tr = $('row-' + llm.id), b = r?.best, first = Object.entries(r?.alone ?? {}).filter(([k]) => k !== 'thinking0').sort((x, y) => (y[1].never ?? 0) - (x[1].never ?? 0))[0], long = r?.alone.thinking0;
+  const cells = [
+    r?.map ? `<b>${pc(r.map.never)}</b><small>${pc(r.map.practised)} on 2 and 3 steps</small>` : '–',
+    first ? `<b>${pc(first[1].never)}</b><small>${WAYS[first[0]]}${b ? '' : ', still going'}</small>${long ? `<small>${pc(long.never)} with long thinking, on ${long.done} questions</small>` : ''}` : '–',
+    b ? `<b>${b.lead.by > 0 ? '+' : ''}${Math.round(b.lead.by)}</b><small>${Math.round(b.lead.low)} to ${Math.round(b.lead.high)}</small>` : '–',
+    s?.failed ? `Left out<small></small>` : `${Math.floor((100 * counts(llm)) / list.length)}%<small>${s?.doing ?? ''}</small>`,
+  ];
+  $('speed-' + llm.id).textContent = perSecond(speed(s?.wrote));
+  cells.forEach((c, i) => { tr.children[i + 1].innerHTML = c; });
+  if (s?.failed) tr.children[4].querySelector('small').textContent = s.failed;
+}
+function total() {
+  const l = doing().filter(x => !state[x.id]?.failed), n = l.reduce((a, x) => a + counts(x), 0), all = l.length * list.length;
+  $('bar').style.width = `${(100 * n) / Math.max(1, all)}%`;
+  $('left').textContent = n === all ? 'All done' : `${time(left(data, l, state))} left${Object.values(state).some(s => Object.keys(s.times ?? {}).length) ? '' : ', a rough guess'}`;
+}
+const news = llm => { results[llm.id] = result(data, list, state[llm.id].replies); row(llm); watch(); };
+
+const host = {
+  state, open: llm => open(llm, (part, text) => { $('state').textContent = `Getting ${llm.name} ready: ${Math.round(100 * part)}% ${text ?? ''}`; }), stopped: () => stop, kept,
+  keep: (llm, i, reply, wrote) => store('readwrite', s => { s.put({ ...wrote }, `${VERSION}/${llm.id}/wrote`); return s.put(reply, place(llm, i)); }),
+  wrote: llm => store('readonly', s => s.get(`${VERSION}/${llm.id}/wrote`)),
+  live(text, fast) { const box = $('reply'), low = box.scrollHeight - box.scrollTop - box.clientHeight < 30; box.textContent = text; if (low) box.scrollTop = box.scrollHeight; $('fast').textContent = perSecond(fast); },
+  now(llm, r) { if (!r) return; state[llm.id].doing = NAMES[r.kind]; $('state').textContent = `${llm.name} is ${NAMES[r.kind]}.`; $('story').textContent = r.say.at(-1).content; $('reply').textContent = ''; if (r.kind !== 'read') see(llm, r.p); },
+  done(llm, r, reply) { $('reply').textContent = reply; remember(r, reply); if (r.kind === 'read') see(llm, r.p); const n = counts(llm); if (n % 5 === 0 || n === list.length) row(llm); if (n % 25 === 0 || n === list.length) setTimeout(() => news(llm)); total(); },
+  failed(llm, why) { $('state').textContent = `${llm.name} can't run here and is left out: ${why}`; row(llm); total(); },
+};
+
+/* What was written before stays below, newest first. Scrolled down, it stays where it is. */
+function remember(r, reply) {
+  const about = document.createElement('p'), said = document.createElement('p'), one = document.createElement('li');
+  about.className = 'soft'; about.textContent = r.about; said.textContent = reply; one.append(about, said);
+  $('before').prepend(one);
+  while ($('before').children.length > 40) $('before').lastChild.remove();
+}
+const item = (text, kind) => { const li = document.createElement('li'); li.className = kind; li.textContent = text; return li; };
+let view = null;
+const see = liveMap({ list, state, draw: v => { view = v; drawLive(); } });
+/* The newest thought is on top. Once there is an answer, the thoughts it does not rest on step back. */
+function drawLive() {
+  if ($('who').value || !view) return;
+  const { llm, p, practised, of, lines, end } = view;
+  $('q').textContent = `${p.question}\nThe map has practised on ${practised} of ${of} stories that ${llm} read.`;
+  const out = lines.map(l => item(l.text, (l.read ? 'read' : 'so') + (end?.answer && !l.used ? ' aside' : ''))).reverse();
+  if (end) out.unshift(item(end.answer ? `The map says ${end.answer}. ${end.right ? 'That is right.' : `The right answer is ${p.answer}.`}` : `The map finds no answer. The right answer is ${p.answer}.`, 'end'));
+  $('thread').replaceChildren(...out);
+}
+function watch() {
+  const can = LLMS.filter(l => results[l.id]?.map), who = $('who');
+  if (who.children.length !== can.length + 1) { const was = who.value; who.replaceChildren(new Option('Live', ''), ...can.map(l => new Option(`Test with ${l.name}`, l.id))); who.value = was; }
+}
+function show() {
+  $('other').hidden = !$('who').value;
+  if (!$('who').value) return drawLive();
+  const t = results[$('who').value]?.map.threads; if (!t) return;
+  const { p, r } = t[turn % t.length];
+  $('q').textContent = `${p.story}\n\n${p.question} The right answer is ${p.answer}. ${r.answer ? `The map says ${r.answer}.` : 'The map finds no answer.'}`;
+  $('thread').replaceChildren(...thread(r).map(x => item(x, x.startsWith('So ') ? 'so' : 'read')));
+}
+
+function drawFolder() {
+  $('folder').textContent = !canPick ? 'This browser can\'t open folders, so the LLMs stay inside it. Chrome and Edge can.' : folderName() ? `The LLMs are kept in your folder “${folderName()}”.` : 'The LLMs go in a folder you pick, so other pages can use them too.';
+  $('pick').hidden = !canPick; $('pick').textContent = folderName() ? 'Change folder' : 'Pick folder';
+}
+/* Asks for the folder, and says whether the page may go on. */
+async function withFolder(ask) {
+  try { await ask(); drawFolder(); return true; }
+  catch (e) { $('state').textContent = e.name === 'AbortError' ? 'Pick a folder for the LLMs first, for example a new one called LLMs.' : `The browser did not open that folder: ${e.message}`; return false; }
+}
+$('pick').onclick = () => withFolder(pick);
+$('go').onclick = async () => {
+  if (going) { stop = true; $('go').disabled = true; $('state').textContent = 'Stopping after this answer.'; return; }
+  $('go').disabled = true;
+  const may = await withFolder(ready);
+  $('go').disabled = false;
+  if (!may) return;
+  going = true; stop = false; $('go').textContent = 'Stop'; $('pick').disabled = true;
+  let lock = null; const awake = async () => { try { lock = await navigator.wakeLock?.request('screen'); } catch { /* the page still runs, but the computer may go to sleep */ } };
+  const back = () => { if (going && document.visibilityState === 'visible') awake(); };
+  document.addEventListener('visibilitychange', back); awake(); navigator.storage?.persist?.();
+  for (const s of Object.values(state)) { s.failed = null; s.tries = 0; }
+  try { const whole = await run({ data, llms: doing(), host }); if (whole) $('state').textContent = 'Everything is done. Press Save results and send the file to Claude.'; else $('state').textContent = 'Stopped. Start goes on where it was.'; }
+  catch (e) { $('state').textContent = `Something went wrong: ${e.message}. Start goes on where it was.`; }
+  document.removeEventListener('visibilitychange', back); lock?.release?.();
+  for (const l of doing()) { state[l.id].doing = ''; news(l); }
+  going = false; $('pick').disabled = false; $('go').disabled = false; $('go').textContent = 'Start'; total();
+};
+$('save').onclick = () => {
+  const out = { kind: 'map-against-llm', version: VERSION, llms: LLMS.map(l => { const s = state[l.id], r = results[l.id]; return { id: l.id, name: l.name, failed: s?.failed ?? null, times: s?.times ?? {}, tokensPerSecond: speed(s?.wrote), result: r && { alone: r.alone, best: r.best, map: r.map && { never: r.map.never, practised: r.map.practised, single: r.map.single } }, replies: Array.from(s?.replies ?? [], x => x ?? null) }; }) };
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(out)], { type: 'application/json' })); a.download = 'map-against-llm-results.json'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+};
+$('other').onclick = () => { turn++; show(); };
+$('who').onchange = show;
+
+for (const llm of LLMS) {
+  const tr = document.createElement('tr'); tr.id = 'row-' + llm.id;
+  tr.innerHTML = `<td><label><input type="checkbox"> <span></span></label><small></small><small id="speed-${llm.id}"></small></td><td class="m">–</td><td class="l">–</td><td>–</td><td>–</td>`;
+  tr.querySelector('span').textContent = llm.name; tr.querySelector('small').textContent = `${llm.size.toFixed(1)} GB to download${llm.tight ? '. ' + llm.tight : ''}`;
+  const box = tr.querySelector('input'); box.checked = !skipped.has(llm.id);
+  box.onchange = () => { box.checked ? skipped.delete(llm.id) : skipped.add(llm.id); localStorage.setItem('map-against-llm-skip', JSON.stringify([...skipped])); total(); };
+  $('rows').append(tr);
+}
+await recall(); drawFolder();
+for (const llm of LLMS) { state[llm.id] = { replies: await kept(llm), times: {}, wrote: (await host.wrote(llm)) ?? { tokens: 0, ms: 0 }, failed: null, tries: 0 }; if (counts(llm)) news(llm); else row(llm); }
+total();
