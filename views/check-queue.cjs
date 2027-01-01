@@ -656,7 +656,7 @@ const PLAN = {
     s.seen === 0 && s.queue.length === 1 && s.queue.every(j => j.state === 'waiting') && !s.guest,
     'everything starts again'
   );
-  assert.deepEqual(await names(), ['another-page', 'thought-map-queue', 'thought-map-shared']);
+  assert.deepEqual(await names(), ['another-page', 'llm-folder', 'thought-map-queue', 'thought-map-shared']);
   assert.deepEqual(
     await m.evaluate(async () => [
       localStorage.getItem('thought-views-map'),

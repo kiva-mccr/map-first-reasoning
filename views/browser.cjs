@@ -49,6 +49,7 @@ const watch3D = p =>
    allows, so it is nearly always wrong but always in shape. window.__asked counts the requests, __pace is how long each
    takes, and the request numbered __breakAt fails. */
 function standIn() {
+  if (window.llmFolder) window.llmFolder.ready = async () => {}; // no script can answer Chrome's folder window
   window.__pace = 0;
   window.__asked = 0;
   window.__breakAt = Infinity;

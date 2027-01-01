@@ -38,6 +38,7 @@ For whoever changes the code next, a person or an LLM. The rules for a change ar
 | When the LLM is asked, notes, lessons | `src/helper.js` |
 | Worked examples and how they are recalled | `src/memory/` |
 | Which models there are, their size and speed | `src/models.json` |
+| The folder that keeps the LLMs, shared with other pages | `src/llm-folder.js`; its line on the page, `src/ui/llms.js` |
 | The menus and the presets of 1.7 and 2.1 | `src/ui/switches.js`, `src/page.html` |
 | The named setups, such as Lifeline | `src/setups.js` |
 | Running, drawing and controls of the page | `src/ui/` |

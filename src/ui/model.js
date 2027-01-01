@@ -25,9 +25,11 @@ const needs = id => `about ${MODELS.find(m => m.id === id).needs[form()]} GB of 
 /* What to do when a model did not load. A card that is too small says so in many ways, but nearly always with one of
    these words. */
 const loadAdvice = (id, why) =>
-  !/memory|buffer|alloc|device|lost|GPU/i.test(why)
-    ? 'Check the connection, and that nothing blocks huggingface.co or raw.githubusercontent.com.'
-    : `The graphics card may be out of memory: this model needs ${needs(id)}. Close other tabs and programs that use the card, then try again.${id === MODELS[0].id ? '' : ` If that fails, choose ${MODELS[0].name}, which needs ${needs(MODELS[0].id)}.`}`;
+  /LLM folder/.test(why)
+    ? 'Then load the model again.'
+    : !/memory|buffer|alloc|device|lost|GPU/i.test(why)
+      ? 'Check the connection, and that nothing blocks huggingface.co or raw.githubusercontent.com.'
+      : `The graphics card may be out of memory: this model needs ${needs(id)}. Close other tabs and programs that use the card, then try again.${id === MODELS[0].id ? '' : ` If that fails, choose ${MODELS[0].name}, which needs ${needs(MODELS[0].id)}.`}`;
 async function look() {
   if ($('model').value === 'none' || canLoad !== null) return;
   canLoad = false;
@@ -47,6 +49,11 @@ async function look() {
 $('loadmodel').onclick = () => loadModel($('model').value);
 /* Loads a model and says whether that worked. */
 async function loadModel(base) {
+  const no = await askFolder();
+  if (no) {
+    trouble(no);
+    return false;
+  }
   loading = true;
   buttons();
   trouble('');

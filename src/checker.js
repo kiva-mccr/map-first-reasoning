@@ -4,6 +4,11 @@
 import { AutoModelForSequenceClassification, AutoTokenizer, env } from '@huggingface/transformers';
 const NAME = 'MoritzLaurer/deberta-v3-xsmall-zeroshot-v1.1-all-33';
 env.allowLocalModels = false;
+/* The checker lies in the folder with the LLMs, if there is one. */
+if (window.llmFolder?.caches) {
+  env.useCustomCache = true;
+  env.customCache = await window.llmFolder.caches.open(env.cacheKey);
+}
 /* Gives judge(line, options): how sure it is that the line and each option say the same. The weaker of the two
    directions counts. */
 export async function makeChecker(note = () => {}) {

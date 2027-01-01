@@ -48,9 +48,17 @@ async function look(b, name, options) {
   });
   const full = () => / and [2-9] more$/.test(document.getElementById('boardnew').textContent);
   await p.click('#keep');
-  await p.waitForFunction(() => window.__said.ways.size > 2 && window.__state().map.puzzlesSeen > 30);
+  await p.waitForFunction(() => window.__state().map.puzzlesSeen > 30);
   await p.click('#keep');
   await idle();
+  /* Keep running is drawn only now and then, so which wordings of the board it shows is luck. A puzzle run by itself
+     shows every step. */
+  const ways = () => p.evaluate(() => window.__said.ways.size);
+  for (let i = 0; i < 40 && (await ways()) < 3; i++) {
+    await p.click('#one');
+    await idle();
+  }
+  assert.equal(await ways(), 3, 'each kind of wording was shown');
   assert.deepEqual(await p.evaluate(() => [...window.__said.heights]), [closed[0]], 'it keeps its size');
   assert.ok(
     await p.evaluate(() => Object.keys(window.__state().map.signs).length > 10),
