@@ -37,4 +37,23 @@ One run each.
 
 The larger LLM does not just leave facts out. Of the 112 true facts whose two people are both named in the part, it wrote 93 and the 4B 86. It wrote 18 different facts that are not in the story's own list, the 4B 33. Some of those can still be true, since the list only holds the links a story is built from. With 24 parts this is a hint, not a result.
 
-**In the browser:** not run yet on that card. Until then nothing can be said about how much faster the outside is.
+## In the browser, on the same card and day
+
+WebLLM's q4f32 build in Chrome 159, each way twice.
+
+| | Seconds a part | Writes, tokens a second | Facts right |
+| --- | --- | --- | --- |
+| Examples remembered (as Relay does) | 4.20 and 4.21 | 15.9 | 94 of 144 |
+| Examples read again each time (as the comparison page does) | 8.89 and 8.98 | 16.1 to 16.6 | 94 of 144 |
+
+**Outside is about 3.5 times as fast**, one at a time and with the examples remembered in both: 1.20 against 4.20 seconds a part. The browser also wrote 14% more, so for each token written it is 3.1 times. With four at once the outside takes 0.67 seconds, which the browser has no match for.
+
+- Both were asked the same: 13,808 tokens to read, to the token.
+- The page was left for a moment in two of the four passes. It made no difference: the passes of each way agree within 1%, and all replies are identical.
+- The outside ran each way once. A second run would firm up the number. The gap is far larger than the differences seen between passes.
+
+## Why are fewer facts right in the browser?
+
+Counting each fact once, and only those whose two people are named in the part, Chrome found 77 of 112 and CUDA 86 (9 more, 1 to 18). Chrome wrote 41 wrong ones, CUDA 33. In one part Chrome got stuck repeating itself, which took 12 seconds.
+
+The prompts are the same, so the LLM's file is the likely cause. Tried on a processor with 72 parts: a plainly compressed copy (every table Q4_0, made without tuning) against Q4_K_M, which keeps some tables finer. The plain copy found fewer true facts, 239 against 256 of 324 (17 fewer, 2 to 32). But it also wrote fewer wrong ones, 61 against 109. So how the file is squeezed does change what is read, but this doesn't reproduce Chrome's copy, which was worse at both. Which copy gives a map more right answers has not been tested.
