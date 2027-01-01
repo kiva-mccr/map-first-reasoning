@@ -24,6 +24,7 @@ async function kept(llm) {
   return out;
 }
 
+const lastOfKind = new Set(list.filter((r, i) => r.kind !== list[i + 1]?.kind || r.part !== list[i + 1]?.part));
 const time = s => (s > 5400 ? `about ${Math.round(s / 3600)} hours` : s > 90 ? `about ${Math.round(s / 60)} minutes` : 'about a minute');
 const perSecond = x => (x ? `${x < 10 ? x.toFixed(1) : Math.round(x)} tokens a second` : '');
 const pc = x => (x === null || x === undefined ? '–' : `${Math.round(x)}%`), doing = () => LLMS.filter(l => !skipped.has(l.id));
@@ -66,7 +67,7 @@ const host = {
     location.reload();
     return new Promise(() => {});
   },
-  done(llm, r, reply) { resume = null; $('reply').textContent = reply; remember(r, reply); if (r.kind === 'read') see(llm, r.p); const n = counts(llm); if (n % 5 === 0 || n === list.length) row(llm); if (n % 25 === 0 || n === list.length) setTimeout(() => news(llm)); total(); },
+  done(llm, r, reply) { resume = null; $('reply').textContent = reply; remember(r, reply); if (r.kind === 'read') see(llm, r.p); const n = counts(llm); if (n % 5 === 0 || n === list.length) row(llm); if (n % 25 === 0 || n === list.length || lastOfKind.has(r)) setTimeout(() => news(llm)); total(); },
   failed(llm, why) { $('state').textContent = `${llm.name} can't run here and is left out: ${why}`; row(llm); total(); },
 };
 
@@ -142,6 +143,7 @@ $('go').onclick = async () => {
   going = false; $('pick').disabled = false; $('go').disabled = false; $('go').textContent = 'Start'; total();
 };
 $('save').onclick = () => {
+  for (const l of LLMS) if (counts(l)) news(l); // the table only counts anew every 25 replies
   const out = { kind: 'map-against-llm', version: VERSION, troubles, llms: LLMS.map(l => { const s = state[l.id], r = results[l.id]; return { id: l.id, name: l.name, failed: s?.failed ?? null, times: s?.times ?? {}, tokensPerSecond: speed(s?.wrote), result: r && { alone: r.alone, best: r.best, fresh: r.fresh, map: r.map && { never: r.map.never, practised: r.map.practised, single: r.map.single } }, replies: Array.from(s?.replies ?? [], x => x ?? null) }; }) };
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(out)], { type: 'application/json' })); a.download = 'map-against-llm-results.json'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 };
