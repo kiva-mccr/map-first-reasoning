@@ -32,3 +32,20 @@ Tried and not kept: writing each fact once but still three sentences at a time (
 - **Does the map do the work the LLM no longer does?** Yes, if with the two switches it gets more right from the copied facts than without them, above zero in 95% of draws of the questions.
 - **Is the short way as good as today's?** Only said if the low end of its lead over today's way is above -10 points. If the lead is below zero in 95% of draws, it is worse. Otherwise undecided.
 - **Also reported:** how many of the story's links were found right, and how much the LLM wrote and read.
+
+## Result, 1 January 2027
+
+| 173 new questions of 4 to 10 steps | Right | Links of the story found right | Written facts that are right | The LLM wrote |
+| --- | --- | --- | --- | --- |
+| Today's way | 45% | 90% | 82% | 26,600 tokens |
+| Copied once, map without the two switches | 32% | 86% | 88% | 10,700 tokens |
+| **Copied once, map that turns facts itself** | **42%** | 86% | 88% | **10,700 tokens** |
+
+- **The map does take over that work.** Learning to turn facts is worth 10 points (6 to 15), so yes by the rule. Either switch alone gives 4 or 5.
+- **Whether the short way is as good as today's is undecided.** It is 3 points behind, and luck could make that anything from 11 behind to 5 ahead. The rule asked for no worse than 10 behind, and it just misses that.
+- **The LLM writes 60% less.** The time fell by only 27% on a processor (33 to 24 minutes for the 173 stories), because it is asked three times as often and reads the instructions and the story so far each time. Not timed on a graphics card.
+- **Less is made up.** Written facts are wrong less often, but a few more links are missed.
+- **What holds both ways back is still misreading.** The LLM sometimes swaps the two people (“Helen and her sister Kent” for “Kent invited his sister Helen”). With perfect facts told once, the same map gets 85 to 90% in tuning. Spotting such facts by what doesn't go together did not help in tuning; why is not known.
+- **The LLM still does one piece of thinking:** finding out who “he” or “her” is.
+
+To run it: `fresh.mjs`, `read.mjs` and `read-plain.mjs`, then `compare.mjs` with `SET=signs=1,turn=1`. Outside the repository: the CLUTRR files and a `llama-server` with Qwen3 4B (Q4_K_M), as in `README.md`.

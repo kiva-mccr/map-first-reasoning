@@ -8,13 +8,25 @@ import { chance } from '../experiments/thinking/common.mjs';
 
 const R = new Function(read('src/engine.js') + read('src/relay.js') + '\nreturn RELAY;')();
 const luck = chance(5);
-const WOMEN = ['daughter', 'mother', 'sister', 'wife', 'aunt', 'niece', 'grandmother', 'granddaughter', 'mother-in-law'];
-const woman = (p, name) => [...p.facts, [p.ask[0], p.answer]].some(f => f[0] === name && (WOMEN.includes(f[1]) || f[1] === 'daughter-in-law'));
+const WOMEN = [
+  'daughter',
+  'mother',
+  'sister',
+  'wife',
+  'aunt',
+  'niece',
+  'grandmother',
+  'granddaughter',
+  'mother-in-law'
+];
+const woman = (p, name) =>
+  [...p.facts, [p.ask[0], p.answer]].some(f => f[0] === name && (WOMEN.includes(f[1]) || f[1] === 'daughter-in-law'));
 
 /* Every pair of people once, one way round or the other, with the mark a sentence would have had. */
 function once(p) {
   const pairs = new Map();
-  for (const f of p.facts) pairs.set([f[0], f[2]].sort().join('|'), [...(pairs.get([f[0], f[2]].sort().join('|')) ?? []), f]);
+  for (const f of p.facts)
+    pairs.set([f[0], f[2]].sort().join('|'), [...(pairs.get([f[0], f[2]].sort().join('|')) ?? []), f]);
   const facts = [...pairs.values()].map(l => l[Math.floor(luck() * l.length)]);
   return { ...p, facts, marks: facts.map(f => [f[2], woman(p, f[2]) ? 'her' : 'his']) };
 }
@@ -48,4 +60,6 @@ assert.deepEqual(plainOf('Ashley and her brothers Brad and Anthony\nOmar and his
     ['Omar', 'his']
   ]
 });
-console.log(`PASS Turning facts round: ${Math.round(100 * learnt.right)}% right on longer questions, ${Math.round(100 * without.right)}% without it`);
+console.log(
+  `PASS Turning facts round: ${Math.round(100 * learnt.right)}% right on longer questions, ${Math.round(100 * without.right)}% without it`
+);
