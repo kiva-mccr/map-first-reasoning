@@ -72,7 +72,13 @@ function known(facts, story) {
   const names = [...new Set(story.match(/[A-Z][A-Za-z]+/g) ?? [])];
   const near = w => names.find(n => Math.abs(n.length - w.length) < 2 && slipsOfPen(n, w) <= 2);
   const find = w =>
-    new RegExp(`\\b${w.replace(/[^\w ]/g, '.')}\\b`).test(story) ? w : /^[A-Z]\w{4,}$/.test(w) ? near(w) : null;
+    !/^[A-Z]/.test(w) // "his son"
+      ? null
+      : new RegExp(`\\b${w.replace(/[^\w ]/g, '.')}\\b`).test(story)
+        ? w
+        : /^[A-Z]\w{4,}$/.test(w)
+          ? near(w)
+          : null;
   const good = facts.map(([a, w, b]) => [find(a), w, find(b)]).filter(([a, , b]) => a && b && a !== b);
   return [...new Map(good.map(f => [f.join('|'), f])).values()];
 }

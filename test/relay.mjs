@@ -56,7 +56,8 @@ assert.ok(line.every((x, i) => x >= 0 && x <= 1 && (!i || x >= line[i - 1])));
 assert.equal(R.levels(cases.slice(0, 5))(0.5), null);
 
 /* Reading: both ways round, names that are in the story only. */
-const said = "Leila's brother is Omar; Omar's sister is Leila\nSomeone's friend is Leila\nnothing here";
+const said =
+  "Leila's brother is Omar; Omar's sister is Leila\nSomeone's friend is Leila\nOmar's brother is her brother\nnothing here";
 assert.deepEqual(R.known(R.factsOf(said), 'Leila called her brother Omar.'), [
   ['Omar', 'brother', 'Leila'],
   ['Leila', 'sister', 'Omar']
