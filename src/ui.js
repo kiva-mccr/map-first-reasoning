@@ -85,7 +85,7 @@
   /*{{src/queue-graph.js}}*/
   /*{{src/backup.js}}*/
   /*{{src/reset.js}}*/
-  window.__state = () => ({
+  const stateNow = () => ({
     queue: forClaude(),
     guest: !!guest,
     relay: relayIsOn ? relay.state() : null,
@@ -153,6 +153,7 @@
   await relay.open();
   buttons();
   draw();
+  window.__state = stateNow; // for the checks: it is there once everything kept is back
   look().catch(e => trouble(String(e?.message ?? e)));
   const watchSize = new ResizeObserver(() => {
     if (relayOn()) relay.draw();
