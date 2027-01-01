@@ -15,10 +15,11 @@ const shelf = async (mode, work) => {
     r.onsuccess = () => yes(r.result);
     r.onerror = () => no(r.error);
   });
-  const r = work(base.transaction('folder', mode).objectStore('folder'));
+  const t = base.transaction('folder', mode), r = work(t.objectStore('folder'));
+  // Done only when it is stored, so that a page may close right after.
   return new Promise((yes, no) => {
-    r.onsuccess = () => yes(r.result);
-    r.onerror = () => no(r.error);
+    t.oncomplete = () => yes(r.result);
+    t.onerror = t.onabort = () => no(t.error ?? r.error);
   }).finally(() => base.close());
 };
 export async function recall() {

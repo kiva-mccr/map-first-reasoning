@@ -51,4 +51,5 @@ The map wins by the rule above. Right answers on 180 questions that nobody had l
 
 - The lead is smaller than in tuning (54 against 36%), as it should be on questions nothing was tuned on. The lower end of the range is near zero, so the size of the lead is uncertain.
 - The map does not fall off with length: 47% at 10 steps, 58% at 4.
+- **The thinking makes the difference, not only the facts.** Given the same facts as the map and 16 examples in facts, the LLM gets 36% step by step, 13 points behind (3 to 22).
 - It says nothing yet about the LLM's long thinking mode, about other LLMs, or about stories that are not about families.
