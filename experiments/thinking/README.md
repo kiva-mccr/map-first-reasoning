@@ -18,7 +18,7 @@ Nothing in `map.mjs` knows what a mother is or which way left is. It starts with
 | `kin.mjs`, `space.mjs` | the two sets of puzzles, and which questions are left out |
 | `read.mjs`, `alone.mjs`, `as-facts.mjs` | the LLM reads; the LLM answers alone; the LLM answers from the map's facts |
 | `rank.mjs`, `score.mjs`, `check-facts.mjs` | the comparison, one map with its threads, how good the facts are |
-| `page/` | the comparison for four LLMs in one HTML file. `card.mjs` notices when the graphics card is reset; the page then loads itself again and goes on. `live.mjs` shows a map that practises and thinks while the LLM reads, only for watching. `folder.mjs` keeps the LLMs as plain files in a folder the user picks, laid out as on Hugging Face, and works for any page: hand it to esbuild with `inject` |
+| `page/` | the comparison for four LLMs in one HTML file. `card.mjs` notices when the graphics card is reset; the page then loads itself again and goes on. `live.mjs` shows a map that practises and thinks while the LLM reads, only for watching. Next to a thought stands how often answers that sure were right on questions the map had not practised on (`how-sure.mjs`), not the map's own sureness, which drops with every step. `folder.mjs` keeps the LLMs as plain files in a folder the user picks, laid out as on Hugging Face, and works for any page: hand it to esbuild with `inject` |
 
 ## The puzzles
 
@@ -54,3 +54,7 @@ The map wins by the rule above. Right answers on 180 questions that nobody had l
 - **The thinking makes the difference, not only the facts.** Given the same facts as the map and 16 examples in facts, the LLM gets 36% step by step, 13 points behind (3 to 22).
 - **The LLM's long thinking is about level with the map.** On 27 of the questions it gets 52% on 4 to 10 steps (21 questions) and the map 56%, a lead of 4 points that could be anything from -16 to 24. On 2 and 3 steps it is well ahead, 83 against 46% (6 questions). It writes about 1,600 tokens a question, the reading for the map about 100. Nine of the 27 were cut off at 3,000 tokens, so with more room it may do better.
 - So the claim that holds is narrow: with a small LLM and little writing, the map gets more right than the LLM alone. Whether it reasons better than long thinking is open. Other LLMs, and stories that are not about families, have not been tried.
+
+## Does the map know when it is right?
+
+Hardly, on long questions. With 250 practice questions read by Qwen3 4B, answers on other short questions were right 63% of the time in the least sure group and 74% in the surest. On 4 to 10 steps the groups differ by less than luck explains. The sureness is good for choosing the next thought, not for telling whether the answer is right. What does show progress is how often it is right on practice questions it had not learned from: 28% after 25, 50% after 100, 70% after 250.
