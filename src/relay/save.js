@@ -21,6 +21,7 @@ const saveKinMap = map =>
     version: VERSION,
     seed: map.seed,
     seen: map.seen,
+    at: map.at,
     settings: map.settings,
     tried: map.tried,
     taken: map.taken,
@@ -43,6 +44,7 @@ function loadKinMap(file) {
     throw new Error('This Relay map is damaged, so it was not loaded.');
   const map = newKinMap(d.seed);
   map.seen = d.seen;
+  for (const k in map.at) if (whole(d.at?.[k])) map.at[k] = d.at[k];
   map.solved = d.solved.slice(-HOW.keeps).map(solvedOnly);
   map.tried = Array.isArray(d.tried) ? d.tried.map(x => (x ? 1 : 0)) : [];
   map.settings = Array.isArray(d.settings) ? d.settings.filter(s => s && typeof s === 'object') : [];

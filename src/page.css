@@ -919,3 +919,51 @@ select:disabled {
 }
 /*{{src/queue.css}}*/
 /*{{views/live.css}}*/ /*{{views/steady.css}}*/
+/* Relay: the same page with its own map, thread and test. What belongs to the other setups steps aside. */
+body:not(.relay) :is(#kintop, #kinweb, #kintest) {
+  display: none;
+}
+body.relay :is(#minis, #callsbox, #best, [aria-labelledby='whenflat'], #testlist, #copy, .top:not(#kintop), .notkin) {
+  display: none;
+}
+body.relay #web > :is(#links, #nodes) {
+  visibility: hidden;
+  height: 0;
+  overflow: hidden;
+}
+body.relay #nodes .node {
+  display: none;
+}
+#kinweb {
+  position: absolute;
+  inset: 0;
+}
+#kinlinks {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+#kintop .modelrow {
+  flex-wrap: nowrap;
+}
+#kinload {
+  flex: none;
+  min-height: 44px;
+  padding: 0 14px;
+}
+#thread .given .tale {
+  font-weight: 400;
+}
+#thread .kinsure {
+  color: var(--soft);
+  font-size: 14px;
+}
+#kintest {
+  display: grid;
+  gap: 4px;
+  max-width: 560px;
+}
+#picked .rules li {
+  grid-template-columns: minmax(0, 2fr) minmax(40px, 1fr) 38px;
+}

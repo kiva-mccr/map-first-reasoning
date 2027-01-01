@@ -63,6 +63,10 @@ $('preset').onchange = e => {
   draw();
 };
 function modelNote() {
+  if (relayOn()) {
+    $('modelnote').textContent = relay.modelSays();
+    return;
+  }
   /* Most harder puzzles cannot be solved with the first 9 steps. That pairing stays possible, but it is said. */
   $('modelnote').textContent = helping()
     ? `${ready() ? `${nameOf(using())} is loaded. It is` : 'The first time, the model is downloaded from Hugging Face. It is'} asked only when the map is stuck, and the map remembers what it learns from each answer.`
@@ -253,7 +257,7 @@ async function ownRows(own = map) {
     ...(using() && { form: engine?.form }),
     entries: log.length
   };
-  return [about, ...log, { type: 'map', map: JSON.parse(saveMap(own)) }];
+  return [about, ...log, ...relay.rows(), { type: 'map', map: JSON.parse(saveMap(own)) }];
 }
 const saveRows = (name, rows) =>
   saveFile(

@@ -285,7 +285,7 @@ const keepState = () => {
       quiet: $('quiet').checked,
       sides: SIDES,
       switches: Object.fromEntries(Object.keys(SWITCH).map(k => [k, SWITCH[k][0]()])),
-      model: $('model').value
+      model: relayIsOn ? relay.left : $('model').value
     },
     'mine'
   );
@@ -333,7 +333,7 @@ async function during(name, work) {
   });
   try {
     if (name !== 'runtests') live.start();
-    await work(using() ? loaded(name === 'runtests' ? null : live.text) : null);
+    await work(using() ? loaded(relayOn() ? relay.hear : name === 'runtests' ? null : live.text) : null);
   } catch (e) {
     if (!(e instanceof Stopped)) {
       if (using()) {
@@ -375,6 +375,7 @@ function buttons() {
   for (const id of ['puzzle', 'reset', 'load', 'model', 'preset', ...Object.keys(SWITCH)])
     $(id).disabled = !!running || loading || unused(id);
   $('quiet').disabled = !!using(); // a model makes its own mistakes
+  if (relayOn()) relay.buttons();
   $('loadmodel').hidden = !using() || (ready() && !loading);
   $('loadmodel').disabled = !canLoad || !!running || loading;
 }

@@ -7,6 +7,7 @@
 function keepExamples(pipeline, room = 0.5) {
   const { tvm } = pipeline;
   const kept = new Map();
+  const most = pipeline.prefillChunkSize;
   const n = v => tvm.scalar(v, 'int64');
   tvm.beginScope();
   const fork = tvm.detachFromCurrentScope(tvm.getGlobalFunc('vm.builtin.kv_state_fork_sequence'));
@@ -44,7 +45,7 @@ function keepExamples(pipeline, room = 0.5) {
     let was = kept.get(key);
     if (!was) {
       const length = parts.reduce((sum, p) => sum + pipeline.tokenizer.encode(p).length, 0);
-      if (length > pipeline.prefillChunkSize) return all;
+      if (length > most) return all;
       let held = length;
       for (const k of kept.values()) held += k.length;
       for (const [old, k] of kept) {
@@ -52,7 +53,11 @@ function keepExamples(pipeline, room = 0.5) {
         held -= k.length;
         letGo(old);
       }
-      await pipeline.embedAndForward([tokens.slice(0, length)], length);
+      // in pieces, if this model has to read in pieces (models.json)
+      for (let at = 0; at < length; at += pipeline.prefillChunkSize) {
+        const piece = tokens.slice(at, Math.min(length, at + pipeline.prefillChunkSize));
+        await pipeline.embedAndForward([piece], piece.length);
+      }
       was = { id: next++, length };
       each(s => fork(s, n(0), n(was.id), n(length)));
     }

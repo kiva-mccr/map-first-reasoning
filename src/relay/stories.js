@@ -15,12 +15,12 @@ const LINES = {
   any: [
     '{A} spent the whole afternoon with {his} {w} {B}.',
     '{A} went to the market with {his} {w}, {B}.',
-    '{B}, who is {A}\'s {w}, lost an umbrella on the train.',
-    '{A}\'s {w} {B} told a long joke at dinner.',
+    "{B}, who is {A}'s {w}, lost an umbrella on the train.",
+    "{A}'s {w} {B} told a long joke at dinner.",
     '{A} wrote a postcard. It was for {his} {w}, and {B} kept it for years.',
     '{A} was late again. {He} had promised to help {his} {w} {B} move house.',
     '{A} asked {his} {w}, {B}, for some advice about the garden.',
-    'Nobody laughed as loudly as {B}, {A}\'s {w}.',
+    "Nobody laughed as loudly as {B}, {A}'s {w}.",
     '{A} had baked far too much. {He} gave half of the bread to {his} {w}, {B}.',
     '{A} called {his} {w} from the station, and {B} came to fetch {him}.',
     '{A} waved when {he} saw {his} {w} {B} on the other side of the street.',
@@ -59,7 +59,16 @@ const KIND = {
   wife: 'pair'
 };
 const CASUAL = { mother: 'mom', father: 'dad', grandmother: 'grandma', grandfather: 'grandpa' };
-const FAR_LINKS = new Set(['grandfather', 'grandmother', 'uncle', 'aunt', 'nephew', 'niece', 'grandson', 'granddaughter']);
+const FAR_LINKS = new Set([
+  'grandfather',
+  'grandmother',
+  'uncle',
+  'aunt',
+  'nephew',
+  'niece',
+  'grandson',
+  'granddaughter'
+]);
 
 /* A family of three generations. Everyone is { name, man, mother, father, spouse }. */
 function family(luck) {

@@ -21,7 +21,27 @@ For whoever changes the code next, a person or an LLM. The rules for a change ar
 5. `learn` (`engine/learn.js`) moves the strength of every link and word that was used, by how surprising the result was.
 6. Now and then the map grows patterns (`grow.js`), practises on a puzzle it made up (`dream.js`), or is looked at by the coach (`coach.js`).
 
+Relay goes another way, see below.
+
 `solveSteps` in `engine/solve.js` runs all of this. It is a generator that stops at every request, so the same code works at once with the table and slowly with an LLM.
+
+## Relay
+
+Relay does not use the engine above. It has a small map of its own, the one tested in `experiments/thinking/`, and shares only the page with the other setups.
+
+1. The LLM reads the story, three sentences at a time, and writes facts such as "Leila's brother is Omar" (`relay/read.js`). With no LLM, the facts the story was made from are used.
+2. The map puts two facts that share a person together, and works out a new one, until it can answer (`relay/map.js`). It answers before it is told the right answer.
+3. From all solved questions it works its steps out again. A step is "when B is the mother of A, and C the brother of B, then...", with how often that held.
+
+What is fixed on purpose:
+
+- It practises on 2 and 3 steps only. Longer questions are marked `held` and never teach it.
+- Its map, stories and runs are saved apart (`relay` in the browser's database), so switching setups never touches the other map.
+- Its two switches are not in `SWITCH`. So plans, presets and the comparison with 1.7 and 2.1 don't know them. They are in the saved data.
+- The percentage after a thought is not the map's own sureness. It is how often the map was right when it was about that sure, on questions it had not learned from (`relay/sure.js`).
+- The stories of the experiment (CLUTRR) may not be used commercially, so they stay out of this repository. The page's own are put together in `relay/stories.js`. Others can be loaded from a file (`relay/save.js`).
+
+The 3D map takes Relay's picture as it is (`instead` in `views/3d/join.js`).
 
 ## Where things are
 
@@ -41,6 +61,7 @@ For whoever changes the code next, a person or an LLM. The rules for a change ar
 | The folder that keeps the LLMs, shared with other pages | `src/llm-folder.js`; its line on the page, `src/ui/llms.js` |
 | The menus and the presets of 1.7 and 2.1 | `src/ui/switches.js`, `src/page.html` |
 | The named setups, such as Lifeline | `src/setups.js` |
+| Relay: its map, stories and reading | `src/relay.js`, `src/relay/`; its runs, `src/ui/relay.js`; what it draws, `src/ui/relay-view.js` |
 | Running, drawing and controls of the page | `src/ui/` |
 | The 3D map | `views/`, explained in [views/README.md](../views/README.md) |
 | The queue: running, showing, plans | `src/queue/` |
@@ -54,7 +75,7 @@ For whoever changes the code next, a person or an LLM. The rules for a change ar
 
 **A step.** Add it to `engine/steps.js`, a place on the 2D map in `SPOT` (`ui.js`), its plain wording in `plain.js`, and finished examples for the LLM in `SHOWN` (`engine/requests.js`).
 
-**A model.** Add a line to `models.json`. The web library must know the model by that id.
+**A model.** Add a line to `models.json`. The web library must know the model by that id. Give a large one a `piece`, so that it reads in short pieces and Windows does not reset the graphics card.
 
 **A use of luck.** Add a number of its own to `LUCK` in `engine/map.js`.
 

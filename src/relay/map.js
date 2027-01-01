@@ -11,9 +11,20 @@ const HOW = {
   floor: 0.02, // a thought less sure than this is not worth writing down
   keeps: 600 // solved questions it goes on practising with; the oldest are let go
 };
-/* solved: the questions it practises with. seen: how many it ever answered in practice. taken: how often each pathway was
+/* solved: the questions it practises with. seen: how many it ever answered in practice. at: how many practice stories
+   of each set it has had. tried: whether each first try was right, for the graph. taken: how often each pathway was
    used for each answer, for the colours of the 3D map. */
-const newKinMap = seed => ({ seed, seen: 0, steps: new Map(), solved: [], taken: {}, tried: [], settings: [] });
+const newKinMap = seed => ({
+  seed,
+  seen: 0,
+  at: { own: 0, file: 0 },
+  steps: new Map(),
+  solved: [],
+  fresh: 0, // solved since the steps were last worked out
+  taken: {},
+  tried: [],
+  settings: []
+});
 const pairOf = (who, whom) => who + '|' + whom;
 
 // The two ways a fact can be read once its people are blanks.
@@ -90,7 +101,8 @@ function think({ steps }, facts, ask = null) {
         if (!step || had.has(pairOf(a, c))) continue;
         for (const word of step.words.keys()) {
           const sure = now.sure * other.sure * trust(step, word);
-          if (sure > HOW.floor) wait.push({ who: a, word, whom: c, sure, from: [one, two], need: needOf(one, two, a, c) });
+          if (sure > HOW.floor)
+            wait.push({ who: a, word, whom: c, sure, from: [one, two], need: needOf(one, two, a, c) });
         }
       }
     }

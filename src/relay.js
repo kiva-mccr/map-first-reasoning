@@ -9,6 +9,7 @@ const RELAY = (() => {
   /*{{src/relay/save.js}}*/
   return {
     HOW,
+    READ_MOST,
     WORDS,
     newKinMap,
     think,

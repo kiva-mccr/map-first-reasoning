@@ -5,6 +5,8 @@ const MODELS = /*{{src/models.json}}*/;
 /* Everything the page knows about each model stands in models.json, so a new one is a new line there: what the browser
    downloads, "needs", the memory each form takes on the graphics card in GB as the library lists it, and "seconds", how
    long a request took on the laptop the time estimates start from.
+   "piece", if it has one: the model reads long requests in pieces of that many tokens. Windows resets a graphics card that
+   is busy with one piece of work for about two seconds, and a large model on an older card gets close to that.
    Each model comes in two forms. f16 is smaller and faster, but needs a graphics card that can count with half the usual
    digits. Older cards, such as NVIDIA's GTX 10 series, get f32. The two can word an answer differently, so what one
    wrote is never used for the other. */
