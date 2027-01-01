@@ -2,6 +2,10 @@
 
 One entry per version, newest first. The tests use fixed random numbers, so running them again on the same version gives the same results. The changes that came with a version stand below it. Entries above the newest version are waiting for the next one.
 
+## Lab only, 1 January 2027: the LLM copies, the map turns facts round
+
+Nothing on the page changed. `experiments/thinking/SHORT.md` has the rules and the numbers. The LLM writes each fact once, as the sentence says it, and the map learns the other way round and what goes together about one person. On 173 new questions of 4 to 10 steps that gives 42% right, against 45% with today's way, which is too close to call, for 60% less writing. Without that learning the copied facts give 32%. New check: `test/turning.mjs`.
+
 ## Version 2.21, 1 January 2027
 
 **A new setup, Relay.** The LLM reads a story into facts, and a map that starts from nothing learns to work out the answer from them. No rule of the other setups changed, and their map is never touched by it.
