@@ -28,7 +28,9 @@ const LUCK = {
   review: 8121, // whether easy to hard looks back at an easier puzzle
   reviewPick: 8122, // and which one
   dream: 77, // which puzzles are joined into a made-up one
-  coach: 4242 // the coach's choices
+  coach: 4242, // the coach's choices
+  story: 9001, // a family story of Relay
+  storyTest: 9002 // and one that no map learns from
 };
 /* A strength never leaves these bounds, so nothing is ever ruled out or certain. */
 const inBounds = strength => Math.min(SET.high, Math.max(SET.low, strength));
