@@ -74,3 +74,32 @@ Even with 400 stories the lead on these 70 questions would be 10 points, and luc
 - The page now has 500 practice stories, of which each map gets 400, and 84 new questions of 4 to 10 steps that nobody has looked at. Replies from the first run are kept.
 - The new questions decide, for each LLM by itself. The map wins if its lead over the best of the LLM's three ways is above zero in 95% of draws. If it is below zero in 95%, the LLM wins. Anything else is undecided, and is reported as that.
 - Long thinking on 27 questions is reported by itself and decides nothing.
+
+## The next run on the same computer, 1 January 2027
+
+By the rule above it is **undecided for all three LLMs that finished**. Share of the 84 new questions answered right, each map with 400 practice stories:
+
+| LLM | map | LLM alone, best short way | lead (95% of draws) |
+|---|---|---|---|
+| Qwen3 4B | 47% | 37% | 10 (-4 to 24) |
+| Qwen3.5 4B | 36% | 40% | -4 (-17 to 8) |
+| Nemotron 3 Nano 4B | 29% | 30% | -1 (-13 to 12) |
+
+**What may be claimed.** Not that the map reasons better than an LLM. With Qwen3 4B, and against its short answers only, the map did better in the lab and led by about as much here. Both sets of unseen questions together, 224: 48 against 36%, a lead of 12 (5 to 20). Putting them together was decided after seeing both, so it supports the lab's result but is no new test. With the other two LLMs there is no sign of a lead.
+
+**Long thinking**, on 21 questions of 4 to 10 steps:
+
+- Qwen3: 62% by thinking, 41% by the map, lead of the map -21 (-51 to 10). With the lab's 21 questions: 57 against 49%, undecided (-27 to 10). It takes about 100 seconds a question on that computer.
+- Qwen3.5: 33 against 49%, but 22 of its 27 answers in all were cut off at the limit of 3,000 tokens, so this says little.
+
+**How well each LLM reads decides how well its map does.** To see this, one map learned from 3,000 stories with their true facts and then answered all 154 long questions from what each LLM had read:
+
+| LLM that read | true facts found in practice stories | long questions right, by the map that learned from true facts | by the LLM's own maps |
+|---|---|---|---|
+| Qwen3 | 89% | 55% | 46% |
+| Qwen3.5 | 90% | 44% | 39% |
+| Nemotron | 83% | 34% | 31% |
+
+Swapping the practice stories between the LLMs changes a map's score by 1 to 4 points, swapping who read the question by 7 to 17. So Qwen3.5 reads the short practice stories as well as Qwen3, but the long ones less usefully. The long stories come without their true facts, so those could not be counted directly.
+
+**Gemma 4 E4B never started, and Nemotron's long thinking did not either.** Both gave "Could not find an implementation for GatherBlockQuantized". The downloaded builds are not broken. The page puts Gemma's word table in normal memory to spare the graphics card, and the browser runtime can read a table packed that way only on the card. Transformers.js 4.3.2 then repeats the first failure for every LLM opened later on the same page, which stopped Nemotron. Both were reproduced with small stand-ins: the table alone opens on the card and fails on the processor, and a model that opened before fails after it. Not fixed in the page: Gemma would need its table on the card as well, which is unlikely to fit in 6 GB, and long thinking decides nothing.
