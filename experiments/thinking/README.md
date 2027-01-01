@@ -18,7 +18,7 @@ Nothing in `map.mjs` knows what a mother is or which way left is. It starts with
 | `kin.mjs`, `space.mjs` | the two sets of puzzles, and which questions are left out |
 | `read.mjs`, `alone.mjs`, `as-facts.mjs` | the LLM reads; the LLM answers alone; the LLM answers from the map's facts |
 | `rank.mjs`, `score.mjs`, `check-facts.mjs` | the comparison, one map with its threads, how good the facts are |
-| `page/` | the comparison for four LLMs in one HTML file. `folder.mjs` keeps the LLMs as plain files in a folder the user picks, laid out as on Hugging Face, and works for any page: hand it to esbuild with `inject` |
+| `page/` | the comparison for four LLMs in one HTML file. `live.mjs` shows a map that practises and thinks while the LLM reads, only for watching. `folder.mjs` keeps the LLMs as plain files in a folder the user picks, laid out as on Hugging Face, and works for any page: hand it to esbuild with `inject` |
 
 ## The puzzles
 

@@ -15,8 +15,8 @@ const names = data => [...new Set(data.practice.map(p => p.answer))].sort();
 export function requests(data) {
   const examples = even(data.practice, p => p.hops, SIZE.examples / 2, 3).slice(0, SIZE.examples), words = names(data), out = [];
   for (const [part, list] of [['practice', data.practice], ['test', data.test]])
-    for (const p of list) for (const [now, before] of pieces(p.story, SIZE.piece)) out.push({ kind: 'read', part, p, say: read(now, true, before), most: 400 });
-  const ask = (how, shown, list) => list.forEach(p => out.push({ kind: how + shown, p, say: alone(p, words, examples.slice(0, shown), how !== 'word' && how), most: MOST[how], think: how === 'thinking' }));
+    for (const p of list) for (const [now, before] of pieces(p.story, SIZE.piece)) out.push({ kind: 'read', part, p, about: now, say: read(now, true, before), most: 400 });
+  const ask = (how, shown, list) => list.forEach(p => out.push({ kind: how + shown, p, about: p.question, say: alone(p, words, examples.slice(0, shown), how !== 'word' && how), most: MOST[how], think: how === 'thinking' }));
   for (const [how, shown] of ALONE) ask(how, shown, data.test);
   ask('thinking', 0, data.test.slice(0, SIZE.thinking));
   return out;

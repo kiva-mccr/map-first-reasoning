@@ -23,7 +23,7 @@ th,td{text-align:left;padding:10px 14px 10px 0;border-bottom:1px solid var(--lin
 td b{font:600 22px/1.2 Sora,system-ui,sans-serif;font-variant-numeric:tabular-nums}.m b{color:var(--map)}.l b{color:var(--llm)}
 td small{display:block;color:var(--soft);font-size:13px}.fast{margin-left:8px;color:var(--soft);font-size:14px;font-weight:400;font-variant-numeric:tabular-nums}label{display:flex;gap:8px;align-items:center}
 .two{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr))}
-.box{height:260px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px;border-left:3px solid var(--line);padding:0 12px}
+.two .box{height:380px}.two #reply{height:110px}.two #before{height:230px;display:block}#before li{padding-bottom:10px}h3{margin:0;font-size:14px;font-weight:500;color:var(--soft)}#q{white-space:pre-line}#thread{height:280px;overflow:auto;align-content:start}#thread .aside{opacity:.45}#thread .end{font-weight:600}.box{overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px;border-left:3px solid var(--line);padding:0 12px}
 ol{margin:0;padding:0;list-style:none;display:grid;gap:6px}ol .so{border-left:3px solid var(--map);padding-left:10px}ol .read{color:var(--soft);padding-left:13px}
 </style>
 </head>
@@ -38,6 +38,6 @@ ol{margin:0;padding:0;list-style:none;display:grid;gap:6px}ol .so{border-left:3p
 <section><h2>Right on questions of 4 to 10 steps, which neither side practised</h2>
 <div class="wide"><table><thead><tr><th>LLM</th><th>Map, with its facts</th><th>LLM alone, best way</th><th>The map's lead</th><th>So far</th></tr></thead><tbody id="rows"></tbody></table></div>
 <p class="soft">The lead comes with the range luck could give it. Only a range that stays above zero is a win. A small lead between two LLMs may be luck too.</p></section>
-<div class="two"><section><h2 id="nowhead">What the LLM gets</h2><div class="box" id="story" tabindex="0"></div></section><section><h2>What it writes <span id="fast" class="fast"></span></h2><div class="box" id="reply" tabindex="0"></div></section></div>
-<section><h2>Watch the map think</h2><div class="row"><select id="who" aria-label="LLM that read the story"></select><button id="other">Another question</button></div><p id="q" class="soft">This opens as soon as one LLM has read all the stories.</p><ol id="thread"></ol></section>
+<div class="two"><section><h2 id="nowhead">What the LLM gets</h2><div class="box" id="story" tabindex="0"></div></section><section><h2>What it writes <span id="fast" class="fast"></span></h2><div class="box" id="reply" tabindex="0"></div><h3>Before that</h3><ol class="box" id="before" tabindex="0"></ol></section></div>
+<section><h2>Watch the map think</h2><div class="row"><select id="who" aria-label="What to watch"><option value="">Live</option></select><button id="other" hidden>Another question</button></div><p id="q" class="soft">This starts as soon as the LLM has read a story.</p><ol id="thread" tabindex="0"></ol></section>
 </main><script type="application/json" id="data">/*DATA*/</script><script type="module">/*APP*/</script></body></html>

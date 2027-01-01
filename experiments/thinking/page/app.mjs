@@ -1,6 +1,7 @@
 // The page: draws what the queue does, keeps every reply in the browser, and saves the results as a file.
 import { thread } from '../map.mjs';
 import { canPick, folderName, ready, recall, pick } from './folder.mjs';
+import { liveMap } from './live.mjs';
 import { LLMS, open } from './llms.mjs';
 import { left, requests, result, run, speed } from './queue.mjs';
 
@@ -46,23 +47,42 @@ const host = {
   state, open: llm => open(llm, (part, text) => { $('state').textContent = `Getting ${llm.name} ready: ${Math.round(100 * part)}% ${text ?? ''}`; }), stopped: () => stop, kept,
   keep: (llm, i, reply, wrote) => store('readwrite', s => { s.put({ ...wrote }, `${VERSION}/${llm.id}/wrote`); return s.put(reply, place(llm, i)); }),
   wrote: llm => store('readonly', s => s.get(`${VERSION}/${llm.id}/wrote`)),
-  live(text, fast) { $('reply').textContent = text; $('fast').textContent = perSecond(fast); },
-  now(llm, r) { if (!r) return; state[llm.id].doing = NAMES[r.kind]; $('state').textContent = `${llm.name} is ${NAMES[r.kind]}.`; $('story').textContent = r.say.at(-1).content; $('reply').textContent = ''; },
-  done(llm, r, reply) { $('reply').textContent = reply; const n = counts(llm); if (n % 5 === 0 || n === list.length) row(llm); if (n % 25 === 0 || n === list.length) setTimeout(() => news(llm)); total(); },
+  live(text, fast) { const box = $('reply'), low = box.scrollHeight - box.scrollTop - box.clientHeight < 30; box.textContent = text; if (low) box.scrollTop = box.scrollHeight; $('fast').textContent = perSecond(fast); },
+  now(llm, r) { if (!r) return; state[llm.id].doing = NAMES[r.kind]; $('state').textContent = `${llm.name} is ${NAMES[r.kind]}.`; $('story').textContent = r.say.at(-1).content; $('reply').textContent = ''; if (r.kind !== 'read') see(llm, r.p); },
+  done(llm, r, reply) { $('reply').textContent = reply; remember(r, reply); if (r.kind === 'read') see(llm, r.p); const n = counts(llm); if (n % 5 === 0 || n === list.length) row(llm); if (n % 25 === 0 || n === list.length) setTimeout(() => news(llm)); total(); },
   failed(llm, why) { $('state').textContent = `${llm.name} can't run here and is left out: ${why}`; row(llm); total(); },
 };
 
+/* What was written before stays below, newest first. Scrolled down, it stays where it is. */
+function remember(r, reply) {
+  const about = document.createElement('p'), said = document.createElement('p'), one = document.createElement('li');
+  about.className = 'soft'; about.textContent = r.about; said.textContent = reply; one.append(about, said);
+  $('before').prepend(one);
+  while ($('before').children.length > 40) $('before').lastChild.remove();
+}
+const item = (text, kind) => { const li = document.createElement('li'); li.className = kind; li.textContent = text; return li; };
+let view = null;
+const see = liveMap({ list, state, draw: v => { view = v; drawLive(); } });
+/* The newest thought is on top. Once there is an answer, the thoughts it does not rest on step back. */
+function drawLive() {
+  if ($('who').value || !view) return;
+  const { llm, p, practised, of, lines, end } = view;
+  $('q').textContent = `${p.question}\nThe map has practised on ${practised} of ${of} stories that ${llm} read.`;
+  const out = lines.map(l => item(l.text, (l.read ? 'read' : 'so') + (end?.answer && !l.used ? ' aside' : ''))).reverse();
+  if (end) out.unshift(item(end.answer ? `The map says ${end.answer}. ${end.right ? 'That is right.' : `The right answer is ${p.answer}.`}` : `The map finds no answer. The right answer is ${p.answer}.`, 'end'));
+  $('thread').replaceChildren(...out);
+}
 function watch() {
   const can = LLMS.filter(l => results[l.id]?.map), who = $('who');
-  if (who.children.length !== can.length) { const was = who.value; who.replaceChildren(...can.map(l => new Option(l.name, l.id))); if (was) who.value = was; }
-  if (can.length && !$('thread').children.length) show();
+  if (who.children.length !== can.length + 1) { const was = who.value; who.replaceChildren(new Option('Live', ''), ...can.map(l => new Option(`Test with ${l.name}`, l.id))); who.value = was; }
 }
 function show() {
+  $('other').hidden = !$('who').value;
+  if (!$('who').value) return drawLive();
   const t = results[$('who').value]?.map.threads; if (!t) return;
   const { p, r } = t[turn % t.length];
   $('q').textContent = `${p.story}\n\n${p.question} The right answer is ${p.answer}. ${r.answer ? `The map says ${r.answer}.` : 'The map finds no answer.'}`;
-  $('q').style.whiteSpace = 'pre-line';
-  $('thread').replaceChildren(...thread(r).map(x => { const li = document.createElement('li'); li.className = x.startsWith('So ') ? 'so' : 'read'; li.textContent = x; return li; }));
+  $('thread').replaceChildren(...thread(r).map(x => item(x, x.startsWith('So ') ? 'so' : 'read')));
 }
 
 function drawFolder() {
