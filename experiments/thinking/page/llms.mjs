@@ -2,6 +2,7 @@
 // WebLLM has ready builds of the two Qwens, also for chips without 16-bit numbers. The other two only exist for Transformers.js.
 import { CreateMLCEngine } from '@mlc-ai/web-llm';
 import { AutoModelForCausalLM, AutoTokenizer, env, TextStreamer } from '@huggingface/transformers';
+import { watched } from './card.mjs';
 import { patient } from './folder.mjs';
 env.allowLocalModels = false;
 env.fetch = patient;
@@ -20,9 +21,17 @@ const chip = async () => {
 
 /* ask(messages, most, think, saw) gives the whole reply. While it is written, saw(text so far, tokens so far) is called for every token. */
 export async function open(llm, note) {
+  const engine = await watched(() => load(llm, note));
+  return { ask: (...what) => watched(() => engine.ask(...what)), close: () => engine.close() };
+}
+/* Long prompts go to the card in pieces of this many tokens. WebLLM takes 1,024 at once, which can keep an older card busy for
+   longer than the two seconds Windows allows before it resets it. */
+const PIECE = 128;
+async function load(llm, note) {
   const small = await chip();
   if (llm.web) {
     const engine = await CreateMLCEngine(`${llm.web}-q4f${small ? 16 : 32}_1-MLC`, { initProgressCallback: p => note(p.progress, p.text) });
+    for (const p of engine.loadedModelIdToPipeline?.values() ?? []) if (p.prefillChunkSize > PIECE) p.prefillChunkSize = PIECE;
     return {
       async ask(messages, most, think, saw) {
         await engine.resetChat();
