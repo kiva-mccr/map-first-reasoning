@@ -61,7 +61,7 @@ The 3D map takes Relay's picture as it is (`instead` in `views/3d/join.js`).
 | The folder that keeps the LLMs, shared with other pages | `src/llm-folder.js`; its line on the page, `src/ui/llms.js` |
 | The menus and the presets of 1.7 and 2.1 | `src/ui/switches.js`, `src/page.html` |
 | The named setups, such as Lifeline | `src/setups.js` |
-| Relay: its map, stories and reading | `src/relay.js`, `src/relay/`; its runs, `src/ui/relay.js`; what it draws, `src/ui/relay-view.js` |
+| Relay: its map, stories and reading | `src/relay.js`, `src/relay/`; its runs, `src/ui/relay.js`; its test, `src/ui/relay-test.js`; what it draws, `src/ui/relay-view.js` |
 | Running, drawing and controls of the page | `src/ui/` |
 | The 3D map | `views/`, explained in [views/README.md](../views/README.md) |
 | The queue: running, showing, plans | `src/queue/` |

@@ -57,6 +57,13 @@ const relay = (() => {
     return shuffled(file.practice, map.seed, 0)[n];
   }
   const fresh = () => show(nextStory());
+  /* The same question from the start. What the map has learned from once, it never learns from again. */
+  const again = () => {
+    const { p, learned } = view;
+    show(p);
+    view.learned = learned;
+  };
+  const finished = () => !view || view.done || view.learned || view.p.held;
 
   /* ----- work that gives the page a turn every few milliseconds ----- */
   async function inTurns(work) {
@@ -205,7 +212,7 @@ const relay = (() => {
     try {
       await stayAwake(async () => {
         for (let n = 0; n < enough; n++) {
-          const p = n || !view || view.done || view.p.held ? nextStory() : view.p;
+          const p = n || finished() ? nextStory() : view.p;
           if (!p) {
             say(allDone());
             break;
@@ -239,7 +246,7 @@ const relay = (() => {
     quick = true;
     try {
       for (let n = 0; n < enough; n++) {
-        if (n || !view || view.done || view.p.held) fresh();
+        if (n || finished()) fresh();
         if (!view) {
           say(allDone());
           break;
@@ -266,48 +273,7 @@ const relay = (() => {
   }
   const many = (ask, enough) => (ask ? runReading(ask, enough) : runFastly(enough));
 
-  /* ----- the test: longer questions, which no map learns from ----- */
-  async function test(ask) {
-    const list = tests();
-    const got = [];
-    $('testbar').style.visibility = 'visible';
-    try {
-      for (const [i, p] of list.entries()) {
-        $('testfill').style.width = (100 * i) / list.length + '%';
-        $('testsum').textContent = `Question ${i + 1} of ${list.length}, with ${p.hops} steps.`;
-        const facts = await readFacts(ask, p, () => draw());
-        const r = RELAY.think(map, facts, p.ask);
-        got.push({ id: p.id, hops: p.hops, sure: r.sure, said: !!r.answer, right: r.answer === p.answer });
-        await nextTurn();
-        if (!alive()) throw new Stopped();
-      }
-    } catch (e) {
-      if (e instanceof Stopped)
-        $('testsum').textContent = ask
-          ? 'Stopped. Start again and it picks up from what the LLM has already read.'
-          : 'Stopped.';
-      throw e;
-    } finally {
-      $('testbar').style.visibility = 'hidden';
-    }
-    level.long = got;
-    tested = { seen: map.seen, set: set().name, reader: using() ?? 'none', rows: byLength(got) };
-    await store.put('log', {
-      type: 'relay test',
-      at: new Date().toISOString(),
-      map: map.seed,
-      ...settings(),
-      ...tested
-    });
-    if (view?.p.held && view.r) view.share = shareFor(view.p);
-  }
-  const byLength = got =>
-    [...new Set(got.map(g => g.hops))]
-      .sort((a, b) => a - b)
-      .map(hops => {
-        const mine = got.filter(g => g.hops === hops);
-        return { hops, n: mine.length, right: mine.filter(g => g.right).length };
-      });
+  /*{{src/ui/relay-test.js}}*/
 
   /* ----- keeping it ----- */
   let savedLast = 0;
@@ -352,22 +318,29 @@ const relay = (() => {
     try {
       const stories = await store.get('state', 'relay-stories');
       if (stories) file = RELAY.readStories(stories);
-      const kept = await store.get('state', 'relay');
+    } catch (e) {
+      console.warn(e);
+    }
+    let kept = null;
+    try {
+      kept = await store.get('state', 'relay');
       if (kept) {
         RELAY.HOW.check = kept.doubt !== false;
         RELAY.HOW.hide = kept.hide !== false;
+        $('kindoubt').value = RELAY.HOW.check ? 'on' : 'off';
+        $('kinhide').value = RELAY.HOW.hide ? 'on' : 'off';
         take(RELAY.loadKinMap(kept.map));
         chosen = kept.chosen === 'file' && file ? 'file' : 'own';
         if (kept.model === 'none' || MODELS.some(m => m.id === kept.model)) model = kept.model;
         level.long = Array.isArray(kept.long) ? kept.long : [];
         tested = kept.tested ?? null;
       }
-      opened = true;
-      if (kept?.on) enter();
     } catch (e) {
-      opened = true;
       console.warn(e);
+      if (kept) await store.put('state', kept, 'relay-damaged'); // the next save would write over it
     }
+    opened = true;
+    if (kept?.on) enter();
   }
   function enter() {
     if (relayIsOn) return;
@@ -383,8 +356,7 @@ const relay = (() => {
     relayIsOn = false;
     picked = null;
     $('model').value = left;
-    dress();
-    modelNote();
+    changedModel();
   }
   function changedModel() {
     trouble('');
@@ -441,7 +413,7 @@ const relay = (() => {
         return;
       }
       model = $('model').value;
-      if (view && !view.done) show(view.p); // what was read so far came from the other one
+      if (view && !view.done) again(); // what was read so far came from the other one
       changedModel();
       keep();
       draw();
@@ -506,7 +478,7 @@ const relay = (() => {
       const { long } = level;
       take(map);
       level.long = long;
-      if (view && !view.done) show(view.p);
+      if (view && !view.done) again();
       keep();
       showSetup();
       draw();

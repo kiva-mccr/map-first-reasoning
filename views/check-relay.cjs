@@ -9,14 +9,6 @@ const { launch, url } = require('./browser.cjs');
 function reader() {
   if (window.llmFolder) window.llmFolder.ready = async () => {};
   window.__asked = [];
-  const back = {
-    father: 'son',
-    mother: 'son',
-    husband: 'wife',
-    wife: 'husband',
-    brother: 'brother',
-    sister: 'brother'
-  };
   window.makeEngine = async id => ({
     loadedModelIdToPipeline: new Map(),
     unload: async () => {},
@@ -25,9 +17,11 @@ function reader() {
         create: async q => {
           const text = q.messages.at(-1).content.split('this next part only:\n').at(-1);
           window.__asked.push({ id, text, rule: !!q.response_format });
-          const facts = [...text.matchAll(/([A-Z][a-z]+)'s (\w+) ([A-Z][a-z]+)/g)].map(
-            ([, a, w, b]) => `${a}'s ${w} is ${b}; ${b}'s ${back[w] ?? 'friend'} is ${a}`
-          );
+          // it knows the page's stories, and tells what this part says about the people in it
+          const from = window.__stories.find(p => p.story.includes(text));
+          const facts = (from?.facts ?? [])
+            .filter(([a, , b]) => text.includes(a) && text.includes(b))
+            .map(([a, w, b]) => `${b}'s ${w} is ${a}`);
           const words = facts.join('\n') || 'Nothing.';
           return (async function* () {
             for (const part of words.match(/.{1,12}/gs)) {
@@ -177,6 +171,13 @@ const PLAN = {
   await p.selectOption('#kindoubt', 'off');
   assert.equal((await now()).setup, 'own mix');
   assert.match(await p.textContent('#setupnote'), /Relay, but with “Doubts facts that don’t fit the others” changed/);
+  await p.waitForTimeout(300);
+  await p.reload();
+  await open();
+  assert.equal(await p.inputValue('#kindoubt'), 'off', 'a switch still shows how it is after a reload');
+  await p.evaluate(() => {
+    document.getElementById('switches').open = true;
+  });
   await p.selectOption('#kindoubt', 'on');
   assert.equal((await now()).setup, 'Relay');
 
@@ -241,6 +242,15 @@ const PLAN = {
   assert.ok(await p.isVisible('#kinpuzzle'));
 
   /* With an LLM, here a stand-in: it gets three sentences at a time, and its words show while they come. */
+  const { read } = await import('../parts.mjs');
+  const R = new Function(`${read('src/engine.js')}${read('src/relay.js')}return RELAY;`)();
+  const seed = await p.evaluate(() => window.__state().relay.map.seed);
+  await p.evaluate(
+    list => {
+      window.__stories = list;
+    },
+    [...Array.from({ length: 600 }, (_, n) => R.practiceStory(seed, n)), ...R.testStories()]
+  );
   await p.evaluate(reader);
   await p.selectOption('#model', 'Qwen3-4B');
   await p.evaluate(() => {
@@ -256,6 +266,21 @@ const PLAN = {
   await p.waitForFunction(n => window.__state().relay.map.seen >= n + 4, was, { timeout: 60000 });
   await p.click('#keep');
   await idle();
+  /* Stopped while a thought plays: that question was learned from, and the next run takes another. */
+  await p.click('#keep');
+  await p.waitForFunction(() => {
+    const { view } = window.__state().relay;
+    return view?.learned && !view.done && view.lines.length > 0;
+  });
+  assert.ok(await p.isDisabled('#kindoubt'), 'no switch changes during a run');
+  await p.click('#keep');
+  await idle();
+  await p.click('#all');
+  await p.waitForFunction(n => window.__state().relay.map.seen >= n + 7, was, { timeout: 60000 });
+  await p.click('#all');
+  await idle();
+  const ids = (await now()).solved;
+  assert.equal(new Set(ids).size, ids.length, 'no question is learned from twice');
   const asked = await p.evaluate(() => window.__asked);
   assert.ok(asked.length >= 4);
   assert.ok(asked.every(a => /^Qwen3-4B-q4f/.test(a.id) && !a.rule && a.text.length < 600));

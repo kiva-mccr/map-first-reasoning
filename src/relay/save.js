@@ -54,7 +54,8 @@ function loadKinMap(file) {
 /* A set of stories: { format: 'relay-stories', name, practice, test }. Stories may come with facts an LLM read before. */
 function readStories(file) {
   const d = typeof file === 'string' ? JSON.parse(file) : file;
-  const fine = p => aSolved({ facts: [], ...p }) && text(p.story, 5000) && text(p.question, 500) && whole(p.hops);
+  const fine = p =>
+    aSolved({ ...p, facts: p?.facts ?? [] }) && text(p.story, 5000) && text(p.question, 500) && whole(p.hops);
   if (
     d?.format !== 'relay-stories' ||
     !text(d.name) ||

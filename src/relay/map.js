@@ -30,7 +30,8 @@ const pairOf = (who, whom) => who + '|' + whom;
 // The two ways a fact can be read once its people are blanks.
 const sideOf = (fact, a) => (fact.who === a ? '>' : '<') + fact.word;
 // A step is found by what it needs: two facts that meet in the middle, seen from the one the conclusion is about.
-const needOf = (one, two, a, c) => sideOf(one, a) + ' ' + (two.whom === c ? '>' : '<') + two.word;
+// a tab between the two, because an LLM's word may be two ("little brother")
+const needOf = (one, two, a, c) => sideOf(one, a) + '\t' + (two.whom === c ? '>' : '<') + two.word;
 const trust = (step, word) => (step.words.get(word) ?? 0) / (step.tries + HOW.doubt);
 
 function teach(steps, need, word, weight) {
@@ -183,7 +184,7 @@ function drawLinks({ steps }) {
     if (from !== to && DRAWN.has(from) && DRAWN.has(to)) sums[from + '>' + to] = (sums[from + '>' + to] ?? 0) + n;
   };
   for (const [need, step] of steps) {
-    const [one, two] = need.split(' ').map(s => s.slice(1));
+    const [one, two] = need.split('\t').map(s => s.slice(1));
     for (const [word, n] of step.words)
       if (trust(step, word) > 0.2) {
         add(one, word, n);
@@ -204,7 +205,7 @@ function rulesFor({ steps }, word, most = 8) {
   for (const [need, step] of steps) {
     const n = step.words.get(word) ?? 0;
     if (n < 0.5) continue;
-    const [one, two] = need.split(' ');
+    const [one, two] = need.split('\t');
     const first = one[0] === '>' ? `A is the ${one.slice(1)} of B` : `B is the ${one.slice(1)} of A`;
     const then = two[0] === '>' ? `B is the ${two.slice(1)} of C` : `C is the ${two.slice(1)} of B`;
     out.push({ says: `${first}, and ${then}`, trust: trust(step, word), n });

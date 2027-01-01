@@ -375,6 +375,7 @@ function buttons() {
   for (const id of ['puzzle', 'reset', 'load', 'model', 'preset', ...Object.keys(SWITCH)])
     $(id).disabled = !!running || loading || unused(id);
   $('quiet').disabled = !!using(); // a model makes its own mistakes
+  for (const id of ['kindoubt', 'kinhide']) $(id).disabled = !relayOn() || !!running || loading;
   if (relayOn()) relay.buttons();
   $('loadmodel').hidden = !using() || (ready() && !loading);
   $('loadmodel').disabled = !canLoad || !!running || loading;

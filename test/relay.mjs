@@ -75,5 +75,24 @@ for (const p of held) assert.deepEqual(R.think(again, p.facts, p.ask).sure, R.th
 assert.deepEqual([again.seen, again.at, again.solved], [map.seen, map.at, map.solved]);
 for (const wrong of ['{}', '{"format":"relay-stories","practice":[{"story":1}],"test":[]}'])
   assert.throws(() => R.readStories(wrong), Error);
+/* Stories without facts stay readable after they were kept and opened again. */
+const bare = { format: 'relay-stories', name: 'Bare', practice: [stories[0]], test: [held[0]] };
+bare.practice = bare.practice.map(({ facts, ...p }) => p);
+const once = R.readStories(bare);
+assert.deepEqual(R.readStories({ format: 'relay-stories', ...once }), once);
+/* A word an LLM made of two stays whole. */
+const two = R.practise(
+  Array.from({ length: 4 }, (_, i) => ({
+    id: `t${i}`,
+    hops: 2,
+    ask: ['A', 'C'],
+    answer: 'uncle',
+    facts: [
+      ['B', 'mother', 'C'],
+      ['A', 'little brother', 'B']
+    ]
+  }))
+);
+assert.ok(R.rulesFor({ steps: two }, 'uncle').some(r => r.says.includes('little brother of')));
 assert.throws(() => R.loadKinMap({ format: 'relay-map', solved: 5 }), Error);
 console.log(`PASS Relay: ${Math.round(good['true true'] * 100)}% right on longer questions, as in the experiment`);

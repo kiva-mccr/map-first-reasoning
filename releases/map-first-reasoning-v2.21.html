@@ -37286,7 +37286,8 @@ const pairOf = (who, whom) => who + '|' + whom;
 // The two ways a fact can be read once its people are blanks.
 const sideOf = (fact, a) => (fact.who === a ? '>' : '<') + fact.word;
 // A step is found by what it needs: two facts that meet in the middle, seen from the one the conclusion is about.
-const needOf = (one, two, a, c) => sideOf(one, a) + ' ' + (two.whom === c ? '>' : '<') + two.word;
+// a tab between the two, because an LLM's word may be two ("little brother")
+const needOf = (one, two, a, c) => sideOf(one, a) + '\t' + (two.whom === c ? '>' : '<') + two.word;
 const trust = (step, word) => (step.words.get(word) ?? 0) / (step.tries + HOW.doubt);
 
 function teach(steps, need, word, weight) {
@@ -37439,7 +37440,7 @@ function drawLinks({ steps }) {
     if (from !== to && DRAWN.has(from) && DRAWN.has(to)) sums[from + '>' + to] = (sums[from + '>' + to] ?? 0) + n;
   };
   for (const [need, step] of steps) {
-    const [one, two] = need.split(' ').map(s => s.slice(1));
+    const [one, two] = need.split('\t').map(s => s.slice(1));
     for (const [word, n] of step.words)
       if (trust(step, word) > 0.2) {
         add(one, word, n);
@@ -37460,7 +37461,7 @@ function rulesFor({ steps }, word, most = 8) {
   for (const [need, step] of steps) {
     const n = step.words.get(word) ?? 0;
     if (n < 0.5) continue;
-    const [one, two] = need.split(' ');
+    const [one, two] = need.split('\t');
     const first = one[0] === '>' ? `A is the ${one.slice(1)} of B` : `B is the ${one.slice(1)} of A`;
     const then = two[0] === '>' ? `B is the ${two.slice(1)} of C` : `C is the ${two.slice(1)} of B`;
     out.push({ says: `${first}, and ${then}`, trust: trust(step, word), n });
@@ -37888,7 +37889,8 @@ function loadKinMap(file) {
 /* A set of stories: { format: 'relay-stories', name, practice, test }. Stories may come with facts an LLM read before. */
 function readStories(file) {
   const d = typeof file === 'string' ? JSON.parse(file) : file;
-  const fine = p => aSolved({ facts: [], ...p }) && text(p.story, 5000) && text(p.question, 500) && whole(p.hops);
+  const fine = p =>
+    aSolved({ ...p, facts: p?.facts ?? [] }) && text(p.story, 5000) && text(p.question, 500) && whole(p.hops);
   if (
     d?.format !== 'relay-stories' ||
     !text(d.name) ||
@@ -42476,6 +42478,7 @@ function buttons() {
   for (const id of ['puzzle', 'reset', 'load', 'model', 'preset', ...Object.keys(SWITCH)])
     $(id).disabled = !!running || loading || unused(id);
   $('quiet').disabled = !!using(); // a model makes its own mistakes
+  for (const id of ['kindoubt', 'kinhide']) $(id).disabled = !relayOn() || !!running || loading;
   if (relayOn()) relay.buttons();
   $('loadmodel').hidden = !using() || (ready() && !loading);
   $('loadmodel').disabled = !canLoad || !!running || loading;
@@ -44686,6 +44689,13 @@ function drawAll() {
     return shuffled(file.practice, map.seed, 0)[n];
   }
   const fresh = () => show(nextStory());
+  /* The same question from the start. What the map has learned from once, it never learns from again. */
+  const again = () => {
+    const { p, learned } = view;
+    show(p);
+    view.learned = learned;
+  };
+  const finished = () => !view || view.done || view.learned || view.p.held;
 
   /* ----- work that gives the page a turn every few milliseconds ----- */
   async function inTurns(work) {
@@ -44834,7 +44844,7 @@ function drawAll() {
     try {
       await stayAwake(async () => {
         for (let n = 0; n < enough; n++) {
-          const p = n || !view || view.done || view.p.held ? nextStory() : view.p;
+          const p = n || finished() ? nextStory() : view.p;
           if (!p) {
             say(allDone());
             break;
@@ -44868,7 +44878,7 @@ function drawAll() {
     quick = true;
     try {
       for (let n = 0; n < enough; n++) {
-        if (n || !view || view.done || view.p.held) fresh();
+        if (n || finished()) fresh();
         if (!view) {
           say(allDone());
           break;
@@ -44896,47 +44906,42 @@ function drawAll() {
   const many = (ask, enough) => (ask ? runReading(ask, enough) : runFastly(enough));
 
   /* ----- the test: longer questions, which no map learns from ----- */
-  async function test(ask) {
-    const list = tests();
-    const got = [];
-    $('testbar').style.visibility = 'visible';
-    try {
-      for (const [i, p] of list.entries()) {
-        $('testfill').style.width = (100 * i) / list.length + '%';
-        $('testsum').textContent = `Question ${i + 1} of ${list.length}, with ${p.hops} steps.`;
-        const facts = await readFacts(ask, p, () => draw());
-        const r = RELAY.think(map, facts, p.ask);
-        got.push({ id: p.id, hops: p.hops, sure: r.sure, said: !!r.answer, right: r.answer === p.answer });
-        await nextTurn();
-        if (!alive()) throw new Stopped();
-      }
-    } catch (e) {
-      if (e instanceof Stopped)
-        $('testsum').textContent = ask
-          ? 'Stopped. Start again and it picks up from what the LLM has already read.'
-          : 'Stopped.';
-      throw e;
-    } finally {
-      $('testbar').style.visibility = 'hidden';
+async function test(ask) {
+  const list = tests();
+  const got = [];
+  $('testbar').style.visibility = 'visible';
+  try {
+    for (const [i, p] of list.entries()) {
+      $('testfill').style.width = (100 * i) / list.length + '%';
+      $('testsum').textContent = `Question ${i + 1} of ${list.length}, with ${p.hops} steps.`;
+      const facts = await readFacts(ask, p, () => draw());
+      const r = RELAY.think(map, facts, p.ask);
+      got.push({ id: p.id, hops: p.hops, sure: r.sure, said: !!r.answer, right: r.answer === p.answer });
+      await nextTurn();
+      if (!alive()) throw new Stopped();
     }
-    level.long = got;
-    tested = { seen: map.seen, set: set().name, reader: using() ?? 'none', rows: byLength(got) };
-    await store.put('log', {
-      type: 'relay test',
-      at: new Date().toISOString(),
-      map: map.seed,
-      ...settings(),
-      ...tested
-    });
-    if (view?.p.held && view.r) view.share = shareFor(view.p);
+  } catch (e) {
+    if (e instanceof Stopped)
+      $('testsum').textContent = ask
+        ? 'Stopped. Start again and it picks up from what the LLM has already read.'
+        : 'Stopped.';
+    throw e;
+  } finally {
+    $('testbar').style.visibility = 'hidden';
   }
-  const byLength = got =>
-    [...new Set(got.map(g => g.hops))]
-      .sort((a, b) => a - b)
-      .map(hops => {
-        const mine = got.filter(g => g.hops === hops);
-        return { hops, n: mine.length, right: mine.filter(g => g.right).length };
-      });
+  level.long = got;
+  tested = { seen: map.seen, set: set().name, reader: using() ?? 'none', rows: byLength(got) };
+  await store.put('log', { type: 'relay test', at: new Date().toISOString(), map: map.seed, ...settings(), ...tested });
+  if (view?.p.held && view.r) view.share = shareFor(view.p);
+}
+const byLength = got =>
+  [...new Set(got.map(g => g.hops))]
+    .sort((a, b) => a - b)
+    .map(hops => {
+      const mine = got.filter(g => g.hops === hops);
+      return { hops, n: mine.length, right: mine.filter(g => g.right).length };
+    });
+
 
   /* ----- keeping it ----- */
   let savedLast = 0;
@@ -44981,22 +44986,29 @@ function drawAll() {
     try {
       const stories = await store.get('state', 'relay-stories');
       if (stories) file = RELAY.readStories(stories);
-      const kept = await store.get('state', 'relay');
+    } catch (e) {
+      console.warn(e);
+    }
+    let kept = null;
+    try {
+      kept = await store.get('state', 'relay');
       if (kept) {
         RELAY.HOW.check = kept.doubt !== false;
         RELAY.HOW.hide = kept.hide !== false;
+        $('kindoubt').value = RELAY.HOW.check ? 'on' : 'off';
+        $('kinhide').value = RELAY.HOW.hide ? 'on' : 'off';
         take(RELAY.loadKinMap(kept.map));
         chosen = kept.chosen === 'file' && file ? 'file' : 'own';
         if (kept.model === 'none' || MODELS.some(m => m.id === kept.model)) model = kept.model;
         level.long = Array.isArray(kept.long) ? kept.long : [];
         tested = kept.tested ?? null;
       }
-      opened = true;
-      if (kept?.on) enter();
     } catch (e) {
-      opened = true;
       console.warn(e);
+      if (kept) await store.put('state', kept, 'relay-damaged'); // the next save would write over it
     }
+    opened = true;
+    if (kept?.on) enter();
   }
   function enter() {
     if (relayIsOn) return;
@@ -45012,8 +45024,7 @@ function drawAll() {
     relayIsOn = false;
     picked = null;
     $('model').value = left;
-    dress();
-    modelNote();
+    changedModel();
   }
   function changedModel() {
     trouble('');
@@ -45070,7 +45081,7 @@ function drawAll() {
         return;
       }
       model = $('model').value;
-      if (view && !view.done) show(view.p); // what was read so far came from the other one
+      if (view && !view.done) again(); // what was read so far came from the other one
       changedModel();
       keep();
       draw();
@@ -45135,7 +45146,7 @@ function drawAll() {
       const { long } = level;
       take(map);
       level.long = long;
-      if (view && !view.done) show(view.p);
+      if (view && !view.done) again();
       keep();
       showSetup();
       draw();
