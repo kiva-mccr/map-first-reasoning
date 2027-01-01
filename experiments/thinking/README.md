@@ -52,4 +52,5 @@ The map wins by the rule above. Right answers on 180 questions that nobody had l
 - The lead is smaller than in tuning (54 against 36%), as it should be on questions nothing was tuned on. The lower end of the range is near zero, so the size of the lead is uncertain.
 - The map does not fall off with length: 47% at 10 steps, 58% at 4.
 - **The thinking makes the difference, not only the facts.** Given the same facts as the map and 16 examples in facts, the LLM gets 36% step by step, 13 points behind (3 to 22).
-- It says nothing yet about the LLM's long thinking mode, about other LLMs, or about stories that are not about families.
+- **The LLM's long thinking is about level with the map.** On 27 of the questions it gets 52% on 4 to 10 steps (21 questions) and the map 56%, a lead of 4 points that could be anything from -16 to 24. On 2 and 3 steps it is well ahead, 83 against 46% (6 questions). It writes about 1,600 tokens a question, the reading for the map about 100. Nine of the 27 were cut off at 3,000 tokens, so with more room it may do better.
+- So the claim that holds is narrow: with a small LLM and little writing, the map gets more right than the LLM alone. Whether it reasons better than long thinking is open. Other LLMs, and stories that are not about families, have not been tried.
