@@ -9,43 +9,55 @@ export const SIZE = { maps: 8, share: 0.8, examples: 16, thinking: 27, piece: 3 
 export const PRACTISED = 3;
 export const ALONE = [['word', 16], ['steps', 16], ['steps', 0]];
 // Seconds a request may take, until there is something to go by.
-const GUESS = { read: 6, word16: 10, steps16: 15, steps0: 9, thinking0: 120 };
+const GUESS = { read: 13, word16: 19, steps16: 23, steps0: 13, thinking0: 150 };
 
 const names = data => [...new Set(data.practice.map(p => p.answer))].sort();
-/* Every request of one LLM, in the order they are made. Long thinking comes last, after all LLMs have done the rest. */
+/* Every request of one LLM, in the order they are made, except that long thinking comes last, after all LLMs have done the rest.
+   Replies are kept by their place in this list, so anything new goes at the end. */
 export function requests(data) {
   const examples = even(data.practice, p => p.hops, SIZE.examples / 2, 3).slice(0, SIZE.examples), words = names(data), out = [];
-  for (const [part, list] of [['practice', data.practice], ['test', data.test]])
+  const reading = (part, list) => {
     for (const p of list) for (const [now, before] of pieces(p.story, SIZE.piece)) out.push({ kind: 'read', part, p, about: now, say: read(now, true, before), most: 400 });
+  };
+  reading('practice', data.practice);
+  reading('test', data.test);
   const ask = (how, shown, list) => list.forEach(p => out.push({ kind: how + shown, p, about: p.question, say: alone(p, words, examples.slice(0, shown), how !== 'word' && how), most: MOST[how], think: how === 'thinking' }));
   for (const [how, shown] of ALONE) ask(how, shown, data.test);
   ask('thinking', 0, data.test.slice(0, SIZE.thinking));
+  reading('practice', data.more.practice);
+  reading('test', data.more.test);
+  for (const [how, shown] of ALONE) ask(how, shown, data.more.test);
   return out;
 }
 
+const trained = new WeakMap(); // the maps and their answers stay the same once all is read, so they are made once
 /* What an LLM's replies so far come to. replies: one for each request, or undefined. */
 export function result(data, list, replies) {
-  const words = names(data), facts = new Map(), open = new Set(), by = {}, far = p => p.hops > PRACTISED;
+  const tests = [...data.test, ...data.more.test], words = names(data), facts = new Map(), open = new Set(), by = {}, far = p => p.hops > PRACTISED;
   list.forEach((r, i) => {
     if (r.kind !== 'read') { if (replies[i] !== undefined) (by[r.kind] ??= new Map()).set(r.p.id, +(wordIn(replies[i], words) === r.p.answer)); return; }
     if (replies[i] === undefined) open.add(r.p.id);
     facts.set(r.p.id, (facts.get(r.p.id) ?? '') + '\n' + (replies[i] ?? ''));
   });
   const withFacts = p => ({ ...p, facts: known(factsOf(facts.get(p.id)), p.story) }), ready = !open.size, out = { alone: {}, map: null };
-  const pc = (l, keep) => { const x = l.filter((_, i) => keep(data.test[i])); return x.length ? (100 * x.reduce((a, b) => a + b, 0)) / x.length : null; };
+  const pc = (l, keep) => { const x = l.filter((_, i) => keep(tests[i])); return x.length ? (100 * x.reduce((a, b) => a + b, 0)) / x.length : null; };
   for (const kind in by) {
-    const l = data.test.filter(p => by[kind].has(p.id)), right = l.map(p => by[kind].get(p.id)), only = l.filter(far).map(p => by[kind].get(p.id));
+    const l = tests.filter(p => by[kind].has(p.id)), right = l.map(p => by[kind].get(p.id)), only = l.filter(far).map(p => by[kind].get(p.id));
     out.alone[kind] = { done: l.length, never: only.length ? (100 * only.reduce((a, b) => a + b, 0)) / only.length : null, all: (100 * right.reduce((a, b) => a + b, 0)) / right.length };
   }
   if (!ready) return out;
-  const practice = data.practice.map(withFacts), test = data.test.map(withFacts), each = Math.round(practice.length * SIZE.share);
-  const maps = Array.from({ length: SIZE.maps }, (_, i) => practise(shuffled(practice, 101 + i).slice(0, each)));
-  const said = maps.map(m => test.map(p => think(m, p.facts, p.ask))), rows = said.map(l => l.map((r, i) => +(r.answer === test[i].answer))), mean = meanOf(rows);
+  const practice = [...data.practice, ...data.more.practice].map(withFacts), test = tests.map(withFacts), each = Math.round(practice.length * SIZE.share);
+  const makeMaps = () => Array.from({ length: SIZE.maps }, (_, i) => practise(shuffled(practice, 101 + i).slice(0, each)));
+  if (!trained.has(replies)) trained.set(replies, makeMaps().map(m => test.map(p => think(m, p.facts, p.ask))));
+  const said = trained.get(replies), rows = said.map(l => l.map((r, i) => +(r.answer === test[i].answer))), mean = meanOf(rows);
   out.map = { never: pc(mean, far), practised: pc(mean, p => !far(p)), single: rows.map(r => pc(r, far)), threads: test.map((p, i) => ({ p, r: said[0][i] })) };
-  const whole = Object.entries(out.alone).filter(([, a]) => a.done === data.test.length).sort((a, b) => b[1].never - a[1].never);
+  const whole = Object.entries(out.alone).filter(([, a]) => a.done === tests.length).sort((a, b) => b[1].never - a[1].never);
   if (whole.length === ALONE.length) {
-    const [kind, a] = whole[0];
-    out.best = { kind, never: a.never, lead: lead(mean.filter((_, i) => far(test[i])), test.filter(far).map(p => by[kind].get(p.id))) };
+    const against = (kind, l) => lead(l.map(i => mean[i]), l.map(i => by[kind].get(test[i].id)));
+    const all = [...test.keys()].filter(i => far(test[i])), fresh = all.filter(i => i >= data.test.length), [kind, a] = whole[0];
+    out.best = { kind, never: a.never, lead: against(kind, all) };
+    // The rule: on the new questions alone, against each of the LLM's three ways.
+    out.fresh = { map: pc(mean, p => data.more.test.some(t => t.id === p.id)), leads: Object.fromEntries(ALONE.map(([how, shown]) => [how + shown, against(how + shown, fresh)])) };
   }
   return out;
 }

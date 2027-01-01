@@ -8,7 +8,7 @@ import { PRACTISED } from './queue.mjs';
 
 export const PACE = { step: 900, whole: 14000, rest: 5000 };
 const AGAIN = 10; // new stories before the map practises again
-const MARKS = [25, 50, 100, 150, 200, 250]; // stories read at which its progress is measured
+const MARKS = [25, 50, 100, 150, 200, 250, 300, 400, 500]; // stories read at which its progress is measured
 
 /* The thoughts of an answer as lines. level says how often answers as sure as a thought were right. */
 export function linesOf(r, level) {
