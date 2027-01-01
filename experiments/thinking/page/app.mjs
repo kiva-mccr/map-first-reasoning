@@ -34,7 +34,7 @@ function row(llm) {
     r?.map ? `<b>${pc(r.map.never)}</b><small>${pc(r.map.practised)} on 2 and 3 steps</small>` : '–',
     first ? `<b>${pc(first[1].never)}</b><small>${WAYS[first[0]]}${b ? '' : ', still going'}</small>${long ? `<small>${pc(long.never)} with long thinking, on ${long.done} questions</small>` : ''}` : '–',
     b ? `<b>${b.lead.by > 0 ? '+' : ''}${Math.round(b.lead.by)}</b><small>${Math.round(b.lead.low)} to ${Math.round(b.lead.high)}</small>` : '–',
-    s?.failed ? `Left out<small></small>` : `${Math.floor((100 * counts(llm)) / list.length)}%<small>${s?.doing ?? ''}</small>`,
+    s?.failed ? `Left out<small></small>` : `${Math.floor((100 * counts(llm)) / list.length)}% done<small>${s?.doing ?? ''}</small>`,
   ];
   $('speed-' + llm.id).textContent = perSecond(speed(s?.wrote));
   cells.forEach((c, i) => { tr.children[i + 1].innerHTML = c; });
