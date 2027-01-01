@@ -369,6 +369,7 @@ function buttons() {
   // the puzzle table fills the blanks whatever the story says, so new words would test nothing
   [...$('set').options].find(o => o.value === 'worded').disabled = !using();
   queueButton(off);
+  drawLLMs();
   bestButton();
   showSetup();
   for (const id of ['puzzle', 'reset', 'load', 'model', 'preset', ...Object.keys(SWITCH)])

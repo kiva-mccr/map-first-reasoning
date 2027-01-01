@@ -450,6 +450,12 @@ $('qgo').onclick = async () => {
     return;
   }
   if (running || loading || !waiting()) return;
+  // the LLMs first: without them nothing runs, while backups can go to Downloads
+  if (jobs.some(j => !j.over && j.model !== 'none')) {
+    queueNote = await askFolder();
+    drawQueue();
+    if (queueNote) return;
+  }
   if (backs.folder) await openFolder();
   let free = null;
   try {

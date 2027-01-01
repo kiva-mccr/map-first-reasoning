@@ -15,6 +15,7 @@ if (answers)
       }
 const model = /id="loadmodel"/.test(fs.readFileSync(file, 'utf8'));
 function fake() {
+  if (window.llmFolder) window.llmFolder.ready = async () => {};
   window.makeEngine = async () => ({
     unload: async () => {},
     chat: {
