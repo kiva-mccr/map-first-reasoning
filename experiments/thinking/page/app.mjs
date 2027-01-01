@@ -1,6 +1,7 @@
 // The page: draws what the queue does, keeps every reply in the browser, and saves the results as a file.
 import { thread } from '../map.mjs';
-import { canPick, folderName, ready, recall, pick } from './folder.mjs';
+import { allowed, canPick, folderName, ready, recall, pick } from './folder.mjs';
+import { noCard, wasReset } from './card.mjs';
 import { liveMap } from './live.mjs';
 import { LLMS, open } from './llms.mjs';
 import { left, requests, result, run, speed } from './queue.mjs';
@@ -9,6 +10,10 @@ const $ = id => document.getElementById(id), data = JSON.parse($('data').textCon
 const NAMES = { read: 'reading a story', word16: 'answering with one word', steps16: 'answering step by step, with examples', steps0: 'answering step by step', thinking0: 'thinking long' };
 const WAYS = { word16: 'one word', steps16: 'step by step, 16 examples', steps0: 'step by step', thinking0: 'long thinking' };
 let going = false, stop = false, turn = 0;
+// After a reset of the graphics card the page loads itself again, at most so often in a row, and goes on alone.
+const AFRESH = 4, RESUME = 'map-against-llm-resume', troubles = JSON.parse(localStorage.getItem('map-against-llm-troubles') ?? '[]');
+let resume = JSON.parse(sessionStorage.getItem(RESUME) ?? 'null');
+sessionStorage.removeItem(RESUME);
 
 /* Replies live in the browser, one for each LLM and request. VERSION goes up when the test itself changes. */
 const VERSION = data.version, base = new Promise((yes, no) => { const r = indexedDB.open('map-against-llm', 1); r.onupgradeneeded = () => r.result.createObjectStore('replies'); r.onsuccess = () => yes(r.result); r.onerror = () => no(r.error); });
@@ -34,7 +39,7 @@ function row(llm) {
   ];
   $('speed-' + llm.id).textContent = perSecond(speed(s?.wrote));
   cells.forEach((c, i) => { tr.children[i + 1].innerHTML = c; });
-  if (s?.failed) tr.children[4].querySelector('small').textContent = s.failed;
+  if (s?.failed) tr.children[4].querySelector('small').textContent = `Tried again at the next Start. ${s.failed}`;
 }
 function total() {
   const l = doing().filter(x => !state[x.id]?.failed), n = l.reduce((a, x) => a + counts(x), 0), all = l.length * list.length;
@@ -49,7 +54,20 @@ const host = {
   wrote: llm => store('readonly', s => s.get(`${VERSION}/${llm.id}/wrote`)),
   live(text, fast) { const box = $('reply'), low = box.scrollHeight - box.scrollTop - box.clientHeight < 30; box.textContent = text; if (low) box.scrollTop = box.scrollHeight; $('fast').textContent = perSecond(fast); },
   now(llm, r) { if (!r) return; state[llm.id].doing = NAMES[r.kind]; $('state').textContent = `${llm.name} is ${NAMES[r.kind]}.`; $('story').textContent = r.say.at(-1).content; $('reply').textContent = ''; if (r.kind !== 'read') see(llm, r.p); },
-  done(llm, r, reply) { $('reply').textContent = reply; remember(r, reply); if (r.kind === 'read') see(llm, r.p); const n = counts(llm); if (n % 5 === 0 || n === list.length) row(llm); if (n % 25 === 0 || n === list.length) setTimeout(() => news(llm)); total(); },
+  trouble(llm, r, e) {
+    troubles.push({ at: new Date().toISOString(), llm: llm.id, doing: r.kind, length: r.say.reduce((a, m) => a + m.content.length, 0), why: String(e?.message ?? e).slice(0, 400) });
+    localStorage.setItem('map-against-llm-troubles', JSON.stringify(troubles.slice(-50)));
+  },
+  async rest(seconds) { for (let i = 0; i < seconds * 5 && !stop; i++) await new Promise(go => setTimeout(go, 200)); },
+  async afresh() {
+    const was = resume?.times ?? 0;
+    if (stop) return true;
+    if (was >= AFRESH) return false;
+    sessionStorage.setItem(RESUME, JSON.stringify({ times: was + 1, llms: Object.fromEntries(LLMS.map(l => [l.id, { tries: state[l.id].tries, failed: state[l.id].failed }])) }));
+    location.reload();
+    return new Promise(() => {});
+  },
+  done(llm, r, reply) { resume = null; $('reply').textContent = reply; remember(r, reply); if (r.kind === 'read') see(llm, r.p); const n = counts(llm); if (n % 5 === 0 || n === list.length) row(llm); if (n % 25 === 0 || n === list.length) setTimeout(() => news(llm)); total(); },
   failed(llm, why) { $('state').textContent = `${llm.name} can't run here and is left out: ${why}`; row(llm); total(); },
 };
 
@@ -101,19 +119,22 @@ $('go').onclick = async () => {
   const may = await withFolder(ready);
   $('go').disabled = false;
   if (!may) return;
+  if (!resume) for (const s of Object.values(state)) { s.failed = null; s.tries = 0; }
   going = true; stop = false; $('go').textContent = 'Stop'; $('pick').disabled = true;
   let lock = null; const awake = async () => { try { lock = await navigator.wakeLock?.request('screen'); } catch { /* the page still runs, but the computer may go to sleep */ } };
   const back = () => { if (going && document.visibilityState === 'visible') awake(); };
   document.addEventListener('visibilitychange', back); awake(); navigator.storage?.persist?.();
-  for (const s of Object.values(state)) { s.failed = null; s.tries = 0; }
   try { const whole = await run({ data, llms: doing(), host }); if (whole) $('state').textContent = 'Everything is done. Press Save results and send the file to Claude.'; else $('state').textContent = 'Stopped. Start goes on where it was.'; }
-  catch (e) { $('state').textContent = `Something went wrong: ${e.message}. Start goes on where it was.`; }
+  catch (e) {
+    resume = null;
+    $('state').textContent = noCard(e) || wasReset(e) ? 'Windows took the graphics card away and the browser can\'t get it back. Close every browser window, open this page again and press Start. If that doesn\'t help, restart the computer. Nothing is lost.' : `Something went wrong: ${e.message}. Start goes on where it was.`;
+  }
   document.removeEventListener('visibilitychange', back); lock?.release?.();
   for (const l of doing()) { state[l.id].doing = ''; news(l); }
   going = false; $('pick').disabled = false; $('go').disabled = false; $('go').textContent = 'Start'; total();
 };
 $('save').onclick = () => {
-  const out = { kind: 'map-against-llm', version: VERSION, llms: LLMS.map(l => { const s = state[l.id], r = results[l.id]; return { id: l.id, name: l.name, failed: s?.failed ?? null, times: s?.times ?? {}, tokensPerSecond: speed(s?.wrote), result: r && { alone: r.alone, best: r.best, map: r.map && { never: r.map.never, practised: r.map.practised, single: r.map.single } }, replies: Array.from(s?.replies ?? [], x => x ?? null) }; }) };
+  const out = { kind: 'map-against-llm', version: VERSION, troubles, llms: LLMS.map(l => { const s = state[l.id], r = results[l.id]; return { id: l.id, name: l.name, failed: s?.failed ?? null, times: s?.times ?? {}, tokensPerSecond: speed(s?.wrote), result: r && { alone: r.alone, best: r.best, map: r.map && { never: r.map.never, practised: r.map.practised, single: r.map.single } }, replies: Array.from(s?.replies ?? [], x => x ?? null) }; }) };
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(out)], { type: 'application/json' })); a.download = 'map-against-llm-results.json'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 };
 $('other').onclick = () => { turn++; show(); };
@@ -130,3 +151,9 @@ for (const llm of LLMS) {
 await recall(); drawFolder();
 for (const llm of LLMS) { state[llm.id] = { replies: await kept(llm), times: {}, wrote: (await host.wrote(llm)) ?? { tokens: 0, ms: 0 }, failed: null, tries: 0 }; if (counts(llm)) news(llm); else row(llm); }
 total();
+if (resume) {
+  for (const l of LLMS) { Object.assign(state[l.id], resume.llms[l.id]); row(l); }
+  total();
+  if (await allowed()) $('go').click();
+  else $('state').textContent = 'Windows reset the graphics card. Press Start to go on: the browser asks for your folder again.';
+}

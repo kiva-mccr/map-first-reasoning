@@ -36,6 +36,9 @@ export async function ready() {
   await pick();
 }
 
+/* May the page go on without asking anyone? */
+export const allowed = async () => !canPick || (!!folder && ((await folder.queryPermission?.({ mode: 'readwrite' })) ?? 'granted') === 'granted');
+
 const urlOf = request => String(request?.url ?? request);
 export const placeOf = url => {
   const m = url.match(/^https:\/\/huggingface\.co\/([^/]+)\/([^/]+)\/resolve\/[^/]+\/([^?#]+)/);

@@ -1,6 +1,7 @@
 // The queue behind the page: for every LLM the same test. The LLM reads for the map, the maps practise and answer, then the LLM answers alone.
 // Knows nothing about the page or how an LLM is run, so it can be tried without a browser.
 import { alone, factsOf, known, MOST, pieces, read, wordIn } from '../ask.mjs';
+import { noCard, wasReset } from './card.mjs';
 import { even, lead, meanOf, shuffled } from '../common.mjs';
 import { practise, think } from '../map.mjs';
 
@@ -53,6 +54,8 @@ export const speed = w => (w?.ms > 0 ? (1000 * w.tokens) / w.ms : null);
 
 /* Runs everything that is not done yet. host.open(llm) gives { ask(say, most, think) } and throws if this computer can't run it.
    ask calls back for every token, which gives the speed: tokens after the first one, over the time since the first one.
+   When something breaks: host.trouble(llm, r, e) notes it, host.rest(seconds) waits, and host.afresh() loads the page again, because a
+   lost card often comes back only then. It gives false if that was tried too often in a row, and then the run ends with the error.
    host.kept(llm) gives the replies kept from before, host.keep(llm, i, reply) keeps one. */
 export async function run({ data, llms, host }) {
   const list = requests(data), state = host.state;
@@ -81,14 +84,19 @@ export async function run({ data, llms, host }) {
         await host.keep(llm, i, reply, s.wrote);
         host.done(llm, r, reply);
       } catch (e) {
-        // A lost graphics chip or a full memory: open it once more, then leave this LLM out and go on with the next.
-        await engine?.close?.().catch(() => {});
+        // Try this LLM twice more, then leave it out and go on with the next. If the card itself can't be opened, no LLM is to blame.
+        host.trouble(llm, r, e);
+        Promise.resolve(engine?.close?.()).catch(() => {});
         engine = null;
-        if (++s.tries > 1) { s.failed = String(e?.message ?? e).slice(0, 300); host.failed(llm, s.failed); }
+        if (!noCard(e) && ++s.tries > 2) { s.failed = String(e?.message ?? e).slice(0, 300); host.failed(llm, s.failed); }
+        if (host.stopped()) break;
+        await host.rest(wasReset(e) || noCard(e) ? 15 : 5);
+        if ((wasReset(e) || noCard(e)) && !(await host.afresh())) throw e;
       }
       if (s.failed) break;
     }
-    await engine?.close?.().catch(() => {});
+    // The next LLM only fits once this one is out of the card's memory.
+    if (engine) { await Promise.resolve(engine.close()).catch(() => {}); await host.rest(5); }
     if (host.stopped()) return false;
   }
   return true;
