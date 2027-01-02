@@ -35,6 +35,7 @@ Limits known beforehand: one map, one order of rooms and one pair of LLMs, so a 
 | `ask.js` | Sorting, filling in words, correcting |
 | `trial.js` | All steps in order |
 | `page.html`, `page.js` | The page |
+| `stories.mjs` | The stories, from `packs/` |
 | `shared.js` | What this page shares with the one of `all-together/` |
 | `start.ps1` | The two LLMs outside the browser |
 

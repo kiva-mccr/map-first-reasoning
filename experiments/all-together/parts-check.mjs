@@ -1,15 +1,15 @@
-// Which parts help in the small world: node parts-check.mjs [worlds] [slips]
+// Which parts help in the small world: node parts-check.mjs [worlds] [slips] [one plan] [first world]. Worlds 1 to 8 were used while building.
 import { ALL as T } from './load.mjs';
 import { world, standIns } from './toy.mjs';
 const worlds = +(process.argv[2] ?? 8), slips = +(process.argv[3] ?? 0.15);
 const all = Object.fromEntries(T.PARTS.map(([k]) => [k, true]));
 const plans = { 'no part': {}, ...Object.fromEntries(T.PARTS.map(([k]) => [`only ${k}`, { [k]: true }])), 'all': all, ...Object.fromEntries(T.PARTS.map(([k]) => [`all but ${k}`, { ...all, [k]: false }])) };
 const pool = { rooms: { think: 2, tries: 4, extra: 6, judge: 5 }, older: { think: 0, tries: 0, extra: 0, judge: 0 } };
-const only = process.argv[4];
+const only = process.argv[4], first = +(process.argv[5] ?? 101);
 for (const [name, on] of Object.entries(plans)) {
   if (only && name !== only) continue;
   const got = [];
-  for (let seed = 1; seed <= worlds; seed++) {
+  for (let seed = first; seed < first + worlds; seed++) {
     const rooms = world(seed), { big, tiny, calls } = standIns({ slips, seed });
     const kept = new Map();
     const keep = async (k, make) => structuredClone(kept.has(k) ? kept.get(k) : (kept.set(k, await make()), kept.get(k)));

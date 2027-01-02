@@ -1,10 +1,13 @@
 /* The map's memory for words. Two finished thoughts of the same kind that differ only in the things they are about give a
    wording with gaps: "Mia went to the barn", with "Mia is in the hall" on the board, gives "Mia is in the barn". Later the
    map fills such a thought in by itself, and the tiny LLM is asked only where no wording fits. Plain script, needs think.js. */
-const tokens = t => t.match(/[\w'-]+|[^\s\w]/g) ?? [];
+const split = new Map();
+const tokens = t => {
+  if (!split.has(t)) split.set(t, t.match(/[\w'-]+|[^\s\w]/g) ?? []);
+  return split.get(t);
+};
 const low = l => l.map(x => x.toLowerCase());
 const live = s => s.board.map((f, i) => ({ text: f.text, n: i + 1, gone: f.gone })).filter(f => !f.gone);
-const END = '.';
 
 /* A moment with its finished thought, as what went in and what came out. */
 function example(m) {
@@ -99,6 +102,8 @@ const write = (out, held) => out.flatMap(x => (typeof x === 'number' ? held[x] :
 function say(w, s) {
   const ended = s.sentence === ENDED;
   if (ended !== w.ended) return null;
+  const sentence = tokens(ended ? s.ask : s.sentence);
+  if (sentence.length < w.sentence.length || (typeof w.sentence[0] === 'string' && w.sentence[0].toLowerCase() !== sentence[0].toLowerCase())) return null;
   const board = live(s);
   const ways = new Map();
   const go = (i, held, used) => {
@@ -109,7 +114,7 @@ function say(w, s) {
     }
     for (const f of board) if (!used.includes(f.n)) for (const h of fits(w.facts[i], tokens(f.text), held)) go(i + 1, h, [...used, f.n]);
   };
-  for (const h of fits(w.sentence, tokens(ended ? s.ask : s.sentence), {})) go(0, h, []);
+  for (const h of fits(w.sentence, sentence, {})) go(0, h, []);
   if (ways.size !== 1) return null;
   const { text, used } = [...ways.values()][0];
   const end = w.name === ANSWER;
@@ -117,44 +122,47 @@ function say(w, s) {
 }
 
 const same = (t, x) => plain(t.add || t.answer) === plain(x.out.join(' ')) && t.old.length === x.old.length;
+const sound = w => w.good >= 2 && w.bad <= w.good * 0.1;
 /* Learns wordings from finished moments. Each is tried on every example of its kind: one that would often have said something
-   else than what was thought there is not used. */
-function newMemory() {
-  return { examples: [], wordings: new Map() };
-}
+   else than what was thought there is not used. An example that a sound wording already explains brings no new one. */
+const newMemory = () => ({ examples: {}, wordings: {} });
 function remember(memory, moments) {
-  const fresh = moments.map(example).filter(Boolean);
-  for (const x of fresh) {
-    for (const y of memory.examples) {
-      if (y.name !== x.name) continue;
-      const w = join(y, x);
-      const key = w && JSON.stringify(w);
-      if (w && !memory.wordings.has(key)) memory.wordings.set(key, { ...w, good: 0, bad: 0, seen: 0 });
-    }
-    memory.examples.push(x);
+  const check = (w, x) => {
+    const t = say(w, x.state);
+    if (t) w[same(t, x) ? 'good' : 'bad']++;
+    return !!t && same(t, x);
+  };
+  for (const x of moments.map(example).filter(Boolean)) {
+    const examples = (memory.examples[x.name] ??= []);
+    const wordings = (memory.wordings[x.name] ??= new Map());
+    let known = false;
+    for (const w of wordings.values()) known = (check(w, x) && sound(w)) || known;
+    if (!known)
+      for (const y of examples) {
+        const w = join(y, x);
+        const key = w && JSON.stringify(w);
+        if (!w || wordings.has(key)) continue;
+        Object.assign(w, { good: 0, bad: 0 });
+        wordings.set(key, w);
+        for (const z of [...examples, x]) check(w, z);
+      }
+    examples.push(x);
   }
-  for (const w of memory.wordings.values()) {
-    for (const x of memory.examples.slice(w.seen)) {
-      if (x.name !== w.name) continue;
-      const t = say(w, x.state);
-      if (t) w[same(t, x) ? 'good' : 'bad']++;
-    }
-    w.seen = memory.examples.length;
-  }
+  // Those that could never be used again make everything slow.
+  memory.sound = {};
+  for (const name in memory.wordings) memory.sound[name] = [...memory.wordings[name].values()].filter(sound).sort((a, b) => b.good - a.good);
   return memory;
 }
-const sound = w => w.good >= 2 && w.bad <= w.good * 0.1;
 /* The best sound wording that fits. Two that are as good but disagree mean it does not know. */
 function recall(memory, s, name) {
-  const found = [];
-  for (const w of memory.wordings.values()) {
-    if (w.name !== name || !sound(w)) continue;
+  let first = null;
+  for (const w of memory.sound[name] ?? []) {
+    if (first && w.good < first[0].good) break;
     const t = say(w, s);
-    if (t) found.push([w.good, t, w]);
+    if (!t) continue;
+    const key = plain(t.add || t.answer) + t.old.join();
+    if (first && key !== first[2]) return null;
+    first ??= [w, t, key];
   }
-  found.sort((a, b) => b[0] - a[0]);
-  if (!found.length) return null;
-  const key = t => plain(t.add || t.answer) + t.old.join();
-  if (found[1] && found[1][0] === found[0][0] && key(found[1][1]) !== key(found[0][1])) return null;
-  return found[0][1];
+  return first?.[1] ?? null;
 }

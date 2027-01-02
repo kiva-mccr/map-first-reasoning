@@ -102,9 +102,10 @@ async function askLarge(brain, room, run, { big, tiny }, right) {
 }
 
 const lesson = (state, first) => ({ state, name: first.name, thought: first.name === READ ? undefined : first });
-const count = (list, f) => list.filter(f).length;
+const tally = (list, f) => list.filter(f).length;
 
-async function runAll({ rooms, pool, on, big, tiny, keep, tell }) {
+/* `apart`: the test also leaves out one part at a time. */
+async function runAll({ rooms, pool, on, apart = true, big, tiny, keep, tell }) {
   const { think, rounds, extra, judge, test } = pools(rooms, pool);
   const plan = PARTS.map(([k]) => (on[k] ? '1' : '0')).join('');
   const llms = { big, tiny, keep, tell };
@@ -152,16 +153,16 @@ async function runAll({ rooms, pool, on, big, tiny, keep, tell }) {
       lessons = [...lessons, ...fresh, ...mended.flatMap(([was, first]) => Array(3).fill(lesson(was.state, first)))];
       felt = [...felt, ...steps.map(t => [t.state, t.name, 0.3]), ...mended.map(([was]) => [was.state, was.name, -1]), ...(good ? [] : run.trail.map(t => [t.state, t.name, -0.3]))];
     }
-    const row = { round: k + 1, of: list.length, right: count(list, r => done[r.id].right), own: count(list, r => done[r.id].own), shown: count(list, r => done[r.id].shown) };
+    const row = { round: k + 1, of: list.length, right: tally(list, r => done[r.id].right), own: tally(list, r => done[r.id].own), shown: tally(list, r => done[r.id].shown) };
     const words = list.flatMap(r => done[r.id].run.trail).filter(t => t.by);
-    row.memory = count(words, t => t.by === 'memory') / (words.length || 1);
+    row.memory = tally(words, t => t.by === 'memory') / (words.length || 1);
     brain = make();
 
     // The Coach: a lesson for each of the kinds that fail most, all on trial together.
     if (on.coach) {
       const fails = {};
       for (const r of list) if (!done[r.id].right) (fails[r.family] ??= []).push(r);
-      const weak = Object.keys(fails).filter(f => fails[f].length * 2 >= count(list, r => r.family === f)).sort((a, b) => fails[b].length - fails[a].length).slice(0, 6);
+      const weak = Object.keys(fails).filter(f => fails[f].length * 2 >= tally(list, r => r.family === f)).sort((a, b) => fails[b].length - fails[a].length).slice(0, 6);
       const runs = [];
       for (const f of weak) {
         const i = left.findIndex(r => r.family === f);
@@ -175,7 +176,7 @@ async function runAll({ rooms, pool, on, big, tiny, keep, tell }) {
         const score = async (b, which) => {
           const got = {};
           await lanes(MANY.tiny, trial, async room => (got[room.id] = (await keep(`all/${plan}/${k}/${which}/${room.id}`, async () => ({ right: right(await walk(b, room, filler(b, tiny)), room) }))).right));
-          return [count(judge, r => got[r.id]), count(trial, r => got[r.id])];
+          return [tally(judge, r => got[r.id]), tally(trial, r => got[r.id])];
         };
         const next = make(more);
         const [was, is] = [await score(brain, 'without'), await score(next, 'with')];
@@ -186,7 +187,7 @@ async function runAll({ rooms, pool, on, big, tiny, keep, tell }) {
         }
       }
     }
-    row.wordings = brain.memory ? count([...brain.memory.wordings.values()], sound) : 0;
+    row.wordings = brain.memory ? Object.values(brain.memory.sound).flat().length : 0;
     log.push(row);
     tell('round', log);
     size();
@@ -194,7 +195,7 @@ async function runAll({ rooms, pool, on, big, tiny, keep, tell }) {
 
   // The test, on stories nobody has seen. Nothing is learned here.
   const plainMap = { on: {}, givers: new Set(), moves: base.moves, mind: base.mind, lessons: base.lessons, feelings: newFeelings() };
-  const without = PARTS.filter(([k]) => ['memory', 'ahead', 'reread', 'second', 'feelings'].includes(k) && on[k]).map(([k, name]) => [`no-${k}`, `All, but without ${name.toLowerCase()}`, make([], { ...on, [k]: false })]);
+  const without = PARTS.filter(([k]) => apart && ['memory', 'ahead', 'reread', 'second', 'feelings'].includes(k) && on[k]).map(([k, name]) => [`no-${k}`, `All, but without ${name.toLowerCase()}`, make([], { ...on, [k]: false })]);
   const sides = [['whole', 'Tiny LLM alone, sees the whole story'], ['taught', 'The map of the first trial, no parts', plainMap], ['all', 'All chosen parts together', brain], ...without];
   const results = {};
   for (const [side, , b] of sides) {
@@ -211,8 +212,8 @@ async function runAll({ rooms, pool, on, big, tiny, keep, tell }) {
         return { answer: run.answer, trail, sure: sureness(past, shaky(b, run)) };
       });
       const words = (r.trail ?? []).filter(t => t.name !== READ);
-      results[side][room.id] = { is: right(r, room) ? 'right' : room.trap && isAnswer(r.answer, room.trap) ? 'tempting' : r.answer ? 'wrong' : 'none', sure: r.sure, memory: count(words, t => t.by === 'memory'), words: words.length };
-      tell('test', side, ++n, test.length, count(Object.values(results[side]), x => x.is === 'right'));
+      results[side][room.id] = { is: right(r, room) ? 'right' : room.trap && isAnswer(r.answer, room.trap) ? 'tempting' : r.answer ? 'wrong' : 'none', sure: r.sure, memory: tally(words, t => t.by === 'memory'), words: words.length };
+      tell('test', side, ++n, test.length, tally(Object.values(results[side]), x => x.is === 'right'));
     });
   }
   return { on, moves: base.moves, check: base.check, log, sides: sides.map(s => s.slice(0, 2)), results, mind: brain.mind, before: base.mind };
