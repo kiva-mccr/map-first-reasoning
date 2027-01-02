@@ -1088,7 +1088,8 @@ select:disabled {
   overflow: auto;
   scrollbar-width: thin;
 }
-#queue.brief :is(#qwhere, #qnums, #qchart) {
+/* Without a comparison there are only speed checks, which always run in Chrome. */
+#queue.brief :is(#qwhere, #qnums, #qchart, #qplacerow) {
   display: none;
 }
 #qpublic,
@@ -1622,7 +1623,7 @@ body.relay #nodes .node {
       <ol id="qlist"></ol>
       <textarea id="qplan" aria-label="Plan from Claude" placeholder="Paste a plan from Claude here"></textarea>
       <div class="btns"><button id="qadd">Add to queue</button><button id="qcopy">Copy results</button><button id="qsave">Save everything</button></div>
-      <div><label class="soft" for="qplace">Where the LLM runs</label><select id="qplace"><option value="chrome">In Chrome</option><option value="outside">In a program outside Chrome, faster</option></select></div>
+      <div id="qplacerow"><label class="soft" for="qplace">Where the LLM runs</label><select id="qplace"><option value="chrome">In Chrome</option><option value="outside">In a program outside Chrome, faster</option></select></div>
       <p id="qnote" class="soft" role="status"></p>
       <p id="backline" class="soft" hidden><span id="backsay" role="status"></span> <button id="backok" class="small" hidden>Allow</button> <button id="backpick" class="small">Choose a folder</button></p>
     </div>

@@ -67,6 +67,8 @@ const job = (ask, passes, model = 'Qwen3-1.7B') => ({
   await p.fill('#qplan', JSON.stringify({ plan: 'thought-map', replace: true, jobs }));
   await p.click('#qadd');
 
+  assert.ok(await p.isVisible('#qplace'));
+
   /* With no program running, the queue says what to start and nothing is lost. */
   await p.selectOption('#qplace', 'outside');
   await p.click('#qgo');
