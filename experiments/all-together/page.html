@@ -5,54 +5,73 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>A map that thinks, taught by a large LLM</title>
 <style>
-:root{--bg:#351724;--deep:#27101a;--ink:#fbeee2;--soft:#d9b9b4;--hear:#ff8f6b;--place:#8fc4f2;--solve:#ffd166;--check:#a9dfb0}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;color-scheme:dark;background:var(--bg);color:var(--ink);font:16px/1.5 'Segoe UI',system-ui,sans-serif}
-main{max-width:1160px;margin:auto;padding:24px 16px 48px;display:grid;gap:22px}
-h1{font:400 clamp(28px,4vw,40px)/1.1 Georgia,serif;margin:0}
-h2{font-size:15px;font-weight:600;color:var(--soft);margin:0 0 8px}
-p{margin:0}.soft{color:var(--soft)}
-.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-button{font:600 16px 'Segoe UI',system-ui,sans-serif;min-height:44px;padding:0 20px;border-radius:22px;border:1.5px solid var(--ink);background:none;color:var(--ink);cursor:pointer}
-#go{background:var(--ink);color:#351724}button:disabled{opacity:.35;cursor:default}
-:focus-visible{outline:3px solid var(--solve);outline-offset:2px}
-#msg{color:#ffb3a0}#msg:empty{display:none}
-.two{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px}
-.box{background:var(--deep);border-radius:14px;padding:16px}
-#steps{list-style:none;margin:0;padding:0;display:grid;gap:10px}
-#steps li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px}
-#steps i{grid-column:1/-1;height:5px;border-radius:3px;background:#4b2635;overflow:hidden}
-#steps i b{display:block;height:100%;background:var(--ink)}
-#steps small{grid-column:1/-1;color:var(--soft);font-size:14px;min-height:1.5em}
-#now{min-height:330px}#now ul{margin:0 0 10px;padding:0;list-style:none}#now .gone{text-decoration:line-through;opacity:.5}
-#new{border-radius:12px;padding:12px 14px;color:#27101a;margin-top:12px;min-height:84px}#new b{display:block;font-size:14px}
-svg{width:100%;height:auto;display:block}svg g[tabindex]{cursor:pointer}
-#why{min-height:7.5em}
-table{border-collapse:collapse;width:100%}td,th{text-align:left;padding:7px 10px 7px 0;border-bottom:1px solid #4b2635}td:nth-child(n+2),th:nth-child(n+2){text-align:right;white-space:nowrap}
-@media(max-width:800px){.two{grid-template-columns:minmax(0,1fr)}}
-.parts{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px 24px;border:0;margin:0;padding:0}
-.parts label{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 10px;cursor:pointer}.parts input{width:20px;height:20px;accent-color:var(--solve);margin:2px 0}
-.parts small{grid-column:2;color:var(--soft);font-size:14px;line-height:1.4}
-#rounds:empty,#result:empty{display:none}.wide{overflow-x:auto}
+/*{{src/page.css}}*/
+/*{{views/steady.css}}*/
+/*{{views/live.css}}*/
+.vwin { height: clamp(480px, 74vh, 760px); }
+#mapnote { height: 1.5em; }
+#web { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.lobe { display: grid; gap: 8px; align-content: start; border: 1px solid var(--line); border-radius: 10px; padding: 12px; }
+.move { min-height: 44px; }
+#thread .by, #thread small { color: var(--soft); font-size: 13px; }
+#picked { height: auto; }
+#steps { display: grid; gap: 12px; }
+#steps li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; }
+#steps .bar, #steps small { grid-column: 1 / -1; }
+#steps small { color: var(--soft); font-size: 14px; min-height: 1.5em; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.parts { display: grid; gap: 10px; border: 0; margin: 0; padding: 0; }
+.parts label { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 10px; cursor: pointer; }
+.parts input { width: 20px; height: 20px; margin: 2px 0; accent-color: var(--ink); }
+.parts small { grid-column: 2; color: var(--soft); font-size: 14px; line-height: 1.4; }
+table { border-collapse: collapse; width: 100%; }
+td, th { text-align: left; padding: 7px 10px 7px 0; border-bottom: 1px solid var(--line); }
+td:nth-child(n+2), th:nth-child(n+2) { text-align: right; white-space: nowrap; }
+.wide { overflow-x: auto; }
+.wide:empty { display: none; }
+#msg { color: var(--bad); }
+#msg:empty { display: none; }
+@media (max-width: 820px) { .pair { grid-template-columns: minmax(0, 1fr); } .vwin { height: auto; } }
 </style>
 </head>
 <body>
 <main>
-<div><h1>A map that thinks, taught by a large LLM</h1>
-<p class="soft">Open start-two-llms.bat and wait for "Both LLMs are ready". Then press Start. You can stop and go on later.</p></div>
-<div class="row"><button id="go">Start</button><button id="stop" disabled>Stop</button><button id="save" disabled>Save results</button></div>
+<header><h1>A map that thinks, taught by a large LLM</h1>
+<p id="intro">Open start-two-llms.bat and wait for "Both LLMs are ready". Then press Start. You can stop and go on later.</p></header>
+<div class="controls"><button id="go">Start</button><button id="stop" disabled>Stop</button><button id="save" disabled>Save results</button></div>
 <p id="msg" role="alert"></p>
-<div class="two">
-<div><h2>The map. Select a move to see when it is used.</h2><svg id="map" viewBox="0 0 560 400" aria-label="The thinking moves in four lobes"></svg><p id="why" class="soft"></p></div>
-<div class="box"><ol id="steps"></ol></div>
+<div class="views">
+  <section aria-labelledby="hmap">
+    <div class="head"><h2 id="hmap">Map</h2><span id="mapname"></span></div>
+    <p id="mapnote"></p>
+    <div id="web"></div>
+    <div class="key"></div>
+    <div id="picked" hidden></div>
+  </section>
+  <section aria-labelledby="hthread">
+    <h2 id="hthread">Thread</h2>
+    <ol id="thread"></ol>
+    <p id="verdict" role="status"></p>
+  </section>
 </div>
-<div class="two">
-<div class="box" id="now"><h2 id="who">Nobody is thinking yet</h2><div id="see"></div></div>
-<div><fieldset class="parts" id="parts"></fieldset></div>
+<div class="pair">
+  <section><h2>Progress</h2><ol id="steps"></ol></section>
+  <section><h2>Parts</h2><fieldset class="parts" id="parts"></fieldset></section>
 </div>
-<div id="rounds" class="wide"></div>
-<div id="result" class="wide"></div>
+<section id="rounds" class="wide"></section>
+<section id="result" class="wide"></section>
 </main>
+<script>
+/*{{views/steady.js}}*/
+</script>
+<script type="text/plain" id="lib3d">/*{{views/lib3d.min.js}}*/</script>
+<script>
+/*{{views/patterns.js}}*/
+/*{{views/rings.js}}*/
+/*{{views/camera.js}}*/
+/*{{views/wire.js}}*/
+/*{{views/views.js}}*/
+</script>
 <script>
 {
 /*{{trial}}*/

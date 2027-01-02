@@ -1,4 +1,4 @@
-/* The page around all parts together. Plain script, needs shared.js of llm-into-map. What the large LLM thought in the first
+/* The page around all parts together. Plain script, needs shared.js of llm-into-map and watch.js. What the large LLM thought in the first
    trial is kept under the same names in the same place, so it is used here too. */
 const STEPS = [
   ['think', 'The large LLM thinks through stories'],
@@ -10,13 +10,16 @@ const at = {};
 function steps() {
   $('steps').innerHTML = STEPS.map(([k, name]) => {
     const [n, of, more] = at[k] ?? [0, 0, ''];
-    return `<li><span>${name}</span><span>${of ? (n === of ? 'done' : `${n} of ${of}`) : ''}</span><i><b style="width:${of ? (100 * n) / of : 0}%"></b></i><small>${safe(more)}</small></li>`;
+    return `<li><span>${name}</span><span>${of ? (n === of ? 'done' : `${n} of ${of}`) : ''}</span><i class="bar"><i style="width:${of ? (100 * n) / of : 0}%"></i></i><small>${safe(more)}</small></li>`;
   }).join('');
+  const now = STEPS.findLast(([k]) => at[k]?.[1]);
+  const [n, of, more] = now ? at[now[0]] : [];
+  watch.note = now ? `${now[1]}: ${n} of ${of}. ${more ?? ''}` : 'Press Start. Until the large LLM has sorted its thoughts, the map shows its own names for them.';
 }
 
 const saved = JSON.parse(localStorage.getItem('all-together-parts') ?? 'null') ?? {};
 const on = Object.fromEntries(PARTS.map(([k]) => [k, saved[k] ?? true]));
-$('parts').innerHTML = `<h2>Parts</h2>${PARTS.map(([k, name, does]) => `<label><input type="checkbox" data-part="${k}"${on[k] ? ' checked' : ''}><b>${name}</b><small>${does}</small></label>`).join('')}`;
+$('parts').innerHTML = `${PARTS.map(([k, name, does]) => `<label><input type="checkbox" data-part="${k}"${on[k] ? ' checked' : ''}><b>${name}</b><small>${does}</small></label>`).join('')}`;
 $('parts').onchange = e => {
   on[e.target.dataset.part] = e.target.checked;
   localStorage.setItem('all-together-parts', JSON.stringify(on));
@@ -43,18 +46,14 @@ function table({ sides, results }) {
 let notes = {};
 const tested = {};
 function tell(what, ...x) {
-  if (what === 'see') {
-    const { t } = x[0];
-    const how = [t.by === 'memory' ? 'from memory' : t.by === 'tiny' ? 'words by the tiny LLM' : '', t.second ? 'second thought' : '', t.again ? 'read again' : ''].filter(Boolean).join(', ');
-    thought(x[0]);
-    $('who').textContent += how ? `: ${how}` : '';
-    return;
-  }
+  if (what === 'see') return heard(x[0]);
   if (what === 'map') {
-    drawn = structuredClone(x[0].mind);
+    const first = !watch.brain;
+    watch.brain = x[0].brain;
+    if (first) Object.assign(watch, { taken: {}, now: null, lit: null }), watch.rooms.clear();
+    drawFlat();
     const { same, of } = x[0].check;
-    at.sort = [at.sort[0], at.sort[1], `In runs it had not learned from, the map picks the large LLM's move ${same} of ${of} times`];
-    drawMap();
+    at.sort = [at.sort[0], at.sort[1], of && `In runs it had not learned from, the map picks the large LLM's move ${same} of ${of} times`];
   } else if (what === 'round') rounds(x[0]);
   else if (what === 'tries') at[`round${x[0]}`] = [x[1], x[2], ''];
   else if (what === 'test') {
@@ -68,15 +67,14 @@ function tell(what, ...x) {
 const sideCount = () => 3 + ['memory', 'ahead', 'reread', 'second', 'feelings'].filter(k => on[k]).length;
 
 /* ---------- running ---------- */
-let running = false;
 let lock = null;
 const buttons = () => {
-  $('go').disabled = running;
-  $('stop').disabled = !running;
-  $('parts').disabled = running;
+  $('go').disabled = watch.running;
+  $('stop').disabled = !watch.running;
+  $('parts').disabled = watch.running;
 };
 $('go').onclick = async () => {
-  running = true;
+  watch.running = true;
   stopping = new AbortController();
   $('msg').textContent = '';
   $('result').textContent = $('rounds').textContent = '';
@@ -95,7 +93,7 @@ $('go').onclick = async () => {
     stopping.abort();
   }
   lock?.release();
-  running = false;
+  watch.running = false;
   $('go').textContent = 'Go on';
   buttons();
 };
@@ -116,4 +114,7 @@ kept('readonly', s => s.count()).then(n => {
   $('save').disabled = false;
 });
 steps();
-drawMap();
+drawFlat();
+drawWatch();
+// It opens in 3D. The switch beside the map goes back to the flat one.
+$('mapname').parentElement.querySelector('.vswitch button:last-child').click();

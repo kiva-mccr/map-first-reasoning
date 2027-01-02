@@ -123,7 +123,7 @@ async function runAll({ rooms, pool, on, apart = true, big, tiny, keep, tell }) 
     tell('see', { who, room, state: s, t: { name, ...t } });
     return t;
   };
-  const size = () => tell('map', { mind: brain.mind, check: base.check, lessons: brain.lessons, memory: brain.memory, feelings: brain.feelings });
+  const size = () => tell('map', { brain, check: base.check });
   size();
 
   for (const [k, list] of rounds.entries()) {
