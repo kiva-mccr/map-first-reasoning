@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Speed test in Chrome</title>
+<style>
+/*FONTS*/
+:root{color-scheme:light dark;--bg:light-dark(#e9edf2,#0f151c);--card:light-dark(#fff,#18212b);--ink:light-dark(#15202b,#e7ecf2);--soft:light-dark(#4f5b6b,#a3afbd);--line:light-dark(#c6cfda,#33404f);--map:light-dark(#1f6f8b,#5cb8d6)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 'IBM Plex Sans','Segoe UI',system-ui,sans-serif}
+main{max-width:760px;margin:0 auto;padding:24px 16px 56px;display:grid;gap:16px}
+h1{font:600 28px/1.2 Sora,'Segoe UI',system-ui,sans-serif;margin:0}p{margin:0;max-width:68ch}
+section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;display:grid;gap:12px;min-width:0}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 20px;min-height:42px;cursor:pointer}
+#go{background:var(--map);border-color:var(--map);color:light-dark(#fff,#0f151c);font-weight:600}
+button:disabled{opacity:.5;cursor:default}
+.bar{height:8px;border-radius:4px;background:var(--bg);overflow:hidden}.bar i{display:block;height:100%;background:var(--map);width:0}
+.wide{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:520px}
+th,td{text-align:left;padding:8px 12px 8px 0;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}th{font-size:14px;font-weight:500;color:var(--soft)}
+</style>
+</head>
+<body><main>
+<h1>Speed test in Chrome</h1>
+<p>The same 24 story parts as the test outside the browser, timed the same way. Close other programs and tabs, press Start, and keep this page in front until it is done.</p>
+<section>
+<div class="row"><button id="go">Start</button><button id="save" disabled>Save results</button></div>
+<div class="bar"><i id="bar"></i></div>
+<p id="state" role="status">Qwen3 4B is taken from your LLM folder, or downloaded into it (2.3 GB).</p>
+</section>
+<section><div class="wide"><table><thead><tr><th>Way</th><th>Seconds a part</th><th>Writes, tokens a second</th><th>Facts right</th></tr></thead><tbody id="rows"></tbody></table></div></section>
+</main><script type="application/json" id="data">/*DATA*/</script><script type="module">/*APP*/</script></body></html>
