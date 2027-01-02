@@ -29,7 +29,7 @@ Relay goes another way, see below.
 
 Relay does not use the engine above. It has a small map of its own, the one tested in `experiments/thinking/`, and shares only the page with the other setups.
 
-1. The LLM reads the story, three sentences at a time, and writes facts such as "Leila's brother is Omar" (`relay/read.js`). With no LLM, the facts the story was made from are used.
+1. The LLM reads the story, three sentences at a time, and writes facts such as "Leila's brother is Omar" (`relay/read.js`). With no LLM, the facts the story was made from are used. With careful reading on (`relay/careful.js`), places that look misread are then read again by themselves.
 2. The map puts two facts that share a person together, and works out a new one, until it can answer (`relay/map.js`). It answers before it is told the right answer.
 3. From all solved questions it works its steps out again. A step is "when B is the mother of A, and C the brother of B, then...", with how often that held.
 
@@ -37,7 +37,8 @@ What is fixed on purpose:
 
 - It practises on 2 and 3 steps only. Longer questions are marked `held` and never teach it.
 - Its map, stories and runs are saved apart (`relay` in the browser's database), so switching setups never touches the other map.
-- Its two switches are not in `SWITCH`. So plans, presets and the comparison with 1.7 and 2.1 don't know them. They are in the saved data.
+- Its three switches are not in `SWITCH`. So plans, presets and the comparison with 1.7 and 2.1 don't know them. They are in the saved data.
+- Careful reading (`HOW.careful`, off to start) knows nothing of families or of the page: which words go together, and which are ever an answer, it takes from the questions solved so far (`toldBy`). So another setup can hand it a story and a way to ask. What the map had been told is taken before the first wait, so that the LLM's pace changes nothing.
 - The percentage after a thought is not the map's own sureness. It is how often the map was right when it was about that sure, on questions it had not learned from (`relay/sure.js`).
 - The stories of the experiment (CLUTRR) may not be used commercially, so they stay out of this repository. The page's own are put together in `relay/stories.js`. Others can be loaded from a file (`relay/save.js`).
 
