@@ -43,7 +43,10 @@ const SHOWN = [
 const sentences = text => text.match(/[^.!?]+[.!?]+/g).map(s => s.trim());
 const showBoard = board => board.map((f, i) => (f.gone ? null : `${i + 1}. ${f.text}`)).filter(Boolean).join('\n') || '(empty)';
 const mustAnswer = s => s.sentence === ENDED && (s.turn >= MOST.atEnd - 1 || s.idle >= 2);
-const nudgeOn = s => (mustAnswer(s) ? '\n(Settle it now. End with "then: answer" and the line "answer: ...".)' : s.idle ? '\n(That was thought already. Do not think it again: take the NEXT step from it, or answer.)' : '');
+const nudgeOn = s => {
+  if (!s.idle || mustAnswer(s)) return '';
+  return s.sentence === ENDED ? '\n(That was thought already. Do not think it again: take the NEXT step from it, or answer.)' : '\n(The board says that already. What does this sentence say that is NOT on the board?)';
+};
 const showState = s => `Question: ${s.ask}\nBoard:\n${showBoard(s.board)}\nLast thought: ${s.last || 'none yet'}${nudgeOn(s)}\nSentence: ${s.sentence}`;
 /* An LLM that goes round in circles at the end is asked for nothing but the answer. */
 const settleRequest = s => [
@@ -77,7 +80,9 @@ function readThought(text) {
 
 const plain = t => t.toLowerCase().replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim();
 const bare = t => plain(t).replace(/^(the|a|an) /, '');
-const isAnswer = (got, want) => !!bare(want) && ` ${plain(got)} `.includes(` ${bare(want)} `);
+// "Emptying the ashes" says the same as "empty the ashes".
+const stem = t => t.replace(/[a-z]+/g, w => (w.length < 4 ? w : w.replace(/(ing|ed|es|s)$/, '').replace(/([b-df-hj-km-np-rtv-z])\1$/, '$1').replace(/e$/, '')));
+const isAnswer = (got, want) => !!bare(want) && ` ${stem(plain(got))} `.includes(` ${stem(bare(want))} `);
 
 /* Puts a thought on the board. Returns whether it changed anything. */
 function apply(s, t) {
@@ -108,7 +113,9 @@ async function goThrough(room, pick) {
     if (end && t.answer) return { answer: t.answer, trail };
     // It said it was settled but left the answer out: then the next thought has to give it.
     s.idle = end && t.then === 'answer' ? 2 : moved ? 0 : s.idle + 1;
-    if (end ? mustAnswer(saved) : t.then !== 'more' || !moved || s.turn >= MOST.perSentence) {
+    // A fact that was there already, written down at a new sentence, is a slip: it gets one more look.
+    const slip = !end && s.turn === 1 && t.add && !moved;
+    if (end ? mustAnswer(saved) : !slip && (t.then !== 'more' || !moved || s.turn >= MOST.perSentence)) {
       s.at++;
       s.turn = 0;
       s.idle = 0;

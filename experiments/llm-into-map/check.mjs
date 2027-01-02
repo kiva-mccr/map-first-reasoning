@@ -80,4 +80,5 @@ assert.equal(T.readCorrection('step: 9\nkind: 4', one.mind, trail), null);
 const t = T.readThought('**move:** Note it\nnew: The key is red.\nold: 2 and 3');
 assert.deepEqual([t.move, t.add, t.old, t.then, t.answer], ['note it', 'The key is red', [2, 3], 'read on', '']);
 assert.ok(T.isAnswer('It is the silver key.', 'the silver key') && !T.isAnswer('the key', 'the silver key') && !T.isAnswer('', 'the key'));
+assert.ok(T.isAnswer('emptying the ashes', 'empty the ashes') && T.isAnswer('Moving the rug', 'move the rug') && !T.isAnswer('open the vent', 'empty the ashes') && !T.isAnswer('the red cup', 'the black cup'));
 console.log('ok');
