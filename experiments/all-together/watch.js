@@ -1,6 +1,36 @@
 /* What is there to watch: one story at a time, thought by thought, on the 3D map of the main page (views/). It only reads.
    Plain script, needs parts.js, shared.js of llm-into-map, and ThoughtViews. */
-const KIND = { opens: 'What opens what', now: 'Where it is now', first: 'What comes first', gifts: 'Who has it', mix: 'Mixed' };
+const KIND = {
+  opens: 'What opens what',
+  now: 'Where it is now',
+  first: 'What comes first',
+  opensNow: 'Locks and places',
+  opensFirst: 'Locks and order',
+  nest: 'Nested boxes',
+  carry: 'Carried along',
+  drop: 'Left behind',
+  gifts: 'Who has it',
+  giver: 'Who had it first',
+  most: 'Who is the most',
+  least: 'Who is the least',
+  next: 'What happens next',
+  cause: 'What set it off',
+  cups: 'Which cup',
+  kinds: 'What holds for a kind',
+  mixCarry: 'Carried, in a box',
+  mixGift: 'Given, in a place',
+  mixLiar: 'Liar, in a place',
+  test: 'Which test fits',
+  suppose: 'Suppose it is so',
+  counter: 'Who is wrong',
+  plan: 'Where to go first',
+  apart: 'Who is who',
+  explain: 'What explains it',
+  difference: 'What made the difference',
+  agreement: 'What they share',
+  either: 'One or the other',
+  seen: 'Who saw it'
+};
 const kindOf = room => KIND[room.family] ?? room.family[0].toUpperCase() + room.family.slice(1);
 const WORDINGS = 7; // shown around each move
 const PATIENCE = 60000; // how long it waits for the next thought of a story before it shows another one
