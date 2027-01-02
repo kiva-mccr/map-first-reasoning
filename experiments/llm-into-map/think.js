@@ -71,7 +71,8 @@ function readThought(text) {
     move: get('move').toLowerCase().replace(/[.]$/, ''),
     from: nums(get('from')),
     thought: get('thought'),
-    add: none(get('new')).replace(/^\d+\.\s*/, '').replace(/\.$/, ''),
+    // A bare number points at a fact that is there already.
+    add: none(get('new').replace(/^[\d\s,.]+$/, '')).replace(/^\d+\.\s*/, '').replace(/\.$/, ''),
     old: nums(get('old')),
     then: then.startsWith('answer') ? 'answer' : then.startsWith('more') ? 'more' : 'read on',
     answer: none(get('answer')).replace(/\.$/, '')

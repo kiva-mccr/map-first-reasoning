@@ -143,8 +143,8 @@ async function runTrial({ rooms, share, big, tiny, keep, tell }) {
 
   // 5. The test, on rooms nobody has seen. Nothing is learned here.
   const ways = {
-    whole: async room => ({ answer: line(await tiny(wholeRequest(room), { max: 40 }), 'answer') }),
-    large: async room => ({ answer: line(await big(wholeRequest(room), { max: 40 }), 'answer') }),
+    whole: async room => ({ answer: readWhole(await tiny(wholeRequest(room), { max: 40 })) }),
+    large: async room => ({ answer: readWhole(await big(wholeRequest(room), { max: 40 })) }),
     free: room => goThrough(room, async s => readThought(await tiny(alikeRequest(start, s), { max: 220 }))),
     taught: room => goWithMap(before, room, seen('The map', room)(fill(before, start))),
     corrected: room => goWithMap(mind, room, seen('The map', room)(fill(mind, lessons)))
