@@ -85,13 +85,17 @@ function laidOut(story, facts) {
     /^[A-Z]\w+$/.test(n)
   );
   const here = all.map(s => people.filter(n => names(s, n)));
-  const links = all.flatMap((s, i) => {
-    if (here[i].length !== 1 || !HE_OR_SHE.test(s)) return [];
-    const back = i && (/^(he|she|it|his|her|they|their)\b/i.test(s) || here[i - 1].includes(here[i][0]));
-    const at = back ? i - 1 : i;
-    return at + 1 < all.length ? [at] : [];
+  const links = new Set();
+  all.forEach((s, i) => {
+    if (here[i].length !== 1 || !HE_OR_SHE.test(s)) return;
+    const starts = /^(he|she|it|his|her|they|their)\b/i.test(s);
+    const back = i > 0 && (starts || here[i - 1].includes(here[i][0]));
+    if (back) links.add(i - 1);
+    // "Bruno is proud of his daughter. Nadia has won": whoever is meant comes next
+    const next = here[i + 1]?.length === 1 && here[i + 1][0] !== here[i][0] && !HE_OR_SHE.test(all[i + 1]);
+    if (i + 1 < all.length && (!back || (!starts && next))) links.add(i);
   });
-  return { all, here, links };
+  return { all, here, links: [...links] };
 }
 /* The places of a story that look misread: a sentence whose people are in two facts that don't go together, or that leaves
    someone out of every fact there. Two sentences that belong together are looked at as one. */

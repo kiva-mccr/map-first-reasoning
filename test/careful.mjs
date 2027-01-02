@@ -45,6 +45,12 @@ const read1 = [
   ['Peter', 'husband', 'Laila']
 ];
 assert.deepEqual(R.suspects(tale, read1, told), [pair], 'two sentences that belong together are looked at as one');
+const after = `Nobody laughed as loudly as Ravi, Bruno's son. ${pair}`;
+const son = [
+  ['Ravi', 'son', 'Bruno'],
+  ['Bruno', 'father', 'Ravi']
+];
+assert.deepEqual(R.suspects(after, son, told), [pair], 'also when Bruno was already named just before');
 const odd = [
   ['Laila', 'wife', 'Peter'],
   ['Peter', 'wife', 'Laila'],

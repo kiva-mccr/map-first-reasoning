@@ -14,6 +14,7 @@ Nothing on the page changed. `experiments/thinking/BETTER.md` has the rules and 
 - A fact now stays only if its two people share a sentence, or two that belong together.
 - On 120 stories of 2 and 3 steps from a long run on a home computer, others than the 240 it was fitted on, with Qwen3 4B on a processor for the second reading: 96% of the true facts found instead of 90%, 4% of the written family facts wrong instead of 16%, and the map of that run right on 69% instead of 53% (78% with the true facts). It asks the LLM again about once in two stories.
 - On 140 of the long questions of the trial, all used before, the page's version gets 66% and the old reading 54%. It asks again once a story there.
+- The page itself ran 50 stories with careful reading on and the real Qwen3 4B, in Chromium on a processor. The map learned from 95% of their true facts, against 92% in the run at home without it.
 - Not tried: a map that learns from careful reading from its first story, and the time it costs on a graphics card.
 - New checks: `test/careful.mjs`, and `views/check-careful.cjs` with a stand-in for the LLM that misreads.
 
