@@ -8,7 +8,7 @@ Asked for by Kiva on 31 December 2026, after `../reading/` showed that an LLM ca
 2. **The map practises** on solved questions of two and three steps. Every pair of facts that joins the two people asked about teaches a step, such as *when [A] is the sister of [B] and [B] is the mother of [C], then [A] is the aunt of [C]*. It also hides facts and works them out from the rest.
 3. **The map thinks.** From all steps that are possible now it takes the one it is surest of, writes the new fact down, and looks again, until the question is answered. A fact that the others speak against is doubted.
 
-A second trial gives the LLM less to do and the map more: `SHORT.md`.
+A second trial gives the LLM less to do and the map more: `SHORT.md`. A third makes the LLM misread less, mostly by reading suspicious sentences again: `BETTER.md`, 62 against 51% right.
 
 Nothing in `map.mjs` knows what a mother is or which way left is. It starts with no steps.
 
