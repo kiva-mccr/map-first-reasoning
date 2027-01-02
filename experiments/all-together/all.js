@@ -29,11 +29,11 @@ function pools(rooms, pool = POOL) {
 }
 
 /* What the map is at one time. It is made anew from its lessons, so a trial that goes on ends with the same map. */
-function makeBrain(moves, lessons, felt, on) {
+function makeBrain(moves, lessons, own, felt, on) {
   const feelings = newFeelings();
   for (const [s, name, by] of felt) feel(feelings, s, name, by);
   const brain = { on, moves, lessons, feelings, known: joiners(lessons), givers: givers(lessons) };
-  brain.memory = on.memory || on.ahead ? remember(newMemory(), lessons) : null;
+  brain.memory = on.memory || on.ahead ? remember(newMemory(), [...lessons, ...own]) : null;
   const met = lessons.map(m => ({ ...m, signs: sees(brain, m.state) }));
   for (const m of met) feelings.known[look(m.signs)] = (feelings.known[look(m.signs)] ?? 0) + 1;
   brain.mind = teach(newMind(moves), met);
@@ -111,8 +111,9 @@ async function runAll({ rooms, pool, on, apart = true, big, tiny, keep, tell }) 
   const llms = { big, tiny, keep, tell };
   const base = await learnFrom(think, llms);
   let { lessons } = base;
+  let own = [];
   let felt = [];
-  const make = (more = [], parts = on) => makeBrain(base.moves, [...lessons, ...more], felt, parts);
+  const make = (more = [], parts = on) => makeBrain(base.moves, [...lessons, ...more], own, felt, parts);
   let brain = make();
   const past = [];
   const log = [];
@@ -136,21 +137,22 @@ async function runAll({ rooms, pool, on, apart = true, big, tiny, keep, tell }) 
         const run = await walk(now, room, show('The map', room, filler(now, tiny)));
         const out = { right: right(run, room), run };
         if (out.right) return out;
-        const own = on.hindsight ? await lookBack(now, room, run, tiny, right) : null;
-        if (own) return { ...out, own };
+        const mine = on.hindsight ? await lookBack(now, room, run, tiny, right) : null;
+        if (mine) return { ...out, own: mine };
         return { ...out, shown: on.lifeline ? await askLarge(now, room, run, { big, tiny }, right) : null };
       });
       tell('tries', k, ++n, list.length);
     });
     for (const room of list) {
-      const { right: ok, run, own, shown } = done[room.id];
+      const { right: ok, run, own: mine, shown } = done[room.id];
       past.push([shaky(now, run), ok]);
-      const good = ok ? run : (own?.run ?? shown?.run);
+      const good = ok ? run : (mine?.run ?? shown?.run);
       const steps = good?.trail ?? [];
-      // A run that came right teaches its wordings, and leaves a good feeling. The mended step counts three times.
-      const fresh = steps.filter(t => !t.odd).map(t => lesson(t.state, t));
-      const mended = own ? [[run.trail[own.at], own.first]] : (shown?.fixes ?? []).map(f => [{ state: f.state, name: f.was }, f.first]);
-      lessons = [...lessons, ...fresh, ...mended.flatMap(([was, first]) => Array(3).fill(lesson(was.state, first)))];
+      // A run may come right with poor thoughts in it. So its thoughts only go to the memory, which trusts nothing it has
+      // not met twice. What teaches the map, and is shown to the tiny LLM, stays the large LLM's thoughts and mended steps.
+      own = [...own, ...steps.filter(t => t.useful && !t.odd && !t.again && !t.second).map(t => lesson(t.state, t))];
+      const mended = mine ? [[run.trail[mine.at], mine.first]] : (shown?.fixes ?? []).map(f => [{ state: f.state, name: f.was }, f.first]);
+      lessons = [...lessons, ...mended.flatMap(([was, first]) => Array(3).fill(lesson(was.state, first)))];
       felt = [...felt, ...steps.map(t => [t.state, t.name, 0.3]), ...mended.map(([was]) => [was.state, was.name, -1]), ...(good ? [] : run.trail.map(t => [t.state, t.name, -0.3]))];
     }
     const row = { round: k + 1, of: list.length, right: tally(list, r => done[r.id].right), own: tally(list, r => done[r.id].own), shown: tally(list, r => done[r.id].shown) };
@@ -205,7 +207,7 @@ async function runAll({ rooms, pool, on, apart = true, big, tiny, keep, tell }) 
     await lanes(MANY.tiny, test, async room => {
       const key = !b ? `test/${side}/${room.id}` : side === 'taught' ? `all/plain/${room.id}` : `all/${plan}/test/${side}/${room.id}`;
       const r = await keep(key, async () => {
-        if (!b) return { answer: line(await tiny(wholeRequest(room), { max: 40 }), 'answer') };
+        if (!b) return { answer: readWhole(await tiny(wholeRequest(room), { max: 40 })) };
         const run = await walk(b, room, show('The map', room, filler(b, tiny)));
         // Only what is needed to read it again: the boards would make the saved file huge.
         const trail = run.trail.map(t => ({ at: t.state.sentence, name: t.name, add: t.add, old: t.old, by: t.by, second: t.second }));

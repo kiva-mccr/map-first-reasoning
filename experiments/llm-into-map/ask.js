@@ -74,6 +74,8 @@ function alikeRequest(moments, s) {
   const all = thinkRequest(s);
   return [all[0], ...examples(moments, s).flatMap(m => [{ role: 'user', content: showState(m.state) }, { role: 'assistant', content: shown(m) }]), all.at(-1)];
 }
+/* A short reply without the word "answer" counts as the answer all the same. */
+const readWhole = text => line(text, 'answer') || text.trim();
 const wholeRequest = room => [
   { role: 'system', content: 'Answer the question about the story. Reply with one line: "answer: ..." with only the thing, place or action.' },
   { role: 'user', content: `${room.told}\n\nQuestion: ${room.ask}` }

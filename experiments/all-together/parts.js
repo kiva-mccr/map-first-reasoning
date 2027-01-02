@@ -67,8 +67,10 @@ function clashes(s, t) {
 /* What is wrong with a fact, in words for the tiny LLM, or nothing. */
 function problem(s, t, known) {
   if (!t.add) return t.old.length ? { odd: true, text: `You crossed out fact ${t.old.join(', ')}, but nothing new takes its place. Is it really no longer true?` } : null;
-  const had = new Set(plain(`${s.sentence} ${showBoard(s.board)} ${s.ask}`).split(' '));
-  const odd = plain(t.add).split(' ').filter(w => !had.has(w) && !SMALL.has(w) && !known.has(w));
+  // Only things and names count, so "lifting the plank is required" passes where the sentence has "lift the plank".
+  const had = new Set(stem(plain(`${s.sentence} ${showBoard(s.board)} ${s.ask}`)).split(' '));
+  const named = [...t.add.matchAll(/\b(?:the|a|an) ([\w'-]+)|\b(?!^)([A-Z][a-z]+)/g)].map(m => plain(m[1] ?? m[2]));
+  const odd = named.filter(w => !had.has(stem(w)) && !SMALL.has(w) && !known.has(w));
   if (odd.length) return { odd: true, text: `"${odd.join(' ')}" is not in the sentence or on the board. Use only what is there.` };
   const clash = clashes(s, t);
   return clash ? { text: `Fact ${clash.n} says "${clash.text}". Both can't be so now. If the sentence changes it, put ${clash.n} under old. If not, leave the new fact out.` } : null;

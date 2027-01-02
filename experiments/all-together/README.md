@@ -22,30 +22,40 @@ So the large LLM's way of thinking sinks down: first into moves, then into wordi
 
 It also says how sure it is: how often it was right in the practice runs that stumbled about as much. Below half counts as "I'm not sure".
 
-Practice has three rounds. Within a round the map stays as it is. After it the map is made anew from all its lessons: the large LLM's runs, its own runs that came right, and the mended steps.
+Practice has three rounds. Within a round the map stays as it is. After it the map is made anew from all its lessons: the large LLM's runs and the mended steps. Its own runs that came right only go to its memory for words, because a run can come right with poor thoughts in it.
 
 ## In a toy world
 
-Code that thinks correctly plays the large LLM, and a copy that slips in 15% of its thoughts plays the tiny one. 12 small worlds that were not used while building, 80 test stories each. Two taught stories of each of 3 kinds, and a fourth kind that is only in the test. `node parts-check.mjs 12`
+Code that thinks correctly plays the large LLM, and a copy that slips in 15% of its thoughts plays the tiny one. 12 small worlds, not the ones it was first built on, 80 test stories each. Two taught stories of each of 3 kinds, and a fourth kind that is only in the test. `node parts-check.mjs 12`
 
 | | Right | Without this part | This part alone |
 |---|---|---|---|
 | The map without parts | 22% | | |
-| **All parts** | **75%** | | |
-| Second thought | | 62% | 40% |
-| Look ahead | | 66% | 33% |
-| Memory first | | 66% | 30% |
-| Read again | | 69% | 27% |
-| Lifeline | | 72% | 32% |
-| Coach | | 73% | 30% |
-| Hindsight | | 74% | 25% |
-| Hormones | | 74% | 24% |
+| **All parts** | **78%** | | |
+| Second thought | | 56% | 34% |
+| Look ahead | | 67% | 28% |
+| Memory first | | 69% | 27% |
+| Read again | | 69% | 23% |
+| Lifeline | | 69% | 29% |
+| Hormones | | 76% | 22% |
+| Coach | | 78% | 30% |
+| Hindsight | | 78% | 23% |
 
-- Together the parts do far more than the best one alone (40%).
-- The first four matter. Lifeline and Coach help alone, but add little once the rest is on. Hindsight and hormones show no clear effect here. Differences under about 4 points can be luck.
-- Memory wrote 74% of the words and nearly halved the requests to the tiny LLM (3,400 against 6,100 a world).
-- The kind of story nobody practised stays hard: 18% right, against 0% for the map without parts.
+- Together the parts do far more than the best one alone (34%).
+- The first five matter. Coach helps alone, but adds nothing once the rest is on. Hindsight and hormones show no clear effect here. Differences under about 4 points can be luck.
+- Memory wrote 70% of the words and saved more than a third of the requests to the tiny LLM (3,900 against 6,300 a world).
+- The kind of story nobody practised stays hard: 24% right, against 0% for the map without parts.
 - The toy world is kind to this design: its teacher never errs, its sentences repeat, and the parts were built while looking at worlds like these. It shows that the parts work together. It says nothing about real stories.
+
+## A first look with real LLMs
+
+Qwen3.6 35B squeezed to 2 bits taught Qwen3 1.7B, on a slow machine without a graphics card. This tries out the steps. It is far too small to prove anything.
+
+- The large LLM thought through 10 stories one sentence at a time and solved 9, mostly at the first try. Before that it often reasoned right, then went round in circles instead of answering. A finished example and a plain request for the answer fixed that.
+- In runs it had not learned from, the map picked the large LLM's move 31 of 44 times.
+- Of 7 practice stories the map had 3 right at once, mended 1 itself, and the large LLM mended 2.
+- On 12 test stories: tiny LLM alone 5, map without parts 5, all parts 7, all parts but memory 7. At first all parts together got only 1. The map was learning from its own poor thoughts, and a check threw away good facts that were worded another way. Both were found and mended on these same 12 stories, so 7 against 5 says nothing yet.
+- The large LLM's sorting gave only 5 rather broad kinds here, and memory knew almost no wordings after so few stories.
 
 ## What the real run measures
 

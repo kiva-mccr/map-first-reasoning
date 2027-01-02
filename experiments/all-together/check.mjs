@@ -24,6 +24,7 @@ const known = new Set(['opens']);
 const s = at('The rake opens the crate.', ['Omar is in the kitchen']).state;
 assert.equal(T.problem(s, { add: 'the rake opens the crate', old: [] }, known), null);
 assert.ok(T.problem(s, { add: 'the moon opens the crate', old: [] }, known).odd, 'a thing out of nowhere');
+assert.equal(T.problem({ ...s, sentence: 'You can open the chest only after you lift the plank.' }, { add: 'lifting the plank is required before opening the chest', old: [] }, known), null, 'the same in other words');
 assert.match(T.problem({ ...s, sentence: 'Omar went to the yard.' }, { add: 'Omar is in the yard', old: [] }, known).text, /^Fact 1/, 'two places at once');
 assert.equal(T.problem({ ...s, sentence: 'Omar went to the yard.' }, { add: 'Omar is in the yard', old: [1] }, known), null);
 
