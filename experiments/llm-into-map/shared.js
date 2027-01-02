@@ -1,7 +1,7 @@
 /* What the pages of the trials share: what is kept in the browser, the two LLMs, the drawn map and the thought of the moment.
    Plain script. */
 const AT = { tiny: ['http://127.0.0.1:8490', 'Qwen3-1.7B'], big: ['http://127.0.0.1:8491', 'Qwen3.6-35B'] };
-const VERSION = 1;
+const VERSION = 2;
 const $ = id => document.getElementById(id);
 const safe = t => String(t ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 

@@ -33,20 +33,29 @@ const SHOWN = [
   [
     `Question: What do you have to do first?\nBoard:\n1. to enter the barn, you must feed the goat\n2. to feed the goat, you must fetch the hay\n3. the goal is to enter the barn\nLast thought: Entering the barn needs the goat to be fed.\nSentence: ${ENDED}`,
     `stage: solve\nmove: go one step back\nfrom: 1, 2\nthought: Feeding the goat needs the hay, so the hay comes before the goat.\nnew: the hay must be fetched before the goat is fed\nold: none\nthen: more`
+  ],
+  [
+    `Question: What gets you into the tower?\nBoard:\n1. the lamp oil opens the tower\n2. the lamp oil is in the chest\n3. the wire opens the chest\n4. the wire is on the bench\n5. the chest must be opened to get the lamp oil\nLast thought: The lamp oil is in the chest, so the chest comes first.\nSentence: ${ENDED}`,
+    `stage: check\nmove: see that nothing more is needed\nfrom: 3, 4, 5\nthought: The wire opens the chest and lies there for the taking, so it all starts with the wire.\nnew: none\nold: none\nthen: answer\nanswer: the wire`
   ]
 ];
 
 const sentences = text => text.match(/[^.!?]+[.!?]+/g).map(s => s.trim());
 const showBoard = board => board.map((f, i) => (f.gone ? null : `${i + 1}. ${f.text}`)).filter(Boolean).join('\n') || '(empty)';
 const mustAnswer = s => s.sentence === ENDED && (s.turn >= MOST.atEnd - 1 || s.idle >= 2);
-const nudgeOn = s => (mustAnswer(s) ? '\n(Settle it now: this thought must give the answer.)' : s.idle ? '\n(The last thought put nothing new on the board. Go on from there.)' : '');
+const nudgeOn = s => (mustAnswer(s) ? '\n(Settle it now. End with "then: answer" and the line "answer: ...".)' : s.idle ? '\n(That was thought already. Do not think it again: take the NEXT step from it, or answer.)' : '');
 const showState = s => `Question: ${s.ask}\nBoard:\n${showBoard(s.board)}\nLast thought: ${s.last || 'none yet'}${nudgeOn(s)}\nSentence: ${s.sentence}`;
+/* An LLM that goes round in circles at the end is asked for nothing but the answer. */
+const settleRequest = s => [
+  { role: 'system', content: 'You thought about a story and wrote down facts. Now answer the question from these facts alone. Work back from the goal: what does it need, and what does that need in turn, until something needs nothing more. Reply with two lines and nothing else:\nthought: one short sentence\nanswer: only the thing, place, person or action asked for' },
+  { role: 'user', content: showState(s) }
+];
 /* `used` are the names it gave its moves so far, so that the same kind of thinking keeps one name. */
-const thinkRequest = (s, used = []) => [
+const thinkRequest = (s, used = []) => (mustAnswer(s) ? settleRequest(s) : [
   { role: 'system', content: HOW },
   ...SHOWN.flatMap(([a, b]) => [{ role: 'user', content: a }, { role: 'assistant', content: b }]),
   { role: 'user', content: `${used.length ? `Moves used before: ${used.join(', ')}\n` : ''}${showState(s)}` }
-];
+]);
 
 /* Reads a reply line by line. Anything missing stays empty, so a sloppy reply still counts as a thought. */
 function readThought(text) {
