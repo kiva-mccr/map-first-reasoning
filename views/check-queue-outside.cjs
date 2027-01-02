@@ -12,6 +12,7 @@ const say = rule => {
   const pick = k => (/^".*"/.test(lines[k] ?? '') ? /"([^"]*)"/.exec(lines[k])[1] : 'some words');
   return [...lines.root.matchAll(/"([^"]*)"|(\w+)/g)].map(m => (m[2] ? pick(m[2]) : m[1])).join('');
 };
+const PORT = 8492; // the page is led here, because check-outside.cjs may be using the real one at the same time
 const asked = [];
 const server = createServer(async (q, a) => {
   if (q.headers.origin !== 'null') return a.writeHead(403).end();
@@ -43,6 +44,10 @@ const job = (ask, passes, model = 'Qwen3-1.7B') => ({
   const browser = await launch({ gpu: true });
   const p = await (await browser.newContext({ viewport: { width: 1366, height: 900 } })).newPage();
   p.setDefaultTimeout(60000);
+  await p.addInitScript(port => {
+    const real = window.fetch;
+    window.fetch = (at, ...more) => real(typeof at === 'string' ? at.replace(':8490/', `:${port}/`) : at, ...more);
+  }, PORT);
   const bad = [];
   p.on('pageerror', e => bad.push(e.message));
   const open = async () => {
@@ -67,6 +72,8 @@ const job = (ask, passes, model = 'Qwen3-1.7B') => ({
   await p.fill('#qplan', JSON.stringify({ plan: 'thought-map', replace: true, jobs }));
   await p.click('#qadd');
 
+  // the plan is saved first, and then the page shows it
+  await p.waitForFunction(() => /2 jobs added/.test(document.getElementById('qnote').textContent));
   assert.ok(await p.isVisible('#qplace'));
 
   /* With no program running, the queue says what to start and nothing is lost. */
@@ -78,7 +85,7 @@ const job = (ask, passes, model = 'Qwen3-1.7B') => ({
   if (shots) await p.screenshot({ path: `${shots}/queue-outside.png`, fullPage: true });
 
   /* With it, every request goes there. The first job ends, the second is paused halfway. */
-  await new Promise((ok, no) => server.once('error', no).listen(8490, '127.0.0.1', ok));
+  await new Promise((ok, no) => server.once('error', no).listen(PORT, '127.0.0.1', ok));
   await p.click('#qgo');
   await p.waitForFunction(() => {
     const [a, b] = window.__state().queue;
