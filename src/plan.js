@@ -45,7 +45,7 @@ function readPlan(text, rules) {
     if (!rules.sets.includes(puzzles)) no(`there is no set of puzzles called “${puzzles}”.`);
     if (model === 'none' && rules.modelSets?.includes(puzzles))
       no(
-        `the puzzles “${puzzles}” need a model. Without one the blanks come from a table, so new words would test nothing.`
+        `the puzzles “${puzzles}” need a model. Without one the blanks come from a table, so these would test nothing.`
       );
     if (kind === 'compare' && (!Array.isArray(j.sides) || j.sides.length < 2 || j.sides.length > MOST.sides))
       no(`it needs 2 or ${MOST.sides} sides to compare.`);
@@ -97,11 +97,16 @@ function readPlan(text, rules) {
           s.dream === 'on' ||
           s.whole === 'on' ||
           s.howsure === 'on' ||
-          s.useboard === 'on')
+          s.useboard === 'on' ||
+          s.chains === 'on' ||
+          s.rooms === 'on')
       )
         no(
           `“${name}” turns on a switch for the map’s own thinking, which does nothing when the model fills every blank.`
         );
+    for (const { name, settings: s } of sides)
+      if (s.chains === 'on' && s.useboard !== 'on')
+        no(`“${name}” lets the map start another chain of thoughts, which needs the shared board on.`);
     if (
       new Set(sides.map(s => s.name)).size < sides.length ||
       new Set(sides.map(s => JSON.stringify(s.settings))).size < sides.length

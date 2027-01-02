@@ -12,20 +12,21 @@ const newMemory = () => {
   return mem;
 };
 /* With SET.lessons 'on' a memory, new or old, is also taught the worked examples of the thinking puzzles, each kind
-   once. mem.lessons says which kinds it was given, and how many puzzles the map had seen by then. */
+   once. SET.rooms 'on' does the same with the escape rooms. mem.lessons says which kinds it was given, and how many puzzles the map had seen by then. */
 const memoryOf = map => {
   const mem = (map.memory ??= newMemory());
   if (SET.sums !== 'exact') delete mem.exact;
   else if (!mem.exact) redoSums(mem);
-  if (SET.lessons === 'on') giveLessons(map, mem);
+  if (SET.lessons === 'on') giveLessons(map, mem, THINKING);
+  if (SET.rooms === 'on') giveLessons(map, mem, ROOMS);
   return mem;
 };
-function giveLessons(map, mem) {
+function giveLessons(map, mem, { families, puzzles }) {
   const given = mem.lessons ?? {};
-  const kinds = Object.keys(THINKING.families).filter(k => !Object.hasOwn(given, k));
+  const kinds = Object.keys(families).filter(k => !Object.hasOwn(given, k) && puzzles.some(p => p.family === k));
   if (!kinds.length) return;
   mem.lessons = { ...given, ...Object.fromEntries(kinds.map(k => [k, map.puzzlesSeen])) };
-  teach(mem, THINKING.puzzles.filter(p => kinds.includes(p.family)).flatMap(examplesFrom));
+  teach(mem, puzzles.filter(p => kinds.includes(p.family)).flatMap(examplesFrom));
 }
 // what a map was given when it saved only "true"; when is not known
 const FIRST_LESSONS = ['test', 'suppose', 'counter', 'plan', 'apart', 'explain'];

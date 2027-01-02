@@ -18,7 +18,9 @@ const SETS = {
   short: ['The short stories', SHORT],
   worded: ['The harder ones, in new words', MEANING.WORDED],
   thinking: ['The thinking puzzles', THINKING.puzzles],
-  both: ['Everything and the thinking puzzles', [...PRACTICE, ...THINKING.puzzles]]
+  both: ['Everything and the thinking puzzles', [...PRACTICE, ...THINKING.puzzles]],
+  rooms: ['The escape rooms', ROOMS.puzzles],
+  every: ['Everything, the thinking puzzles and the escape rooms', [...PRACTICE, ...THINKING.puzzles, ...ROOMS.puzzles]]
 };
 /* Each menu: how to read it and how to set it. Most only show one setting, so these say which. */
 const setting = key => [
@@ -77,6 +79,8 @@ const SWITCH = {
   whole: setting('whole'),
   howsure: setting('howSure'),
   useboard: setting('board'),
+  chains: setting('chains'),
+  rooms: setting('rooms'),
   sums: setting('sums'),
   patterns: setting('patterns'),
   set: [
@@ -137,6 +141,8 @@ const STUCK_ONLY = [
   'whole',
   'howsure',
   'useboard',
+  'chains',
+  'rooms',
   'lessons'
 ];
 const MODEL_ONLY = ['fills', 'reading', ...STUCK_ONLY];
@@ -145,7 +151,8 @@ const unused = id =>
   (using() ? TABLE_ONLY : MODEL_ONLY).includes(id) ||
   (STUCK_ONLY.includes(id) && !helping()) ||
   (['coach', 'settled'].includes(id) && !!filler()) ||
-  (id === 'lessons' && !canAskLessons());
+  (id === 'lessons' && !canAskLessons()) ||
+  (id === 'chains' && SET.board !== 'on');
 /* These three start differently with a model that fills every blank. Each side keeps its own choice. */
 const SIDES = {
   table: { steps: 'all', practice: 'turn', set: 'all' },
@@ -170,6 +177,8 @@ const PRESETS = {
     whole: 'off',
     howsure: 'off',
     useboard: 'off',
+    chains: 'off',
+    rooms: 'off',
     sums: 'exact',
     patterns: 'on',
     steps: null,
@@ -205,6 +214,8 @@ const PRESETS = {
     whole: 'off',
     howsure: 'off',
     useboard: 'off',
+    chains: 'off',
+    rooms: 'off',
     sums: 'written',
     patterns: 'off',
     steps: 'all',
@@ -240,6 +251,8 @@ const PRESETS = {
     whole: 'off',
     howsure: 'off',
     useboard: 'off',
+    chains: 'off',
+    rooms: 'off',
     sums: 'written',
     patterns: 'off',
     steps: 'first',

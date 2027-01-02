@@ -5,6 +5,7 @@ const PACK = /*{{packs/harder-puzzles-1.json}}*/;
 /*{{src/engine/steps.js}}*/
 /*{{src/engine/puzzles.js}}*/
 /*{{src/engine/short-stories.js}}*/
+/*{{src/engine/rooms.js}}*/
 /*{{src/engine/requests.js}}*/
 /*{{src/engine/map.js}}*/
 /*{{src/engine/strength.js}}*/

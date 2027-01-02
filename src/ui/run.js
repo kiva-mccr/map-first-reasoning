@@ -368,6 +368,8 @@ function buttons() {
   $('runtests').textContent = running === 'runtests' ? 'Stop the tests' : 'Run the tests';
   // the puzzle table fills the blanks whatever the story says, so new words would test nothing
   [...$('set').options].find(o => o.value === 'worded').disabled = !using();
+  // the longer rooms have no worked steps, so only a map that fills the blanks from memory can do them
+  for (const g of $('puzzle').querySelectorAll('.lifeline')) g.disabled = !helping();
   queueButton(off);
   drawLLMs();
   bestButton();

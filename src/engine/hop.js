@@ -12,7 +12,7 @@ function* hopSteps(map, th, how = {}) {
   for (;;) {
     opts = options(map, th, how);
     filled = null;
-    if (!opts.length || th.hops.length >= SET.maxHops) {
+    if (!opts.length || th.hops.length >= mostHops()) {
       th.done = true;
       return th;
     }
@@ -73,7 +73,7 @@ function place(th, t, filled, about) {
   if (t.makes === 'answer') {
     th.done = true;
     th.answer = answer ?? filled.fillers[0].words;
-  } else if (th.hops.length >= SET.maxHops) th.done = true;
+  } else if (th.hops.length >= mostHops()) th.done = true;
 }
 /* Go back to the blurriest hop and take its runner-up. When several are equally blurry, the hop the map was least sure
    of. */

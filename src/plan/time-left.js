@@ -121,7 +121,7 @@ const past0 = () =>
     }))
   );
 /* Some switches change how much is asked a lot, others a little. */
-const MUCH = ['fills', 'starter', 'thinking', 'lessons', 'coach'];
+const MUCH = ['fills', 'starter', 'thinking', 'rooms', 'lessons', 'coach'];
 const SLIGHT = [
   'hormone',
   'curious',
@@ -134,7 +134,8 @@ const SLIGHT = [
   'idle',
   'dream',
   'whole',
-  'useboard'
+  'useboard',
+  'chains'
 ];
 const likeness = (a, b) =>
   [

@@ -10,7 +10,13 @@ const shelf = makeStore('thought-map-queue', db => {
 });
 const HELD_BACK = ['story', 'wording', 'mix'].flatMap(HELD);
 const newFor = set =>
-  ({ short: FRESH, thinking: THINKING.held, both: [...HELD_BACK, ...THINKING.held] })[set] ?? HELD_BACK;
+  ({
+    short: FRESH,
+    thinking: THINKING.held,
+    both: [...HELD_BACK, ...THINKING.held],
+    rooms: ROOMS.held,
+    every: [...HELD_BACK, ...THINKING.held, ...ROOMS.held]
+  })[set] ?? HELD_BACK;
 const sizesOf = job => sizeOf(job, SETS[job.puzzles][1].length, newFor(job.puzzles).length);
 MEM.alsoKnown([...MEANING.WORDED, ...PUBLIC_PRACTICE]); // so that it can say it practised questions like these
 /* What a side practises on, and how many of its maps are finished. */
@@ -43,7 +49,7 @@ const planRules = {
   publicEach: PUBLIC_EACH,
   tableOnly: TABLE_ONLY,
   modelOnly: MODEL_ONLY,
-  modelSets: ['worded'],
+  modelSets: ['worded', 'rooms', 'every'],
   get menus() {
     return Object.fromEntries([...RULES, 'practice'].map(id => [id, [...$(id).options].map(o => o.value)]));
   },

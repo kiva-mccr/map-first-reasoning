@@ -13,6 +13,8 @@ const MEM = (() => {
     whySure,
     isWhole,
     signsOf,
+    seeEnds,
+    noteEnd,
     boardOf,
     onCards,
     stillSo,
