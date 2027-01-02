@@ -31,7 +31,7 @@ const loadAdvice = (id, why) =>
       ? 'Check the connection, and that nothing blocks huggingface.co or raw.githubusercontent.com.'
       : `The graphics card may be out of memory: this model needs ${needs(id)}. Close other tabs and programs that use the card, then try again.${id === MODELS[0].id ? '' : ` If that fails, choose ${MODELS[0].name}, which needs ${needs(MODELS[0].id)}.`}`;
 async function look() {
-  if ($('model').value === 'none' || canLoad !== null) return;
+  if ($('model').value === 'none' || outside() || canLoad !== null) return;
   canLoad = false;
   if (FRAMED || !HOME)
     trouble(
@@ -49,6 +49,7 @@ async function look() {
 $('loadmodel').onclick = () => loadModel($('model').value);
 /* Loads a model and says whether that worked. */
 async function loadModel(base) {
+  if (outside()) return connect(base);
   const no = await askFolder();
   if (no) {
     trouble(no);
@@ -90,6 +91,28 @@ async function loadModel(base) {
   }
   $('loadbar').hidden = true;
   loading = false;
+  buttons();
+  draw();
+  return ready();
+}
+/* Takes the LLM that runs outside Chrome. One that Chrome had loaded makes room, since a card seldom holds both. */
+async function connect(base) {
+  loading = true;
+  buttons();
+  trouble('');
+  try {
+    const found = await outsideLLM(base);
+    const old = engine;
+    engine = found;
+    modelId = base;
+    await old?.unload();
+  } catch (e) {
+    trouble(
+      `${e.message}. Start “start-llm.bat”, wait until its window says that the LLM is ready, and press Connect again. If Chrome asks whether this page may reach programs on this computer, allow it.`
+    );
+  }
+  loading = false;
+  modelNote();
   buttons();
   draw();
   return ready();
