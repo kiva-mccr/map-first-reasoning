@@ -1,5 +1,5 @@
-// Joins the parts into one page: npm run build, then open dist/thought-map.html. Also writes dist/start-llm.bat, which runs
-// the LLM outside the browser.
+// Joins the parts into one page: npm run build, then open dist/thought-map.html. Also writes dist/start-llm.bat and
+// dist/start-llm-queue.bat, which run an LLM outside the browser.
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { build } from 'esbuild';
 import { read } from './parts.mjs';
@@ -72,15 +72,20 @@ console.log(`dist/thought-map.html, ${(page.length / 1e6).toFixed(1)} MB`);
 const script = readFileSync('program/start-llm.ps1', 'utf8');
 if (/[^\x00-\x7f]/.test(script))
   throw new Error('start-llm.ps1 may only hold plain letters, or Windows misreads them.');
-const bat = `<# :
+const bat = (name, use) => `<# :
 @echo off
 title LLM for Map-First Reasoning
 set "START_LLM=%~f0"
-copy /y "%~f0" "%TEMP%\\start-llm.ps1" >nul
-powershell -NoProfile -ExecutionPolicy Bypass -File "%TEMP%\\start-llm.ps1"
+set "START_LLM_FOR=${use}"
+copy /y "%~f0" "%TEMP%\\${name}.ps1" >nul
+powershell -NoProfile -ExecutionPolicy Bypass -File "%TEMP%\\${name}.ps1"
 echo.
 pause
 exit /b
 #>
 ${script}`;
-writeFileSync('dist/start-llm.bat', bat.replace(/\r?\n/g, '\r\n'));
+for (const [name, use] of [
+  ['start-llm', 'relay'],
+  ['start-llm-queue', 'queue']
+])
+  writeFileSync(`dist/${name}.bat`, bat(name, use).replace(/\r?\n/g, '\r\n'));

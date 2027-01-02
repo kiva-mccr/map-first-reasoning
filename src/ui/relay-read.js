@@ -30,13 +30,34 @@ function readPart(ask, [part, before], start) {
     }
   });
 }
+/* How many places of a story were read again, until it is learned from. */
+const places = new Map();
 /* The LLM reads the story, or the facts it was made from are taken. */
 async function readFacts(ask, p, note) {
   if (!ask) {
     if (!p.facts) throw new Error('These stories have no facts of their own, so an LLM has to read them');
     return p.facts;
   }
+  if (RELAY.HOW.careful) {
+    // what the map has been told so far, taken before the first wait, so that the LLM's pace changes nothing
+    const told = RELAY.toldBy(map.solved);
+    const second = () => note(-1);
+    const r = await RELAY.readCarefully(
+      p.story,
+      (part, before, i) => readPart(ask, [part, before], i === undefined ? second : () => note(i)),
+      told
+    );
+    places.set(p.id, r.again);
+    return r.facts;
+  }
   const got = await Promise.all(RELAY.pieces(p.story).map((part, i) => readPart(ask, part, () => note(i))));
   return RELAY.known(RELAY.factsOf(got.join('\n')), p.story);
 }
 const readInTurn = (ask, story) => RELAY.readAhead(atOnce(), story, p => readFacts(ask, p, draw));
+$('kincareful').onchange = e => {
+  RELAY.HOW.careful = e.target.value === 'on';
+  if (view && !view.done) again(); // what was read so far was read the other way
+  keep();
+  showSetup();
+  draw();
+};

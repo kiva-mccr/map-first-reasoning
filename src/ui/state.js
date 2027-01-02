@@ -42,8 +42,8 @@ function coachRules() {
   );
 }
 const side = () => (helping() ? 'stuck' : using() ? 'model' : 'table');
-/* Relay can use an LLM in a program outside Chrome. The other setups never do. */
-const outside = () => relayOn() && !!using() && relay.outside;
+/* Relay and the queue can use an LLM in a program outside Chrome, each with a switch of its own. Nothing else does. */
+const outside = () => !!using() && (inQueue() ? queueOutside(waiting()) : relayOn() && relay.outside);
 const ready = () => !using() || (!!engine && modelId === using() && (engine.form === 'outside') === outside());
 const nameOf = id => (id ? (MODELS.find(m => m.id === id)?.name ?? id) : 'no model');
 const howNow = () =>

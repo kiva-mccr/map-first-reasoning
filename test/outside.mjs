@@ -74,7 +74,13 @@ for (const bad of ['error', 'cut', 'drop', 'inside']) {
   );
 }
 assert.equal(kept.size, 1, 'half a reply is never kept');
-await assert.rejects(llm.chat.completions.create({ messages: [], response_format: {} }), /only set up for Relay/);
+
+/* The queue sends sentence rules, and sometimes wants the whole reply at once. */
+mode = 'good';
+assert.equal(await ask(say('rule'), 'root ::= "Ana"', 80, () => {}), 'Ana’s aunt');
+assert.equal(got.at(-1).grammar, 'root ::= "Ana"');
+assert.equal(await ask(say('whole'), undefined, 80, null), 'Ana’s aunt');
+assert.ok(!('grammar' in got.at(-1)));
 
 /* Time in which several replies were written counts once. */
 mode = 'good';

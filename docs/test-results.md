@@ -2,9 +2,35 @@
 
 One entry per version, newest first. The tests use fixed random numbers, so running them again on the same version gives the same results. The changes that came with a version stand below it. Entries above the newest version are waiting for the next one.
 
+## Lab only, 2 January 2027: facts an LLM read feed the thought map
+
+Nothing on the page changed, because the trial did not pass. `experiments/relay-add-on/README.md` has the rules and the numbers. On 364 new family questions the thought map got 51% right, today's Relay 48% (the lead may be luck) and today's Relay with the better reading 55%. The map learned by itself to read a sentence again when two facts clash, and gave fewer wrong answers than today's Relay. On public puzzles a step that sees what is so now took maps with no LLM in the thinking from 0 to 17%, against 75% for the LLM alone.
+
+## Version 2.24, 2 January 2027
+
+**The queue can use an LLM outside Chrome.** A switch, off to start. No rule of any map changed.
+
+- The program runs Qwen3 1.7B in the maker's own 8-bit file. Chrome's copy is a 4-bit one, so the two can answer differently. Their answers are remembered apart, results say which copy wrote them, and a job never mixes the two.
+- Tried for real on a processor: the page, opened from a file in Chromium, ran a bit over a minute of each of four jobs with llama.cpp and Qwen3 1.7B: the shared board, filling in only what the story says, hormones with curiosity and Coach, and the public test. Nothing failed.
+- The program took all 30 requests of the speed check, and the 94 different sentence rules that the first three of those jobs sent in a short run with a stand-in, the longest 4,305 letters. Reading one took about 0.15 seconds or less.
+- The start file's script was run with PowerShell on Linux and the real program, with the downloads already there. Not tried: the new batch file on Windows, and how much faster the queue is on a graphics card.
+- New check: `views/check-queue-outside.cjs`.
+
 ## Lab only, 2 January 2027: suspicious sentences are read again
 
 Nothing on the page changed. `experiments/thinking/BETTER.md` has the rules and the numbers. Code mends the text, lets the LLM read a sentence again when its facts clash or leave someone out, and drops facts about people who are never mentioned close together. On 350 new questions of 4 to 10 steps the map then gets 62% right instead of 51%, a lead of 11 (7 to 15), for about 40% more LLM calls. New check: `test/misreading.mjs`.
+
+## Version 2.23, 2 January 2027
+
+**Relay can read stories more carefully.** A switch, off to start. With it off, nothing changed.
+
+- It is the reading of `experiments/thinking/BETTER.md`, fitted to the page's own stories, where most links that were missed are told over two sentences (“Bruno is proud of his daughter. Nadia has won the spelling contest twice.”). So two sentences that belong together are read again together. And a word that is never an answer, such as “friend”, doesn't count as having read how two people are related.
+- A fact now stays only if its two people share a sentence, or two that belong together.
+- On 120 stories of 2 and 3 steps from a long run on a home computer, others than the 240 it was fitted on, with Qwen3 4B on a processor for the second reading: 96% of the true facts found instead of 90%, 4% of the written family facts wrong instead of 16%, and the map of that run right on 69% instead of 53% (78% with the true facts). It asks the LLM again about once in two stories.
+- On 140 of the long questions of the trial, all used before, the page's version gets 66% and the old reading 54%. It asks again once a story there.
+- The page itself ran 50 stories with careful reading on and the real Qwen3 4B, in Chromium on a processor. The map learned from 95% of their true facts, against 92% in the run at home without it.
+- Not tried: a map that learns from careful reading from its first story, and the time it costs on a graphics card.
+- New checks: `test/careful.mjs`, and `views/check-careful.cjs` with a stand-in for the LLM that misreads.
 
 ## Version 2.22, 2 January 2027
 

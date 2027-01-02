@@ -313,7 +313,7 @@ function drawReading() {
       ? `Read as: ${readAs(view.facts)}.`
       : 'Read as: no facts at all.'
     : nowReading()
-      ? `Reading: ${said || '…'}`
+      ? `${view.reading < 0 ? 'Reading a part again' : 'Reading'}: ${said || '…'}`
       : '';
 }
 /* The LLM writes many words a second, so only the words that changed are drawn, a few times a second. */
