@@ -81,7 +81,10 @@ const PLAN = {
     most.width < 1.9,
     `pathways grow and shrink bit by bit (at most ${most.width.toFixed(2)} in a tenth of a second)`
   );
-  if (await p.evaluate(() => window.__state().running)) await p.click('#qgo');
+  // the queue may end by itself at any moment, so looking and pressing are one step
+  await p.evaluate(() => {
+    if (window.__state().running) document.getElementById('qgo').click();
+  });
   await p.waitForFunction(() => !window.__state().running);
   await p.mouse.move(5, 5);
   await p.waitForTimeout(5000);
