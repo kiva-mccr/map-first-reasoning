@@ -2,13 +2,16 @@
 
 An LLM-enabled system you can watch think. It takes one small step at a time by filling in sentences with blanks. A map that learns from experience picks the next step, and every step is written into a thread you can read. It is a research prototype, called Thought-Map until version 2.13.
 
-**To try it**, download the newest page from [releases](releases) and open it in Chrome. Version 2.21 works with or without a language model: “No model” is a choice in its Model menu. A real model is downloaded the first time, into a folder you choose, and other pages can use that folder too. It needs the page saved to your computer. Versions 1 to 1.7 have no model, 2 and 2.1 always need one.
+**To try it**, download the newest page from [releases](releases) and open it in Chrome. Version 2.22 works with or without a language model: “No model” is a choice in its Model menu. A real model is downloaded the first time, into a folder you choose, and other pages can use that folder too. It needs the page saved to your computer. Versions 1 to 1.7 have no model, 2 and 2.1 always need one.
+
+**To read stories faster** in the setup Relay, on Windows with an NVIDIA card of 6 GB or more: download `start-llm.bat` from [releases](releases) too and double-click it. The first time it downloads about 3.3 GB. It runs Qwen3 4B in [llama.cpp](https://github.com/ggml-org/llama.cpp), outside the browser, until you close its window.
 
 ## What is where
 
 | Folder | What it holds |
 | --- | --- |
 | `src/` | The page, in parts, with and without a language model: `engine/` thinks and learns, `memory/` holds worked examples, `ui/` draws the page, `queue/` and `plan/` run comparisons. It can be ahead of the newest release. |
+| `program/` | The start file that runs the LLM outside the browser, for Relay. `npm run build` makes `dist/start-llm.bat` of it |
 | `views/` | The 3D map (`3d/`), the ways each step could have gone, what keeps the page still, and the browser checks |
 | `packs/` | The harder puzzles and the thinking puzzles, with the scripts that write them |
 | `test/` | The tests that need no browser, and the list of those known to fail |

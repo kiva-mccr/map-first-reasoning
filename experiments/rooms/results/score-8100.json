@@ -1,0 +1,151 @@
+{
+ "maps": 12,
+ "rounds": 10,
+ "fresh": 4711,
+ "rows": [
+  {
+   "side": "usual puzzles only",
+   "kind": "opens, short",
+   "right": 0,
+   "trap": 0,
+   "other": 100,
+   "none": 0,
+   "margin": 0
+  },
+  {
+   "side": "usual puzzles only",
+   "kind": "now, short",
+   "right": 47.9,
+   "trap": 49.6,
+   "other": 2.5,
+   "none": 0,
+   "margin": 4.1
+  },
+  {
+   "side": "usual puzzles only",
+   "kind": "first, short",
+   "right": 0,
+   "trap": 0,
+   "other": 0,
+   "none": 100,
+   "margin": 0
+  },
+  {
+   "side": "usual puzzles only",
+   "kind": "opens, long",
+   "right": 0,
+   "trap": 0,
+   "other": 100,
+   "none": 0,
+   "margin": 0
+  },
+  {
+   "side": "usual puzzles only",
+   "kind": "now, long",
+   "right": 45.8,
+   "trap": 47.5,
+   "other": 6.7,
+   "none": 0,
+   "margin": 8.2
+  },
+  {
+   "side": "usual puzzles only",
+   "kind": "first, long",
+   "right": 0,
+   "trap": 0,
+   "other": 0,
+   "none": 100,
+   "margin": 0
+  },
+  {
+   "side": "usual puzzles only",
+   "kind": "opensNow, mix",
+   "right": 48.3,
+   "trap": 36.7,
+   "other": 15,
+   "none": 0,
+   "margin": 11.5
+  },
+  {
+   "side": "usual puzzles only",
+   "kind": "opensFirst, mix",
+   "right": 0,
+   "trap": 0,
+   "other": 100,
+   "none": 0,
+   "margin": 0
+  },
+  {
+   "side": "usual puzzles and rooms",
+   "kind": "opens, short",
+   "right": 50,
+   "trap": 37.5,
+   "other": 12.5,
+   "none": 0,
+   "margin": 0
+  },
+  {
+   "side": "usual puzzles and rooms",
+   "kind": "now, short",
+   "right": 74.2,
+   "trap": 6.9,
+   "other": 13.1,
+   "none": 5.8,
+   "margin": 13.4
+  },
+  {
+   "side": "usual puzzles and rooms",
+   "kind": "first, short",
+   "right": 40.6,
+   "trap": 22.5,
+   "other": 36.9,
+   "none": 0,
+   "margin": 3.3
+  },
+  {
+   "side": "usual puzzles and rooms",
+   "kind": "opens, long",
+   "right": 45,
+   "trap": 35,
+   "other": 20,
+   "none": 0,
+   "margin": 0
+  },
+  {
+   "side": "usual puzzles and rooms",
+   "kind": "now, long",
+   "right": 8.8,
+   "trap": 1.7,
+   "other": 14.6,
+   "none": 75,
+   "margin": 4.4
+  },
+  {
+   "side": "usual puzzles and rooms",
+   "kind": "first, long",
+   "right": 29.6,
+   "trap": 17.1,
+   "other": 53.3,
+   "none": 0,
+   "margin": 4.3
+  },
+  {
+   "side": "usual puzzles and rooms",
+   "kind": "opensNow, mix",
+   "right": 10,
+   "trap": 15.8,
+   "other": 43.3,
+   "none": 30.8,
+   "margin": 5.9
+  },
+  {
+   "side": "usual puzzles and rooms",
+   "kind": "opensFirst, mix",
+   "right": 50,
+   "trap": 20,
+   "other": 30,
+   "none": 0,
+   "margin": 0
+  }
+ ]
+}

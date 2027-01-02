@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Map-First Reasoning v2.21</title>
+<title>Map-First Reasoning v2.22</title>
 <meta name="claude:search" content="Map-First Reasoning: an interactive page where a map learns to reason one step at a time. Pick a puzzle, press Step or Keep running, and watch the map of steps in 2D or 3D, the thread of sentences, and a learning graph. Works with no language model, or with a tiny one in the browser.">
 <meta name="description" content="Reasoning you can watch: a map that learns from experience picks each step, a small language model (LLM) or a puzzle table fills in the blanks, and every step is written to a thread.">
 <style>
@@ -13,9 +13,9 @@
 <body>
 <main>
 <header>
-  <h1>Map-First Reasoning <span>version 2.21</span></h1>
+  <h1>Map-First Reasoning <span>version 2.22</span></h1>
   <p>Watch a map learn to reason, one step at a time. The map picks one sentence with blanks at a time, the blanks are filled in, and the sentence joins the thread. Steps that led to a right answer get stronger in the map.</p>
-  <p class="soft">New in 2.21: Relay, a setup where the LLM only reads. It turns a family story into facts, and a map that starts from nothing learns to work out the answer from them. New in 2.20: LLMs are kept in a folder you choose, so other pages can use them without downloading them again. New in 2.19: a shared board of facts for Lifeline, off to start. What a thought copies must be a whole fact or part of one, the map looks at the board when it picks a step, and you can open it under the question. It knows only set wordings, such as “gave” and “went to”. New in 2.18: every sum is worked out by the page, so it is always exact, with whole numbers of any size, in digits or words. Hormones in the 3D map show as lines only, without particles. New in 2.17: two switches for Lifeline, both off to start. The map can say how sure it is of an answer, with the reasons when you press it, and it can fill blanks only with what the story says. The queue can run a test on public puzzles against the LLM alone, and its time left follows this computer’s own speed. New in 2.16: the queue can back itself up to a folder you choose. New in 2.15.2: a very long queue no longer runs out of memory. New in 2.15: two switches for Lifeline, both off to start. The map can set aside lessons that never helped until it is stuck, and it can practise on puzzles it makes up itself. The queue section stays small until a comparison is in it. New in 2.14: the queue highlights the best side for each kind of puzzle.</p>
+  <p class="soft">New in 2.22: Relay can use an LLM that runs in a program outside Chrome, which is faster and reads four parts of stories at once. New in 2.21: Relay, a setup where the LLM only reads. It turns a family story into facts, and a map that starts from nothing learns to work out the answer from them. New in 2.20: LLMs are kept in a folder you choose, so other pages can use them without downloading them again. New in 2.19: a shared board of facts for Lifeline, off to start. What a thought copies must be a whole fact or part of one, the map looks at the board when it picks a step, and you can open it under the question. It knows only set wordings, such as “gave” and “went to”. New in 2.18: every sum is worked out by the page, so it is always exact, with whole numbers of any size, in digits or words. Hormones in the 3D map show as lines only, without particles. New in 2.17: two switches for Lifeline, both off to start. The map can say how sure it is of an answer, with the reasons when you press it, and it can fill blanks only with what the story says. The queue can run a test on public puzzles against the LLM alone, and its time left follows this computer’s own speed. New in 2.16: the queue can back itself up to a folder you choose. New in 2.15.2: a very long queue no longer runs out of memory. New in 2.15: two switches for Lifeline, both off to start. The map can set aside lessons that never helped until it is stuck, and it can practise on puzzles it makes up itself. The queue section stays small until a comparison is in it. New in 2.14: the queue highlights the best side for each kind of puzzle.</p>
 </header>
 <details id="queue" open>
   <summary>Let it run by itself</summary>
@@ -49,6 +49,7 @@
 <section aria-labelledby="hmodel">
   <h2 id="hmodel">What fills the blanks</h2>
   <div class="modelrow"><select id="model" aria-label="Model"></select><button id="loadmodel" hidden>Load model</button></div>
+  <div id="kinplace" hidden><label class="soft" for="kinwhere">Where the LLM runs</label><select id="kinwhere"><option value="chrome">In Chrome</option><option value="outside">In a program outside Chrome, faster</option></select></div>
   <div id="loadbar" class="bar" hidden><i id="loadfill"></i></div>
   <p id="llmline" class="soft" hidden><span id="llmsay" role="status"></span> <button id="llmpick" class="small">Choose a folder</button></p>
   <p id="modelnote" class="soft" role="status"></p>
@@ -200,6 +201,7 @@ window.makeEngine = (id, note) => CreateMLCEngine(id, { initProgressCallback: no
 /*{{src/relay.js}}*/
 /*{{src/meaning.js}}*/
 /*{{src/model.js}}*/
+/*{{src/outside.js}}*/
 /*{{src/keep-examples.js}}*/
 /*{{src/plan.js}}*/
 /*{{src/public.js}}*/

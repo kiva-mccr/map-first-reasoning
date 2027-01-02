@@ -6,6 +6,16 @@ One entry per version, newest first. The tests use fixed random numbers, so runn
 
 Nothing on the page changed. `experiments/thinking/BETTER.md` has the rules and the numbers. Code mends the text, lets the LLM read a sentence again when its facts clash or leave someone out, and drops facts about people who are never mentioned close together. On 350 new questions of 4 to 10 steps the map then gets 62% right instead of 51%, a lead of 11 (7 to 15), for about 40% more LLM calls. New check: `test/misreading.mjs`.
 
+## Version 2.22, 2 January 2027
+
+**Relay can use an LLM outside Chrome.** A switch, off to start. No rule of any map changed.
+
+- Why: on one Windows computer with a GTX 1060, Qwen3 4B took 1.2 seconds a story part outside Chrome and 4.2 inside it, timed the same way. Four parts at once came to 0.67 seconds each (`experiments/speed/`). The page itself has not been timed there yet.
+- Tried for real on a processor: the page, opened from a file in Chromium 159, connected to llama.cpp with Qwen3 4B, and its map learned from the stories read there. Chromium did not ask for permission. Chrome itself may.
+- The start file's script was run with PowerShell on Linux and the real program, with the downloads already there. Not tried: the batch file on Windows.
+- A thought that is still playing ends early when the next story has been read, or the page would be slower than the LLM.
+- New checks, with a stand-in for the program: `test/outside.mjs` (replies cut off in four ways, the wrong LLM, order) and `views/check-outside.cjs` (four at once, the program ending in the middle of a run, stopping, reloading, the other setups).
+
 ## Lab only, 1 January 2027: the LLM copies, the map turns facts round
 
 Nothing on the page changed. `experiments/thinking/SHORT.md` has the rules and the numbers. The LLM writes each fact once, as the sentence says it, and the map learns the other way round and what goes together about one person. On 173 new questions of 4 to 10 steps that gives 42% right, against 45% with today's way, which is too close to call, for 60% less writing. Without that learning the copied facts give 32%. New check: `test/turning.mjs`.
