@@ -30,12 +30,26 @@ T.look = LOOK;
 function look(th) {
   const have = new Set(th.lines.map(l => low_(l.sentence)));
   const p = th.puzzle;
+  if (p.nowRooms) return lookFrom(th, have);
   const about = low_(p.ask + ' ' + th.lines.filter(l => l.template === 'look').map(l => l.sentence).join(' ')).split(/[^a-z]+/);
   for (const [who, fact, line] of [...p.now].reverse()) {
     const sentence = 'Now ' + fact + '.';
     if (!about.includes(who.toLowerCase()) || have.has(low_(sentence))) continue;
     return { label: 'look' + th.lines.length, base: 'look', fillers: [{ blank: 'fact', words: fact, line }], from: [line], swaps: [], sentence };
   }
+  return null;
+}
+/* In escape rooms (../rooms/look.mjs) names can have more than one word, and the thing to look for may be one the map
+   worked out. So it starts from its newest thought and goes back to the question. */
+function lookFrom(th, have) {
+  const p = th.puzzle;
+  const mine = th.lines.slice(p.story.length).map(l => l.sentence).reverse();
+  for (const text of [...mine, p.ask].map(low_))
+    for (const [who, fact, line] of p.now) {
+      const sentence = 'Now ' + fact + '.';
+      if (have.has(low_(sentence)) || !new RegExp('\\b' + low_(who) + '\\b').test(text)) continue;
+      return { label: 'look' + th.lines.length, base: 'look', fillers: [{ blank: 'fact', words: fact, line }], from: [line], swaps: [], sentence };
+    }
   return null;
 }
 const low_ = s => s.toLowerCase();
@@ -49,8 +63,20 @@ const own = id => READ_IDS.includes(id);
      ends       conclusions about the two people asked about: { word, sure, line, pairs }
      way        the joins of the way it is on, and how many are done */
 const CHECKS = ['reread', 'other', 'clash'];
-export function engine({ near: dropFar = true, idle = 0.25 } = {}) {
+export function engine({ near: dropFar = true, idle = 0.25, rooms = false } = {}) {
   let s = read('src/engine.js');
+  if (rooms) {
+    // the shared board also reads the lines of the escape rooms
+    s = swap(s, 'const CARDS = [', String.raw`const CARDS = [
+  [/^to (.+) , you need to (.+)$/, ['aim', 'need']],
+  [/^it is too late to (.+) after you (.+)$/, ['lost', 'after']],
+  [/^you need to (.+) before you (.+)$/, ['need', 'after']],
+  [/^(.+?) put down (.+) in (.+)$/, ['who', 'what', 'where']],
+  [/^(.+?) opens (.+)$/, ['who', 'what']],
+  [/^(.+?) gets you (.+)$/, ['who', 'what']],`);
+    s = swap(s, 'const CHANGES = [', String.raw`const CHANGES = [
+  [/^(.+?) put down (.+) in (.+)$/, m => ['where is ' + m[2], m[3]]],`);
+  }
   s = swap(s, 'T[LAST_CHECK.id] = LAST_CHECK;', 'T[LAST_CHECK.id] = LAST_CHECK;' + STEPS);
   s = swap(s, '  if (t === LAST_CHECK) return lastCheck(th);', '  if (own(t.id)) return READER.fill(map, t, th);\n  if (t === LOOK) return look(th);\n  if (t === LAST_CHECK) return lastCheck(th);');
   s = swap(s, "...(SET.unused === 'on' && !model ? [LAST_CHECK] : [])\n  ]) {", "...(SET.unused === 'on' && !model && !th.puzzle.read ? [LAST_CHECK] : []),\n    ...(th.puzzle.read ? READ_STEPS : []),\n    ...(th.puzzle.now ? [LOOK] : [])\n  ]) {\n    if (th.puzzle.read && (t.id === 'answer' || t.id === 'follows')) continue; // join and tell stand in for these");
