@@ -53,7 +53,7 @@ export default function run({ look, board, steps, seed, rounds, held, seeds, tol
   });
 }
 
-if (isMainThread && process.argv[1].endsWith('look.mjs')) {
+if (isMainThread && process.argv[1]?.endsWith('look.mjs')) {
   const [maps, rounds, first, held, seeds, out] = process.argv.slice(2);
   const told = process.env.READ ? JSON.parse(readFileSync(process.env.READ, 'utf8')) : null;
   const SIDES = JSON.parse(process.env.SIDES ?? '[[0,0,12],[0,0,24],[1,0,12],[1,0,24]]');
