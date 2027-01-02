@@ -70,8 +70,8 @@ async function runTrial({ rooms, share, big, tiny, keep, tell }) {
     let last = [];
     for (const heat of [...TRIES, 1]) {
       const kinds = readKinds(await big(kindsRequest(runs), { max: 700, heat }));
-      if (kinds.length >= 4 && kinds.length <= 12) return kinds;
-      if (kinds.length > 12) last = kinds.slice(0, 12);
+      if (kinds.length >= 4 && kinds.length <= 14) return kinds;
+      if (kinds.length > 14) last = kinds.slice(0, 14);
     }
     if (last.length) return last;
     throw new Error('The large LLM did not give a usable list of moves.');
