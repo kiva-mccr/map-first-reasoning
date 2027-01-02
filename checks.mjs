@@ -55,7 +55,8 @@ async function puzzleFiles() {
       .filter(f => f.endsWith('.json'))
       .map(f => [f, readFileSync(`packs/${f}`, 'utf8')]);
   const before = new Map(all());
-  for (const script of ['packs/make-harder.mjs', 'packs/make-thinking.mjs']) await check([script]);
+  for (const script of ['packs/make-harder.mjs', 'packs/make-thinking.mjs', 'packs/make-rooms.mjs'])
+    await check([script]);
   const changed = all()
     .filter(([f, text]) => before.get(f) !== text)
     .map(([f]) => f);

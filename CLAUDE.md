@@ -7,7 +7,7 @@
 - Before a merge, run `npm run checks` on the final code, brought up to date with main. It takes about ten minutes and runs everything, also new files that are named like the others. For a pull request that touches only `experiments/`, `docs/` or `.md` files, `npm run checks -- tests` is enough.
 - Keep a pull request a draft until that passes, then mark it ready: GitHub checks it only from then on. If GitHub's checks can't start (blocked or down), the full pass is enough to merge, and the pull request says so. A check that fails on GitHub still stops the merge.
 - If a test's outcome changes on purpose, update `test/known-failures.json` and `docs/test-results.md` in the same pull request. Never change a test's mark to make it pass.
-- Puzzles marked `held` must never teach a map. Change the files in `packs/` through `packs/make-harder.mjs` and `packs/make-thinking.mjs`, not by hand.
+- Puzzles marked `held` must never teach a map. Change the files in `packs/` through `packs/make-harder.mjs`, `packs/make-thinking.mjs` and `packs/make-rooms.mjs`, not by hand.
 - Leave saved maps, run data and stored model answers out of the repository.
 - This repository is public. Keep personal details, such as whose computer a run was on, times of day and private messages, out of files, commits and pull requests.
 - In text people read, do not write "AI". Say LLM, or what the thing is.
