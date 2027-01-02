@@ -20,20 +20,26 @@ async function modelFor(id) {
     modelNote();
     return;
   }
-  canLoad = null;
-  await look();
-  if (!canLoad)
-    throw new Error(`this browser offers no graphics chip for the model. ${chipAdvice().replace(/\.$/, '')}`);
+  const out = outside();
+  if (!out) {
+    canLoad = null;
+    await look();
+    if (!canLoad)
+      throw new Error(`this browser offers no graphics chip for the model. ${chipAdvice().replace(/\.$/, '')}`);
+  }
   const ok = await loadModel(id);
   if (!alive()) throw new Stopped();
+  if (!ok && out) throw new Error($('trouble').textContent);
   if (!ok) throw new Error('the model did not load. The reason is under “What fills the blanks”');
 }
 /* keeps holds what the speed check found for each model. Once it has found that remembering the examples does not work
    here, nothing on the page does it. A comparison goes on the way it began, because the two ways of reading word a few
-   answers differently. One that has not finished a map yet starts over instead. */
+   answers differently. One that has not finished a map yet starts over instead. None of this is about the program
+   outside Chrome, which remembers by itself. */
 const works = id => keeps[id] !== false;
 const mayRemember = () => (inQueue() && waiting() && waiting().kind !== 'speed' ? waiting().kept : works(modelId));
 const early = job =>
+  job.form !== 'outside' &&
   job.kind !== 'speed' &&
   job.model !== 'none' &&
   job.spent > 0 &&
@@ -415,7 +421,11 @@ async function runQueue() {
       try {
         await modelFor(job.model);
         const now = job.model === 'none' ? undefined : engine.form;
-        if (job.spent && job.form !== now) await startOver(job);
+        // one job never mixes answers from two copies of an LLM
+        if (job.spent && job.form !== now) {
+          await startOver(job);
+          job.kept = works(job.model);
+        }
         job.form = now;
         if (job.kept && !engine.keeps) {
           if (job.spent) await startOver(job);
@@ -451,7 +461,7 @@ $('qgo').onclick = async () => {
   }
   if (running || loading || !waiting()) return;
   // the LLMs first: without them nothing runs, while backups can go to Downloads
-  if (jobs.some(j => !j.over && j.model !== 'none')) {
+  if (jobs.some(j => !j.over && j.model !== 'none' && !queueOutside(j))) {
     queueNote = await askFolder();
     drawQueue();
     if (queueNote) return;
@@ -491,7 +501,14 @@ $('qgo').onclick = async () => {
     await backUp(true);
   }
 };
+$('qplace').onchange = () => {
+  place = $('qplace').value;
+  saveJobs();
+  drawQueue();
+};
 function queueButton() {
+  $('qplace').value = place;
+  $('qplace').disabled = inQueue();
   $('qgo').disabled = !inQueue() && (!!running || loading || !waiting());
   $('qgo').textContent = inQueue() ? 'Pause' : jobs.some(j => j.spent) && waiting() ? 'Carry on' : 'Start';
   $('ownmap').style.visibility = guest && !inQueue() ? '' : 'hidden';

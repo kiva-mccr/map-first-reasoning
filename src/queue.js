@@ -29,10 +29,13 @@ let runs = {};
 let keeps = {};
 let look1 = null;
 let queueNote = '';
+let place = 'chrome'; // where the queue's LLM runs
 const waiting = () => jobs.find(j => !j.over);
 const keyOf = (job, side) => job.id + '|' + side;
 const inQueue = () => running === 'queue';
-const saveJobs = () => shelf.put('state', { jobs, keeps }, 'queue');
+const saveJobs = () => shelf.put('state', { jobs, keeps, place }, 'queue');
+/* A speed check times Chrome, and an LLM without a start file can only run there. */
+const queueOutside = job => place === 'outside' && !!job && job.kind !== 'speed' && Object.hasOwn(STARTS, job.model);
 const planRules = {
   models: MODELS.map(m => m.id),
   sets: Object.keys(SETS),
