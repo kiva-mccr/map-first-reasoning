@@ -13,7 +13,7 @@ So the large LLM's way of thinking sinks down: first into moves, then into wordi
 |---|---|---|
 | Memory first | Two finished thoughts that differ only in their things give a wording with gaps. It is used if it fits the moment in one way, and agreed with the examples it was tried on. | Lifeline asks memory first |
 | Look ahead | The map sees which kinds of thought its memory could finish now, and learns how much that says. | New here: what fits says what belongs |
-| Read again | Code checks each fact. One that names something from nowhere, or puts a thing in two places, is read once more. | `thinking/BETTER.md`, `made-up/` |
+| Read again | Code checks each fact. One that names something from nowhere, puts a thing in two places, or is crossed out with nothing new in its place, is read once more. | `thinking/BETTER.md`, `made-up/` |
 | Second thought | An empty thought, or an answer that is not on the board, makes way for the next best kind. | New here |
 | Hormones | Good and bad feelings about a kind of step, felt only in moments the map hardly knows. | `self-improving/`, feelings only where unfamiliar |
 | Hindsight | After a wrong answer the map changes one step at a time, least sure first, until it comes out right. That step becomes a lesson. | `hindsight/`: a map finds its wrong step better than an LLM does |
@@ -34,9 +34,9 @@ Code that thinks correctly plays the large LLM, and a copy that slips in 15% of 
 | **All parts** | **75%** | | |
 | Second thought | | 62% | 40% |
 | Look ahead | | 66% | 33% |
-| Memory first | | 68% | 30% |
-| Read again | | 69% | 26% |
-| Lifeline | | 72% | 31% |
+| Memory first | | 66% | 30% |
+| Read again | | 69% | 27% |
+| Lifeline | | 72% | 32% |
 | Coach | | 73% | 30% |
 | Hindsight | | 74% | 25% |
 | Hormones | | 74% | 24% |

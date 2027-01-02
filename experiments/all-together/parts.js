@@ -2,7 +2,7 @@
 const PARTS = [
   ['memory', 'Memory first', 'The map fills in words itself where it knows a wording. The tiny LLM is asked only when it does not.'],
   ['ahead', 'Look ahead', 'Before it picks, the map sees which kinds of thought it could finish by itself right now.'],
-  ['reread', 'Read again', 'A fact that names something not in the sentence or on the board, or that clashes with the board, makes the tiny LLM look once more.'],
+  ['reread', 'Read again', 'A fact that names something from nowhere, clashes with the board, or is crossed out for nothing makes the tiny LLM look once more.'],
   ['second', 'Second thought', 'A thought that comes out empty, or an answer that is not on the board, is dropped and the next best kind is tried on the spot.'],
   ['feelings', 'Hormones', 'Good and bad feelings about a kind of step, felt only in moments the map hardly knows.'],
   ['hindsight', 'Hindsight', 'After a wrong answer the map first looks for its own mistake, where it was least sure.'],
@@ -66,7 +66,7 @@ function clashes(s, t) {
 }
 /* What is wrong with a fact, in words for the tiny LLM, or nothing. */
 function problem(s, t, known) {
-  if (!t.add) return null;
+  if (!t.add) return t.old.length ? { odd: true, text: `You crossed out fact ${t.old.join(', ')}, but nothing new takes its place. Is it really no longer true?` } : null;
   const had = new Set(plain(`${s.sentence} ${showBoard(s.board)} ${s.ask}`).split(' '));
   const odd = plain(t.add).split(' ').filter(w => !had.has(w) && !SMALL.has(w) && !known.has(w));
   if (odd.length) return { odd: true, text: `"${odd.join(' ')}" is not in the sentence or on the board. Use only what is there.` };

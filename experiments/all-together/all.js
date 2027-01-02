@@ -47,11 +47,11 @@ const wordsFor = (brain, tiny, heat) => async (s, name) => {
   const ms = fillRequest(brain.mind, brain.lessons, s, name);
   const text = await tiny(ms, { max: 140, heat });
   const t = { ...readThought(text), by: 'tiny' };
-  const p = brain.on.reread ? problem(s, t, brain.known) : null;
+  const p = brain.on.reread && name !== ANSWER ? problem(s, t, brain.known) : null;
   if (!p) return t;
   const again = { ...readThought(await tiny([...ms, { role: 'assistant', content: text }, { role: 'user', content: `${p.text} Write the thought once more, in the same form.` }], { max: 140, heat })), by: 'tiny', again: true };
-  // A fact that still names something from nowhere is not written down.
-  return problem(s, again, brain.known)?.odd ? { ...again, add: '', odd: true } : again;
+  // What is still odd then is not done: the fact is not written down, and nothing is crossed out.
+  return problem(s, again, brain.known)?.odd ? { ...again, add: '', old: [], odd: true } : again;
 };
 /* The same, but a thought that comes out empty makes way for the next best kind, up to two times. */
 const filler = (brain, tiny, heat = 0) => async (s, name) => {
