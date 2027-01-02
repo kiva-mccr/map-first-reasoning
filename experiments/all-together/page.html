@@ -10,9 +10,17 @@
 /*{{views/live.css}}*/
 .vwin { height: clamp(480px, 74vh, 760px); }
 #mapnote { height: 1.5em; }
+#writing { display: grid; gap: 4px; padding-bottom: 12px; font-size: 14px; }
+#writing p { display: grid; grid-template-columns: 76px 96px minmax(0, 1fr); gap: 8px; margin: 0; line-height: 1.5; }
+#writing p > span { font-variant-numeric: tabular-nums; }
+/* One line that shows its newest words: the start runs out on the left. */
+#writing bdi { display: flex; justify-content: flex-end; overflow: hidden; white-space: nowrap; }
+#writing bdi span { flex: none; min-width: 100%; }
+#writing .idle bdi, #writing .idle > span { color: var(--soft); }
 #web { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 .lobe { display: grid; gap: 8px; align-content: start; border: 1px solid var(--line); border-radius: 10px; padding: 12px; }
 .move { min-height: 44px; }
+.move[aria-pressed=true] { border-color: var(--ink); font-weight: 600; }
 #thread .by, #thread small { color: var(--soft); font-size: 13px; }
 #picked { height: auto; }
 #steps { display: grid; gap: 12px; }
@@ -30,6 +38,7 @@ td:nth-child(n+2), th:nth-child(n+2) { text-align: right; white-space: nowrap; }
 .wide { overflow-x: auto; }
 .wide:empty { display: none; }
 #msg { color: var(--bad); }
+#msg.good { color: var(--good); }
 #msg:empty { display: none; }
 @media (max-width: 820px) { .pair { grid-template-columns: minmax(0, 1fr); } .vwin { height: auto; } }
 </style>
@@ -44,6 +53,10 @@ td:nth-child(n+2), th:nth-child(n+2) { text-align: right; white-space: nowrap; }
   <section aria-labelledby="hmap">
     <div class="head"><h2 id="hmap">Map</h2><span id="mapname"></span></div>
     <p id="mapnote"></p>
+    <div id="writing">
+      <p id="writing-big" class="idle"><b>Large LLM</b><span></span><bdi><span></span></bdi></p>
+      <p id="writing-tiny" class="idle"><b>Tiny LLM</b><span></span><bdi><span></span></bdi></p>
+    </div>
     <div id="web"></div>
     <div class="key"></div>
     <div id="picked" hidden></div>

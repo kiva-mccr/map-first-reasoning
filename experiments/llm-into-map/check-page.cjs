@@ -27,11 +27,14 @@ const serve = (port, id, who) => http.createServer((q, a) => {
   let body = '';
   q.on('data', d => (body += d)).on('end', () => {
     calls[who]++;
-    a.writeHead(200, head).end(JSON.stringify({ choices: [{ message: { content: think(JSON.parse(body).messages) } }], usage: { completion_tokens: 5 } }));
+    const words = think(JSON.parse(body).messages).match(/\S+\s*/g);
+    const line = x => `data: ${JSON.stringify(x)}\n\n`;
+    a.writeHead(200, { ...head, 'content-type': 'text/event-stream' });
+    a.end(words.map(content => line({ choices: [{ delta: { content } }] })).join('') + line({ choices: [], usage: { completion_tokens: words.length } }) + 'data: [DONE]\n\n');
   });
 }).listen(port);
 (async () => {
-  const b = await chromium.launch();
+  const b = await chromium.launch({ args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
   const p = await b.newPage({ viewport: { width: 1200, height: 1100 }, acceptDownloads: true });
   const errors = [];
   p.on('pageerror', e => (errors.push(String(e)), console.error(String(e))));
@@ -46,10 +49,22 @@ const serve = (port, id, who) => http.createServer((q, a) => {
   const had = calls.big;
   await p.reload();
   assert.equal(await p.textContent('#go'), 'Go on');
+  // Without a graphics card the 3D map takes most of the time, so the long part runs on the flat one.
+  const view = async name => (await p.$('.vswitch')) && p.getByRole('button', { name, exact: true }).click();
+  await view('2D');
   await p.click('#go');
   await p.waitForFunction(() => document.getElementById('msg').textContent.startsWith('Done') || document.getElementById('msg').textContent.length > 120, null, { timeout: 90000 });
   assert.match(await p.textContent('#msg'), /^Done/);
-  await p.click('[data-move="note what opens what"]');
+  if (await p.$('.vswitch')) {
+    // The page of all-together: the 3D map with the thread beside it, and the flat one with the moves as buttons.
+    await view('3D');
+    await p.locator('#thread .thought').first().waitFor();
+    await p.locator('#web3d canvas').first().waitFor();
+    await p.getByRole('button', { name: '2D', exact: true }).click();
+    await p.locator('.move', { hasText: /^Note what opens what$/ }).click();
+    assert.match(await p.textContent('#picked'), /writes down which thing opens which/);
+    await p.getByRole('button', { name: '3D', exact: true }).click();
+  } else await p.click('[data-move="note what opens what"]');
   const [d] = await Promise.all([p.waitForEvent('download'), p.click('#save')]);
   const saved = JSON.parse(fs.readFileSync(await d.path()));
   // The page of all-together is checked by this file too. Its map has another name in the results.

@@ -39,21 +39,65 @@ async function ready(who) {
   const has = (await r.json()).data?.[0]?.id;
   if (has !== id) throw new Error(`Another LLM is running (${has}). Close the other start-llm window and open start-two-llms.bat.`);
 }
+/* What the LLMs are writing right now, one entry for each request, and when each piece of it came. */
+const writing = { big: new Set(), tiny: new Set() };
+const came = { big: [], tiny: [] };
+/* Pieces come one by one as lines of `data:`. An answer that breaks off is an error, so half a thought is never kept. */
+async function pieces(r, piece) {
+  let left = '';
+  let done = false;
+  let used = null;
+  const read = line => {
+    if (!line.startsWith('data:')) return;
+    const said = line.slice(5).trim();
+    if (said === '[DONE]') return (done = true);
+    const j = JSON.parse(said);
+    if (j.error) throw new Error(`An LLM stopped with an error: ${String(j.error.message ?? '').slice(0, 200)}`);
+    used = j.usage ?? used;
+    const words = j.choices?.[0]?.delta?.content;
+    if (words) piece(words);
+  };
+  const from = r.body.pipeThrough(new TextDecoderStream()).getReader();
+  for (;;) {
+    const { value, done: end } = await from.read();
+    if (end) break;
+    const lines = (left + value).split('\n');
+    left = lines.pop();
+    lines.forEach(read);
+  }
+  if (!done) throw new TypeError('fetch broke off');
+  return used;
+}
 const asker = who => async (messages, { max, heat = 0 }) => {
   const from = performance.now();
+  const now = { messages, text: '' };
   const r = await fetch(`${AT[who][0]}/v1/chat/completions`, {
     method: 'POST',
     signal: stopping.signal,
     headers: { 'content-type': 'application/json' },
-    body: JSON.stringify({ messages, temperature: heat, seed: 1, max_tokens: max, chat_template_kwargs: { enable_thinking: false } })
+    body: JSON.stringify({ messages, temperature: heat, seed: 1, max_tokens: max, chat_template_kwargs: { enable_thinking: false }, stream: true, stream_options: { include_usage: true } })
   });
   if (!r.ok) throw new Error(`The ${who === 'big' ? 'large' : 'tiny'} LLM answered with an error (${r.status}): ${(await r.text()).slice(0, 200)}`);
-  const j = await r.json();
+  writing[who].add(now);
+  try {
+    const used = await pieces(r, words => {
+      now.text += words;
+      came[who].push(performance.now());
+    });
+    count[who][1] += used?.completion_tokens ?? 0;
+  } finally {
+    writing[who].delete(now);
+  }
   count[who][0]++;
-  count[who][1] += j.usage.completion_tokens;
   count[who][2] += performance.now() - from;
-  return j.choices[0].message.content;
+  return now.text;
 };
+/* Tokens a second over the last five seconds, all stories of this LLM together. */
+function speed(who) {
+  const now = performance.now();
+  while (came[who].length && came[who][0] < now - 5000) came[who].shift();
+  return Math.round(came[who].length / 5);
+}
 
 /* ---------- the map and the thought of the moment ---------- */
 const LOBES = { hear: [5, 5, 200, 150], place: [215, 5, 340, 215], check: [5, 165, 200, 230], solve: [215, 230, 340, 165] };

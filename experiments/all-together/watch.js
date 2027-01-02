@@ -3,6 +3,11 @@
 const KIND = { opens: 'What opens what', now: 'Where it is now', first: 'What comes first', gifts: 'Who has it', mix: 'Mixed' };
 const kindOf = room => KIND[room.family] ?? room.family[0].toUpperCase() + room.family.slice(1);
 const WORDINGS = 7; // shown around each move
+const PATIENCE = 60000; // how long it waits for the next thought of a story before it shows another one
+/* Smooth while someone is there. After three minutes without a hand on the page it draws only a few times a second, because
+   two LLMs want the same graphics card. */
+let touched = 0;
+for (const e of ['pointermove', 'pointerdown', 'keydown', 'scroll']) addEventListener(e, () => (touched = performance.now()), { passive: true });
 const watch = { brain: null, own: {}, taken: {}, seen: 0, rooms: new Map(), now: null, lit: null, timer: null, note: '', running: false };
 
 /* ---------- what comes in ---------- */
@@ -14,7 +19,8 @@ function link(from, to, room, state) {
   const ask = `${kindOf(room)}, ${state.sentence === ENDED ? 'working it out' : 'listening'}|${id}`;
   watch.taken[ask] = (watch.taken[ask] ?? 0) + 1;
 }
-const moveOf = t => t.name ?? (t.answer ? ANSWER : t.move || t.stage || 'think');
+const answers = ({ state, t }) => !!t.answer && state.sentence === ENDED; // before the end, an answer does not count
+const moveOf = (state, t) => t.name ?? (answers({ state, t }) ? ANSWER : t.move || t.stage || 'think');
 /* Which wording the map's memory used. */
 function wordingOf(state, t) {
   if (t.by !== 'memory') return null;
@@ -26,21 +32,23 @@ function wordingOf(state, t) {
 }
 const idOf = w => `w:${w.name}:${w.sentence.join(' ')}`.replace(/>/g, '');
 /* A thought as the stops it makes on the map: on to the next bit if it went on, then its kind, then the wording. */
-function heard({ who, room, state, t }) {
+function heard({ who, room, state: now, t }) {
+  const state = structuredClone(now); // the one that comes in goes on changing
   let s = watch.rooms.get(room.id);
   const fresh = !state.at && !state.turn;
-  if (!s || fresh) watch.rooms.set(room.id, (s = { who, room, steps: [], at: watch.seen }));
+  // A story begun anew before it was finished goes on in the same thread, with the old thoughts taken back.
+  if (!s || (fresh && s.done)) watch.rooms.set(room.id, (s = { who, room, steps: [], at: watch.seen, shown: !fresh }));
   // The same story from an earlier spot: the map looks for its mistake, or was shown it.
   const again = s.steps.findIndex(x => !x.undone && (x.state.at > state.at || (x.state.at === state.at && x.state.turn >= state.turn)));
   if (again >= 0) for (const x of s.steps.slice(again)) x.undone = true;
   const before = s.steps.findLast(x => !x.undone);
-  const move = moveOf(t);
+  const move = moveOf(state, t);
   const stops = [!before || before.state.at !== state.at ? READ : null, move, wordingOf(state, t)].filter(Boolean);
   const from = before ? before.move : READ;
   const ranked = watch.brain && t.name ? rank(watch.brain, state) : [];
   s.steps.push({ state, t, move, stops, from, ranked });
   [from, ...stops].reduce((a, b) => (link(a, b, room, state), b));
-  s.done = !!t.answer && state.sentence === ENDED;
+  s.done = answers({ state, t });
   s.heard = performance.now();
   watch.seen++;
   // Only a few stories are kept: the one on show and the newest.
@@ -54,7 +62,7 @@ function heard({ who, room, state, t }) {
 function play() {
   const n = watch.now;
   let wait = views.pace;
-  if (!n || (n.step >= n.s.steps.length && (n.s.done || performance.now() - n.s.heard > 15000))) {
+  if (!n || (n.step >= n.s.steps.length && (n.s.done || performance.now() - n.s.heard > PATIENCE))) {
     const next = [...watch.rooms.values()].filter(s => s !== n?.s && !s.shown).sort((a, b) => b.at - a.at)[0];
     if (next) {
       next.shown = true;
@@ -155,7 +163,7 @@ function picture() {
       count: watch.seen,
       kinds: ask => ({ [ask]: 1 }),
       fast: false,
-      sparing: false,
+      sparing: watch.running && performance.now() - touched > 180000,
       running: watch.running,
       lit,
       trail: [...used].filter(id => !lit?.split('>').includes(id)).concat(lit?.split('>') ?? []),
@@ -176,7 +184,7 @@ function lineOf(x, i) {
   const body = make('div');
   const read = make('small', '', x.state.sentence === ENDED ? 'The story has ended' : x.state.sentence);
   const t = x.t;
-  body.append(read, make('p', 'say', t.answer ? `Answer: ${t.answer}` : t.add || t.thought));
+  body.append(read, make('p', 'say', answers(x) ? `Answer: ${t.answer}` : t.add || t.thought || t.answer));
   const gone = t.old.map(n => x.state.board[n - 1]?.text).filter(Boolean);
   const notes = [title(x.move), HOW_BY[t.by], t.second && 'on second thought', t.again && 'after reading again', gone.length && `no longer true: ${gone.join('; ')}`, x.undone && 'taken back'];
   body.append(make('small', 'by', notes.filter(Boolean).join(', ')));
@@ -193,7 +201,7 @@ function drawWatch() {
     list.dataset.as = as;
     const given = n ? [n.s.room.told, n.s.room.ask].map(text => (li => (li.append(make('span', 'num'), (d => (d.append(make('p', '', text)), d))(make('div'))), li))(make('li', 'given'))) : [];
     list.replaceChildren(...given, ...shown.map(lineOf));
-    const end = n && !n.stop && shown.at(-1)?.t.answer && shown.length === n.s.steps.length ? shown.at(-1).t.answer : null;
+    const end = n && !n.stop && shown.length && answers(shown.at(-1)) && shown.length === n.s.steps.length ? shown.at(-1).t.answer : null;
     const ok = end && isAnswer(end, n.s.room.answer);
     verdict.className = end ? (ok ? 'right' : 'wrong') : '';
     verdict.textContent = end ? (ok ? `Right, ${end}.` : `Wrong, it said ${end}. The answer is ${n.s.room.answer}.`) : '';
@@ -203,6 +211,45 @@ function drawWatch() {
   views.draw();
   if (chosen) drawPicked();
 }
+/* ---------- what is being written right now ---------- */
+const WHO = { big: 'Large LLM', tiny: 'Tiny LLM' };
+const askedOf = w => w.messages.findLast(m => m.role === 'user' && m.content.includes('\nSentence: '))?.content ?? '';
+/* The thought the story on show is waiting for, if an LLM is writing it. */
+function nextThought() {
+  const n = watch.now;
+  if (!n || n.step < n.s.steps.length || n.s.done) return null;
+  const last = n.s.steps.at(-1)?.t.thought;
+  const told = sentences(n.s.room.told);
+  return [...writing.big, ...writing.tiny].find(w => {
+    const q = askedOf(w);
+    const at = q.split('\nSentence: ').at(-1).split('\n')[0];
+    return q.includes(`Question: ${n.s.room.ask}\n`) && (at === ENDED ? q.includes(`Last thought: ${last}`) : told.includes(at));
+  });
+}
+function drawWriting() {
+  for (const who in WHO) {
+    const newest = [...writing[who]].findLast(w => w.text);
+    const row = $(`writing-${who}`);
+    row.children[1].textContent = `${speed(who)} tokens/s`;
+    if (newest) row.children[2].firstChild.textContent = newest.text.replace(/\s*\n\s*/g, ', ');
+    row.classList.toggle('idle', !newest);
+  }
+  const list = $('thread');
+  const now = nextThought();
+  const had = list.querySelector('.now');
+  if (!now?.text) return had?.remove();
+  const li = had ?? make('li', 'thought now');
+  const field = k => now.text.match(new RegExp(`^\\W*${k}\\W*:[ \\t*]*(.*)$`, 'im'))?.[1] ?? '';
+  const words = field('answer').replace(/^(none)?$/i, '') || field('thought') || `${title(field('move') || 'Thinking')} …`;
+  if (!had) {
+    const body = make('div');
+    body.append(make('small', '', 'Writing now'), make('p', 'say'));
+    li.append(make('span', 'num'), body);
+    list.append(li);
+  }
+  li.querySelector('.say').textContent = words;
+}
+setInterval(drawWriting, 150);
 function make(tag, cls, text) {
   const e = document.createElement(tag);
   if (cls) e.className = cls;
@@ -226,13 +273,14 @@ function drawFlat() {
   $('web').replaceChildren(
     ...ROWS.map(k => {
       const d = make('div', 'lobe');
-      d.append(make('b', '', title(k)), ...row(k).map(id => Object.assign(make('button', 'move', title(id)), { type: 'button', onclick: () => pick(id) })));
+      d.append(make('b', '', title(k)), ...row(k).map(id => Object.assign(make('button', 'move', title(id)), { ariaPressed: String(chosen === id), type: 'button', onclick: () => pick(id) })));
       return d;
     })
   );
 }
 function pick(id) {
   chosen = chosen === id ? null : id;
+  drawFlat();
   drawPicked();
   views.draw();
 }

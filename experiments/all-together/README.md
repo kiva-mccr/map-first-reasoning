@@ -69,7 +69,7 @@ Limits known beforehand: one map and one pair of LLMs, so small differences can 
 
 ## To run it
 
-`node make.mjs <folder>` writes `all-together.html`. It runs with `start-two-llms.bat` from `../llm-into-map/make.mjs`. What the large LLM thought for the first page is used again here, in the same browser.
+`npm ci` and `npm run build` once in the repository, for the 3D library. Then `node make.mjs <folder>` writes `all-together.html`. It runs with `start-two-llms.bat` from `../llm-into-map/make.mjs`. What the large LLM thought for the first page is used again here, in the same browser.
 
 `node check.mjs` checks the parts and a whole trial in the toy world. `node ../llm-into-map/check-page.cjs <page>` runs the page with stand-ins.
 
@@ -80,3 +80,4 @@ Limits known beforehand: one map and one pair of LLMs, so small differences can 
 | `all.js` | Practice, Coach and test, in order |
 | `toy.mjs`, `parts-check.mjs` | The toy world, and which parts help in it |
 | `page.html`, `page.js` | The page |
+| `watch.js` | What there is to watch: one story at a time on the 3D map of the main page (`views/`), and what the LLMs are writing. It only reads, so a run goes on in a newer page |

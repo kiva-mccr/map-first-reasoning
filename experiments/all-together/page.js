@@ -76,7 +76,7 @@ const buttons = () => {
 $('go').onclick = async () => {
   watch.running = true;
   stopping = new AbortController();
-  $('msg').textContent = '';
+  $('msg').textContent = $('msg').className = '';
   $('result').textContent = $('rounds').textContent = '';
   for (const o of [at, tested]) for (const k in o) delete o[k];
   buttons();
@@ -87,9 +87,10 @@ $('go').onclick = async () => {
     const out = await runAll({ rooms: ROOMS, on: { ...on }, big: asker('big'), tiny: asker('tiny'), keep, tell });
     notes = out;
     table(out);
+    $('msg').className = 'good';
     $('msg').textContent = 'Done. Press "Save results" and send the file back.';
   } catch (e) {
-    if (!stopping.signal.aborted) $('msg').textContent = e instanceof TypeError && /fetch/i.test(e.message) ? 'An LLM stopped answering. Open start-two-llms.bat again, then press Start. Nothing is lost.' : e.message;
+    if (!stopping.signal.aborted) $('msg').textContent = e instanceof TypeError && /fetch|network/i.test(e.message) ? 'An LLM stopped answering. Open start-two-llms.bat again, then press Start. Nothing is lost.' : e.message;
     stopping.abort();
   }
   lock?.release();

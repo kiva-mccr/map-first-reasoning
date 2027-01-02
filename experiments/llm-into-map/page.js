@@ -53,7 +53,7 @@ $('go').onclick = async () => {
     table(out.results);
     $('msg').textContent = 'Done. Press "Save results" and send the file back.';
   } catch (e) {
-    if (!stopping.signal.aborted) $('msg').textContent = e instanceof TypeError && /fetch/i.test(e.message) ? 'An LLM stopped answering. Open start-two-llms.bat again, then press Start. Nothing is lost.' : e.message;
+    if (!stopping.signal.aborted) $('msg').textContent = e instanceof TypeError && /fetch|network/i.test(e.message) ? 'An LLM stopped answering. Open start-two-llms.bat again, then press Start. Nothing is lost.' : e.message;
     stopping.abort();
   }
   lock?.release();
