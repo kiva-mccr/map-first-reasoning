@@ -5,6 +5,7 @@ const RELAY = (() => {
   /*{{src/relay/map.js}}*/
   /*{{src/relay/sure.js}}*/
   /*{{src/relay/read.js}}*/
+  /*{{src/relay/lanes.js}}*/
   /*{{src/relay/stories.js}}*/
   /*{{src/relay/save.js}}*/
   return {
@@ -26,6 +27,8 @@ const RELAY = (() => {
     factsOf,
     known,
     pieces,
+    newLanes,
+    readAhead,
     practiceStory,
     testStories,
     readStories,

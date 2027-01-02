@@ -41,6 +41,14 @@ What is fixed on purpose:
 - The percentage after a thought is not the map's own sureness. It is how often the map was right when it was about that sure, on questions it had not learned from (`relay/sure.js`).
 - The stories of the experiment (CLUTRR) may not be used commercially, so they stay out of this repository. The page's own are put together in `relay/stories.js`. Others can be loaded from a file (`relay/save.js`).
 
+The LLM can run in Chrome or in a program outside it (`src/outside.js`, started by `program/start-llm.ps1`). Fixed on purpose there:
+
+- Chrome is the choice to start with. Saved data records `where` the LLM ran, and replies of the two are remembered apart, because they can word a story differently.
+- Outside, up to four parts of stories are read at once (`relay/lanes.js`). The map still learns from the stories one by one and in the same order, so it learns the same as with one at a time.
+- A reply that breaks off is an error, never half a reading.
+- The program answers only this computer, and of web pages only those opened from a file. Its address is in `src/outside.js` and in the start file, and its name for the LLM in both has to be the id in `src/models.json`.
+- Only Relay uses it. The other setups need sentence rules, which it isn't set up for.
+
 The 3D map takes Relay's picture as it is (`instead` in `views/3d/join.js`).
 
 ## Where things are
@@ -61,7 +69,8 @@ The 3D map takes Relay's picture as it is (`instead` in `views/3d/join.js`).
 | The folder that keeps the LLMs, shared with other pages | `src/llm-folder.js`; its line on the page, `src/ui/llms.js` |
 | The menus and the presets of 1.7 and 2.1 | `src/ui/switches.js`, `src/page.html` |
 | The named setups, such as Lifeline | `src/setups.js` |
-| Relay: its map, stories and reading | `src/relay.js`, `src/relay/`; its runs, `src/ui/relay.js`; its test, `src/ui/relay-test.js`; what it draws, `src/ui/relay-view.js` |
+| Relay: its map, stories and reading | `src/relay.js`, `src/relay/`; its runs, `src/ui/relay.js`; how stories get read, `src/ui/relay-read.js`; its test, `src/ui/relay-test.js`; what it draws, `src/ui/relay-view.js` |
+| The LLM outside Chrome | `src/outside.js`; its start file, `program/start-llm.ps1`; connecting, `src/ui/model.js` |
 | Running, drawing and controls of the page | `src/ui/` |
 | The 3D map | `views/`, explained in [views/README.md](../views/README.md) |
 | The queue: running, showing, plans | `src/queue/` |

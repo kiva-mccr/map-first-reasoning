@@ -30,6 +30,7 @@ const relay = (() => {
   function settings() {
     const s = {
       model: using() ?? 'none',
+      ...(using() && { where: place }),
       ...(using() && engine && { form: engine.form }),
       stories: set().name,
       doubt: RELAY.HOW.check ? 'on' : 'off',
@@ -50,8 +51,8 @@ const relay = (() => {
     seenHop = null;
   };
   /* The next practice question, or null when a file has no more. */
-  function nextStory() {
-    const n = map.at[chosen];
+  function nextStory(skip = 0) {
+    const n = map.at[chosen] + skip;
     if (set() === OWN) return RELAY.practiceStory(map.seed, n);
     if (n >= file.practice.length) return null;
     return shuffled(file.practice, map.seed, 0)[n];
@@ -83,22 +84,8 @@ const relay = (() => {
     if (mine !== job) throw new Stopped();
   };
 
-  /* Turns a story into facts: the LLM reads it, or the facts it was made from are taken. */
-  async function readFacts(ask, p, note) {
-    if (!ask) {
-      if (!p.facts) throw new Error('These stories have no facts of their own, so an LLM has to read them');
-      return p.facts;
-    }
-    const got = [];
-    const parts = RELAY.pieces(p.story);
-    for (const [i, [part, before]] of parts.entries()) {
-      said = '';
-      note(i, parts.length);
-      got.push(await ask(RELAY.readRequest(part, before), undefined, RELAY.READ_MOST));
-    }
-    said = '';
-    return RELAY.known(RELAY.factsOf(got.join('\n')), p.story);
-  }
+  /*{{src/ui/relay-read.js}}*/
+
   function thinkIt(v, facts) {
     v.facts = facts;
     v.reading = null;
@@ -170,12 +157,15 @@ const relay = (() => {
     });
     if (view === v) thinkIt(v, facts);
   }
-  async function playOut(v, each) {
+  /* Once hurry is there, what is left shows at once. */
+  async function playOut(v, each, hurry) {
     const mine = job;
+    let late = false;
+    hurry?.then(() => (late = true));
     while (v.at < v.lines.length) {
-      v.at++;
+      v.at = late ? v.lines.length : v.at + 1;
       draw();
-      await wait(each);
+      await (late ? nextTurn() : Promise.race([wait(each), ...(hurry ? [hurry] : [])]));
       check(mine);
     }
     v.done = true;
@@ -205,20 +195,26 @@ const relay = (() => {
   const allDone = () =>
     `All ${file.practice.length} practice questions of this file are done. Run the test below, or press Reset for a new map.`;
   /* With an LLM, reading takes seconds and thinking no time. So the thought about one story plays while the LLM already
-     reads the next one. */
+     reads the next one. An LLM that reads several at once is not held up by it: the thought then ends early. */
   async function runReading(ask, enough) {
     let playing = Promise.resolve();
+    let hurry = () => {};
     let broke = null;
+    const first = finished() ? null : view.p;
+    const from = map.at[chosen];
+    const story = k => (k >= enough ? null : !k && first ? first : nextStory(from + k - map.at[chosen]));
+    const factsOf = readInTurn(ask, story);
     try {
       await stayAwake(async () => {
         for (let n = 0; n < enough; n++) {
-          const p = n || finished() ? nextStory() : view.p;
+          const p = story(n);
           if (!p) {
             say(allDone());
             break;
           }
           const next = { p, facts: null, reading: null, r: null, lines: [], at: 0, done: false };
-          const facts = await readFacts(ask, p, () => draw());
+          const facts = await factsOf(n);
+          if (atOnce() > 1) hurry();
           await playing;
           if (broke) throw broke;
           thinkIt(next, facts);
@@ -229,7 +225,8 @@ const relay = (() => {
             `${(n + 1).toLocaleString('en')} ${n ? 'questions' : 'question'} this run. The LLM wrote ${ask.asked.toLocaleString('en')} replies${ask.asked ? `, ${(ask.seconds / ask.asked).toFixed(1)} seconds each` : ''}, and ${ask.known.toLocaleString('en')} were remembered. Everything is being saved.`
           );
           await keepNow(3000);
-          playing = playOut(next, Math.min(views.pace, 5000 / Math.max(1, next.lines.length))).catch(e => {
+          const pace = Math.min(views.pace, 5000 / Math.max(1, next.lines.length));
+          playing = playOut(next, pace, new Promise(go => (hurry = go))).catch(e => {
             broke = e;
           });
         }
@@ -288,6 +285,7 @@ const relay = (() => {
         map: RELAY.saveKinMap(map),
         chosen,
         model,
+        place,
         long: level.long,
         tested,
         doubt: RELAY.HOW.check,
@@ -332,6 +330,8 @@ const relay = (() => {
         take(RELAY.loadKinMap(kept.map));
         chosen = kept.chosen === 'file' && file ? 'file' : 'own';
         if (kept.model === 'none' || MODELS.some(m => m.id === kept.model)) model = kept.model;
+        if (kept.place === 'outside' && [LLM, 'none'].includes(model)) place = 'outside';
+        $('kinwhere').value = place;
         level.long = Array.isArray(kept.long) ? kept.long : [];
         tested = kept.tested ?? null;
       }
@@ -369,14 +369,19 @@ const relay = (() => {
   const modelSays = () =>
     !using()
       ? 'Nothing to download. The map gets the facts each story was made from, so nothing is misread.'
-      : ready()
-        ? `${nameOf(using())} is loaded. It reads each story into facts, and the map does all the thinking.`
-        : 'The first time, the LLM is downloaded from Hugging Face. To see the map learn right away, choose “No LLM”.';
+      : place === 'outside'
+        ? ready()
+          ? `Connected to ${nameOf(using())} outside Chrome. It reads up to ${atOnce()} parts of stories at once, and the map does all the thinking.`
+          : 'Start “start-llm.bat” on this computer, wait until its window says that the LLM is ready, and press Connect.'
+        : ready()
+          ? `${nameOf(using())} is loaded. It reads each story into facts, and the map does all the thinking.`
+          : 'The first time, the LLM is downloaded from Hugging Face. To see the map learn right away, choose “No LLM”.';
 
   /* ----- the buttons, which do something else while this setup is on ----- */
   /* However a run ends, what the map learned in it is kept. */
   const run = (name, work) =>
     during(name, async ask => {
+      newDesk();
       try {
         await work(ask);
       } finally {
@@ -413,6 +418,7 @@ const relay = (() => {
         return;
       }
       model = $('model').value;
+      if (![LLM, 'none'].includes(model)) $('kinwhere').value = place = 'chrome'; // the program holds only the one
       if (view && !view.done) again(); // what was read so far came from the other one
       changedModel();
       keep();
@@ -461,6 +467,14 @@ const relay = (() => {
     keep();
     draw();
   }
+  $('kinwhere').onchange = e => {
+    place = e.target.value;
+    if (place === 'outside') $('model').value = model = LLM;
+    if (view && !view.done) again();
+    changedModel();
+    keep();
+    draw();
+  };
   $('kinset').onchange = e => pickSet(e.target.value);
   $('kinpuzzle').onchange = e => {
     const p = tests().find(x => x.id === e.target.value);
@@ -495,9 +509,8 @@ const relay = (() => {
     settings,
     modelSays,
     picture,
-    hear(words) {
-      said = words;
-      hearSoon();
+    get outside() {
+      return place === 'outside';
     },
     get left() {
       return left;
