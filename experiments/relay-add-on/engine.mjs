@@ -79,6 +79,13 @@ export function engine({ near: dropFar = true, idle = 0.25, rooms = false, ends 
   [/^(.+?) put down (.+) in (.+)$/, m => ['where is ' + m[2], m[3]]],`);
     // a thing that somebody carried along is where they went
     if (ends) s = swap(s, "  !!boardOf(th.puzzle).end['where is ' + w] ||", "  !!boardOf(th.puzzle).end['where is ' + w] ||\n  !!boardOf(th.puzzle).end['where is ' + boardOf(th.puzzle).end['who has ' + w]?.is] ||");
+    // and a fact about where something is doesn't hold once the story moved it
+    if (ends) s = swap(s, "  if (PAST.has(id)) return true;", `  if (id === 'follows')
+    for (const l of took) {
+      const m = l.n <= th.puzzle.story.length && /^(the \\S+(?: \\S+)?) is in the /.exec(l.text);
+      if (m && ['', 'then '].some(t => boardOf(th.puzzle).end['where is ' + t + m[1]]?.since > l.n)) return false;
+    }
+  if (PAST.has(id)) return true;`);
     // what was put somewhere else since is no longer where it was put first
     if (ends) s = swap(s, "(id === 'stays' || end", "((id === 'stays' && !/ put down .+ in /.test(took[0].text)) || end");
   }

@@ -59,13 +59,6 @@ export function finishing(s, how) {
     s = swap(s, '    noteSigns(map, hops, right,', '    MEM.noteEnd(map, th, right);\n    noteSigns(map, hops, right,');
     s = s.replace(/signsOf,/, 'signsOf, noteEnd,');
     s = swap(s, "    id +\n    '|' +\n    lines.map(", "    id +\n    (id === 'answer' ? th.endsNoted : '') +\n    '|' +\n    lines.map(");
-    // a line of the kind that was nearly always right also pulls towards the answer, as far as its record goes
-    s = swap(s, 'const signPull = (map, signs, id) => (signs ? Math.min(1, ...signs.map(s => underSign(map, s, id))) ** 2 : 1);', `const signPull = (map, signs, id) => {
-  if (!signs) return 1;
-  const low = Math.min(1, ...signs.map(s => underSign(map, s, id)));
-  const good = id === 'answer' && signs.find(s => s.endsWith(' nearly always right'));
-  return (good ? Math.max(1, underSign(map, good, id)) : low) ** 2;
-};`);
     // of several things it worked out, it answers from the kind of line that was right most often
     s = swap(s, '  const worked = id ===', `  const sortOf = (by, took) => {
     const r = id === 'answer' && took[0] ? endShare(th, took[0].n, Object.values(by)[0]) : null;
