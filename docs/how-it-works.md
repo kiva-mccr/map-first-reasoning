@@ -76,6 +76,7 @@ The 3D map takes Relay's picture as it is (`instead` in `views/3d/join.js`).
 | The queue: running, showing, plans | `src/queue/` |
 | What a plan may hold, time left, results | `src/plan.js`, `src/plan/` |
 | The public test: its puzzles, judge, order and table | `src/public.js`, `src/public/`, `packs/make-public.mjs` |
+| The escape rooms, which are not in the page yet | `packs/make-rooms.mjs`, `packs/rooms/`; their first score, `experiments/rooms/` |
 | The tests on the page | `src/tests.js`, `src/tests/` |
 
 ## To add something
