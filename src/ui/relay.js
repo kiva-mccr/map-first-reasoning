@@ -34,9 +34,10 @@ const relay = (() => {
       ...(using() && engine && { form: engine.form }),
       stories: set().name,
       doubt: RELAY.HOW.check ? 'on' : 'off',
-      hide: RELAY.HOW.hide ? 'on' : 'off'
+      hide: RELAY.HOW.hide ? 'on' : 'off',
+      careful: RELAY.HOW.careful ? 'on' : 'off'
     };
-    return { setup: RELAY.HOW.check && RELAY.HOW.hide ? 'Relay' : OWN_MIX, ...s };
+    return { setup: RELAY.HOW.check && RELAY.HOW.hide && !RELAY.HOW.careful ? 'Relay' : OWN_MIX, ...s };
   }
   function noteSettings() {
     const { from, ...last } = map.settings.at(-1) ?? {};
@@ -143,8 +144,10 @@ const relay = (() => {
         answer: v.r.answer,
         wanted: answer,
         sure: +v.r.sure.toFixed(4),
-        facts: v.facts
+        facts: v.facts,
+        ...(RELAY.HOW.careful && { readAgain: places.get(id) ?? 0 })
       });
+    places.delete(id);
     await build(soon);
   }
 
@@ -289,7 +292,8 @@ const relay = (() => {
         long: level.long,
         tested,
         doubt: RELAY.HOW.check,
-        hide: RELAY.HOW.hide
+        hide: RELAY.HOW.hide,
+        careful: RELAY.HOW.careful
       },
       'relay'
     );
@@ -325,6 +329,8 @@ const relay = (() => {
       if (kept) {
         RELAY.HOW.check = kept.doubt !== false;
         RELAY.HOW.hide = kept.hide !== false;
+        RELAY.HOW.careful = kept.careful === true;
+        $('kincareful').value = RELAY.HOW.careful ? 'on' : 'off';
         $('kindoubt').value = RELAY.HOW.check ? 'on' : 'off';
         $('kinhide').value = RELAY.HOW.hide ? 'on' : 'off';
         take(RELAY.loadKinMap(kept.map));
@@ -519,7 +525,9 @@ const relay = (() => {
       return quick;
     },
     get changed() {
-      return [!RELAY.HOW.check && 'kindoubt', !RELAY.HOW.hide && 'kinhide'].filter(Boolean);
+      return [RELAY.HOW.careful && 'kincareful', !RELAY.HOW.check && 'kindoubt', !RELAY.HOW.hide && 'kinhide'].filter(
+        Boolean
+      );
     },
     rows: () => (map.seen ? [{ type: 'relay map', map: JSON.parse(RELAY.saveKinMap(map)) }] : []),
     state: () => ({ map, view, level, tested, set: set().name, built, practice: nextStory })
