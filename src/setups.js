@@ -150,7 +150,7 @@ function pickSetup(s) {
   keepState();
   draw();
 }
-/* Relay has two switches of its own, and the others don't touch it. */
+/* Relay has three switches of its own, and the others don't touch it. */
 function showRelay() {
   const names = relay.changed.map(id => `“${$(id).labels[0].textContent.replace(/ \(.*\)$/, '')}”`);
   for (const pick of document.getElementsByName('setup')) {

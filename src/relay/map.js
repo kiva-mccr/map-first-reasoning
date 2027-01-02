@@ -4,6 +4,7 @@
    whom". The same rules as in experiments/thinking/map.mjs, and test/relay.mjs holds the two against each other. */
 const HOW = {
   check: true, // before thinking, hold every read fact against what the others say, and doubt it if they disagree
+  careful: false, // broken text is mended, places that look misread are read again, far-apart people are left out (careful.js)
   hide: true, // practice also hides a fact of a story and works it out from the others
   rounds: 3, // times the map goes through its practice, because later rounds can use what earlier ones taught
   doubt: 1, // how much a step has to prove itself before it is trusted

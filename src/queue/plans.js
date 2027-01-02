@@ -94,7 +94,7 @@ async function openQueue() {
     await shelf.open();
     const was = await shelf.get('state', 'queue');
     if (was) {
-      ({ jobs, keeps } = was);
+      ({ jobs, keeps, place = 'chrome' } = was);
       for (const j of jobs)
         for (const i of j.sides?.keys() ?? []) {
           const r = await shelf.get('runs', keyOf(j, i));
