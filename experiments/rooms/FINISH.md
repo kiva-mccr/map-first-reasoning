@@ -57,3 +57,12 @@ The 50 held rooms of the pack with locks or an order, Qwen3 4B, on a processor (
 
 - The LLM read 99 to 100% of the lines right. Reading whole stories at once it got only 53 to 74% in practice rooms.
 - **Not an equal amount of practice:** the map practised 120 rooms ten times, the LLM saw four. And the loose stories come from a fixed list of phrases, some of which are in the reading examples, so people's stories will be read worse.
+
+## Second round: without the harm
+
+Taking the parts out one by one (maps 300 to 303 and 320 to 331) showed what harmed the usual puzzles:
+
+- **The extra pull towards answering.** It overruled the older signs, such as "something that happened has not been looked at". It is gone. The sign can now only hold an answer back, as all others do.
+- **Second chains built on what was over.** "The basket is in the dining room" was used after the basket was moved. A fact about where something is no longer counts once the story moved it.
+
+Rules for the second test, written before it: the same as for the first, with new maps (8600 on) and new rooms beside the pack's (seeds 7101 to 7103). If it doesn't pass, no third round. The numbers of the first round come from the code of pull request 52.
