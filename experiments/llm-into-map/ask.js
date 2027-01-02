@@ -12,7 +12,7 @@ function kindsRequest(runs) {
   }
   const list = [...seen].sort((a, b) => b[1].n - a[1].n).slice(0, 80);
   return [
-    { role: 'system', content: 'You sort thoughts. Someone solved puzzles in small thoughts and gave each a loose label. Many labels mean the same kind of thinking. Make one list of 6 to 12 kinds that covers them all. A kind says what the thinking does, in general words, so it fits any story. Kinds must differ clearly from each other.\nWrite one kind a line, and nothing else:\nname in two to five words | place, solve or check | what this thought does, in one sentence' },
+    { role: 'system', content: 'You sort thoughts. Someone solved puzzles in small thoughts and gave each a loose label. Some labels are different words for the same kind of thinking. Make one list of 6 to 12 kinds that covers them all, never more than 12. A label used once or twice goes into the kind closest to it. Join only labels that do the same thing, and keep apart what differs: writing down a fact, replacing an old one, putting two facts together and working back from the goal are never one kind. Name a kind with the clearest of its labels, or with words just as plain and concrete, but no names from a story.\nWrite one kind a line, and nothing else:\nname in two to five words | place, solve or check | what this thought does, in one plain sentence' },
     { role: 'user', content: 'Labels, how often each was used, and one thought for each:\n' + list.map(([m, e]) => `${m} (${e.stage}, ${e.n}x): ${e.thought}`).join('\n') }
   ];
 }
@@ -24,13 +24,13 @@ function readKinds(text) {
     const stage = STAGES.find(s => (p[1] ?? '').toLowerCase().includes(s));
     if (p.length >= 3 && name && stage && ![READ, ANSWER, ...out.map(k => k.name)].includes(name)) out.push({ name, stage, does: p[2] });
   }
-  return out.slice(0, 12);
+  return out;
 }
 const kindList = kinds => kinds.map((k, i) => `${i + 1}. ${k.name} (${k.stage}): ${k.does}`).join('\n');
 function sortRequest(kinds, trail) {
-  const rows = trail.map((t, i) => `${i + 1}. At "${t.state.sentence}" it thought: ${t.thought}${t.add ? ` New fact: ${t.add}.` : ''}${t.old.length ? ` No longer true: ${t.old.map(n => t.state.board[n - 1]?.text).filter(Boolean).join('; ')}.` : ''}`);
+  const rows = trail.map((t, i) => `${i + 1}. At "${t.state.sentence}" (${t.move || 'no label'}) it thought: ${t.thought}${t.add ? ` New fact: ${t.add}.` : ''}${t.old.length ? ` No longer true: ${t.old.map(n => t.state.board[n - 1]?.text).filter(Boolean).join('; ')}.` : ''}`);
   return [
-    { role: 'system', content: `You sort thoughts into kinds. Only name the kind, never change or add a thought.\nKinds:\n${kindList(kinds)}\nWrite one line for each thought: its number, a colon and the number of its kind. Nothing else.` },
+    { role: 'system', content: `You sort thoughts into kinds. Only name the kind, never change or add a thought. The words in brackets are the label it got at first.\nKinds:\n${kindList(kinds)}\nWrite one line for each thought: its number, a colon and the number of its kind. Nothing else.` },
     { role: 'user', content: rows.join('\n') }
   ];
 }

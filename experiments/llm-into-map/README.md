@@ -2,19 +2,20 @@
 
 Can the way a large LLM goes about a problem be cut into moves, and can a small readable map learn which move comes when? The map then steers, and a tiny LLM only fills in the words.
 
-The rooms are the 200 escape rooms (`packs/escape-rooms-1.json`), in their looser wording for LLMs.
+The stories are the 200 escape rooms (`packs/escape-rooms-1.json`), in their looser wording for LLMs, and the older puzzles (`harder-puzzles-1.json` and `thinking-puzzles-1.json`, 25 kinds). Sums are left out, because in this project code works them out, never an LLM.
 
-1. **Think.** The large LLM goes through a room one sentence at a time. It sees the question, a board of facts, its last thought and that one sentence. So whatever it will need has to be written down, one small thought after the other. Up to three tries a room, and only a run with the right answer is kept.
+1. **Think.** The large LLM goes through a story one sentence at a time. It sees the question, a board of facts, its last thought and that one sentence. So whatever it will need has to be written down, one small thought after the other. Up to three tries a story, and only a run with the right answer is kept.
 2. **Sort.** The same LLM names 6 to 12 kinds of thought for all its loose labels, then says for each thought which kind it is. It changes no thought.
 3. **Learn.** The map learns which move the large LLM made in which moment. It sees a moment only through signs that code reads off: the move before, whether the sentence is new, whether it meets facts on the board, its wording. "Read the next bit" and "give the answer" are moves too, so the map also decides when to go on and when to stop.
-4. **Try and correct.** The map goes through practice rooms it has not seen. If the answer is wrong, the large LLM names the first step that went wrong and the thought that belongs there, and the map goes on from that spot. Up to three corrections a room. They teach the map only if the room comes out right.
-5. **Test.** 80 rooms marked `held`, longer or mixed. Nothing is learned from them.
+4. **Try and correct.** The map goes through practice stories it has not seen. If the answer is wrong, the large LLM names the first step that went wrong and the thought that belongs there, and the map goes on from that spot. Up to three corrections a story. They teach the map only if the story comes out right.
+5. **Test.** The stories marked `held`: 80 rooms, longer or mixed, and 120 older puzzles. Nothing is learned from them.
 
 ## What is measured
 
-Written down before any run that counts. 60 practice rooms are for step 1, the other 60 for step 4.
+Written down before any run that counts. Step 1 and step 4 each get their own practice stories, 12 rooms of each of the 3 kinds and 3 older puzzles of each of the 25 kinds.
 
 - **The trial succeeds if** the map after corrections gets more of the 80 test rooms right than both the tiny LLM alone with the whole story, and today's map (46%, the mean over these 80 rooms of its best column in `experiments/rooms/README.md`). More means by at least two standard errors. For the tiny LLM these are taken over the rooms, in pairs.
+- **The older puzzles** are reported apart, against the tiny LLM alone. They say whether it also works outside the rooms.
 - **What the map itself adds** is its lead over the tiny LLM that also goes one sentence at a time and sees the same kind of finished examples, but picks its moves itself.
 - **What corrections add** is the lead of the map after them over the map before them.
 - **Whether the map holds the thinking** shows in how often it picks the large LLM's move in runs it has not learned from (every fourth run).

@@ -5,7 +5,7 @@ const http = require('node:http');
 const fs = require('node:fs');
 const assert = require('node:assert/strict');
 const path = require('node:path');
-const rooms = JSON.parse(fs.readFileSync(path.join(__dirname, '../../packs/escape-rooms-1.json'))).puzzles;
+const rooms = JSON.parse(fs.readFileSync(process.argv[2], 'utf8').match(/^const ROOMS = (.*);$/m)[1]);
 const calls = { big: 0, tiny: 0 };
 const KINDS = 'note what opens what | place | writes down which thing opens which\nnote a place | place | writes down where something is\ngo one step back | solve | asks what the last needed thing needs in turn\ncheck the old | check | sees whether a fact still holds';
 function think(ms) {
@@ -13,7 +13,7 @@ function think(ms) {
   if (sys.startsWith('You sort thoughts. Someone')) return KINDS;
   if (sys.startsWith('You sort thoughts into')) return text.split('\n').map((_, i) => `${i + 1}: ${/opens|open/.test(_) ? 1 : 2}`).join('\n');
   if (sys.startsWith('A learner')) return 'step: 1\nkind: 2\nthought: Start here.\nnew: none\nold: none';
-  if (sys.startsWith('Answer')) return `answer: ${rooms.find(r => text.startsWith(r.told)).trap}`;
+  if (sys.startsWith('Answer')) return `answer: ${rooms.find(r => text.startsWith(r.told)).answer}`;
   const sentence = text.match(/^Sentence: (.*)$/m)[1];
   const facts = [...text.matchAll(/^\d+\. (.+)$/gm)].map(m => m[1]);
   const room = rooms.find(r => facts.length && facts.every(f => r.told.includes(f)) && text.includes(r.ask));
@@ -40,7 +40,7 @@ const serve = (port, id, who) => http.createServer((q, a) => {
   await p.waitForFunction(() => document.getElementById('msg').textContent.includes('does not answer'));
   const servers = [serve(8490, 'Qwen3-1.7B', 'tiny'), serve(8491, 'Qwen3.6-35B', 'big')];
   await p.click('#go');
-  await p.waitForFunction(() => /[2-9]\d of/.test(document.getElementById('steps').textContent));
+  await p.waitForFunction(() => /[4-9]\d of/.test(document.getElementById('steps').textContent));
   await p.click('#stop');
   await p.waitForFunction(() => !document.getElementById('go').disabled);
   const had = calls.big;

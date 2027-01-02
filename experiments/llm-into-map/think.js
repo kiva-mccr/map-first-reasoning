@@ -10,7 +10,7 @@ const HOW = `You read a story one sentence at a time and think in small steps. Y
 
 Each time, think ONE small thought, in this form:
 stage: place (write down what the sentence says), solve (put facts together) or check (see whether something still holds or matters)
-move: the kind of thinking in two to five general words, without names from the story
+move: the kind of thinking in two to five plain words that would fit any story, never with a thing from this one. Use a move you used before if it is the same kind of thinking, and a new one only if none fits
 from: numbers of the board facts you used, or none
 thought: one short sentence
 new: one short new fact for the board, or none
@@ -19,7 +19,7 @@ then: more (think again about this sentence) or read on
 
 Facts are short and exact, and name each thing in full, never "it". When something moves, its old place goes under old. When someone carries a thing, whatever is inside goes along.
 A hint such as "only X will do for Y" is the fact "X opens Y". Never guess: a fact must be said in the sentence or follow from the board.
-When the story has ended, work back from the goal one step at a time: what does it need, where is that, what does that need in turn? Each such thought puts something new on the board. In the thought that settles it, write "then: answer" and add a last line "answer: ..." with only the thing, place or action.`;
+When the story has ended, work back from the goal one step at a time: what does it need, where is that, what does that need in turn? Each such thought puts something new on the board. In the thought that settles it, write "then: answer", and below it one more line, "answer: ..." with only the thing, place, person or action asked for.`;
 
 const SHOWN = [
   [
@@ -41,10 +41,11 @@ const showBoard = board => board.map((f, i) => (f.gone ? null : `${i + 1}. ${f.t
 const mustAnswer = s => s.sentence === ENDED && (s.turn >= MOST.atEnd - 1 || s.idle >= 2);
 const nudgeOn = s => (mustAnswer(s) ? '\n(Settle it now: this thought must give the answer.)' : s.idle ? '\n(The last thought put nothing new on the board. Go on from there.)' : '');
 const showState = s => `Question: ${s.ask}\nBoard:\n${showBoard(s.board)}\nLast thought: ${s.last || 'none yet'}${nudgeOn(s)}\nSentence: ${s.sentence}`;
-const thinkRequest = s => [
+/* `used` are the names it gave its moves so far, so that the same kind of thinking keeps one name. */
+const thinkRequest = (s, used = []) => [
   { role: 'system', content: HOW },
   ...SHOWN.flatMap(([a, b]) => [{ role: 'user', content: a }, { role: 'assistant', content: b }]),
-  { role: 'user', content: showState(s) }
+  { role: 'user', content: `${used.length ? `Moves used before: ${used.join(', ')}\n` : ''}${showState(s)}` }
 ];
 
 /* Reads a reply line by line. Anything missing stays empty, so a sloppy reply still counts as a thought. */
@@ -96,7 +97,8 @@ async function goThrough(room, pick) {
     trail.push({ state: saved, ...t, useful: moved });
     s.turn++;
     if (end && t.answer) return { answer: t.answer, trail };
-    s.idle = moved ? 0 : s.idle + 1;
+    // It said it was settled but left the answer out: then the next thought has to give it.
+    s.idle = end && t.then === 'answer' ? 2 : moved ? 0 : s.idle + 1;
     if (end ? mustAnswer(saved) : t.then !== 'more' || !moved || s.turn >= MOST.perSentence) {
       s.at++;
       s.turn = 0;

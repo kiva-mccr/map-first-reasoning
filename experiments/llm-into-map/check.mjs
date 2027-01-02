@@ -16,7 +16,7 @@ function room(i, held) {
     at[who] = to;
     told.push(`${who} went to the ${to}.`);
   }
-  return { id: `toy-${held ? 'held' : 'own'}-${i}`, family: ['opens', 'now', 'first'][i % 3], held, told: told.join(' '), ask: 'Where is the key now?', answer: `the ${at[a]}`, trap: `the ${at[b]}` };
+  return { id: `toy-${held ? 'held' : 'own'}-${i}`, group: 'rooms', family: ['opens', 'now', 'first'][i % 3], held, told: told.join(' '), ask: 'Where is the key now?', answer: `the ${at[a]}`, trap: `the ${at[b]}` };
 }
 /* The right thought for a state, worked out from the board and the sentence alone. */
 function right(text) {
@@ -60,7 +60,7 @@ async function tiny(ms) {
 const rooms = [...Array.from({ length: 60 }, (_, i) => room(i, false)), ...Array.from({ length: 24 }, (_, i) => room(i, true))];
 const kept = new Map();
 const keep = async (k, make) => structuredClone(kept.has(k) ? kept.get(k) : (kept.set(k, await make()), kept.get(k)));
-const go = () => T.runTrial({ rooms, share: { think: 10, tries: 10 }, big, tiny, keep, tell() {} });
+const go = () => T.runTrial({ rooms, share: { rooms: 10, older: 0 }, big, tiny, keep, tell() {} });
 const one = await go();
 if (process.argv[2]) for (const l of kept.entries()) if (l[0].startsWith('test/corrected')) { console.log(l[0], l[1].answer); for (const t of l[1].trail) console.log('  ', t.state.sentence, '>', t.name, '+', t.add); break; }
 const count = side => Object.values(one.results[side]).filter(x => x === 'right').length;

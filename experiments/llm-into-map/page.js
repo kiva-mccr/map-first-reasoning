@@ -56,9 +56,9 @@ const asker = who => async (messages, { max, heat = 0 }) => {
 
 /* ---------- what is shown ---------- */
 const STEPS = [
-  ['think', 'The large LLM thinks through rooms'],
+  ['think', 'The large LLM thinks through stories'],
   ['sort', 'It sorts its thoughts into moves'],
-  ['tries', 'The map tries new rooms and is corrected'],
+  ['tries', 'The map tries new stories and is corrected'],
   ...SIDES.map(([s, name]) => [s, `Test: ${name.toLowerCase().replace(/llm/g, 'LLM')}`])
 ];
 const at = {};
@@ -112,14 +112,15 @@ $('map').addEventListener('keydown', choosing);
 
 function thought({ who, room, state, t }) {
   const stage = drawn?.moves.find(m => m.name === t.name)?.stage ?? (t.name === ANSWER ? 'check' : t.stage || 'place');
-  $('who').textContent = `${who} is at room "${room.id.slice(5)}"`;
+  $('who').textContent = `${who} is at "${room.id.replace(/^room-/, '')}"`;
   const board = state.board.map(f => `<li class="${f.gone ? 'gone' : ''}">${safe(f.text)}</li>`).join('') || '<li class="soft">Empty board</li>';
   $('see').innerHTML = `<p><span class="soft">It sees:</span> ${safe(state.sentence)}</p><p class="soft">Board</p><ul>${board}</ul><p class="soft">${safe(room.ask)}</p><div id="new" style="background:var(--${stage})"><b>${safe(t.name ?? t.move)}</b>${safe(t.thought)}${t.answer ? ` <b>Answer: ${safe(t.answer)}</b>` : ''}</div>`;
 }
 function table(results) {
-  const ids = ROOMS.filter(r => r.held).map(r => r.id);
-  const cell = (side, w) => `${Math.round((100 * ids.filter(i => results[side][i] === w).length) / ids.length)}%`;
-  $('result').innerHTML = `<h2>${ids.length} rooms nobody practised on</h2><table><tr><th></th><th>Right</th><th>Tempting</th><th>No answer</th></tr>${SIDES.map(([s, name]) => `<tr><td>${name}</td><td>${cell(s, 'right')}</td><td>${cell(s, 'tempting')}</td><td>${cell(s, 'none')}</td></tr>`).join('')}</table><p class="soft">Luck between the right and the tempting answer would give 50%.</p>`;
+  const held = g => ROOMS.filter(r => r.held && r.group === g).map(r => r.id);
+  const cell = (g, side, w) => `<td>${Math.round((100 * held(g).filter(i => results[side][i] === w).length) / held(g).length)}%</td>`;
+  const rows = SIDES.map(([s, name]) => `<tr><td>${name}</td>${cell('rooms', s, 'right')}${cell('rooms', s, 'tempting')}${cell('older', s, 'right')}</tr>`).join('');
+  $('result').innerHTML = `<h2>Right on stories nobody practised on</h2><table><tr><th></th><th>${held('rooms').length} rooms</th><th>Tempting</th><th>${held('older').length} older</th></tr>${rows}</table><p class="soft">In the rooms, luck between the right and the tempting answer would give 50%.</p>`;
 }
 let notes = {};
 function tell(what, ...x) {

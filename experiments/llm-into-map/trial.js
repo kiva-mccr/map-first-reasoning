@@ -1,10 +1,9 @@
 /* The whole trial, in order. Plain script, needs the other parts before it. Every finished piece is kept under a key, so a
    trial that was stopped goes on where it was, and the map works out the same again from what was kept.
    keep(key, make) gives a kept piece or makes it. big and tiny each take messages and { max, heat } and give a text. */
-const SHARE = { think: 20, tries: 20 };
+const SHARE = { rooms: 12, older: 3 };
 const TRIES = [0, 0.5, 0.8];
 const MANY = { big: 1, tiny: 4 };
-const FAMILIES = ['opens', 'now', 'first'];
 const SIDES = [
   ['whole', 'Tiny LLM alone, sees the whole story'],
   ['free', 'Tiny LLM, one sentence at a time, no map'],
@@ -19,11 +18,21 @@ async function lanes(n, list, work) {
     while (at < list.length) await work(list[at++]);
   }));
 }
-/* Practice rooms, one of each kind in turn. The first share is for the large LLM to think through, the next for the map to try. */
+/* Practice stories, one of each kind in turn. The first of each kind are for the large LLM to think through, the next ones
+   for the map to try. A story is an escape room or one of the older puzzles (group). */
 function shares(rooms, share = SHARE) {
-  const of = f => rooms.filter(r => !r.held && r.family === f);
-  const turn = (a, b) => Array.from({ length: b - a }, (_, i) => FAMILIES.map(f => of(f)[a + i])).flat().filter(Boolean);
-  return { think: turn(0, share.think), tries: turn(share.think, share.think + share.tries), test: rooms.filter(r => r.held) };
+  const kinds = new Map();
+  for (const r of rooms) if (!r.held) kinds.set(r.family, [...(kinds.get(r.family) ?? []), r]);
+  const turn = part => {
+    const out = [];
+    for (let i = 0; i < Math.max(...Object.values(share)); i++)
+      for (const list of kinds.values()) {
+        const n = share[list[0].group];
+        if (i < n && list[part * n + i]) out.push(list[part * n + i]);
+      }
+    return out;
+  };
+  return { think: turn(0), tries: turn(1), test: rooms.filter(r => r.held) };
 }
 
 async function runTrial({ rooms, share, big, tiny, keep, tell }) {
@@ -32,12 +41,18 @@ async function runTrial({ rooms, share, big, tiny, keep, tell }) {
 
   // 1. The large LLM thinks. Up to three tries a room, and only a run that ends right is kept.
   const runs = [];
+  // The moves it used most, for it to use again.
+  const used = () => {
+    const n = {};
+    for (const t of runs.flatMap(r => r.trail)) if (t.move) n[t.move] = (n[t.move] ?? 0) + 1;
+    return Object.keys(n).sort((a, b) => n[b] - n[a]).slice(0, 14);
+  };
   let n = 0;
   tell('think', 0, think.length);
   for (const room of think) {
     for (const [k, heat] of TRIES.entries()) {
       const run = await keep(`think/${room.id}/${k}`, async () => goThrough(room, async s => {
-        const t = readThought(await big(thinkRequest(s), { max: 220, heat }));
+        const t = readThought(await big(thinkRequest(s, used()), { max: 220, heat }));
         tell('see', { who: 'The large LLM', room, state: s, t });
         return t;
       }));
@@ -47,15 +62,18 @@ async function runTrial({ rooms, share, big, tiny, keep, tell }) {
     }
     tell('think', ++n, think.length, `${runs.length} solved`);
   }
-  if (runs.length < 6) throw new Error(`The large LLM solved only ${runs.length} of ${think.length} rooms this way, too few to learn from.`);
+  if (runs.length < 6) throw new Error(`The large LLM solved only ${runs.length} of ${think.length} stories this way, too few to learn from.`);
 
   // 2. The large LLM sorts. It names kinds of thought, then the kind of each thought.
   tell('sort', 0, runs.length);
   const moves = await keep('kinds', async () => {
-    for (const heat of TRIES) {
+    let last = [];
+    for (const heat of [...TRIES, 1]) {
       const kinds = readKinds(await big(kindsRequest(runs), { max: 700, heat }));
-      if (kinds.length >= 4) return kinds;
+      if (kinds.length >= 4 && kinds.length <= 12) return kinds;
+      if (kinds.length > 12) last = kinds.slice(0, 12);
     }
+    if (last.length) return last;
     throw new Error('The large LLM did not give a usable list of moves.');
   });
   n = 0;
@@ -126,7 +144,7 @@ async function runTrial({ rooms, share, big, tiny, keep, tell }) {
     tell('test', side, 0, test.length);
     await lanes(side === 'large' ? MANY.big : MANY.tiny, test, async room => {
       const r = await keep(`test/${side}/${room.id}`, () => ways[side](room));
-      results[side][room.id] = right(r, room) ? 'right' : isAnswer(r.answer, room.trap) ? 'tempting' : r.answer ? 'wrong' : 'none';
+      results[side][room.id] = right(r, room) ? 'right' : room.trap && isAnswer(r.answer, room.trap) ? 'tempting' : r.answer ? 'wrong' : 'none';
       tell('test', side, ++m, test.length, Object.values(results[side]).filter(x => x === 'right').length);
     });
   }
