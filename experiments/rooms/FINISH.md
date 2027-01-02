@@ -21,3 +21,39 @@ With these, a thing that was put somewhere else since is no longer said to be in
 - **They don't harm the usual puzzles** if none of the five groups (practised, new stories, other wordings, other stories, mixes) is more than 5 points worse than with the board alone. These were used for tuning with other maps, so this is a check for harm, not proof of a gain.
 
 `node look.mjs 12 10 8400 long pack,7001,7002,7003 out.json` and the same with `usual 1`, with `SIDES='[[0,2,24],[0,3,24],[0,4,24],[0,5,24]]'`.
+
+## Result, 2 January 2027
+
+Right answers in %, 12 maps, 80 rooms of each longer kind and 40 of each mix, 24 steps.
+
+| | Board alone | Learned ends | More chains | Both |
+| --- | --- | --- | --- | --- |
+| What opens what, longer | 35 ±0 | 35 ±0 | 23 ±6 | **100 ±0** |
+| What has to come first, longer | 22 ±3 | 25 ±3 | 100 ±0 | **100 ±0** |
+| Where it is now, longer | 100 ±0 | 100 ±0 | 100 ±0 | 100 ±0 |
+| Mix: opens and first (never practised) | 40 ±0 | 33 ±7 | 45 ±0 | **100 ±0** |
+| Mix: opens and now (never practised) | 47 ±5 | 43 ±6 | 43 ±6 | 41 ±8 |
+| Usual: practised | 87 ±1 | 84 ±1 | 86 ±2 | 88 ±1 |
+| Usual: new stories | 66 ±1 | 67 ±0 | 66 ±1 | 66 ±1 |
+| Usual: other wordings | 60 ±2 | 61 ±2 | 62 ±1 | 62 ±2 |
+| Usual: other stories | 89 ±3 | 79 ±4 | 87 ±3 | 82 ±2 |
+| Usual: mixes | 100 ±0 | 92 ±9 | 94 ±7 | 99 ±1 |
+
+- **Locks and order went from 35 and 22 to 100%**, and so did a mix the map never practised. Neither change does it alone for the locks: starting another chain is needed to get there, and the learned ends to notice it.
+- **By the rules it did not pass in full.** The other mix came out 6.5 points worse (-16 to 4), more than the 5 allowed. There the map has to find out what opens the way and then where that is now, and it stays at luck, as before.
+- **It harms some usual puzzles.** The group "other stories" is 7 points worse (-12 to -3), mostly in "who is the oldest or youngest" and "one of them lies". So it can't go into the page as it is.
+- Two fixes for that harm were tried afterwards with other maps: telling "oldest" and "youngest" apart in what it remembers, and holding back kinds of lines that were mostly wrong. The harm stayed, so both were dropped.
+- The rooms are made by code from a few kinds of sentence. 100% means the map has learned these kinds, not escape rooms in general.
+
+## Loosely told
+
+The 50 held rooms of the pack with locks or an order, Qwen3 4B, on a processor (`told-locks.mjs`). Reported, without a pass mark. The LLM reads one sentence at a time, can only write the forms the map knows, and never sees the question. Its instructions were tuned on practice rooms. Alone, it first sees four practice rooms worked out.
+
+| | What opens what | What comes first | Mix: opens and first | All 50 |
+| --- | --- | --- | --- | --- |
+| LLM alone | 8 of 20 | 6 of 20 | 7 of 10 | 42% |
+| LLM reads, map with the board alone | 9 of 20 | 5 of 20 | 5 of 10 | 38% |
+| LLM reads, map with both changes | 20 of 20 | 18 of 20 | 10 of 10 | **96%** |
+
+- The LLM read 99 to 100% of the lines right. Reading whole stories at once it got only 53 to 74% in practice rooms.
+- **Not an equal amount of practice:** the map practised 120 rooms ten times, the LLM saw four. And the loose stories come from a fixed list of phrases, some of which are in the reading examples, so people's stories will be read worse.

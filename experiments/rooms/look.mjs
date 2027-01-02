@@ -75,5 +75,5 @@ if (isMainThread && process.argv[1]?.endsWith('look.mjs')) {
       console.log(`  ${kind}: right ${row.right} ±${rows.at(-1).margin}, tempting ${row.trap}, other ${row.other}, no answer ${row.none}`);
     }
   });
-  if (out) writeFileSync(out, JSON.stringify({ rows, threads: SIDES.map((side, s) => [name(side), res[s * +maps]]) }));
+  if (out) writeFileSync(out, JSON.stringify({ rows, threads: SIDES.map((side, s) => [name(side), res[s * +maps]]), each: SIDES.map((side, s) => res.slice(s * +maps, (s + 1) * +maps).map(m => m.map(r => [r.id, r.kind, +(r.is === 'right')]))) }));
 }

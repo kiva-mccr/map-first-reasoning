@@ -43,6 +43,6 @@ Written down before the run with the seeds below. It is a starting point to comp
 - **What the threads show** (read by hand, a few of each kind): the map follows whichever line is newest, also when that is the box of junk, and answers before the chain reaches the door. In "where it is now" it joins places that were true earlier. In "what has to come first" it often answers straight from a line of the story, without checking whether that thing is needed to get out.
 - A ± of 0 means all maps did the same, because the newest line decides. It doesn't mean the number is certain: there are only 20 longer rooms of a kind and 10 of a mix.
 
-**Afterwards:** `LOOK.md` tries a step that sees what is so now, and a shared board that can read these rooms. With the board, "where it is now" is solved without an LLM.
+**Afterwards:** `LOOK.md` tries a step that sees what is so now, and a shared board that can read these rooms. With the board, "where it is now" is solved without an LLM. `FINISH.md` lets the map start another chain and learn when one is finished, which solves the other two kinds.
 
 **Not tried here:** an LLM, the told version, the shared board (it can't read "put down the key in the jar"), more practice rooms.
