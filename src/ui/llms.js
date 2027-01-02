@@ -2,7 +2,7 @@
 /* The line stands there without an LLM too, or the page would jump when a queue goes from one kind of map to the other. */
 function drawLLMs() {
   const at = llmFolder.name();
-  $('llmline').hidden = !llmFolder.canPick;
+  $('llmline').hidden = !llmFolder.canPick || outside();
   $('llmsay').textContent = at
     ? `The LLMs are kept in your folder “${at}”.`
     : 'The LLMs go in a folder you choose, so other pages can use them too.';

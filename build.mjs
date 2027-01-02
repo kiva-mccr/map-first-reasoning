@@ -1,4 +1,5 @@
-// Joins the parts into one page: npm run build, then open dist/thought-map.html.
+// Joins the parts into one page: npm run build, then open dist/thought-map.html. Also writes dist/start-llm.bat, which runs
+// the LLM outside the browser.
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { build } from 'esbuild';
 import { read } from './parts.mjs';
@@ -66,3 +67,20 @@ const page = read('src/page.html');
 mkdirSync('dist', { recursive: true });
 writeFileSync('dist/thought-map.html', page);
 console.log(`dist/thought-map.html, ${(page.length / 1e6).toFixed(1)} MB`);
+
+/* A Windows batch file that hands itself to PowerShell: for the one the first lines are commands, for the other a remark. */
+const script = readFileSync('program/start-llm.ps1', 'utf8');
+if (/[^\x00-\x7f]/.test(script))
+  throw new Error('start-llm.ps1 may only hold plain letters, or Windows misreads them.');
+const bat = `<# :
+@echo off
+title LLM for Map-First Reasoning
+set "START_LLM=%~f0"
+copy /y "%~f0" "%TEMP%\\start-llm.ps1" >nul
+powershell -NoProfile -ExecutionPolicy Bypass -File "%TEMP%\\start-llm.ps1"
+echo.
+pause
+exit /b
+#>
+${script}`;
+writeFileSync('dist/start-llm.bat', bat.replace(/\r?\n/g, '\r\n'));

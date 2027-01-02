@@ -1,13 +1,14 @@
 /* ----- the test: longer questions, which no map learns from ----- */
 async function test(ask) {
   const list = tests();
+  const factsOf = ask && readInTurn(ask, i => list[i]);
   const got = [];
   $('testbar').style.visibility = 'visible';
   try {
     for (const [i, p] of list.entries()) {
       $('testfill').style.width = (100 * i) / list.length + '%';
       $('testsum').textContent = `Question ${i + 1} of ${list.length}, with ${p.hops} steps.`;
-      const facts = await readFacts(ask, p, () => draw());
+      const facts = await (ask ? factsOf(i) : readFacts(null, p));
       const r = RELAY.think(map, facts, p.ask);
       got.push({ id: p.id, hops: p.hops, sure: r.sure, said: !!r.answer, right: r.answer === p.answer });
       await nextTurn();

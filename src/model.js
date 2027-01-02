@@ -68,15 +68,17 @@ function fingerprint(text) {
 class Stopped extends Error {}
 /* Wraps a loaded engine as model(messages, grammar, max) -> text. alive() is asked before every request, so a run can
    be stopped. hear(text so far) is called as the words come. remember() says whether finished examples are read once
-   and remembered. */
+   and remembered. A request can bring its own hear. Several may run at once, and seconds counts that time once. */
 function asModel(engine, id, alive = () => true, hear = null, remember = () => false) {
-  const model = async (messages, rule, max = 80) => {
+  let busy = 0;
+  let since = 0;
+  const model = async (messages, rule, max = 80, heard = hear) => {
     if (!alive()) throw new Stopped();
     const once = remember();
     if (engine.keeps) engine.keeps.on = once;
     const key =
       id +
-      (engine.form === 'f32' ? '|f32' : '') +
+      (engine.form && engine.form !== 'f16' ? `|${engine.form}` : '') +
       (once ? '|two parts|' : '|') +
       fingerprint(JSON.stringify([messages, rule ?? '', max]));
     const known = await store.get('fills', key);
@@ -84,26 +86,32 @@ function asModel(engine, id, alive = () => true, hear = null, remember = () => f
       model.known++;
       return known;
     }
-    const t = performance.now();
+    if (!busy++) since = performance.now();
     const clean = s => s.replace(/^<think>\s*(<\/think>\s*|$)/, '');
-    const reply = await engine.chat.completions.create({
-      messages,
-      ...(hear ? { stream: true } : {}),
-      temperature: 0,
-      max_tokens: max,
-      ...(rule ? { response_format: { type: 'grammar', grammar: rule } } : {}),
-      ...(id.startsWith('Qwen') ? { extra_body: { enable_thinking: false } } : {})
-    });
     let said = '';
-    if (hear)
-      for await (const part of reply) {
-        said += part.choices[0]?.delta?.content ?? '';
-        hear(clean(said));
-      }
-    else said = reply.choices[0].message.content ?? '';
+    try {
+      const reply = await engine.chat.completions.create({
+        messages,
+        ...(heard ? { stream: true } : {}),
+        temperature: 0,
+        max_tokens: max,
+        ...(rule ? { response_format: { type: 'grammar', grammar: rule } } : {}),
+        ...(id.startsWith('Qwen') ? { extra_body: { enable_thinking: false } } : {})
+      });
+      if (heard)
+        for await (const part of reply) {
+          said += part.choices[0]?.delta?.content ?? '';
+          heard(clean(said));
+        }
+      else said = reply.choices[0].message.content ?? '';
+    } finally {
+      const now = performance.now();
+      model.seconds += (now - since) / 1000;
+      since = now;
+      busy--;
+    }
     const text = clean(said);
     model.asked++;
-    model.seconds += (performance.now() - t) / 1000;
     await store.put('fills', text, key);
     return text;
   };

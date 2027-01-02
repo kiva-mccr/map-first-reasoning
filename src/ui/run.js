@@ -333,11 +333,11 @@ async function during(name, work) {
   });
   try {
     if (name !== 'runtests') live.start();
-    await work(using() ? loaded(relayOn() ? relay.hear : name === 'runtests' ? null : live.text) : null);
+    await work(using() ? loaded(relayOn() || name === 'runtests' ? null : live.text) : null);
   } catch (e) {
     if (!(e instanceof Stopped)) {
       if (using()) {
-        say(`The model stopped: ${e?.message ?? e}. Your map is kept. Press “Load model” to go on.`);
+        say(`The model stopped: ${e?.message ?? e}. Your map is kept. Press “${$('loadmodel').textContent}” to go on.`);
         engine = null;
         modelId = null;
       } else {
@@ -378,7 +378,10 @@ function buttons() {
   for (const id of ['kindoubt', 'kinhide']) $(id).disabled = !relayOn() || !!running || loading;
   if (relayOn()) relay.buttons();
   $('loadmodel').hidden = !using() || (ready() && !loading);
-  $('loadmodel').disabled = !canLoad || !!running || loading;
+  $('loadmodel').textContent = outside() ? 'Connect' : 'Load model';
+  $('kinplace').hidden = !relayOn() || !using();
+  $('kinwhere').disabled = !!running || loading;
+  $('loadmodel').disabled = (!canLoad && !outside()) || !!running || loading;
 }
 /* Reading the story by meaning (meaning.js), before the first step. Each wording is judged once and remembered in this
    browser. The checker is loaded the first time a wording needs it. */
