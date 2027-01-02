@@ -376,6 +376,7 @@ function buttons() {
     $(id).disabled = !!running || loading || unused(id);
   $('quiet').disabled = !!using(); // a model makes its own mistakes
   for (const id of ['kindoubt', 'kinhide']) $(id).disabled = !relayOn() || !!running || loading;
+  $('kincareful').disabled = !relayOn() || !using() || !!running || loading;
   if (relayOn()) relay.buttons();
   $('loadmodel').hidden = !using() || (ready() && !loading);
   $('loadmodel').textContent = outside() ? 'Connect' : 'Load model';

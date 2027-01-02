@@ -29,7 +29,7 @@ Relay goes another way, see below.
 
 Relay does not use the engine above. It has a small map of its own, the one tested in `experiments/thinking/`, and shares only the page with the other setups.
 
-1. The LLM reads the story, three sentences at a time, and writes facts such as "Leila's brother is Omar" (`relay/read.js`). With no LLM, the facts the story was made from are used.
+1. The LLM reads the story, three sentences at a time, and writes facts such as "Leila's brother is Omar" (`relay/read.js`). With no LLM, the facts the story was made from are used. With careful reading on (`relay/careful.js`), places that look misread are then read again by themselves.
 2. The map puts two facts that share a person together, and works out a new one, until it can answer (`relay/map.js`). It answers before it is told the right answer.
 3. From all solved questions it works its steps out again. A step is "when B is the mother of A, and C the brother of B, then...", with how often that held.
 
@@ -37,17 +37,21 @@ What is fixed on purpose:
 
 - It practises on 2 and 3 steps only. Longer questions are marked `held` and never teach it.
 - Its map, stories and runs are saved apart (`relay` in the browser's database), so switching setups never touches the other map.
-- Its two switches are not in `SWITCH`. So plans, presets and the comparison with 1.7 and 2.1 don't know them. They are in the saved data.
+- Its three switches are not in `SWITCH`. So plans, presets and the comparison with 1.7 and 2.1 don't know them. They are in the saved data.
+- Careful reading (`HOW.careful`, off to start) knows nothing of families or of the page: which words go together, and which are ever an answer, it takes from the questions solved so far (`toldBy`). So another setup can hand it a story and a way to ask. What the map had been told is taken before the first wait, so that the LLM's pace changes nothing.
 - The percentage after a thought is not the map's own sureness. It is how often the map was right when it was about that sure, on questions it had not learned from (`relay/sure.js`).
 - The stories of the experiment (CLUTRR) may not be used commercially, so they stay out of this repository. The page's own are put together in `relay/stories.js`. Others can be loaded from a file (`relay/save.js`).
 
-The LLM can run in Chrome or in a program outside it (`src/outside.js`, started by `program/start-llm.ps1`). Fixed on purpose there:
+The LLM can run in Chrome or in a program outside it (`src/outside.js`, started by `program/start-llm.ps1`). The queue can use that program too, see below. Fixed on purpose there:
 
 - Chrome is the choice to start with. Saved data records `where` the LLM ran, and replies of the two are remembered apart, because they can word a story differently.
 - Outside, up to four parts of stories are read at once (`relay/lanes.js`). The map still learns from the stories one by one and in the same order, so it learns the same as with one at a time.
 - A reply that breaks off is an error, never half a reading.
 - The program answers only this computer, and of web pages only those opened from a file. Its address is in `src/outside.js` and in the start file, and its name for the LLM in both has to be the id in `src/models.json`.
-- Only Relay uses it. The other setups need sentence rules, which it isn't set up for.
+- One start file runs one LLM: `start-llm.bat` Qwen3 4B for Relay, `start-llm-queue.bat` Qwen3 1.7B for the queue. Both are made of the same script. `STARTS` in `src/outside.js` says which file goes with which LLM.
+- Relay and the queue each have a switch for it (`outside` in `ui/state.js`). Runs by hand in the other setups stay in Chrome.
+- In the queue, a job whose LLM has no start file runs in Chrome, and so does a speed check, which times Chrome. A job under way starts over when the switch is changed, so it never mixes answers from two copies of an LLM. Finished jobs stay. Results say `outside` under `form`.
+- Sentence rules go along as they are: both programs read the same notation.
 
 The 3D map takes Relay's picture as it is (`instead` in `views/3d/join.js`).
 
@@ -70,7 +74,7 @@ The 3D map takes Relay's picture as it is (`instead` in `views/3d/join.js`).
 | The menus and the presets of 1.7 and 2.1 | `src/ui/switches.js`, `src/page.html` |
 | The named setups, such as Lifeline | `src/setups.js` |
 | Relay: its map, stories and reading | `src/relay.js`, `src/relay/`; its runs, `src/ui/relay.js`; how stories get read, `src/ui/relay-read.js`; its test, `src/ui/relay-test.js`; what it draws, `src/ui/relay-view.js` |
-| The LLM outside Chrome | `src/outside.js`; its start file, `program/start-llm.ps1`; connecting, `src/ui/model.js` |
+| The LLM outside Chrome | `src/outside.js`; its start files, `program/start-llm.ps1`; connecting, `src/ui/model.js`; the queue's switch, `src/queue.js` |
 | Running, drawing and controls of the page | `src/ui/` |
 | The 3D map | `views/`, explained in [views/README.md](../views/README.md) |
 | The queue: running, showing, plans | `src/queue/` |

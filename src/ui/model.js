@@ -108,7 +108,7 @@ async function connect(base) {
     await old?.unload();
   } catch (e) {
     trouble(
-      `${e.message}. Start “start-llm.bat”, wait until its window says that the LLM is ready, and press Connect again. If Chrome asks whether this page may reach programs on this computer, allow it.`
+      `${e.message}. Start “${STARTS[base]}”, wait until its window says that the LLM is ready, and press ${inQueue() ? 'Start here' : 'Connect'} again. If Chrome asks whether this page may reach programs on this computer, allow it.`
     );
   }
   loading = false;
