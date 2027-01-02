@@ -2,6 +2,10 @@
 
 One entry per version, newest first. The tests use fixed random numbers, so running them again on the same version gives the same results. The changes that came with a version stand below it. Entries above the newest version are waiting for the next one.
 
+## Lab only, 2 January 2027: facts an LLM read feed the thought map
+
+Nothing on the page changed, because the trial did not pass. `experiments/relay-add-on/README.md` has the rules and the numbers. On 364 new family questions the thought map got 51% right, today's Relay 48% (the lead may be luck) and today's Relay with the better reading 55%. The map learned by itself to read a sentence again when two facts clash, and gave fewer wrong answers than today's Relay. On public puzzles a step that sees what is so now took maps with no LLM in the thinking from 0 to 17%, against 75% for the LLM alone.
+
 ## Lab only, 2 January 2027: suspicious sentences are read again
 
 Nothing on the page changed. `experiments/thinking/BETTER.md` has the rules and the numbers. Code mends the text, lets the LLM read a sentence again when its facts clash or leave someone out, and drops facts about people who are never mentioned close together. On 350 new questions of 4 to 10 steps the map then gets 62% right instead of 51%, a lead of 11 (7 to 15), for about 40% more LLM calls. New check: `test/misreading.mjs`.
