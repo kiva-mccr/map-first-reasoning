@@ -2,6 +2,12 @@
 
 One entry per version, newest first. The tests use fixed random numbers, so running them again on the same version gives the same results. The changes that came with a version stand below it. Entries above the newest version are waiting for the next one.
 
+## Lab only, 2 January 2027: finishing the chain in the escape rooms
+
+Nothing on the page changed. `experiments/rooms/FINISH.md` has the rules and the numbers. The map may start another chain of thoughts, and learns from which kind of line its answers were right. Without an LLM, longer rooms with locks went from 35 to 100% right and those with an order from 22 to 100%. By the rules it did not pass in full: one mix came out 6.5 points worse, and one group of usual puzzles 7 points worse. On 50 loosely told rooms the LLM reading for the map got 96%, the same LLM alone with four worked examples 42%.
+
+A second round took out what harmed the usual puzzles. The rooms stay at 100%, practised puzzles are 5 points better and other wordings 7. It missed the rules narrowly again: two mixes came out 7 and 8 points worse, which could be luck.
+
 ## Lab only, 2 January 2027: the shared board reads the escape rooms
 
 Nothing on the page changed. `experiments/rooms/LOOK.md` has the rules and the numbers. In longer rooms of "where it is now" the map went from 54 to 100% right, without an LLM, once the shared board could read the rooms' lines and the map had 24 steps. The new step "See what is so now" did not pass: it helped there, perhaps by luck, and did harm in a mix. The other kinds did not move. On 40 such rooms told loosely, the LLM reading for the map got 88%, the same LLM alone with worked examples 68%.
