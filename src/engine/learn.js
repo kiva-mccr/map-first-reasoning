@@ -112,6 +112,7 @@ function learn(map, th, how = {}) {
   }
   if (SET.board === 'on') {
     const hops = th.hops.filter(h => rested.has(h.line));
+    if (chainsOn()) MEM.noteEnd(map, th, right);
     noteSigns(map, hops, right, id => part(id, true));
   }
   map.routes[route] = rate + ROUTE_PACE * ((right ? 1 : 0) - rate);

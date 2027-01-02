@@ -130,6 +130,7 @@ function options(
   const feels = hormone === 'apart' && triesOf(map, th.puzzle) < SET.feelTries;
   th.at = map.puzzlesSeen;
   th.sure = !learning; // in a test, lessons still on trial are left out
+  MEM.seeEnds(map, th);
   th.signs =
     SET.board === 'on' && SET.fill === 'memory' && !model ? MEM.signsOf(th, call(map, T.answer, th, 0, 'none')) : null;
   for (const t of [

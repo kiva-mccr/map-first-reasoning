@@ -110,7 +110,9 @@ function unpack(m) {
   const given = m?.lessons === true ? Object.fromEntries(FIRST_LESSONS.map(k => [k, null])) : m?.lessons;
   if (given && typeof given === 'object' && !Array.isArray(given))
     mem.lessons = Object.fromEntries(
-      Object.entries(given).filter(([k, at]) => Object.hasOwn(THINKING.families, k) && (at === null || at >= 0))
+      Object.entries(given).filter(
+        ([k, at]) => Object.hasOwn({ ...THINKING.families, ...ROOMS.families }, k) && (at === null || at >= 0)
+      )
     );
   mem.taught = Math.max(0, Number(m?.taught) | 0);
   return mem;

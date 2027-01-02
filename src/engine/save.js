@@ -88,6 +88,10 @@ function loadMap(text) {
     if (id && id !== 'start' && has(id) && Array.isArray(r) && r.slice(0, 2).every(Number.isFinite))
       if (r[0] >= 0 && r[1] >= r[0]) (fresh.signs ??= {})[k] = [r[0], r[1]];
   }
+  for (const [k, r] of Object.entries(m.ends || {}))
+    if (/^(told|worked out), [^<>]{1,400}$/.test(k) && Array.isArray(r) && r.every(Number.isInteger))
+      if (r.length === 2 && r[0] >= 0 && r[1] >= r[0]) (fresh.ends ??= {})[k] = [r[0], r[1]];
+  if (fresh.ends && m.endsNoted > 0) fresh.endsNoted = Math.floor(m.endsNoted);
   for (const [k, n] of Object.entries(m.mistakes || {})) {
     const [ask, link] = k.split('|');
     if (/^[a-z ]+$/.test(ask) && fresh.links[link] && n > 0) fresh.mistakes[k] = Number(n);

@@ -1,15 +1,19 @@
 /* ---------- controls ---------- */
-const listed = [...OLD, ...PUZZLES.filter(p => !OLD.includes(p))];
+const IN_ROOMS = [...ROOMS.puzzles, ...ROOMS.held];
+const listed = [...OLD, ...PUZZLES.filter(p => !OLD.includes(p) && !IN_ROOMS.includes(p))];
 for (const [tag, list] of [
   ['', listed.filter(p => !p.short)],
   ['Short stories: ', SHORT],
-  ['In new words: ', MEANING.WORDED]
+  ['In new words: ', MEANING.WORDED],
+  ['Escape room: ', ROOMS.puzzles],
+  ['Longer escape room, only for Lifeline: ', ROOMS.held]
 ])
   for (const f in FAMILIES) {
     const mine = list.filter(p => p.family === f);
     if (!mine.length) continue;
     const g = make('optgroup');
     g.label = tag + FAMILIES[f];
+    if (list === ROOMS.held) g.className = 'lifeline';
     mine.forEach(p => {
       const o = make('option', '', (p.held ? 'Held back: ' : '') + p.story.map(s => s[0]).join(' ') + ' ' + p.ask);
       o.value = p.id;
@@ -31,7 +35,8 @@ function turn(to, start = true) {
       if (id in SIDES.table) SIDES[side()][id] = to[id];
     }
   for (const id in SWITCH) $(id).value = SWITCH[id][0]();
-  $('lessons').disabled = !!running || loading || unused('lessons'); // the only menu that other menus turn on and off
+  // the only menus that other menus turn on and off
+  for (const id of ['lessons', 'chains']) $(id).disabled = !!running || loading || unused(id);
   const like = Object.keys(PRESETS).find(k =>
     Object.entries(PRESETS[k]).every(([id, v]) => unused(id) || (v ?? START[side()][id]) === SWITCH[id][0]())
   );
@@ -70,7 +75,7 @@ function modelNote() {
   /* Most harder puzzles cannot be solved with the first 9 steps. That pairing stays possible, but it is said. */
   $('modelnote').textContent = helping()
     ? `${ready() ? `${nameOf(using())} is loaded. It is` : 'The first time, the model is downloaded from Hugging Face. It is'} asked only when the map is stuck, and the map remembers what it learns from each answer.`
-    : using() && SET.steps !== 'all' && ['all', 'harder', 'thinking', 'both'].includes(setName)
+    : using() && SET.steps !== 'all' && ['all', 'harder', 'thinking', 'both', 'rooms', 'every'].includes(setName)
       ? 'Most of the harder puzzles need the newer steps, which are switched off. Choose “The short stories” below, or “All 24” under Switches.'
       : !using()
         ? 'Nothing to download. Every step is filled from a table worked out in advance, so runs take moments and mistakes have to be added on purpose.'
@@ -168,7 +173,7 @@ async function runLong(ask, enough) {
   await stayAwake(async () => {
     while (map.puzzlesSeen - start < enough) {
       await runOne(ask, false);
-      if (enoughNow()) break;
+      if (enoughNow() || !alive()) break; // a map that asks the model nothing is stopped here
       if (performance.now() - drawn > 250) {
         drawn = performance.now();
         say(

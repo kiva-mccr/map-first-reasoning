@@ -61,9 +61,11 @@ function factsOf(th) {
     if (!event && place.startsWith(WHERE) && outdated(place.slice(WHERE.length), when)) continue;
     if (event) {
       if (place.startsWith(HAS)) forget(place.slice(HAS.length), when);
-      else
+      else {
         for (const [p, f] of now)
           if (p.startsWith(HAS) && f.is === place.slice(WHERE.length)) forget(p.slice(HAS.length), when);
+        if (PUT_IN.test(text)) now.delete(HAS + place.slice(WHERE.length)); // nobody has what was put somewhere
+      }
     }
     now.delete(place); // so that it goes last
     now.set(place, { is, when, line: event ? when : at, at });
@@ -75,7 +77,9 @@ function factsOf(th) {
 /* What the map sees when it looks for its next step, in one sentence. goesOn is null if there is nothing to answer. */
 function outlook(map, th) {
   if (th.done) return { says: th.answer === null ? 'It found no answer.' : 'It has answered.', goesOn: null };
-  const answer = recall(memoryOf(map), T.answer, th);
+  const mem = memoryOf(map);
+  seeEnds(map, th);
+  const answer = recall(mem, T.answer, th);
   if (!answer) return { says: 'Nothing to answer with yet.', goesOn: null };
   const could = `It could answer “${withNames(answer.fillers[0].words, th.puzzle)}”`;
   const signs = signsOf(th, answer);

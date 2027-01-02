@@ -5,6 +5,7 @@ import { read } from '../../parts.mjs';
 import { near, pairsOf, suspects } from '../thinking/better.mjs';
 import { namesIn, tidy } from '../thinking/tidy.mjs';
 import { known, pieces } from '../thinking/ask.mjs';
+import { engineText } from '../engine-2.16.mjs';
 import { finishing } from '../rooms/finish.mjs';
 
 const swap = (s, a, b) => {
@@ -65,7 +66,7 @@ const own = id => READ_IDS.includes(id);
      way        the joins of the way it is on, and how many are done */
 const CHECKS = ['reread', 'other', 'clash'];
 export function engine({ near: dropFar = true, idle = 0.25, rooms = false, ends = false } = {}) {
-  let s = read('src/engine.js');
+  let s = engineText('2.24'); // the two changes of ../rooms/finish.mjs are in the page since 2.25
   if (rooms) {
     // the shared board also reads the lines of the escape rooms
     s = swap(s, 'const CARDS = [', String.raw`const CARDS = [

@@ -17,7 +17,7 @@ For whoever changes the code next, a person or an LLM. The rules for a change ar
 1. `startThread` (`engine/thread.js`) writes the story and the question as the first lines.
 2. `options` (`engine/choose.js`) lists the steps that are possible now and how strongly the map pulls to each. With the board on (`SET.board`), a step that did worse under the signs that stand now is held back. A bit of luck is added, and the strongest wins.
 3. The blanks of that step are filled: from the puzzle table (Solo), by the LLM (Duo), or from the map's memory, with the LLM only when it is stuck (Lifeline). A total is always worked out by code (`numbers.js`).
-4. `hop.js` adds the line to the thread. Steps 2 to 4 repeat until a step gives an answer or `SET.maxHops` is reached.
+4. `hop.js` adds the line to the thread. Steps 2 to 4 repeat until a step gives an answer or the thought has taken all its steps (`mostHops` in `settings.js`).
 5. `learn` (`engine/learn.js`) moves the strength of every link and word that was used, by how surprising the result was.
 6. Now and then the map grows patterns (`grow.js`), practises on a puzzle it made up (`dream.js`), or is looked at by the coach (`coach.js`).
 
@@ -65,6 +65,7 @@ The 3D map takes Relay's picture as it is (`instead` in `views/3d/join.js`).
 | How a step is chosen | `src/engine/choose.js`, `strength.js`, `feelings.js` |
 | What an answer teaches | `src/engine/learn.js` |
 | The board of facts, and the signs read off it | `src/memory/board.js`; what the page shows of it, `src/memory/board-shown.js` and `src/ui/board.js` |
+| Starting another chain of thoughts, and what the map knows about its own ends | `src/memory/chains.js` |
 | Growing patterns | `src/engine/grow.js` |
 | What the LLM is told and how its reply is read | `src/engine/requests.js` |
 | When the LLM is asked, notes, lessons | `src/helper.js` |
@@ -80,7 +81,7 @@ The 3D map takes Relay's picture as it is (`instead` in `views/3d/join.js`).
 | The queue: running, showing, plans | `src/queue/` |
 | What a plan may hold, time left, results | `src/plan.js`, `src/plan/` |
 | The public test: its puzzles, judge, order and table | `src/public.js`, `src/public/`, `packs/make-public.mjs` |
-| The escape rooms, which are not in the page yet | `packs/make-rooms.mjs`, `packs/rooms/`; their first score, `experiments/rooms/` |
+| The escape rooms | `src/engine/rooms.js`, `packs/make-rooms.mjs`, `packs/rooms/`; the trials, `experiments/rooms/` |
 | The tests on the page | `src/tests.js`, `src/tests/` |
 
 ## To add something
@@ -103,10 +104,10 @@ The 3D map takes Relay's picture as it is (`instead` in `views/3d/join.js`).
 
 ## Fixed on purpose
 
-Some lists name steps or words one by one: `stem` in `engine/requests.js`, `CLAIM` in `memory.js`, the wordings in `plain.js`, and lists of steps such as `CROWD`, `CLAUSE`, `SPENT` and `ONWARD`. The wordings the board can read, `CARDS` and `CHANGES` in `memory/board.js`, are such lists too. They say what those particular steps mean. Making them general would change what the maps learn, so that is an experiment with a switch, not a clean-up.
+Some lists name steps or words one by one: `stem` in `engine/requests.js`, `CLAIM` in `memory.js`, the wordings in `plain.js`, and lists of steps such as `CROWD`, `CLAUSE`, `SPENT` and `ONWARD`. The wordings the board can read, `CARDS` and `CHANGES` in `memory/board.js` and those for the escape rooms in `memory/chains.js`, are such lists too. The latter count only while `SET.chains` is on, so that the board by itself stays as it was. What was read with them is kept apart (`apart`), because the sides of a queue take turns. They say what those particular steps mean. Making them general would change what the maps learn, so that is an experiment with a switch, not a clean-up.
 
 ## Where the time goes
 
 With an LLM, nearly all of it goes to the requests, so fewer or shorter requests are what helps. Without one, it goes to filling the blanks of every possible step, and to trying out patterns on saved puzzles. These keep what they worked out, each for a reason given beside it: `keep` and `keepText` in `engine/words.js`, `askText` in `strength.js`, `lifted` in `learn.js`, and the early stop of `replay` in `grow.js`.
 
-The trials in `experiments/` that swap out exact lines of the engine use its text from release 2.16, through `experiments/engine-2.16.mjs`, so a clean-up does not break them.
+The trials in `experiments/` that swap out exact lines of the engine use its text from release 2.16, through `experiments/engine-2.16.mjs`, so a clean-up does not break them. Those of the escape rooms and of +Relay use 2.24 the same way.

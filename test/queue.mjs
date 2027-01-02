@@ -25,7 +25,9 @@ const rules = {
     notes: ['on', 'off'],
     coach: ['off', 'learned'],
     lessons: ['off', 'on'],
-    settled: ['off', 'on']
+    settled: ['off', 'on'],
+    useboard: ['off', 'on'],
+    chains: ['off', 'on']
   },
   fill: (model, base) =>
     base === 'here'
@@ -60,6 +62,7 @@ for (const [text, says] of [
   [plan(job()).slice(0, -9), /not a whole plan/],
   ['{"jobs":[]}', /not a plan for this page/],
   [plan(job({ model: 'none', puzzles: 'worded' })), /need a model/],
+  [plan(job({ shared: { fills: 'stuck', chains: 'on' } })), /needs the shared board/],
   [plan(job({ model: 'GPT' })), /no model called/],
   [plan(job({ sides: [{ name: 'One', set: {} }] })), /2 or 3 sides/],
   [plan(job({ maps: 500 })), /maps must be/],

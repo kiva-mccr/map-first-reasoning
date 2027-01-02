@@ -2,6 +2,17 @@
 
 One entry per version, newest first. The tests use fixed random numbers, so running them again on the same version gives the same results. The changes that came with a version stand below it. Entries above the newest version are waiting for the next one.
 
+## Version 2.25, 2 January 2027
+
+**Escape rooms to practise on, and more than one chain of thoughts.** Two switches for Lifeline, both off to start. With them off, every map thinks as before.
+
+- `Starts another chain` (with the shared board): the second round of `experiments/rooms/FINISH.md`. It is the same as the lab's version word for word, in 4,928 thoughts of two maps.
+- `Lessons from escape rooms`: the memory is taught the worked examples of the 120 short rooms. “Practise on” has two new choices with these rooms. The 80 longer and mixed ones are held back, and never teach.
+- It did not pass its trial in full, so it is there to look at, not as advice. Five maps each way, with a made-up LLM that helps and is right in 3 of 10 requests: all 60 longer rooms right with both switches, against about 19 with the board and the lessons alone. But usual puzzles told in new stories fell from 83 to 72%, and practised ones from 88 to 86%. Rooms where the key was moved stay mostly wrong.
+- Mended: in Lifeline, “Stop” did nothing while the map asked the LLM nothing.
+- Not tried: a real LLM in the browser with these switches on.
+- New checks: `test/chains.mjs`, `views/check-rooms.cjs`.
+
 ## Lab only, 2 January 2027: finishing the chain in the escape rooms
 
 Nothing on the page changed. `experiments/rooms/FINISH.md` has the rules and the numbers. The map may start another chain of thoughts, and learns from which kind of line its answers were right. Without an LLM, longer rooms with locks went from 35 to 100% right and those with an order from 22 to 100%. By the rules it did not pass in full: one mix came out 6.5 points worse, and one group of usual puzzles 7 points worse. On 50 loosely told rooms the LLM reading for the map got 96%, the same LLM alone with four worked examples 42%.
