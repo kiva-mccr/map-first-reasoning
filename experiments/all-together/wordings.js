@@ -1,0 +1,160 @@
+/* The map's memory for words. Two finished thoughts of the same kind that differ only in the things they are about give a
+   wording with gaps: "Mia went to the barn", with "Mia is in the hall" on the board, gives "Mia is in the barn". Later the
+   map fills such a thought in by itself, and the tiny LLM is asked only where no wording fits. Plain script, needs think.js. */
+const tokens = t => t.match(/[\w'-]+|[^\s\w]/g) ?? [];
+const low = l => l.map(x => x.toLowerCase());
+const live = s => s.board.map((f, i) => ({ text: f.text, n: i + 1, gone: f.gone })).filter(f => !f.gone);
+const END = '.';
+
+/* A moment with its finished thought, as what went in and what came out. */
+function example(m) {
+  const { state: s, thought: t, name } = m;
+  if (!t || (!t.add && !t.answer)) return null;
+  const facts = [...new Set([...t.from, ...t.old])].map(n => s.board[n - 1]).filter(f => f && !f.gone).map(f => f.text);
+  const old = t.old.map(n => facts.indexOf(s.board[n - 1]?.text)).filter(i => i >= 0);
+  const ended = s.sentence === ENDED;
+  if (ended && !facts.length) return null;
+  // At the end there is no sentence, so the question stands in its place.
+  return { name, ended, sentence: tokens(ended ? s.ask : s.sentence), facts: facts.map(tokens), old, out: tokens(name === ANSWER ? t.answer : t.add), state: s };
+}
+
+/* Lines two texts up: shared words, and the pairs of stretches where they differ. */
+function differ(a, b) {
+  const A = low(a), B = low(b), L = Array.from({ length: A.length + 1 }, () => new Uint8Array(B.length + 1));
+  for (let i = A.length - 1; i >= 0; i--) for (let j = B.length - 1; j >= 0; j--) L[i][j] = A[i] === B[j] ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1]);
+  const out = [];
+  let i = 0, j = 0, x = [], y = [];
+  const close = () => {
+    if (x.length || y.length) out.push([x, y]);
+    x = [];
+    y = [];
+  };
+  while (i < A.length || j < B.length) {
+    if (i < A.length && j < B.length && A[i] === B[j]) {
+      close();
+      out.push(a[i]);
+      i++;
+      j++;
+    } else if (j >= B.length || (i < A.length && L[i + 1][j] >= L[i][j + 1])) x.push(A[i++]);
+    else y.push(B[j++]);
+  }
+  close();
+  return out;
+}
+
+/* One wording out of two examples, or null where they differ in more than their things. A number is a gap. */
+function join(a, b) {
+  if (a.ended !== b.ended || a.facts.length !== b.facts.length || a.old.join() !== b.old.join()) return null;
+  const gaps = [];
+  const part = (x, y) => {
+    const d = differ(x, y);
+    const out = [];
+    for (const e of d) {
+      if (typeof e === 'string') {
+        out.push(e);
+        continue;
+      }
+      const [p, q] = e;
+      if (!p.length || !q.length || p.length > 3 || q.length > 3 || [...p, ...q].some(w => !/\w/.test(w))) return null;
+      let g = gaps.findIndex(([u, v]) => u === p.join(' ') && v === q.join(' '));
+      if (g < 0) g = gaps.push([p.join(' '), q.join(' ')]) - 1;
+      if (typeof out.at(-1) === 'number') return null;
+      out.push(g);
+    }
+    return out;
+  };
+  const sentence = part(a.sentence, b.sentence);
+  if (!sentence || sentence.filter(x => typeof x === 'string' && /\w/.test(x)).length < 2) return null;
+  const facts = [];
+  for (let i = 0; i < a.facts.length; i++) {
+    const f = part(a.facts[i], b.facts[i]);
+    if (!f) return null;
+    facts.push(f);
+  }
+  const known = gaps.length;
+  const out = part(a.out, b.out);
+  // What comes out may hold nothing that did not go in.
+  if (!known || !out || gaps.length > known) return null;
+  return { name: a.name, ended: a.ended, sentence, facts, old: a.old, out };
+}
+
+/* All ways a pattern fits a text, given what some gaps already hold. */
+function fits(pattern, text, held, at = 0, pos = 0, found = []) {
+  if (at === pattern.length) {
+    if (pos === text.length) found.push(held);
+    return found;
+  }
+  const p = pattern[at];
+  if (typeof p === 'string') return text[pos]?.toLowerCase() === p.toLowerCase() ? fits(pattern, text, held, at + 1, pos + 1, found) : found;
+  if (held[p]) {
+    const h = held[p];
+    return h.every((w, k) => text[pos + k]?.toLowerCase() === w.toLowerCase()) ? fits(pattern, text, held, at + 1, pos + h.length, found) : found;
+  }
+  for (let n = 1; n <= 3 && pos + n <= text.length && /\w/.test(text[pos + n - 1]); n++) fits(pattern, text, { ...held, [p]: text.slice(pos, pos + n) }, at + 1, pos + n, found);
+  return found;
+}
+const write = (out, held) => out.flatMap(x => (typeof x === 'number' ? held[x] : [x])).join(' ').replace(/ ([^\w\s])/g, '$1');
+
+/* What a wording says at this moment: one thought, or null if it does not fit or fits in more than one way. */
+function say(w, s) {
+  const ended = s.sentence === ENDED;
+  if (ended !== w.ended) return null;
+  const board = live(s);
+  const ways = new Map();
+  const go = (i, held, used) => {
+    if (i === w.facts.length) {
+      const text = write(w.out, held);
+      if (w.name === ANSWER || !board.some(f => plain(f.text) === plain(text))) ways.set(plain(text) + '|' + w.old.map(k => used[k]).join(), { text, used });
+      return;
+    }
+    for (const f of board) if (!used.includes(f.n)) for (const h of fits(w.facts[i], tokens(f.text), held)) go(i + 1, h, [...used, f.n]);
+  };
+  for (const h of fits(w.sentence, tokens(ended ? s.ask : s.sentence), {})) go(0, h, []);
+  if (ways.size !== 1) return null;
+  const { text, used } = [...ways.values()][0];
+  const end = w.name === ANSWER;
+  return { stage: '', move: '', from: used, thought: end ? `That settles it: ${text}.` : `${text}.`, add: end ? '' : text, old: w.old.map(k => used[k]), then: '', answer: end ? text : '', by: 'memory' };
+}
+
+const same = (t, x) => plain(t.add || t.answer) === plain(x.out.join(' ')) && t.old.length === x.old.length;
+/* Learns wordings from finished moments. Each is tried on every example of its kind: one that would often have said something
+   else than what was thought there is not used. */
+function newMemory() {
+  return { examples: [], wordings: new Map() };
+}
+function remember(memory, moments) {
+  const fresh = moments.map(example).filter(Boolean);
+  for (const x of fresh) {
+    for (const y of memory.examples) {
+      if (y.name !== x.name) continue;
+      const w = join(y, x);
+      const key = w && JSON.stringify(w);
+      if (w && !memory.wordings.has(key)) memory.wordings.set(key, { ...w, good: 0, bad: 0, seen: 0 });
+    }
+    memory.examples.push(x);
+  }
+  for (const w of memory.wordings.values()) {
+    for (const x of memory.examples.slice(w.seen)) {
+      if (x.name !== w.name) continue;
+      const t = say(w, x.state);
+      if (t) w[same(t, x) ? 'good' : 'bad']++;
+    }
+    w.seen = memory.examples.length;
+  }
+  return memory;
+}
+const sound = w => w.good >= 2 && w.bad <= w.good * 0.1;
+/* The best sound wording that fits. Two that are as good but disagree mean it does not know. */
+function recall(memory, s, name) {
+  const found = [];
+  for (const w of memory.wordings.values()) {
+    if (w.name !== name || !sound(w)) continue;
+    const t = say(w, s);
+    if (t) found.push([w.good, t, w]);
+  }
+  found.sort((a, b) => b[0] - a[0]);
+  if (!found.length) return null;
+  const key = t => plain(t.add || t.answer) + t.old.join();
+  if (found[1] && found[1][0] === found[0][0] && key(found[1][1]) !== key(found[0][1])) return null;
+  return found[0][1];
+}

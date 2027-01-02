@@ -35,11 +35,25 @@ function shares(rooms, share = SHARE) {
   return { think: turn(0), tries: turn(1), test: rooms.filter(r => r.held) };
 }
 
-async function runTrial({ rooms, share, big, tiny, keep, tell }) {
-  const { think, tries, test } = shares(rooms, share);
-  const right = (r, room) => isAnswer(r.answer, room.answer);
+const right = (r, room) => isAnswer(r.answer, room.answer);
+/* One story, thought through by the large LLM: up to three tries, and only a run that ends right counts. */
+async function thinkThrough(room, used, { big, keep, tell }) {
+  for (const [k, heat] of TRIES.entries()) {
+    const run = await keep(`think/${room.id}/${k}`, async () => goThrough(room, async s => {
+      const t = readThought(await big(thinkRequest(s, used()), { max: 220, heat }));
+      tell('see', { who: 'The large LLM', room, state: s, t });
+      return t;
+    }));
+    if (right(run, room)) return { room: room.id, trail: run.trail };
+  }
+}
+const sortRun = async (r, moves, { big, keep }) => (r.trail = await keep(`sort/${r.room}`, async () => readSorted(await big(sortRequest(moves, r.trail), { max: 20 + 8 * r.trail.length }), moves, r.trail)));
 
-  // 1. The large LLM thinks. Up to three tries a room, and only a run that ends right is kept.
+/* Steps 1 to 3: the large LLM thinks and sorts, the map learns. */
+async function learnFrom(think, llms) {
+  const { big, keep, tell } = llms;
+
+  // 1. The large LLM thinks.
   const runs = [];
   // The moves it used most, for it to use again.
   const used = () => {
@@ -50,16 +64,8 @@ async function runTrial({ rooms, share, big, tiny, keep, tell }) {
   let n = 0;
   tell('think', 0, think.length);
   for (const room of think) {
-    for (const [k, heat] of TRIES.entries()) {
-      const run = await keep(`think/${room.id}/${k}`, async () => goThrough(room, async s => {
-        const t = readThought(await big(thinkRequest(s, used()), { max: 220, heat }));
-        tell('see', { who: 'The large LLM', room, state: s, t });
-        return t;
-      }));
-      if (!right(run, room)) continue;
-      runs.push({ room: room.id, trail: run.trail });
-      break;
-    }
+    const run = await thinkThrough(room, used, llms);
+    if (run) runs.push(run);
     tell('think', ++n, think.length, `${runs.length} solved`);
   }
   if (runs.length < 6) throw new Error(`The large LLM solved only ${runs.length} of ${think.length} stories this way, too few to learn from.`);
@@ -78,7 +84,7 @@ async function runTrial({ rooms, share, big, tiny, keep, tell }) {
   });
   n = 0;
   for (const r of runs) {
-    r.trail = await keep(`sort/${r.room}`, async () => readSorted(await big(sortRequest(moves, r.trail), { max: 20 + 8 * r.trail.length }), moves, r.trail));
+    await sortRun(r, moves, llms);
     tell('sort', ++n, runs.length);
   }
 
@@ -87,9 +93,15 @@ async function runTrial({ rooms, share, big, tiny, keep, tell }) {
   const check = agree(teach(newMind(moves), taken.filter((_, i) => i % 4).flat()), taken.filter((_, i) => i % 4 === 0).flat());
   const lessons = taken.flat();
   const mind = teach(newMind(moves), lessons);
+  tell('map', { mind, check, lessons });
+  return { moves, mind, check, lessons, used };
+}
+
+async function runTrial({ rooms, share, big, tiny, keep, tell }) {
+  const { think, tries, test } = shares(rooms, share);
+  const { mind, check, lessons } = await learnFrom(think, { big, keep, tell });
   const before = structuredClone(mind);
   const start = [...lessons];
-  tell('map', { mind, check, lessons });
 
   // 4. The map tries rooms it has not seen, with the tiny LLM for the words. The large LLM corrects only the first wrong step.
   const fill = (m, shown) => async (s, name) => readThought(await tiny(fillRequest(m, shown, s, name), { max: 140 }));
@@ -98,7 +110,7 @@ async function runTrial({ rooms, share, big, tiny, keep, tell }) {
     tell('see', { who, room, state: s, t: { ...t, name } });
     return t;
   };
-  n = 0;
+  let n = 0;
   const score = { first: 0, fixed: 0 };
   tell('tries', 0, tries.length);
   for (const room of tries) {

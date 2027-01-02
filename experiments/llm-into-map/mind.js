@@ -20,11 +20,8 @@ const touch = (a, b) => {
   const A = things(a);
   return [...things(b)].some(x => A.has(x));
 };
-/* The words of a sentence that stand in many stories: names and the last word of each thing are left out. */
-const wording = text => {
-  const ends = new Set([...things(text)].map(t => t.split(' ').at(-1)));
-  return new Set(plain(text.replace(/\b(?!^)[A-Z][a-z]+/g, '')).split(' ').filter(w => w && !ends.has(w)));
-};
+/* The words of a sentence without the names: how it is put, and with it what kind of thing happens. */
+const wording = text => new Set(plain(text.replace(/\b(?!^)[A-Z][a-z]+/g, '')).split(' ').filter(Boolean));
 
 /* What the map sees of the moment. All of it is read off by code. */
 function signs(s) {
@@ -36,7 +33,7 @@ function signs(s) {
   const say = (on, text) => on && list.push(text, `${text}, ${spot}`);
   const met = live.filter(f => touch(f.text, s.sentence)).length;
   say(!ended && met > 0, `the sentence meets ${met > 1 ? 'two or more facts' : 'one fact'} on the board`);
-  // The words themselves, without the things they are about: how a sentence is put hints at what to do with it.
+  // The words themselves: how a sentence is put hints at what to do with it.
   if (!ended) for (const w of wording(s.sentence)) list.push(`word: ${w}${s.turn ? ', same sentence' : ''}`);
   say(!ended && touch(s.ask, s.sentence), 'the sentence names something asked about');
   say(fact && touch(s.ask, fact), 'the newest fact names something asked about');
@@ -110,24 +107,24 @@ function teach(mind, list, rounds = 20) {
 const agree = (mind, list) => ({ same: list.filter(m => choose(mind, m.state)[0].name === m.name).length, of: list.length });
 
 /* The map goes through a room. fill(state, move) asks the tiny LLM for the words of one thought. From a saved spot, `first`
-   is the corrected thought that is used there. */
-async function goWithMap(mind, room, fill, from, first) {
+   is the corrected thought that is used there. fill may give the thought another name, if it had a better idea. `choice` ranks the moves, in case more than the pulls has a say. */
+async function goWithMap(mind, room, fill, from, first, choice = x => choose(mind, x)) {
   const list = [...sentences(room.told), ENDED];
   const s = from ? structuredClone(from) : { ask: room.ask, board: [], last: '', at: 0, turn: 0, idle: 0, prev: 'start' };
   const trail = [];
   while (trail.length < 80) {
     s.sentence = list[s.at];
     const state = structuredClone(s);
-    const name = first ? first.name : choose(mind, s)[0].name;
+    const name = first ? first.name : choice(s)[0].name;
     if (name === READ) {
       trail.push({ state, name });
       Object.assign(s, { at: s.at + 1, turn: 0, idle: 0, prev: READ });
     } else {
-      const t = first ? { ...first } : { ...(await fill(s, name)), name };
+      const t = first ? { ...first } : { name, ...(await fill(s, name)) };
       const useful = apply(s, t);
       trail.push({ state, ...t, useful });
-      if (name === ANSWER) return { answer: t.answer, trail };
-      Object.assign(s, { turn: s.turn + 1, idle: useful ? 0 : s.idle + 1, prev: name });
+      if (t.name === ANSWER) return { answer: t.answer, trail };
+      Object.assign(s, { turn: s.turn + 1, idle: useful ? 0 : s.idle + 1, prev: t.name });
     }
     first = null;
   }
