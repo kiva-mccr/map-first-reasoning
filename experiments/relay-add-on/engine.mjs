@@ -5,6 +5,7 @@ import { read } from '../../parts.mjs';
 import { near, pairsOf, suspects } from '../thinking/better.mjs';
 import { namesIn, tidy } from '../thinking/tidy.mjs';
 import { known, pieces } from '../thinking/ask.mjs';
+import { finishing } from '../rooms/finish.mjs';
 
 const swap = (s, a, b) => {
   if (s.split(a).length !== 2) throw new Error('Expected once in the engine: ' + a.slice(0, 80));
@@ -63,7 +64,7 @@ const own = id => READ_IDS.includes(id);
      ends       conclusions about the two people asked about: { word, sure, line, pairs }
      way        the joins of the way it is on, and how many are done */
 const CHECKS = ['reread', 'other', 'clash'];
-export function engine({ near: dropFar = true, idle = 0.25, rooms = false } = {}) {
+export function engine({ near: dropFar = true, idle = 0.25, rooms = false, ends = false } = {}) {
   let s = read('src/engine.js');
   if (rooms) {
     // the shared board also reads the lines of the escape rooms
@@ -76,6 +77,10 @@ export function engine({ near: dropFar = true, idle = 0.25, rooms = false } = {}
   [/^(.+?) gets you (.+)$/, ['who', 'what']],`);
     s = swap(s, 'const CHANGES = [', String.raw`const CHANGES = [
   [/^(.+?) put down (.+) in (.+)$/, m => ['where is ' + m[2], m[3]]],`);
+    // a thing that somebody carried along is where they went
+    if (ends) s = swap(s, "  !!boardOf(th.puzzle).end['where is ' + w] ||", "  !!boardOf(th.puzzle).end['where is ' + w] ||\n  !!boardOf(th.puzzle).end['where is ' + boardOf(th.puzzle).end['who has ' + w]?.is] ||");
+    // what was put somewhere else since is no longer where it was put first
+    if (ends) s = swap(s, "(id === 'stays' || end", "((id === 'stays' && !/ put down .+ in /.test(took[0].text)) || end");
   }
   s = swap(s, 'T[LAST_CHECK.id] = LAST_CHECK;', 'T[LAST_CHECK.id] = LAST_CHECK;' + STEPS);
   s = swap(s, '  if (t === LAST_CHECK) return lastCheck(th);', '  if (own(t.id)) return READER.fill(map, t, th);\n  if (t === LOOK) return look(th);\n  if (t === LAST_CHECK) return lastCheck(th);');
@@ -91,6 +96,7 @@ export function engine({ near: dropFar = true, idle = 0.25, rooms = false } = {}
   s = swap(s, 'function startThread(p) {', "const NO_SIGN = 'nothing is looked at';\nconst mostHops = th => (th.puzzle.read ? 40 : SET.maxHops);\nfunction startThread(p) {");
   s = swap(s, 'new Set([...CROWD, LAST_CHECK.id])', 'new Set([...CROWD, LAST_CHECK.id, LOOK.id])');
   s = swap(s, "  carries: '[thing] is in [place]',", "  look: '[fact]',\n  carries: '[thing] is in [place]',");
+  if (ends) s = finishing(s, ends);
   const E = new Function(
     'READER',
     s + '\nreturn { SET, MEM, T, PRACTICE, SHORT, FRESH, HELD, THINKING, newMap, solve, solveSteps, later, isRight, shuffled, restedOn, chance, plain, NOT_SURE, startThread, saveMap };'
