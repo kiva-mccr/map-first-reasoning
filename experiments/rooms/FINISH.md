@@ -66,3 +66,25 @@ Taking the parts out one by one (maps 300 to 303 and 320 to 331) showed what har
 - **Second chains built on what was over.** "The basket is in the dining room" was used after the basket was moved. A fact about where something is no longer counts once the story moved it.
 
 Rules for the second test, written before it: the same as for the first, with new maps (8600 on) and new rooms beside the pack's (seeds 7101 to 7103). If it doesn't pass, no third round. The numbers of the first round come from the code of pull request 52.
+
+### Result of the second round, 2 January 2027
+
+Right answers in %, 12 maps, 24 steps.
+
+| | Board alone | Both changes | Difference |
+| --- | --- | --- | --- |
+| What opens what, longer | 25 ±0 | **100 ±0** | 75 |
+| What has to come first, longer | 32 ±3 | **100 ±0** | 68 (65 to 71) |
+| Where it is now, longer | 98 ±3 | 100 ±0 | 2 (-1 to 5) |
+| Mix: opens and first (never practised) | 35 ±0 | **100 ±0** | 65 |
+| Mix: opens and now (never practised) | 48 ±2 | 40 ±8 | -8 (-18 to 2) |
+| Usual: practised | 86 ±1 | **91 ±1** | 5 (4 to 6) |
+| Usual: new stories | 66 ±1 | 67 ±0 | 0 (0 to 1) |
+| Usual: other wordings | 60 ±3 | **67 ±1** | 7 (4 to 10) |
+| Usual: other stories | 89 ±2 | 86 ±1 | -3 (-6 to 0) |
+| Usual: mixes | 100 ±0 | 93 ±7 | -7 (-15 to 1) |
+
+- **Not passed in full again, by two mixes.** Both are more than 5 points worse, and both could be luck. As said before the test, there was no third round.
+- **The harm is smaller, and there are gains.** "Other stories" lost 3 points instead of 7. Practised puzzles and other wordings are now clearly better.
+- **The gains and losses fall on different kinds.** Better: one of them lies, what makes the difference, what they have in common, a rule that fails. Worse: who is the oldest or youngest, plan back from a goal, and how many gifts.
+- The rooms told loosely were not run again with this version.
