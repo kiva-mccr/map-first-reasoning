@@ -29,3 +29,7 @@ Questions of 2 and 3 steps teach. Longer ones never do.
 - "I'm not sure" counts as not right. How often it was said, and how often the answer behind it was wrong, is reported beside it.
 - **Public puzzles** (bAbI, 115 as in `../public-puzzles/`): Lifeline with the story put by the LLM into wordings the board knows, against Lifeline alone and the LLM alone. Reported, not part of the rule, because nearly half need answers the map can't say.
 - Tuning is done on practice stories and on the 350 CLUTRR questions of `BETTER.md`, never on the test.
+
+## Settings, fixed before the test
+
+Tried on 70 of the tuning questions with 4 maps each: how much a check that brought nothing weakens the pull to check again (0, 0.02, 0.05, 0.25), 3 or 8 rounds of practice, with and without curiosity. All gave 63 to 67% right, too close to tell apart, except that with 0 the map rereads 4.6 sentences a story instead of about 0.5. Chosen: 0.05, 3 rounds, no curiosity. Maps practise on 350 stories of 2 and 3 steps (250 from CLUTRR, 100 of ours). The joining is learned from 600.

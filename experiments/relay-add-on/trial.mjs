@@ -26,9 +26,9 @@ export const asPuzzle = p => ({
 });
 const forJoins = p => ({ facts: near(p.text, p.read), ask: p.ask, answer: p.answer });
 
-export default async function run({ seed, folder, tests, passes, blind, idle, school = 2 }) {
+export default async function run({ seed, folder, tests, passes, blind, idle, curious, school = 2 }) {
   const E = engine({ idle });
-  Object.assign(E.SET, { fill: 'memory', starter: 'all', askWhen: 'stuck', notes: 'on', askMore: 'on', lessons: 'on', unused: 'on', board: 'on' });
+  Object.assign(E.SET, { fill: 'memory', starter: 'all', askWhen: 'stuck', notes: 'on', askMore: 'on', lessons: 'on', unused: 'on', board: 'on', curious });
   const all = E.shuffled([...load(`${folder}/practice.json`), ...load(`${folder}/two-practice.json`)], seed, 1);
   const list = all.map(forJoins);
   const half = [list.filter((_, i) => i % 2), list.filter((_, i) => !(i % 2))].map(l => E.R.practise(l));
@@ -99,7 +99,7 @@ if (isMainThread && process.argv[1]?.endsWith('trial.mjs')) {
   const [, , maps, first, folder, out, passes = 3, blind, tests = 'tune,two-tune'] = process.argv;
   const rs = await pool(
     import.meta.url,
-    Array.from({ length: +maps }, (_, i) => ({ seed: +first + i, folder, tests: tests.split(','), passes: +passes, blind: blind === 'blind', idle: +(process.env.IDLE ?? 0.25) }))
+    Array.from({ length: +maps }, (_, i) => ({ seed: +first + i, folder, tests: tests.split(','), passes: +passes, blind: blind === 'blind', idle: +(process.env.IDLE ?? 0.05), curious: +(process.env.CURIOUS ?? 0) }))
   );
   writeFileSync(out, JSON.stringify(rs));
   for (const r of rs) console.log(r.seed, 'own puzzles', r.before.toFixed(2), 'to', r.after.toFixed(2), '| practice', r.curve.map(x => x.toFixed(2)).join(' '));

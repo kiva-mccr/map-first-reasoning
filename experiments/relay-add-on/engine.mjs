@@ -24,6 +24,21 @@ const READ_STEPS = [
   { id: 'unsure', name: 'Say so when unsure', text: 'So the answer is [thing].', makes: 'answer', blanks: { thing: ['open'] } }
 ].map(t => ({ version: 1, kind: 'method', status: 'taught', triggers: [], needs: ['question'], ...t }));
 for (const t of READ_STEPS) T[t.id] = t;
+/* For a story of happenings: what is so now, read off the board. One thing at a time, starting from what was asked. */
+const LOOK = { version: 1, id: 'look', name: 'See what is so now', kind: 'method', status: 'taught', triggers: [], needs: ['question'], text: 'Now [fact].', makes: 'fact', blanks: { fact: ['open'] } };
+T.look = LOOK;
+function look(th) {
+  const have = new Set(th.lines.map(l => low_(l.sentence)));
+  const p = th.puzzle;
+  const about = low_(p.ask + ' ' + th.lines.filter(l => l.template === 'look').map(l => l.sentence).join(' ')).split(/[^a-z]+/);
+  for (const [who, fact, line] of [...p.now].reverse()) {
+    const sentence = 'Now ' + fact + '.';
+    if (!about.includes(who.toLowerCase()) || have.has(low_(sentence))) continue;
+    return { label: 'look' + th.lines.length, base: 'look', fillers: [{ blank: 'fact', words: fact, line }], from: [line], swaps: [], sentence };
+  }
+  return null;
+}
+const low_ = s => s.toLowerCase();
 const READ_IDS = READ_STEPS.map(t => t.id);
 const own = id => READ_IDS.includes(id);
 `;
@@ -37,10 +52,10 @@ const CHECKS = ['reread', 'other', 'clash'];
 export function engine({ near: dropFar = true, idle = 0.25 } = {}) {
   let s = read('src/engine.js');
   s = swap(s, 'T[LAST_CHECK.id] = LAST_CHECK;', 'T[LAST_CHECK.id] = LAST_CHECK;' + STEPS);
-  s = swap(s, '  if (t === LAST_CHECK) return lastCheck(th);', '  if (own(t.id)) return READER.fill(map, t, th);\n  if (t === LAST_CHECK) return lastCheck(th);');
-  s = swap(s, "...(SET.unused === 'on' && !model ? [LAST_CHECK] : [])\n  ]) {", "...(SET.unused === 'on' && !model && !th.puzzle.read ? [LAST_CHECK] : []),\n    ...(th.puzzle.read ? READ_STEPS : [])\n  ]) {\n    if (th.puzzle.read && (t.id === 'answer' || t.id === 'follows')) continue; // join and tell stand in for these");
+  s = swap(s, '  if (t === LAST_CHECK) return lastCheck(th);', '  if (own(t.id)) return READER.fill(map, t, th);\n  if (t === LOOK) return look(th);\n  if (t === LAST_CHECK) return lastCheck(th);');
+  s = swap(s, "...(SET.unused === 'on' && !model ? [LAST_CHECK] : [])\n  ]) {", "...(SET.unused === 'on' && !model && !th.puzzle.read ? [LAST_CHECK] : []),\n    ...(th.puzzle.read ? READ_STEPS : []),\n    ...(th.puzzle.now ? [LOOK] : [])\n  ]) {\n    if (th.puzzle.read && (t.id === 'answer' || t.id === 'follows')) continue; // join and tell stand in for these");
   s = swap(s, "    SET.board === 'on' && SET.fill === 'memory' && !model ? MEM", "    th.puzzle.read ? (READER.blind ? [NO_SIGN] : READER.signs(map, th)) : SET.board === 'on' && SET.fill === 'memory' && !model ? MEM");
-  s = swap(s, "for (const id of [...TO, ...(SET.unused", "for (const id of [...TO, ...(th.puzzle.read ? READ_IDS : []), ...(SET.unused");
+  s = swap(s, "for (const id of [...TO, ...(SET.unused", "for (const id of [...TO, ...(th.puzzle.read ? READ_IDS : []), ...(th.puzzle.now ? ['look'] : []), ...(SET.unused");
   s = swap(s, "  if (SET.board === 'on') {\n    const hops", "  if (SET.board === 'on' || th.puzzle.read) {\n    const hops");
   s = swap(s, '  const right = isRight(th);\n  const ranOut', '  const right = th.puzzle.read ? READER.goodEnd(th) : isRight(th);\n  const ranOut');
   s = swap(s, 'new Set(th.hops.map(h => h.line)) : restedOn(th);', 'new Set(th.hops.map(h => h.line)) : restedOn(th);\n  if (th.puzzle.read) READER.worth(th, rested);');
@@ -48,9 +63,10 @@ export function engine({ near: dropFar = true, idle = 0.25 } = {}) {
   s = swap(s, 'th.hops.length >= SET.maxHops) {', 'th.hops.length >= mostHops(th)) {');
   s = swap(s, 'th.hops.length >= SET.maxHops) th.done', 'th.hops.length >= mostHops(th)) th.done');
   s = swap(s, 'function startThread(p) {', "const NO_SIGN = 'nothing is looked at';\nconst mostHops = th => (th.puzzle.read ? 40 : SET.maxHops);\nfunction startThread(p) {");
+  s = swap(s, "  carries: '[thing] is in [place]',", "  look: '[fact]',\n  carries: '[thing] is in [place]',");
   const E = new Function(
     'READER',
-    s + '\nreturn { SET, MEM, T, PRACTICE, SHORT, FRESH, HELD, THINKING, newMap, solve, solveSteps, later, isRight, shuffled, restedOn, chance, NOT_SURE, startThread, saveMap };'
+    s + '\nreturn { SET, MEM, T, PRACTICE, SHORT, FRESH, HELD, THINKING, newMap, solve, solveSteps, later, isRight, shuffled, restedOn, chance, plain, NOT_SURE, startThread, saveMap };'
   );
   const R = new Function(
     `${read('src/relay/map.js')}\nreturn { HOW, practise, think, usedIn, asSentence, weighed, trust };`
@@ -244,4 +260,31 @@ export function engine({ near: dropFar = true, idle = 0.25 } = {}) {
   };
   const E_ = E(READER);
   return { ...E_, READER, R, pairsOf, tidy, known };
+}
+
+/* What is so at the end of a story of happenings, oldest first: [who or what it is about, the fact, its line]. Only the
+   set wordings count, which is what the LLM was asked to write. */
+export function nowOf(lines) {
+  const place = new Map();
+  const holder = new Map();
+  const left = new Map();
+  lines.forEach((s, i) => {
+    const t = s.replace(/[.]$/, '');
+    let m;
+    if ((m = /^(\S+) (?:went to|is in) (.+)$/.exec(t))) place.set(m[1], [m[2], i + 1]);
+    else if ((m = /^(\S+) is not in (.+)$/.exec(t))) { if (place.get(m[1])?.[0] === m[2]) place.delete(m[1]); }
+    else if ((m = /^(\S+) picked up (.+)$/.exec(t))) { holder.set(m[2], [m[1], i + 1]); left.delete(m[2]); }
+    else if ((m = /^(\S+) gave (.+) to (\S+)$/.exec(t))) { holder.set(m[2], [m[3], i + 1]); left.delete(m[2]); }
+    else if ((m = /^(\S+) put down (.+)$/.exec(t))) {
+      holder.delete(m[2]);
+      if (place.has(m[1])) left.set(m[2], [place.get(m[1])[0], i + 1]);
+    }
+  });
+  const thing = t => t.replace(/^the /i, '');
+  const the = t => t[0].toUpperCase() + t.slice(1);
+  return [
+    ...[...place].map(([who, [p, n]]) => [who, `${who} is in ${p}`, n]),
+    ...[...holder].map(([t, [who, n]]) => [thing(t), `${who} has ${t}`, n]),
+    ...[...left].map(([t, [p, n]]) => [thing(t), `${the(t)} is in ${p}`, n])
+  ].sort((a, b) => a[2] - b[2]);
 }
