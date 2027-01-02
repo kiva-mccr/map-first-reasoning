@@ -12,7 +12,7 @@ const rooms = [
   ...[...puzzles('harder-puzzles-1'), ...puzzles('thinking-puzzles-1')].filter(p => p.family !== 'count').map(slim('older', p => p.story.map(l => l[0]).join(' ')))
 ];
 if (new Set(rooms.map(r => r.id)).size !== rooms.length) throw new Error('two stories share a name');
-const put = { rooms: JSON.stringify(rooms).replace(/</g, '\\u003c'), trial: source, page: here('page.js') };
+const put = { rooms: JSON.stringify(rooms).replace(/</g, '\\u003c'), trial: source, page: here('shared.js') + here('page.js') };
 writeFileSync(`${to}/llm-into-map.html`, here('page.html').replace(/\/\*\{\{(\w+)\}\}\*\//g, (_, k) => put[k]));
 const script = here('start.ps1');
 if (/[^\x00-\x7f]/.test(script)) throw new Error('start.ps1 may only hold plain letters, or Windows misreads them.');

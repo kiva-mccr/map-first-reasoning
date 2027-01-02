@@ -202,11 +202,13 @@ async function runAll({ rooms, pool, on, big, tiny, keep, tell }) {
     let n = 0;
     tell('test', side, 0, test.length);
     await lanes(MANY.tiny, test, async room => {
-      const key = b && side !== 'taught' ? `all/${plan}/test/${side}/${room.id}` : `test/${side}/${room.id}`;
+      const key = !b ? `test/${side}/${room.id}` : side === 'taught' ? `all/plain/${room.id}` : `all/${plan}/test/${side}/${room.id}`;
       const r = await keep(key, async () => {
         if (!b) return { answer: line(await tiny(wholeRequest(room), { max: 40 }), 'answer') };
         const run = await walk(b, room, show('The map', room, filler(b, tiny)));
-        return { ...run, sure: sureness(past, shaky(b, run)) };
+        // Only what is needed to read it again: the boards would make the saved file huge.
+        const trail = run.trail.map(t => ({ at: t.state.sentence, name: t.name, add: t.add, old: t.old, by: t.by, second: t.second }));
+        return { answer: run.answer, trail, sure: sureness(past, shaky(b, run)) };
       });
       const words = (r.trail ?? []).filter(t => t.name !== READ);
       results[side][room.id] = { is: right(r, room) ? 'right' : room.trap && isAnswer(r.answer, room.trap) ? 'tempting' : r.answer ? 'wrong' : 'none', sure: r.sure, memory: count(words, t => t.by === 'memory'), words: words.length };

@@ -2,6 +2,10 @@
 
 One entry per version, newest first. The tests use fixed random numbers, so running them again on the same version gives the same results. The changes that came with a version stand below it. Entries above the newest version are waiting for the next one.
 
+## Lab only, 2 January 2027: the shared board reads the escape rooms
+
+Nothing on the page changed. `experiments/rooms/LOOK.md` has the rules and the numbers. In longer rooms of "where it is now" the map went from 54 to 100% right, without an LLM, once the shared board could read the rooms' lines and the map had 24 steps. The new step "See what is so now" did not pass: it helped there, perhaps by luck, and did harm in a mix. The other kinds did not move. On 40 such rooms told loosely, the LLM reading for the map got 88%, the same LLM alone with worked examples 68%.
+
 ## Lab only, 2 January 2027: facts an LLM read feed the thought map
 
 Nothing on the page changed, because the trial did not pass. `experiments/relay-add-on/README.md` has the rules and the numbers. On 364 new family questions the thought map got 51% right, today's Relay 48% (the lead may be luck) and today's Relay with the better reading 55%. The map learned by itself to read a sentence again when two facts clash, and gave fewer wrong answers than today's Relay. On public puzzles a step that sees what is so now took maps with no LLM in the thinking from 0 to 17%, against 75% for the LLM alone.
