@@ -63,6 +63,7 @@ export function engine({ near: dropFar = true, idle = 0.25 } = {}) {
   s = swap(s, 'th.hops.length >= SET.maxHops) {', 'th.hops.length >= mostHops(th)) {');
   s = swap(s, 'th.hops.length >= SET.maxHops) th.done', 'th.hops.length >= mostHops(th)) th.done');
   s = swap(s, 'function startThread(p) {', "const NO_SIGN = 'nothing is looked at';\nconst mostHops = th => (th.puzzle.read ? 40 : SET.maxHops);\nfunction startThread(p) {");
+  s = swap(s, 'new Set([...CROWD, LAST_CHECK.id])', 'new Set([...CROWD, LAST_CHECK.id, LOOK.id])');
   s = swap(s, "  carries: '[thing] is in [place]',", "  look: '[fact]',\n  carries: '[thing] is in [place]',");
   const E = new Function(
     'READER',

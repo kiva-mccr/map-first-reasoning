@@ -33,3 +33,28 @@ Questions of 2 and 3 steps teach. Longer ones never do.
 ## Settings, fixed before the test
 
 Tried on 70 of the tuning questions with 4 maps each: how much a check that brought nothing weakens the pull to check again (0, 0.02, 0.05, 0.25), 3 or 8 rounds of practice, with and without curiosity. All gave 63 to 67% right, too close to tell apart, except that with 0 the map rereads 4.6 sentences a story instead of about 0.5. Chosen: 0.05, 3 rounds, no curiosity. Maps practise on 350 stories of 2 and 3 steps (250 from CLUTRR, 100 of ours). The joining is learned from 600.
+
+## Result, 2 January 2027
+
+**Not passed: the page doesn't change.** 364 new family questions, 8 maps, all read by the same LLM on a graphics card.
+
+| | Right | Wrong | No answer | Sentences read again |
+| --- | --- | --- | --- | --- |
+| LLM alone, step by step, no examples shown | 31% | 69% | | |
+| Today's Relay | 48% | 45% | 8% | |
+| **+Relay** | **51%** | **36%** | **13%, "I'm not sure"** | **0.6 a story** |
+| Today's Relay with the better reading | 55% | 37% | 8% | 1.1 a story |
+
+| +Relay leads by | Right | Wrong answers |
+| --- | --- | --- |
+| today's Relay | 3 (-1 to 8) | -9 (-14 to -4) |
+| today's Relay with the better reading | -4 (-7 to -2) | -1 (-3 to 1) |
+| the LLM alone | 20 (14 to 27) | |
+
+- **The lead over today's Relay may be luck**, so the rule isn't met. And with equally good reading the fixed loop gets more right, so the map's choosing did not help here.
+- **The map did learn when to check.** Reading a sentence again counted as worth it in 78% of uses when two facts did not go together, and in 38% when they did. Nothing in the code says so.
+- **It saves requests.** Afterwards, the same maps without the signs got 53% right with 3.4 rereads a story, and without the small cost for idle checks 54% with 4.6, against 51% with 0.6. These two were not part of the test.
+- **It gives fewer wrong answers than today's Relay.** Of its "I'm not sure", nearly nine in ten stood before a wrong answer or none.
+- **It did not learn to try another way,** not even on the stories with two ways (it tried in 22% of thoughts there). Only 100 of its 350 practice stories have a second way, and no sign tells it that one may exist.
+- **The joining is the other limit.** With perfect facts today's Relay gets 86% on CLUTRR but only 48% on our stories with two ways, which use links such as grandfather and uncle more often. Practising on cleanly read stories only, or on true facts, made no clear difference here (one look, afterwards).
+- **Limits:** one LLM, family stories only, one way of writing the signs. The LLM alone saw no solved examples, while the maps practised on 600, so the 20 points are not a fair match between the two.

@@ -78,14 +78,17 @@ const train = (from, mark) =>
     return map;
   });
 const res = {};
-const arms = [['plain', 'facts'], ['read', 'facts'], ['read', 'doings'], ['now', 'facts'], ['now', 'doings'], ...(process.env.HELP ? [['plain', 'facts', 'help'], ['now', process.env.HELP, 'help']] : [])];
+/* PART=1/4 does only the slow arms, for a quarter of the puzzles. */
+const [nth, of] = (process.env.PART ?? '').split('/').map(Number);
+const arms = [...(of ? [] : [['plain', 'facts'], ['read', 'facts'], ['read', 'doings'], ['now', 'facts'], ['now', 'doings']]), ...(process.env.HELP ? [['plain', 'facts', 'help'], ['now', process.env.HELP, 'help']] : [])];
 const lots = {};
 for (const [from, mark, help] of arms) {
   const name = [from, mark, help].filter(Boolean).join(' ');
   res[name] = [];
   const trained = (lots[from + mark] ??= train(from, mark));
-  for (const map of help ? trained.slice(0, 2) : trained)
+  for (const map of help ? trained.slice(0, 1) : trained)
     for (const [i, p] of list.entries()) {
+      if (of && i % of !== nth) continue;
       map.puzzlesSeen = 1e5 + i;
       const q = { ...asked(p, from, mark), held: 'story' };
       const th = help ? await E.later(E.solveSteps(map, q, { help: true, learning: false }), grammarAsk) : E.solve(map, q, { learning: false });
